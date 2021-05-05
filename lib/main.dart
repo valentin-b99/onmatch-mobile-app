@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/screens/welcome_screen.dart';
+import 'package:myapp/screens/Welcome/welcome_screen.dart';
 
 void main() {
   runApp(MyApp());
