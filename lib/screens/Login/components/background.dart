@@ -15,7 +15,9 @@ class Background extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: <Widget>[
-          TopCircle(),
+          TopCircle(
+            text: "Bon retour",
+          ),
           child,
         ],
       ),

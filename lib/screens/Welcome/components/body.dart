@@ -34,7 +34,6 @@ class Body extends StatelessWidget {
                 color: Colors.white,
                 fontSize: 38,
                 fontWeight: FontWeight.bold,
-                fontFamily: 'Poppins',
               ),
             ),
             SizedBox(height: size.height * 0.2),
@@ -42,7 +41,6 @@ class Body extends StatelessWidget {
               text: "Se connecter",
               textStyle: TextStyle(
                 color: kPrimaryColor,
-                fontFamily: 'Poppins',
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
@@ -61,7 +59,6 @@ class Body extends StatelessWidget {
               text: "S'enregistrer",
               textStyle: TextStyle(
                 color: kPrimaryColor,
-                fontFamily: 'Poppins',
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
