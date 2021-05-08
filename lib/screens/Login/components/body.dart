@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/components/main_input_field.dart';
+import 'package:myapp/components/already_have_an_account_check.dart';
+import 'package:myapp/components/custom_input_field.dart';
 import 'package:myapp/components/rounded_button.dart';
 import 'package:myapp/constants.dart';
 import 'package:myapp/screens/Login/components/background.dart';
+import 'package:myapp/screens/Welcome/welcome_screen.dart';
 
 class Body extends StatelessWidget {
   const Body({
@@ -17,41 +19,16 @@ class Body extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           SizedBox(height: size.height * 0.35),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 30),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text(
-                  "Email",
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: kPrimaryTextColor,
-                    fontSize: 18,
-                  ),
-                ),
-              ],
-            ),
+          CustomInputField(
+            text: "Email",
+            onChanged: (value) {},
           ),
-          MainInputField(),
           SizedBox(height: size.height * 0.02),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 30),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text(
-                  "Mot de passe",
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: kPrimaryTextColor,
-                    fontSize: 18,
-                  ),
-                ),
-              ],
-            ),
+          CustomInputField(
+            text: "Mot de passe",
+            onChanged: (value) {},
+            obscureText: true,
           ),
-          MainInputField(),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 10),
             child: Row(
@@ -79,14 +56,18 @@ class Body extends StatelessWidget {
             ),
           ),
           SizedBox(height: size.height * 0.02),
-          Text(
-            "Pas encore enregistré ?",
-            style: TextStyle(
-              color: kPrimaryColor,
-              fontWeight: FontWeight.bold,
-              fontSize: 18,
-            ),
-          )
+          AlreadyHaveAnAccountCheck(
+            press: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) {
+                    return WelcomeScreen();
+                  },
+                ),
+              );
+            },
+          ),
         ],
       ),
     );
