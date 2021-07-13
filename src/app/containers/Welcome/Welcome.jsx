@@ -7,6 +7,9 @@ import Logo from "../../components/Icons/Logo";
 import OnMatch from "../../components/Icons/OnMatch";
 
 export default function Welcome({ navigation }) {
+  const onLoginPressed = async () => {
+    navigation.navigate('Login');
+  }
   return (
     <LinearGradient colors={["#000428", "#004E92"]} style={styles.container}>
       <View style={styles.logoView}>
@@ -24,7 +27,7 @@ export default function Welcome({ navigation }) {
         Bienvenue
       </Text>
       <CustomButton
-        text="Se connecter"
+        text="Se connecter" onPress={onLoginPressed}
       />
       <CustomButton
         text="S'enregistrer"
