@@ -1,0 +1,16 @@
+import { configureStore } from "@reduxjs/toolkit";
+// import { persistStore } from "redux-persist";
+import { rootReducer } from "./rootReducer";
+
+const store = configureStore({
+  reducer: rootReducer,
+  devTools: window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__(),
+});
+
+/**
+ * @see https://github.com/rt2zz/redux-persist#persiststorestore-config-callback
+ * @see https://github.com/rt2zz/redux-persist#persistor-object
+ */
+// export const persistor = persistStore(store);
+
+export default store;

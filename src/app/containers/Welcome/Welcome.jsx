@@ -1,0 +1,52 @@
+import React from "react";
+import { LinearGradient } from "expo-linear-gradient";
+import { StyleSheet, Text, View } from "react-native";
+
+import CustomButton from "../../components/Buttons/CustomButton";
+import Logo from "../../components/Icons/Logo";
+import OnMatch from "../../components/Icons/OnMatch";
+
+export default function Welcome({ navigation }) {
+  return (
+    <LinearGradient colors={["#000428", "#004E92"]} style={styles.container}>
+      <View style={styles.logoView}>
+        <Logo />
+        <OnMatch />
+      </View>
+      <Text
+        style={{
+          fontSize: 36,
+          fontWeight: "bold",
+          color: "#fff",
+          marginBottom: "35%",
+        }}
+      >
+        Bienvenue
+      </Text>
+      <CustomButton
+        text="Se connecter" /*onPress={navigation.navigate('NAME OF SCREEN')} */
+      />
+      <CustomButton
+        text="S'enregistrer" /*onPress={navigation.navigate('NAME OF SCREEN')} */
+      />
+    </LinearGradient>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  logoView: {
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: "15%",
+    marginTop: "2%",
+  },
+  buttonView: {
+    alignItems: "center",
+    justifyContent: "center",
+  },
+});
