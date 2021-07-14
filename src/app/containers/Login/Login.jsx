@@ -1,12 +1,8 @@
 import React, {useState} from "react";
-import { Dimensions,TextInput, TouchableOpacity } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import { TextInput, TouchableOpacity } from "react-native";
 import { StyleSheet, Text, View } from "react-native";
-import { Entypo } from "@expo/vector-icons";
 
 import CustomButton from "../../components/Buttons/CustomButton";
-import Logo from "../../components/Icons/Logo";
-import OnMatch from "../../components/Icons/OnMatch";
 import OvalTopBar from "../../components/OvalTopBar";
 
 import GLOBALS from "../../../../constants";
@@ -22,10 +18,10 @@ export default function Login({ navigation }) {
   return (
     <View style={styles.container}>
       <OvalTopBar text="Bon Retour" onPress={onNavigationPress}/>
-      <View style={styles.informations}>
+      <View style={styles.inputViews}>
         <View style={styles.inputView}>
           <TextInput
-            style={styles.TextInput}
+            style={{color:'#000', fontSize: 18}}
             placeholder="Email"
             placeholderTextColor="#6D6E70"
             returnKeyType="next"
@@ -41,7 +37,7 @@ export default function Login({ navigation }) {
 
         <View style={styles.inputView}>
           <TextInput
-            style={styles.TextInput}
+            style={{color:'#000', fontSize: 18,}}
             placeholder="Mot de passe"
             placeholderTextColor="#6D6E70"
             returnKeyType="done"
@@ -51,6 +47,23 @@ export default function Login({ navigation }) {
             secureTextEntry
           />
         </View>
+        <TouchableOpacity style={styles.forgotPassword}>
+          <Text style={styles.forgotPasswordText}>Mot de passe oublié ?</Text>
+        </TouchableOpacity>
+      </View>
+      <View style={styles.buttonView}>
+        <CustomButton
+            backgroundColor={GLOBALS.COLOR.PRIMARY}
+            color="#fff"
+            text="Se connecter"
+            marginBottom="1%"
+        />
+        <CustomButton
+            backgroundColor=""
+            color={GLOBALS.COLOR.PRIMARY}
+            text="Pas encore enregistré ?"
+            fontSize={13}
+        />
       </View>
     </View>
   );
@@ -60,34 +73,42 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  informations: {
+
+  inputViews: {
     alignItems: "center",
     justifyContent: "center",
-    marginTop: "20%",
+    marginTop: "45%",
   },
-  logoView: {
-    //alignItems: "center",
-    height: 40,
-    justifyContent: "center",
-    top: 0,
-    left: 0,
-    // marginBottom: "15%",
-    // marginTop: "2%",
-  },
+
   inputView: {
     alignSelf: 'stretch',
-    padding: 10,
+    padding: 5,
     marginLeft: '10%',
     borderBottomColor:'#000',
     marginRight:'10%',
     borderBottomWidth: 1,
-    marginBottom: '4%',
-},
-TextInput: {
-    color:'#000',
-},
+    marginTop: '7%',
+  },
+
+  forgotPassword: {
+    width: '50%',
+    borderRadius: 10,
+    height: 30,
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: '1%',
+    marginLeft: '40%',
+  },
+
+  forgotPasswordText: {
+    fontSize: 13,
+    fontWeight: "bold",
+    color:'#004E92',
+  },
+
   buttonView: {
     alignItems: "center",
     justifyContent: "center",
+    marginTop: "20%",
   },
 });
