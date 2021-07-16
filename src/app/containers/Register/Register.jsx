@@ -40,6 +40,11 @@ export default function Register({ navigation }) {
   const alreadyHaveAccountPress = async () => {
     navigation.navigate("Login");
   }
+
+  const onRegisterPress = async () => {
+    navigation.navigate("WhoAreYou");
+  }
+
   return (
     <View style={styles.container}>
       <OvalTopBar text="S'enregistrer" onPress={onNavigationPress}/>
@@ -92,10 +97,13 @@ export default function Register({ navigation }) {
             color="#fff"
             text="S'enregistrer"
             marginBottom="8%"
+            onPress={onRegisterPress}
         />
         <View style={styles.row}>
           <TouchableOpacity style={tickStyle.agree} onPress={onTickAgreePress}/>
-          <Text style={{color: "#000", height: 20, marginLeft: 20, marginTop: 3}}>I'm agree to the terms and privacy policy</Text>
+          <Text style={{color: "#000", height: 20, marginLeft: 20, marginTop: 3, fontSize: 13}}>
+            I'm agree to the terms and privacy policy
+          </Text>
         </View>
         <CustomButton
             backgroundColor=""
@@ -128,22 +136,6 @@ const styles = StyleSheet.create({
     marginRight:'10%',
     borderBottomWidth: 1,
     marginTop: '7%',
-  },
-
-  forgotPassword: {
-    width: '50%',
-    borderRadius: 10,
-    height: 30,
-    justifyContent: "center",
-    alignItems: "center",
-    marginTop: '1%',
-    marginLeft: '40%',
-  },
-
-  forgotPasswordText: {
-    fontSize: 13,
-    fontWeight: "bold",
-    color:'#004E92',
   },
 
   buttonView: {
