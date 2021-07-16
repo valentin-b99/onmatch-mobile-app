@@ -14,6 +14,10 @@ export default function Register({ navigation }) {
     navigation.navigate("Register");
   }
 
+  const JobSeekerPress = async () => {
+    navigation.navigate("PersonalInformations");
+  }
+
   return (
     <View style={styles.container}>
       <OvalTopBar text="S'enregistrer" onPress={onNavigationPress}/>
@@ -28,6 +32,7 @@ export default function Register({ navigation }) {
             color="#fff"
             text="Chercheur d'emploi"
             marginBottom="8%"
+            onPress={JobSeekerPress}
         />
         <CustomButton
             backgroundColor={GLOBALS.COLOR.PRIMARY}
