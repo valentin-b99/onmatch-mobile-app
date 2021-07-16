@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import { TextInput, TouchableOpacity } from "react-native";
 import { StyleSheet, Text, View } from "react-native";
 
@@ -6,6 +6,8 @@ import CustomButton from "../../components/Buttons/CustomButton";
 import OvalTopBar from "../../components/OvalTopBar";
 
 import GLOBALS from "../../../../constants";
+
+import CustomTextInput from "../../components/TextInput/CustomTextInput";
 
 
 export default function Register({ navigation }) {
@@ -47,70 +49,51 @@ export default function Register({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <OvalTopBar text="S'enregistrer" onPress={onNavigationPress}/>
+      <OvalTopBar text="S'enregistrer" onPress={onNavigationPress} />
       <View style={styles.inputViews}>
-        <View style={styles.inputView}>
-          <TextInput
-            style={{color:'#000', fontSize: 18}}
-            placeholder="Email"
-            placeholderTextColor="#6D6E70"
-            returnKeyType="next"
-            value={email.value}
-            onChangeText={(text) => setEmail({ value: text, error: "" })}
-            errorText={email.error}
-            autoCapitalize="none"
-            autoCompleteType="email"
-            textContentType="emailAddress"
-            keyboardType="email-address"
-            />
-        </View>
-
-        <View style={styles.inputView}>
-          <TextInput
-            style={{color:'#000', fontSize: 18,}}
-            placeholder="Mot de passe"
-            placeholderTextColor="#6D6E70"
-            returnKeyType="done"
-            value={password.value}    
-            onChangeText={(text) => setPassword({ value: text, error: "" })}
-            errorText={password.error}
-            secureTextEntry
-          />
-        </View>
-
-        <View style={styles.inputView}>
-          <TextInput
-              style={{color:'#000', fontSize: 18,}}
-              placeholder="Confirmer votre mot de passe"
-              placeholderTextColor="#6D6E70"
-              returnKeyType="done"
-              value={confirmPassword.value}
-              onChangeText={(text) => setConfirmPassword({ value: text, error: "" })}
-              errorText={confirmPassword.error}
-              secureTextEntry
-          />
-        </View>
+        <CustomTextInput
+          style={styles.inputView}
+          value={email}
+          onChangeText={(text) => setEmail({ value: text, error: "" })}
+          placeholder="Email"
+          email={true}
+        />
+        <CustomTextInput
+          style={styles.inputView}
+          value={password}
+          onChangeText={(text) => setPassword({ value: text, error: "" })}
+          placeholder="Mot de passe"
+          password={true}
+        />
+        <CustomTextInput
+          style={styles.inputView}
+          value={confirmPassword}
+          onChangeText={(text) => setConfirmPassword({ value: text, error: "" })}
+          placeholder="Confirmer votre mot de passe"
+          done
+          password={true}
+        />
       </View>
       <View style={styles.buttonView}>
         <CustomButton
-            backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color="#fff"
-            text="S'enregistrer"
-            marginBottom="8%"
-            onPress={onRegisterPress}
+          backgroundColor={GLOBALS.COLOR.PRIMARY}
+          color="#fff"
+          text="S'enregistrer"
+          marginBottom="8%"
+          onPress={onRegisterPress}
         />
         <View style={styles.row}>
-          <TouchableOpacity style={tickStyle.agree} onPress={onTickAgreePress}/>
-          <Text style={{color: "#000", height: 20, marginLeft: 20, marginTop: 3, fontSize: 13}}>
+          <TouchableOpacity style={tickStyle.agree} onPress={onTickAgreePress} />
+          <Text style={{ color: "#000", height: 20, marginLeft: 20, marginTop: 3, fontSize: 13 }}>
             I'm agree to the terms and privacy policy
           </Text>
         </View>
         <CustomButton
-            backgroundColor=""
-            color={GLOBALS.COLOR.PRIMARY}
-            text="Vous avez déjà un compte ?"
-            fontSize={13}
-            onPress={alreadyHaveAccountPress}
+          backgroundColor=""
+          color={GLOBALS.COLOR.PRIMARY}
+          text="Vous avez déjà un compte ?"
+          fontSize={13}
+          onPress={alreadyHaveAccountPress}
         />
       </View>
     </View>
@@ -133,7 +116,7 @@ const styles = StyleSheet.create({
     padding: 5,
     marginLeft: '10%',
     borderBottomColor: GLOBALS.COLOR.PRIMARY,
-    marginRight:'10%',
+    marginRight: '10%',
     borderBottomWidth: 1,
     marginTop: '7%',
   },

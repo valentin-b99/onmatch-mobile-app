@@ -1,12 +1,13 @@
-import React, {useState} from "react";
-import { TextInput, TouchableOpacity } from "react-native";
-import { StyleSheet, Text, View } from "react-native";
+import React, { useState } from "react";
+import { TouchableOpacity } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import CustomButton from "../../../components/Buttons/CustomButton";
 import OvalTopBar from "../../../components/OvalTopBar";
 
 import GLOBALS from "../../../../../constants";
 
+import CustomTextInput from "../../../components/TextInput/CustomTextInput";
 
 export default function PersonalInformations({ navigation }) {
   const [firstName, setFirstName] = useState({ value: "", error: "" });
@@ -18,56 +19,40 @@ export default function PersonalInformations({ navigation }) {
   }
 
   const onNextPress = async () => {
-
+    navigation.navigate("DoYouHaveCv");
   }
 
   return (
     <View style={styles.container}>
-      <OvalTopBar text="S'enregistrer" onPress={onNavigationPress}/>
+      <OvalTopBar text="S'enregistrer" onPress={onNavigationPress} />
       <View style={styles.inputViews}>
-        <View style={styles.firstInputView}>
-          <TextInput
-              style={{color:'#000', fontSize: 18, height: 18}}
-              placeholder="Prénom"
-              placeholderTextColor="#6D6E70"
-              returnKeyType="next"
-              value={firstName.value}
-              onChangeText={(text) => setFirstName({ value: text, error: "" })}
-              errorText={firstName.error}
-          />
-        </View>
-
-        <TouchableOpacity style={styles.photo}/>
-
-        <View style={styles.inputView}>
-          <TextInput
-            style={{color:'#000', fontSize: 18,}}
-            placeholder="Nom de famille"
-            placeholderTextColor="#6D6E70"
-            returnKeyType="next"
-            value={lastName.value}
-            onChangeText={(text) => setLastName({ value: text, error: "" })}
-            errorText={lastName.error}
-          />
-        </View>
-
-        <View style={styles.inputView}>
-          <TextInput
-              style={{color:'#000', fontSize: 18,}}
-              placeholder="Date de naissance"
-              placeholderTextColor="#6D6E70"
-              returnKeyType="done"
-              value={dateOfBirth.value}
-              onChangeText={(text) => setDateOfBirth({ value: text, error: "" })}
-              errorText={dateOfBirth.error}
-          />
-        </View>
+        <CustomTextInput
+          style={styles.firstInputView}
+          value={firstName}
+          onChangeText={(text) => setFirstName({ value: text, error: "" })}
+          placeholder="Prénom"
+        />
+        <TouchableOpacity style={styles.photo} />
+        <CustomTextInput
+          style={styles.inputView}
+          value={lastName}
+          onChangeText={(text) => setLastName({ value: text, error: "" })}
+          placeholder="Nom de famille"
+        />
+        <CustomTextInput
+          style={styles.inputView}
+          value={dateOfBirth}
+          onChangeText={(text) => setDateOfBirth({ value: text, error: "" })}
+          done
+          placeholder="Date de naissance"
+        />
       </View>
       <View style={styles.buttonView}>
         <CustomButton
-            backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color="#fff"
-            text="Suivant"
+          backgroundColor={GLOBALS.COLOR.PRIMARY}
+          color="#fff"
+          text="Suivant"
+          onPress={onNextPress}
         />
       </View>
     </View>
@@ -83,11 +68,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginTop: "40%",
-  },
-
-  row: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
   },
 
   photo: {
@@ -117,7 +97,7 @@ const styles = StyleSheet.create({
     padding: 5,
     marginLeft: '10%',
     borderBottomColor: GLOBALS.COLOR.PRIMARY,
-    marginRight:'10%',
+    marginRight: '10%',
     borderBottomWidth: 1,
     marginTop: '7%',
   },

@@ -1,0 +1,56 @@
+import React from "react";
+import { TextInput } from "react-native";
+import { View } from "react-native";
+
+
+export default function CustomTextInput({ style, placeholder = "placehold", done = false, value, onChangeText, password = false, email = false }) {
+  if (password) {
+    return (
+      <View style={style}>
+        <TextInput
+          style={{ color: '#000', fontSize: 18, }}
+          placeholder={placeholder}
+          placeholderTextColor="#6D6E70"
+          returnKeyType={!done ? "next" : "done"}
+          value={value.value}
+          onChangeText={onChangeText}
+          errorText={value.error}
+          secureTextEntry
+        />
+      </View>
+    )
+
+  } else if (email) {
+    return (
+      <View style={style}>
+        <TextInput
+          style={{ color: '#000', fontSize: 18 }}
+          placeholder={placeholder}
+          placeholderTextColor="#6D6E70"
+          returnKeyType={!done ? "next" : "done"}
+          value={value.value}
+          onChangeText={onChangeText}
+          errorText={value.error}
+          autoCapitalize="none"
+          autoCompleteType="email"
+          textContentType="emailAddress"
+          keyboardType="email-address"
+        />
+      </View>
+    )
+  } else {
+    return (
+      <View style={style}>
+        <TextInput
+          style={{ color: '#000', fontSize: 18, height: 18 }}
+          placeholder={placeholder}
+          placeholderTextColor="#6D6E70"
+          returnKeyType={!done ? "next" : "done"}
+          value={value.value}
+          onChangeText={onChangeText}
+          errorText={value.error}
+        />
+      </View>
+    );
+  }
+}
