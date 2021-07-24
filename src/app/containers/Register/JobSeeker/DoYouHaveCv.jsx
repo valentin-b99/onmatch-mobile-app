@@ -15,7 +15,7 @@ export default function Register({ navigation }) {
   }
 
   const createCVPress = async () => {
-    navigation.navigate("PersonalInfo");
+    navigation.navigate("GlobalInformations");
   }
 
   return (
