@@ -1,0 +1,131 @@
+import React, {useState} from "react";
+import {StyleSheet, View} from "react-native";
+
+import CustomButton from "../../../../../components/Buttons/CustomButton";
+
+import GLOBALS from "../../../../../../../constants";
+
+import CustomTextInput from "../../../../../components/TextInput/CustomTextInput";
+
+import WaveTopBar from "../../../../../components/WaveTopBar";
+import Title from "../../../../../components/Title/Title";
+import PlusButton from "../../../../../components/Buttons/PlusButton";
+
+
+export default function Experience({navigation}) {
+    const [position, setPosition] = useState({value: "", error: ""});
+    const [workTitle, setWorkTitle] = useState({value: "", error: ""});
+    const [where, setWhere] = useState({value: "", error: ""});
+    const [fromDate, setFromDate] = useState({value: "", error: ""});
+    const [toDate, setToDate] = useState({value: "", error: ""});
+
+    const onNavigationPress = async () => {
+        navigation.navigate("Formations");
+    }
+
+    const onNextPress = async () => {
+        navigation.navigate("");
+    }
+
+    return (
+        <View style={styles.container}>
+            <WaveTopBar text="informations personnelles" title="Créer un CV" onPress={onNavigationPress}/>
+            <View style={styles.informationsView}>
+                <Title title="Expériences" text="(de la plus récente à la plus ancienne)"/>
+                <View style={styles.inputViews}>
+                    <CustomTextInput
+                        style={styles.inputView}
+                        value={position}
+                        onChangeText={(text) => setPosition({value: text, error: ""})}
+                        placeholder="Poste Occupé"
+                    />
+                    <CustomTextInput
+                        style={styles.inputView}
+                        value={where}
+                        onChangeText={(text) => setWhere({value: text, error: ""})}
+                        placeholder="Où ?"
+                    />
+                    <CustomTextInput
+                        style={styles.inputView}
+                        value={workTitle}
+                        onChangeText={(text) => setWorkTitle({value: text, error: ""})}
+                        placeholder="Titre du travail"
+                    />
+                    <View style={styles.row}>
+                        <CustomTextInput
+                            style={styles.littleInputView}
+                            value={fromDate}
+                            onChangeText={(text) => setFromDate({value: text, error: ""})}
+                            placeholder="De"
+                        />
+                        <CustomTextInput
+                            style={styles.littleInputView}
+                            value={toDate}
+                            onChangeText={(text) => setToDate({value: text, error: ""})}
+                            placeholder="À"
+                        />
+                    </View>
+                </View>
+            </View>
+            <View style={styles.buttonView}>
+                <PlusButton />
+                <CustomButton
+                    backgroundColor={GLOBALS.COLOR.PRIMARY}
+                    color="#fff"
+                    text="Suivant"
+                    onPress={onNextPress}
+                />
+            </View>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+    },
+
+    informationsView: {
+        marginTop: "80%",
+        alignItems: "center",
+        justifyContent: "center",
+        height: "40%",
+    },
+
+    inputViews: {
+        width: "100%",
+        marginTop: '5%',
+    },
+
+    row: {
+        flexDirection: 'row',
+        width: "100%",
+    },
+
+    littleInputView: {
+        width: "30%",
+        alignSelf: 'stretch',
+        padding: 5,
+        marginLeft: '10%',
+        borderBottomColor: GLOBALS.COLOR.PRIMARY,
+        marginRight: '10%',
+        borderBottomWidth: 1,
+        marginTop: '7%',
+    },
+
+    inputView: {
+        alignSelf: 'stretch',
+        padding: 5,
+        marginLeft: '10%',
+        borderBottomColor: GLOBALS.COLOR.PRIMARY,
+        marginRight: '10%',
+        borderBottomWidth: 1,
+        marginTop: '7%',
+    },
+
+    buttonView: {
+        alignItems: "center",
+        justifyContent: "center",
+        marginTop: '5%',
+    },
+});

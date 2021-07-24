@@ -23,7 +23,7 @@ export default function Formations({navigation}) {
     }
 
     const onNextPress = async () => {
-        navigation.navigate("");
+        navigation.navigate("Experience");
     }
 
     return (
