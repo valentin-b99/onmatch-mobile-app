@@ -15,6 +15,10 @@ export default function Login({ navigation }) {
   const onNavigationPress = async () => {
     navigation.navigate("Welcome");
   } 
+
+  const onLoginPress = async () => {
+    navigation.navigate("BottomBarJobSeeker");
+  } 
   return (
     <View style={styles.container}>
       <OvalTopBar text="Bon Retour" onPress={onNavigationPress}/>
@@ -57,6 +61,7 @@ export default function Login({ navigation }) {
             color="#fff"
             text="Se connecter"
             marginBottom="1%"
+            onPress={onLoginPress}
         />
         <CustomButton
             backgroundColor=""
