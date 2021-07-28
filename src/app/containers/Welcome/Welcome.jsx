@@ -24,10 +24,10 @@ export default function Welcome({ navigation }) {
         Bienvenue
       </Text>
       <CustomButton
-        text="Se connecter" /*onPress={navigation.navigate('NAME OF SCREEN')} */
+        text="Se connecter"
       />
       <CustomButton
-        text="S'enregistrer" /*onPress={navigation.navigate('NAME OF SCREEN')} */
+        text="S'enregistrer"
       />
     </LinearGradient>
   );
