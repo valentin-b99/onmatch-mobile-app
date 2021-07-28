@@ -10,6 +10,8 @@ export default function CustomButton({
   height = 50,
   width = "80%",
   onPress = () => null,
+  marginBottom = "7%",
+  fontSize = 18,
 }) {
   const style = {
     customButton: {
@@ -19,11 +21,11 @@ export default function CustomButton({
       justifyContent: "center",
       alignItems: "center",
       backgroundColor: backgroundColor,
-      marginBottom: "7%",
+      marginBottom: marginBottom,
     },
     textButton: {
       color: color,
-      fontSize: 18,
+      fontSize: fontSize,
       fontWeight: "bold",
     },
   };
