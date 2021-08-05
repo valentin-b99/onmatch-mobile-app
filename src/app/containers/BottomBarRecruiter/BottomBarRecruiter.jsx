@@ -1,0 +1,81 @@
+import React from "react";
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { RecruiterHome } from "../RecruiterHome/RecruiterHome"
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+
+import GLOBALS from "../../../../constants";
+
+
+const Tab = createBottomTabNavigator();
+
+export default function BottomBarRecruiter({ }) {
+  return (
+    <Tab.Navigator
+      tabBarOptions={{
+        inactiveTintColor: '#444444',
+        activeTintColor: GLOBALS.COLOR.PRIMARY
+      }}
+    >
+      <Tab.Screen
+        name="RecruiterHome"
+        component={RecruiterHome}
+        options={{
+          tabBarLabel: () => null,
+          tabBarIcon: ({ color, size }) => (
+            <MaterialCommunityIcons
+              name="home"
+              color={color}
+              size={35}
+            />
+          )
+        }}
+      />
+      <Tab.Screen
+        name="Test"
+        component={RecruiterHome}
+        options={{
+          tabBarLabel: () => null,
+          tabBarIcon: ({ color, size }) => (
+            <MaterialCommunityIcons
+              name="message"
+              color={color}
+              size={35}
+            />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Test2"
+        component={RecruiterHome}
+        options={{
+
+          tabBarLabel: () => null,
+          tabBarIcon: ({ color, size }) => (
+            <MaterialCommunityIcons
+              name="file"
+              color={color}
+              size={35}
+            />
+          ),
+          tabBarOptions: {
+            showLabel: false
+          }
+        }}
+      />
+      <Tab.Screen
+        name="Test3"
+        component={RecruiterHome}
+        options={{
+          tabBarLabel: () => null,
+          tabBarIcon: ({ color, size }) => (
+            <MaterialCommunityIcons
+              name="bookshelf"
+              color={color}
+              size={35}
+            />
+          ),
+        }}
+      />
+    </Tab.Navigator>
+  )
+}
