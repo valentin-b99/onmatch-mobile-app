@@ -15,8 +15,9 @@
     "plugin:react/recommended",
     "prettier"
   ],
-  "plugins": ["react", "import", "jest"],
+  "plugins": ["react-native", "import", "jest"],
   "env": {
+    "react-native/react-native": true,
     "browser": true,
     "jest": true,
     "commonjs": true
