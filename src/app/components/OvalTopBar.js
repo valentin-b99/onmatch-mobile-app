@@ -1,17 +1,17 @@
-import React from "react";
-import { Dimensions, TouchableOpacity } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
-import { Text, View } from "react-native";
-import { Entypo } from "@expo/vector-icons";
+import React from 'react';
+import { Dimensions, TouchableOpacity , Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 
-import GLOBALS from "../../../constants";
+import { Entypo } from '@expo/vector-icons';
 
-export default function OvalTopBar({ text = "", onPress = () => null }) {
-  const windowWidth = Dimensions.get("window").width;
-  const windowHeight = Dimensions.get("window").height;
+import GLOBALS from '../../../constants';
+
+export default function OvalTopBar({ text = '', onPress = () => null }) {
+  const windowWidth = Dimensions.get('window').width;
+  const windowHeight = Dimensions.get('window').height;
 
   const ovalShape = {
-    position: "absolute",
+    position: 'absolute',
     height: windowHeight * 0.7,
     width: windowWidth * 1.3,
     borderRadius: 260,
@@ -21,8 +21,8 @@ export default function OvalTopBar({ text = "", onPress = () => null }) {
   };
 
   const textPos = {
-    justifyContent: "center",
-    height: "30%",
+    justifyContent: 'center',
+    height: '30%',
     top: windowHeight * 0.2,
     left: windowWidth * 0.08,
   };
@@ -49,8 +49,8 @@ export default function OvalTopBar({ text = "", onPress = () => null }) {
         <Text
           style={{
             fontSize: 50,
-            fontWeight: "bold",
-            color: "#fff",
+            fontWeight: 'bold',
+            color: '#fff',
           }}
         >
           OnMatch.
@@ -58,8 +58,8 @@ export default function OvalTopBar({ text = "", onPress = () => null }) {
         <Text
           style={{
             fontSize: 36,
-            fontWeight: "bold",
-            color: "#ffffffAF",
+            fontWeight: 'bold',
+            color: '#ffffffAF',
           }}
         >
           {text}

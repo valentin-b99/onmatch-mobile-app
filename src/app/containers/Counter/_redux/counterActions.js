@@ -1,15 +1,9 @@
-import { counterSlice } from "./counterSlice";
+import { counterSlice } from './counterSlice';
 
 const { actions } = counterSlice;
 
-export const increaseCounter = () => (dispatch) => {
-  return dispatch(actions.counterIncreased());
-};
+export const increaseCounter = () => dispatch => dispatch(actions.counterIncreased());
 
-export const decreaseCounter = () => (dispatch) => {
-  return dispatch(actions.counterDecreased());
-};
+export const decreaseCounter = () => dispatch => dispatch(actions.counterDecreased());
 
-export const multtenCounter = () => (dispatch) => {
-  return dispatch(actions.counterMultTen());
-};
+export const multtenCounter = () => dispatch => dispatch(actions.counterMultTen());
