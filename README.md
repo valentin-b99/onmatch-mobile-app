@@ -1,11 +1,11 @@
 # Mobile App
 
-Install :
+##_Install_:
 npm install
 
-Launch test :
+##Launch test:
 npm test
 
-*Soft. needed :*
+##*Soft. needed:*
 - Expo (npm install --global expo-cli   https://docs.expo.dev/get-started/installation/)
 - Jest (npm install --save-dev jest   https://jestjs.io/fr/docs/getting-started)
