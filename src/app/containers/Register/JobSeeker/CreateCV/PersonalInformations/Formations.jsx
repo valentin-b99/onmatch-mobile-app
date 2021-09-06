@@ -10,6 +10,7 @@ import CustomTextInput from "../../../../../components/TextInput/CustomTextInput
 import WaveTopBar from "../../../../../components/WaveTopBar";
 import Title from "../../../../../components/Title/Title";
 import PlusButton from "../../../../../components/Buttons/PlusButton";
+import { ScrollView } from "react-native-gesture-handler";
 
 
 export default function Formations({navigation}) {
@@ -59,9 +60,9 @@ export default function Formations({navigation}) {
                         />
                     </View>
                 </View>
+                <PlusButton />
             </View>
             <View style={styles.buttonView}>
-                <PlusButton />
                 <CustomButton
                     backgroundColor={GLOBALS.COLOR.PRIMARY}
                     color="#fff"
@@ -79,15 +80,15 @@ const styles = StyleSheet.create({
     },
 
     informationsView: {
-        marginTop: "80%",
+        marginTop: "75%",
         alignItems: "center",
         justifyContent: "center",
     },
 
     inputViews: {
         width: "100%",
-        height: "40%",
-        marginTop: '15%',
+        height: "45%",
+        marginTop: '10%',
     },
 
     row: {
@@ -117,8 +118,11 @@ const styles = StyleSheet.create({
     },
 
     buttonView: {
-        alignItems: "center",
-        justifyContent: "center",
-        marginTop: "15%",
+        position: 'absolute', 
+        left: 0,
+        right: 0,
+        bottom: 0,
+        justifyContent: 'center',
+        alignItems: 'center'
     },
 });

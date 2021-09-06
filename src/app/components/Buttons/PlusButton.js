@@ -11,6 +11,6 @@ export default function PlusButton({onPress = null}) {
 
 const styles = StyleSheet.create({
    plusButton: {
-       marginBottom: '7%',
+       marginTop: '7%',
    },
 });

@@ -20,7 +20,7 @@ export default function FewInformations({ navigation }) {
   }
 
   const onNextPress = async () => {
-    
+    navigation.navigate("Research");
   }
 
   return (

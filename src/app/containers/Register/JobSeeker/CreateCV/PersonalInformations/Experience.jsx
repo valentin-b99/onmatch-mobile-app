@@ -66,9 +66,9 @@ export default function Experience({navigation}) {
                         />
                     </View>
                 </View>
+                <PlusButton />
             </View>
             <View style={styles.buttonView}>
-                <PlusButton />
                 <CustomButton
                     backgroundColor={GLOBALS.COLOR.PRIMARY}
                     color="#fff"
@@ -124,8 +124,11 @@ const styles = StyleSheet.create({
     },
 
     buttonView: {
-        alignItems: "center",
-        justifyContent: "center",
-        marginTop: '5%',
+        position: 'absolute', 
+        left: 0,
+        right: 0,
+        bottom: 10,
+        justifyContent: 'center',
+        alignItems: 'center'
     },
 });
