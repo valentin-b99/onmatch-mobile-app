@@ -32,14 +32,14 @@ export default function Register({ navigation }) {
       <View style={styles.buttonView}>
         <CustomButton
             backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color="#fff"
+            color={GLOBALS.DEFAULT_COLOR.WHITE}
             text="Chercheur d'emploi"
             marginBottom="8%"
             onPress={JobSeekerPress}
         />
         <CustomButton
             backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color="#fff"
+            color={GLOBALS.DEFAULT_COLOR.WHITE}
             text="Recruteur"
             marginBottom="0%"
             onPress={RecruiterPress}

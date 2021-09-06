@@ -71,7 +71,7 @@ export default function Experience({navigation}) {
             <View style={styles.buttonView}>
                 <CustomButton
                     backgroundColor={GLOBALS.COLOR.PRIMARY}
-                    color="#fff"
+                    color={GLOBALS.DEFAULT_COLOR.WHITE}
                     text="Suivant"
                     onPress={onNextPress}
                 />

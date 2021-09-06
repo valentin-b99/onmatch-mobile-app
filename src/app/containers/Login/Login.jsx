@@ -11,8 +11,8 @@ import GLOBALS from "../../../../constants";
 import CustomTextInput from "../../components/TextInput/CustomTextInput";
 
 export default function Login({ navigation }) {
-  const [email, setEmail] = useState({ value: "", error: "" });
-  const [password, setPassword] = useState({ value: "", error: "" });
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const onNavigationPress = async () => {
     navigation.navigate("Welcome");
@@ -24,14 +24,14 @@ export default function Login({ navigation }) {
         <CustomTextInput
           style={styles.inputView}
           value={email}
-          onChangeText={(text) => setEmail({ value: text, error: "" })}
+          onChangeText={(text) => setEmail(text)}
           placeholder="Email"
           email={true}
         />
         <CustomTextInput
           style={styles.inputView}
           value={password}
-          onChangeText={(text) => setPassword({ value: text, error: "" })}
+          onChangeText={(text) => setPassword(text)}
           placeholder="Mot de passe"
           done
           password={true}

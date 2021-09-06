@@ -14,13 +14,13 @@ export default function Register({ navigation }) {
   const [email, setEmail] = useState({ value: "", error: "" });
   const [password, setPassword] = useState({ value: "", error: "" });
   const [confirmPassword, setConfirmPassword] = useState({ value: "", error: "" });
-  const [agreeColor, setAgreeColor] = useState("#fff");
+  const [agreeColor, setAgreeColor] = useState(GLOBALS.DEFAULT_COLOR.WHITE);
 
   const onTickAgreePress = async () => {
-    if (agreeColor === "#fff") {
+    if (agreeColor === GLOBALS.DEFAULT_COLOR.WHITE) {
       setAgreeColor(GLOBALS.COLOR.PRIMARY);
     } else {
-      setAgreeColor("#fff");
+      setAgreeColor(GLOBALS.DEFAULT_COLOR.WHITE);
     }
   }
 
@@ -30,7 +30,7 @@ export default function Register({ navigation }) {
       width: 22,
       borderRadius: 11,
       borderWidth: 1,
-      borderColor: '#000',
+      borderColor: GLOBALS.DEFAULT_COLOR.BLACK,
       backgroundColor: agreeColor,
     },
   }
@@ -84,8 +84,8 @@ export default function Register({ navigation }) {
         />
         <View style={styles.row}>
           <TouchableOpacity style={tickStyle.agree} onPress={onTickAgreePress} />
-          <Text style={{ color: "#000", height: 20, marginLeft: 20, marginTop: 3, fontSize: 13 }}>
-            I'm agree to the terms and privacy policy
+          <Text style={{ color: GLOBALS.DEFAULT_COLOR.BLACK, height: 20, marginLeft: 20, marginTop: 3, fontSize: 13 }}>
+            J'accepte les conditions
           </Text>
         </View>
         <CustomButton

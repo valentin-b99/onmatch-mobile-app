@@ -4,7 +4,7 @@ import { Text, TouchableOpacity } from 'react-native';
 import GLOBALS from '../../../../constants';
 
 export default function CustomButton({
-  backgroundColor = '#fff',
+  backgroundColor = GLOBALS.DEFAULT_COLOR.WHITE,
   color = GLOBALS.COLOR.PRIMARY,
   text = '',
   height = 50,

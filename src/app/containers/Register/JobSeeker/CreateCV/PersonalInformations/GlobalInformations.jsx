@@ -23,7 +23,7 @@ export default function PersonalInformations({ navigation }) {
     const [webSite, setWebSite] = useState({ value: "", error: "" });
 
     const onNavigationPress = async () => {
-        navigation.navigate("DoYouHaveCV");
+        navigation.navigate("DoYouHaveCv");
     }
 
     const onNextPress = async () => {

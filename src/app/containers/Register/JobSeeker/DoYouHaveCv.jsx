@@ -29,20 +29,20 @@ export default function Register({ navigation }) {
       <View style={styles.buttonView}>
         <CustomButton
             backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color="#fff"
+            color={GLOBALS.DEFAULT_COLOR.WHITE}
             text="Téléverser un CV"
             marginBottom="8%"
         />
         <CustomButton
             backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color="#fff"
+            color={GLOBALS.DEFAULT_COLOR.WHITE}
             text="Créer un CV"
             marginBottom="8%"
             onPress={createCVPress}
         />
         <CustomButton
             backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color="#fff"
+            color={GLOBALS.DEFAULT_COLOR.WHITE}
             text="Synchroniser avec Linkedin"
             marginBottom="0%"
         />

@@ -93,8 +93,8 @@ const styles = StyleSheet.create({
     width: 100,
     borderRadius: 50,
     borderWidth: 1,
-    borderColor: '#000',
-    backgroundColor: '#fff',
+    borderColor: GLOBALS.DEFAULT_COLOR.BLACK,
+    backgroundColor: GLOBALS.DEFAULT_COLOR.WHITE,
   },
 
   firstInputView: {

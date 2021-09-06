@@ -2,15 +2,16 @@ import React from "react";
 import { TextInput } from "react-native";
 import { View } from "react-native";
 
+import GLOBALS from "../../../../constants";
 
 export default function CustomTextInput({ style, placeholder = "placehold", done = false, value, onChangeText, password = false, email = false }) {
   if (password) {
     return (
       <View style={style}>
         <TextInput
-          style={{ color: '#000', fontSize: 18, }}
+          style={{ color: GLOBALS.DEFAULT_COLOR.BLACK, fontSize: 18, }}
           placeholder={placeholder}
-          placeholderTextColor="#6D6E70"
+          placeholderTextColor={GLOBALS.DEFAULT_COLOR.GREY_PLACEHORLDER}
           returnKeyType={!done ? "next" : "done"}
           value={value.value}
           onChangeText={onChangeText}
@@ -24,9 +25,9 @@ export default function CustomTextInput({ style, placeholder = "placehold", done
     return (
       <View style={style}>
         <TextInput
-          style={{ color: '#000', fontSize: 18 }}
+          style={{ color: GLOBALS.DEFAULT_COLOR.BLACK, fontSize: 18 }}
           placeholder={placeholder}
-          placeholderTextColor="#6D6E70"
+          placeholderTextColor={GLOBALS.DEFAULT_COLOR.GREY_PLACEHORLDER}
           returnKeyType={!done ? "next" : "done"}
           value={value.value}
           onChangeText={onChangeText}
@@ -42,9 +43,9 @@ export default function CustomTextInput({ style, placeholder = "placehold", done
     return (
       <View style={style}>
         <TextInput
-          style={{ color: '#000', fontSize: 18, height: 18 }}
+          style={{ color: GLOBALS.DEFAULT_COLOR.BLACK, fontSize: 18, height: 18 }}
           placeholder={placeholder}
-          placeholderTextColor="#6D6E70"
+          placeholderTextColor={GLOBALS.DEFAULT_COLOR.GREY_PLACEHORLDER}
           returnKeyType={!done ? "next" : "done"}
           value={value.value}
           onChangeText={onChangeText}
