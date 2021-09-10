@@ -24,7 +24,7 @@ export default function Experience({navigation}) {
     }
 
     const onNextPress = async () => {
-        navigation.navigate("");
+        navigation.navigate("Competence");
     }
 
     return (
