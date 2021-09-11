@@ -1,5 +1,6 @@
-import {NavigationContainer} from '@react-navigation/native';
-import {createStackNavigator} from '@react-navigation/stack';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import * as React from 'react';
 
 import Welcome from '../containers/Welcome/Welcome'
@@ -15,9 +16,12 @@ import Competence from '../containers/Register/JobSeeker/CreateCV/PersonalInform
 import Loisir from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/Loisir'
 import FewInformations from '../containers/Register/Recruiter/FewInformations'
 import Research from '../containers/Register/Recruiter/Research'
+import BottomBarJobSeeker from '../containers/BottomBarJobSeeker/BottomBarJobSeeker'
 
 
 const Stack = createStackNavigator();
+const Tab = createBottomTabNavigator();
+
 
 function Navigation() {
     return (
@@ -36,6 +40,7 @@ function Navigation() {
                 <Stack.Screen name="Loisir" component={Loisir} options={{header: () => null}}/>
                 <Stack.Screen name="FewInformations" component={FewInformations} options={{header: () => null}}/>
                 <Stack.Screen name="Research" component={Research} options={{header: () => null}}/>
+                <Stack.Screen name="BottomBarJobSeeker" component={BottomBarJobSeeker} options={{header: () => null}}/>
             </Stack.Navigator>
         </NavigationContainer>
     );
