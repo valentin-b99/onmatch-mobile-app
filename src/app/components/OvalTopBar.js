@@ -43,14 +43,14 @@ export default function OvalTopBar({ text = '', onPress = () => null }) {
         style={returnButton}
         activeOpacity={0.7}
       >
-        <Entypo name="chevron-left" size={32} color="#fff" />
+        <Entypo name="chevron-left" size={32} color={GLOBALS.DEFAULT_COLOR.WHITE} />
       </TouchableOpacity>
       <View style={textPos}>
         <Text
           style={{
             fontSize: 50,
-            fontWeight: 'bold',
-            color: '#fff',
+            fontWeight: "bold",
+            color: GLOBALS.DEFAULT_COLOR.WHITE,
           }}
         >
           OnMatch.

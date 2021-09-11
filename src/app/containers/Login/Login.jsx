@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import { TextInput, TouchableOpacity } from "react-native";
 import { StyleSheet, Text, View } from "react-native";
 
@@ -8,61 +8,50 @@ import OvalTopBar from "../../components/OvalTopBar";
 import GLOBALS from "../../../../constants";
 
 
+import CustomTextInput from "../../components/TextInput/CustomTextInput";
+
 export default function Login({ navigation }) {
-    const [email, setEmail] = useState({ value: "", error: "" });
-    const [password, setPassword] = useState({ value: "", error: "" });
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const onNavigationPress = async () => {
     navigation.navigate("Welcome");
-  } 
+  }
   return (
     <View style={styles.container}>
-      <OvalTopBar text="Bon Retour" onPress={onNavigationPress}/>
+      <OvalTopBar text="Bon Retour" onPress={onNavigationPress} />
       <View style={styles.inputViews}>
-        <View style={styles.inputView}>
-          <TextInput
-            style={{color:'#000', fontSize: 18}}
-            placeholder="Email"
-            placeholderTextColor="#6D6E70"
-            returnKeyType="next"
-            value={email.value}
-            onChangeText={(text) => setEmail({ value: text, error: "" })}
-            errorText={email.error}
-            autoCapitalize="none"
-            autoCompleteType="email"
-            textContentType="emailAddress"
-            keyboardType="email-address"
-            />
-        </View>
-
-        <View style={styles.inputView}>
-          <TextInput
-            style={{color:'#000', fontSize: 18,}}
-            placeholder="Mot de passe"
-            placeholderTextColor="#6D6E70"
-            returnKeyType="done"
-            value={password.value}    
-            onChangeText={(text) => setPassword({ value: text, error: "" })}
-            errorText={password.error}
-            secureTextEntry
-          />
-        </View>
+        <CustomTextInput
+          style={styles.inputView}
+          value={email}
+          onChangeText={(text) => setEmail(text)}
+          placeholder="Email"
+          email={true}
+        />
+        <CustomTextInput
+          style={styles.inputView}
+          value={password}
+          onChangeText={(text) => setPassword(text)}
+          placeholder="Mot de passe"
+          done
+          password={true}
+        />
         <TouchableOpacity style={styles.forgotPassword}>
           <Text style={styles.forgotPasswordText}>Mot de passe oublié ?</Text>
         </TouchableOpacity>
       </View>
       <View style={styles.buttonView}>
         <CustomButton
-            backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color="#fff"
-            text="Se connecter"
-            marginBottom="1%"
+          backgroundColor={GLOBALS.COLOR.PRIMARY}
+          color="#fff"
+          text="Se connecter"
+          marginBottom="1%"
         />
         <CustomButton
-            backgroundColor=""
-            color={GLOBALS.COLOR.PRIMARY}
-            text="Pas encore enregistré ?"
-            fontSize={13}
+          backgroundColor=""
+          color={GLOBALS.COLOR.PRIMARY}
+          text="Pas encore enregistré ?"
+          fontSize={13}
         />
       </View>
     </View>
@@ -84,8 +73,8 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
     padding: 5,
     marginLeft: '10%',
-    borderBottomColor:'#000',
-    marginRight:'10%',
+    borderBottomColor: '#000',
+    marginRight: '10%',
     borderBottomWidth: 1,
     marginTop: '7%',
   },
@@ -103,7 +92,7 @@ const styles = StyleSheet.create({
   forgotPasswordText: {
     fontSize: 13,
     fontWeight: "bold",
-    color:'#004E92',
+    color: '#004E92',
   },
 
   buttonView: {
