@@ -1,32 +1,32 @@
-import React from "react";
-import { Text, TouchableOpacity } from "react-native";
+import React from 'react';
+import { Text, TouchableOpacity } from 'react-native';
 
-import GLOBALS from "../../../../constants";
+import GLOBALS from '../../../../constants';
 
 export default function CustomButton({
-  backgroundColor = "#fff",
+  backgroundColor = GLOBALS.DEFAULT_COLOR.WHITE,
   color = GLOBALS.COLOR.PRIMARY,
-  text = "",
+  text = '',
   height = 50,
-  width = "80%",
+  width = '80%',
   onPress = () => null,
-  marginBottom = "7%",
+  marginBottom = '7%',
   fontSize = 18,
 }) {
   const style = {
     customButton: {
-      width: width,
+      width,
       borderRadius: 50,
-      height: height,
-      justifyContent: "center",
-      alignItems: "center",
-      backgroundColor: backgroundColor,
-      marginBottom: marginBottom,
+      height,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor,
+      marginBottom,
     },
     textButton: {
-      color: color,
-      fontSize: fontSize,
-      fontWeight: "bold",
+      color,
+      fontSize,
+      fontWeight: 'bold',
     },
   };
 
