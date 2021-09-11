@@ -17,6 +17,7 @@ import Loisir from '../containers/Register/JobSeeker/CreateCV/PersonalInformatio
 import FewInformations from '../containers/Register/Recruiter/FewInformations'
 import Research from '../containers/Register/Recruiter/Research'
 import BottomBarJobSeeker from '../containers/BottomBarJobSeeker/BottomBarJobSeeker'
+import BottomBarRecruiter from '../containers/BottomBarRecruiter/BottomBarRecruiter'
 
 
 const Stack = createStackNavigator();
@@ -40,6 +41,7 @@ function Navigation() {
                 <Stack.Screen name="Loisir" component={Loisir} options={{header: () => null}}/>
                 <Stack.Screen name="FewInformations" component={FewInformations} options={{header: () => null}}/>
                 <Stack.Screen name="Research" component={Research} options={{header: () => null}}/>
+                <Stack.Screen name="BottomBarRecruiter" component={BottomBarRecruiter} options={{header: () => null}}/>
                 <Stack.Screen name="BottomBarJobSeeker" component={BottomBarJobSeeker} options={{header: () => null}}/>
             </Stack.Navigator>
         </NavigationContainer>
