@@ -2,7 +2,7 @@
 
 Mobile version of the OnMatch's product.
 
-> Ce projet est basé sur un framework [Next.js](https://nextjs.org/)
+> Ce projet est basé sur un framework [React Native](https://reactnative.dev/)
 
 <br/>
 
@@ -17,9 +17,6 @@ Mobile version of the OnMatch's product.
 - Expo `^42.0.1`
 - React `^16.13.1`
 - Redux `^4.1.0`
-- Eslint `^7.32.0`
-- Husky `^7.0.1`
-- Jest  `^27.0.6`
 
 ## Scripts usefull :
 - `npm run start`: Launch mobile app on default config
@@ -31,32 +28,6 @@ Mobile version of the OnMatch's product.
 - `npm run test` : Execute the unit test detailled in `__tests__` folder (with Jest's lib)
 
 <br/>
-
-## Start the project in local with docker
-### Edit .env file 
-Copy `.env.example` file to `.env` and replace variables.
-
-### Edit config file
-If needed, edit variables of the `config.js` file.
-
-**Mind to not push theses changes!**
-
-### Build : 
-`docker-compose -f docker-compose-local.yml build`
-
-### Execute : 
-`docker-compose -f docker-compose-local.yml up`
-
-<br/>
-
-## Start the project in local without docker
-### Edit .env file 
-Copy `.env.example` file to `.env` and replace variables.
-
-### Edit config file
-If needed, edit variables of the `config.js` file.
-
-**Mind to not push theses changes!**
 
 ### Install : 
 `npm install`
