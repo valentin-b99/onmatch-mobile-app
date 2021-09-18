@@ -27,10 +27,11 @@ const Tab = createBottomTabNavigator();
 function Navigation() {
     return (
         <NavigationContainer>
-            <Stack.Navigator>
+            <Stack.Navigator> 
                 <Stack.Screen name="Welcome" component={Welcome} options={{header: () => null}}/>
                 <Stack.Screen name="Login" component={Login} options={{header: () => null}}/>
-                <Stack.Screen name="Register" component={Register} options={{header: () => null}}/>
+                {/* name: Register */}
+                <Stack.Screen name="BottomBarRecruiter" component={Register} options={{header: () => null}}/>
                 <Stack.Screen name="WhoAreYou" component={WhoAreYou} options={{header: () => null}}/>
                 <Stack.Screen name="PersonalInformations" component={PersonalInformations} options={{header: () => null}}/>
                 <Stack.Screen name="DoYouHaveCv" component={DoYouHaveCv} options={{header: () => null}}/>
@@ -41,7 +42,7 @@ function Navigation() {
                 <Stack.Screen name="Loisir" component={Loisir} options={{header: () => null}}/>
                 <Stack.Screen name="FewInformations" component={FewInformations} options={{header: () => null}}/>
                 <Stack.Screen name="Research" component={Research} options={{header: () => null}}/>
-                <Stack.Screen name="BottomBarRecruiter" component={BottomBarRecruiter} options={{header: () => null}}/>
+                <Stack.Screen name="Register" component={BottomBarRecruiter} options={{header: () => null}}/>
                 <Stack.Screen name="BottomBarJobSeeker" component={BottomBarJobSeeker} options={{header: () => null}}/>
             </Stack.Navigator>
         </NavigationContainer>
