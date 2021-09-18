@@ -14,7 +14,7 @@ Mobile version of the OnMatch's product.
 
 ## Dependencies :
 - Axios `^0.21.1`
-- Exop `^42.0.1`
+- Expo `^42.0.1`
 - React `^16.13.1`
 - Redux `^4.1.0`
 - Eslint `^7.32.0`
