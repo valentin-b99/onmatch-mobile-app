@@ -5,6 +5,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import CustomButton from '../Buttons/CustomButton';
 
 import GLOBALS from '../../../../constants.js';
+import LogoCompetences from './components/LogoCompetences';
 
 const RecruiterCard = ({ data }) => {
   const profile = {
@@ -21,29 +22,17 @@ const RecruiterCard = ({ data }) => {
       {
         name: data.competences.name,
         logo: data.competences.logo,
+        common: data.competences.common,
       },
       {
         name: data.competences.name,
         logo: data.competences.logo,
+        common: data.competences.common,
       },
     ],
   };
 
-  const LogoCompetences = ({ data }) => (
-    <View style={{ flexDirection: 'row' }}>
-      {data.map((value) => (
-        <LogoCompetence data={value} />
-      ))}
-    </View>
-  );
-  const LogoCompetence = ({ data }) => {
-    return (
-      <View style={styles.logo}>
-        <Icon name={data.logo} type="fontisto"></Icon>
-        <Text style={{ fontSize: 13 }}>{data.name}</Text>
-      </View>
-    );
-  };
+  
 
   return (
     <View style={styles.card}>
@@ -69,7 +58,7 @@ const RecruiterCard = ({ data }) => {
               </Text>
               <Text>{profile.city}</Text>
               <View style={{ flexDirection: 'row' }}>
-                <Icon name="location" type="evilicon" size={21}/>
+                <Icon name="location" type="evilicon" size={21} />
                 <Text style={''}>{`~${profile.location} km`}</Text>
                 <Icon style={''} />
               </View>
@@ -137,7 +126,6 @@ const styles = StyleSheet.create({
   },
   header: {
     flexDirection: 'row',
-    // justifyContent: 'space-between',
   },
   header_name: {
     flexDirection: 'column',
@@ -149,7 +137,6 @@ const styles = StyleSheet.create({
   header_img: {
     flexDirection: 'column',
     marginRight: 16,
-    // justifyContent: 'space-between',
   },
   footer: {
     flexDirection: 'column',
@@ -165,6 +152,18 @@ const styles = StyleSheet.create({
   },
   logo: {
     margin: 8,
+    height: 41,
+    width: 41,
+    marginBottom: 0,
+    padding: 5,
+    borderRadius: 50,
+    borderWidth: 2,
+    borderColor: GLOBALS.COLOR.PRIMARY_LIGHT,
+  },
+  logo_outside: {
+    flexDirection: 'column',
+    alignItems: 'center',
+    marginBottom: 8,
   },
 });
 
