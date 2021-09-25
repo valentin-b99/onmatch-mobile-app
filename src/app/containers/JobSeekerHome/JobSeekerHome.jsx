@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, Text } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import DislikeButton from '../../components/Buttons/DislikeButton';
 import LikeButton from '../../components/Buttons/LikeButton';
 import SuperLikeButton from '../../components/Buttons/SuperLikeButton';
@@ -29,32 +29,6 @@ export function JobSeekerHome() {
       'Développement web: 1 an',
       '25/30K annuel',
     ],
-    competences: [
-      {
-        name: 'React',
-        logo: 'react',
-        common: true,
-      },
-      {
-        name: 'Node.js',
-        logo: 'nodejs',
-        common: false,
-      },
-    ],
-  };
-
-  const old_mock_data = {
-    id: 0,
-    // eslint-disable-next-line max-len
-    img: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
-    firstname: 'Julien',
-    lastname: 'Leclerc',
-    city: 'Vitrolles',
-    location: '13.6',
-    title: 'Développeur web full stack',
-    // eslint-disable-next-line max-len
-    desc: 'Je suis développeur web et mobile depuis maintenant 8 ans. De ce fait, j’ai pas mal de compétences technqiues dans ce domaines. Consultez mon CV pour en savoir plus !',
-    applied: 'Développeur web full stack',
     competences: [
       {
         name: 'React',
