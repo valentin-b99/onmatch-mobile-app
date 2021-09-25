@@ -1,6 +1,5 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import * as React from 'react';
 
 import Welcome from '../containers/Welcome/Welcome';
@@ -20,8 +19,6 @@ import BottomBarJobSeeker from '../containers/BottomBarJobSeeker/BottomBarJobSee
 import BottomBarRecruiter from '../containers/BottomBarRecruiter/BottomBarRecruiter';
 
 const Stack = createStackNavigator();
-// eslint-disable-next-line no-unused-vars
-const Tab = createBottomTabNavigator();
 
 function Navigation() {
   const noop = React.useMemo(() => ({ header: () => null }), []);
