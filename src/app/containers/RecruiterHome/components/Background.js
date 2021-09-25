@@ -1,12 +1,12 @@
 import React from 'react';
-import { StyleSheet, View, Text, Dimensions } from 'react-native';
+import { StyleSheet, View, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import GLOBALS from '../../../../../constants';
 
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
-const Background = (props) => {
+const Background = props => {
   return (
     <View style={styles.container}>
       <LinearGradient

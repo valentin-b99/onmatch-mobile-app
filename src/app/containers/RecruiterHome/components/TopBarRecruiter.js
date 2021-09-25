@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'flex-start',
-    marginBottom: 10
+    marginBottom: 10,
   },
   title: {
     fontSize: 25,

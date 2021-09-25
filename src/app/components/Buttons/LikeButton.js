@@ -1,6 +1,6 @@
 import React from 'react';
 import { Icon } from 'react-native-elements';
-import { StyleSheet, View, Text } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import GLOBALS from '../../../../constants';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 

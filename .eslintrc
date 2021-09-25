@@ -66,13 +66,7 @@
     "jsx-a11y/anchor-is-valid": 0,
     "jsx-a11y/no-autofocus": "off",
     "no-nested-ternary": "off",
-    "guard-for-in": "off",
-    "import/order": ["error", {
-      "groups": [
-        ["external", "builtin"],
-        ["index", "sibling", "parent", "internal", "object"]
-      ]
-    }]
+    "guard-for-in": "off"
   }
 
 }

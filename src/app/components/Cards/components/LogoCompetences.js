@@ -6,8 +6,8 @@ import GLOBALS from '../../../../../constants.js';
 
 const LogoCompetences = ({ data }) => (
   <View style={{ flexDirection: 'row' }}>
-    {data.map((value) => (
-      <LogoCompetence data={value} />
+    {data.map(value => (
+      <LogoCompetence key={value.name} data={value} />
     ))}
   </View>
 );
