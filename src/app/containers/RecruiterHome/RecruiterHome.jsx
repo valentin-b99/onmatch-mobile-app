@@ -8,6 +8,10 @@ import Background from './components/Background';
 import TopBarRecruiter from './components/TopBarRecruiter';
 
 export function RecruiterHome() {
+  const mock_recruiter = {
+    name: 'Émilie',
+  };
+
   const mock_data = {
     id: 0,
     // eslint-disable-next-line max-len
@@ -37,7 +41,7 @@ export function RecruiterHome() {
   return (
     <Background>
       <View style={styles.main}>
-        <TopBarRecruiter></TopBarRecruiter>
+        <TopBarRecruiter name={mock_recruiter.name}></TopBarRecruiter>
         <RecruiterCard data={mock_data}></RecruiterCard>
         <View style={styles.control}>
           <DislikeButton onPress={() => null}></DislikeButton>

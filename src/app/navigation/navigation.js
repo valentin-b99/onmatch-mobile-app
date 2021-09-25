@@ -37,9 +37,8 @@ function Navigation() {
           component={Login}
           options={{ header: () => null }}
         />
-        {/* name: Register */}
         <Stack.Screen
-          name="BottomBarRecruiter"
+          name="Register"
           component={Register}
           options={{ header: () => null }}
         />
@@ -94,7 +93,7 @@ function Navigation() {
           options={{ header: () => null }}
         />
         <Stack.Screen
-          name="Register"
+          name="BottomBarRecruiter"
           component={BottomBarRecruiter}
           options={{ header: () => null }}
         />

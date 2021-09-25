@@ -3,7 +3,7 @@ import { StyleSheet, View, Text } from 'react-native';
 import { Avatar } from 'react-native-elements/dist/avatar/Avatar';
 import GLOBALS from '../../../../../constants';
 
-const TopBarRecruiter = () => {
+const TopBarRecruiter = ({ name = 'User' }) => {
   return (
     <View style={styles.topbar}>
       <View style={styles.avatar}>
@@ -16,7 +16,7 @@ const TopBarRecruiter = () => {
         />
       </View>
 
-      <Text style={styles.title}>Bonjour Emilie</Text>
+      <Text style={styles.title}>{`Bonjour ${name}`}</Text>
       <Text style={styles.subtitle}>
         Ces candidats ont aimé vos offres d’emploi
       </Text>
@@ -29,7 +29,7 @@ export default TopBarRecruiter;
 const styles = StyleSheet.create({
   topbar: {
     marginTop: 40,
-},
+  },
   avatar: {
     flexDirection: 'row',
     alignItems: 'flex-start',
