@@ -1,14 +1,16 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import LikeButton from '../../components/Buttons/LikeButton';
 import DislikeButton from '../../components/Buttons/DislikeButton';
 import RecruiterCard from '../../components/Cards/RecruiterCard';
 import SuperLikeButton from '../../components/Buttons/SuperLikeButton';
+import Background from './components/Background';
+import TopBarRecruiter from './components/TopBarRecruiter';
 
-export function RecruiterHome({}) {
+export function RecruiterHome() {
   const mock_data = {
     id: 0,
-    img: '../../assets/icon.png',
+    img: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
     firstname: 'Julien',
     lastname: 'Leclerc',
     city: 'Vitrolles',
@@ -31,35 +33,36 @@ export function RecruiterHome({}) {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={{ marginTop: 100 }}>Bonjour Recruiter</Text>
-      <RecruiterCard data={mock_data}></RecruiterCard>
-      <View style={styles.control}>
-        <DislikeButton onPress={() => null}></DislikeButton>
-        <View style={styles.spacing}>
-          <SuperLikeButton onPress={() => null}></SuperLikeButton>
+    <Background>
+      <View style={styles.main}>
+        <TopBarRecruiter></TopBarRecruiter>
+        <RecruiterCard data={mock_data}></RecruiterCard>
+        <View style={styles.control}>
+          <DislikeButton onPress={() => null}></DislikeButton>
+          <View style={styles.spacing}>
+            <SuperLikeButton onPress={() => null}></SuperLikeButton>
+          </View>
+          <LikeButton onPress={() => null}></LikeButton>
         </View>
-        <LikeButton onPress={() => null}></LikeButton>
       </View>
-    </View>
+    </Background>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  main: {
     alignItems: 'center',
     justifyContent: 'center',
   },
   control: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    padding: 15,
-    marginTop: 30,
+    padding: 10,
+    marginTop: 10,
   },
   spacing: {
     paddingTop: 5,
     marginLeft: 50,
     marginRight: 50,
-  }
+  },
 });

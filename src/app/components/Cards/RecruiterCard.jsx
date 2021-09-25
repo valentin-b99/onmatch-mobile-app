@@ -1,11 +1,15 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet, Animated } from 'react-native';
+import { View, Text, Image, StyleSheet, Animated, Dimensions } from 'react-native';
 import { Avatar, Button, Icon } from 'react-native-elements';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import CustomButton from '../Buttons/CustomButton';
 
 import GLOBALS from '../../../../constants.js';
 import LogoCompetences from './components/LogoCompetences';
+
+
+const windowWidth = Dimensions.get('window').width;
+const windowHeight = Dimensions.get('window').height;
 
 const RecruiterCard = ({ data }) => {
   const profile = {
@@ -32,8 +36,6 @@ const RecruiterCard = ({ data }) => {
     ],
   };
 
-  
-
   return (
     <View style={styles.card}>
       <View style={{ ...StyleSheet.absoluteFill }}>
@@ -45,7 +47,9 @@ const RecruiterCard = ({ data }) => {
                 rounded
                 title="HD"
                 size={90}
-                source={require('../../assets/icon.png')}></Avatar>
+                source={{
+                  url: profile.img,
+                }}></Avatar>
             </View>
             <View style={styles.header_name}>
               <Text
@@ -100,8 +104,8 @@ const RecruiterCard = ({ data }) => {
 
 const styles = StyleSheet.create({
   card: {
-    height: '60%',
-    width: '80%',
+    height: windowHeight * 0.55,
+    width: windowWidth * 0.8,
     backgroundColor: 'white',
     borderRadius: 14,
     shadowColor: '#000',
