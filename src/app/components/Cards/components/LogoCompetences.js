@@ -26,7 +26,7 @@ export const LogoCompetence = ({ data }) => {
             color: GLOBALS.DEFAULT_COLOR.GREY_PLACEHORLDER,
             fontWeight: 'bold',
           }}>
-          {'(courant)'}
+          (courant)
         </Text>
       )}
     </View>

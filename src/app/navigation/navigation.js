@@ -24,83 +24,85 @@ const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 
 function Navigation() {
+  const noop = React.useMemo(() => ({ header: () => null }), []);
+
   return (
     <NavigationContainer>
       <Stack.Navigator>
         <Stack.Screen
           name="Welcome"
           component={Welcome}
-          options={{ header: () => null }}
+          options={noop}
         />
         <Stack.Screen
           name="Login"
           component={Login}
-          options={{ header: () => null }}
+          options={noop}
         />
         <Stack.Screen
           name="Register"
           component={Register}
-          options={{ header: () => null }}
+          options={noop}
         />
         <Stack.Screen
           name="WhoAreYou"
           component={WhoAreYou}
-          options={{ header: () => null }}
+          options={noop}
         />
         <Stack.Screen
           name="PersonalInformations"
           component={PersonalInformations}
-          options={{ header: () => null }}
+          options={noop}
         />
         <Stack.Screen
           name="DoYouHaveCv"
           component={DoYouHaveCv}
-          options={{ header: () => null }}
+          options={noop}
         />
         <Stack.Screen
           name="GlobalInformations"
           component={GlobalInformations}
-          options={{ header: () => null }}
+          options={noop}
         />
         <Stack.Screen
           name="Formations"
           component={Formations}
-          options={{ header: () => null }}
+          options={noop}
         />
         <Stack.Screen
           name="Experience"
           component={Experience}
-          options={{ header: () => null }}
+          options={noop}
         />
         <Stack.Screen
           name="Competence"
           component={Competence}
-          options={{ header: () => null }}
+          options={noop}
         />
         <Stack.Screen
           name="Loisir"
           component={Loisir}
-          options={{ header: () => null }}
+          options={noop}
         />
         <Stack.Screen
           name="FewInformations"
           component={FewInformations}
-          options={{ header: () => null }}
+          options={noop}
         />
         <Stack.Screen
           name="Research"
           component={Research}
-          options={{ header: () => null }}
+          options={noop}
         />
         <Stack.Screen
           name="BottomBarRecruiter"
           component={BottomBarRecruiter}
-          options={{ header: () => null }}
+          options={noop}
         />
         <Stack.Screen
           name="BottomBarJobSeeker"
           component={BottomBarJobSeeker}
-          options={{ header: () => null }}
+          options={noop}
         />
       </Stack.Navigator>
     </NavigationContainer>

@@ -16,7 +16,10 @@ const TopBarRecruiter = ({ name = 'User' }) => {
         />
       </View>
 
-      <Text style={styles.title}>{`Bonjour ${name}`}</Text>
+      <Text style={styles.title}>
+        Bonjour&nbsp;
+        {name}
+      </Text>
       <Text style={styles.subtitle}>
         Ces candidats ont aimé vos offres d’emploi
       </Text>
