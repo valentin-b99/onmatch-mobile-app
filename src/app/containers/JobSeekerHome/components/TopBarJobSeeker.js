@@ -19,7 +19,7 @@ const TopBarJobSeeker = ({ name = 'User' }) => {
 
       <Text style={styles.title}>{`Bonjour ${name}`}</Text>
       <Text style={styles.subtitle}>
-        {'Voici les dernières offres d\'emploi selon vos préférences'}
+        Voici les dernières offres d&apos;emploi selon vos préférences
       </Text>
     </View>
   );

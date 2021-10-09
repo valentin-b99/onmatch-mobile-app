@@ -69,8 +69,7 @@ const JobSeekerCard = ({ data }) => {
               <Text>{profile.city}</Text>
               <View style={{ flexDirection: 'row' }}>
                 <Icon name="location" type="evilicon" size={21} />
-                <Text style={''}>{`~${profile.location} km`}</Text>
-                <Icon style={''} />
+                <Text>{`~${profile.location} km`}</Text>
               </View>
             </View>
           </View>
@@ -86,7 +85,7 @@ const JobSeekerCard = ({ data }) => {
             <InfoContrat type="Salaire (eu euros)" name="25/35K annuel" />
           </View>
           <View style={styles.footer}>
-            <Text style={''}>Compétences requises:</Text>
+            <Text>Compétences requises:</Text>
             <LogoCompetences data={data.competences} />
             <View style={{ alignItems: 'center' }}>
               <CustomButton

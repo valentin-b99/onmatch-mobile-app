@@ -63,8 +63,7 @@ const RecruiterCard = ({ data }) => {
               <Text>{profile.city}</Text>
               <View style={{ flexDirection: 'row' }}>
                 <Icon name="location" type="evilicon" size={21} />
-                <Text style={''}>{`~${profile.location} km`}</Text>
-                <Icon style={''} />
+                <Text>{`~${profile.location} km`}</Text>
               </View>
             </View>
           </View>
@@ -74,7 +73,7 @@ const RecruiterCard = ({ data }) => {
             <TouchableOpacity style={{ marginBottom: 21, marginTop: 5 }}>
               <Text style={{ color: GLOBALS.COLOR.PRIMARY }}>Voir son CV</Text>
             </TouchableOpacity>
-            <Text style={''}>A postulé à:</Text>
+            <Text>A postulé à:</Text>
             <Text style={{ fontWeight: 'bold' }}>{profile.applied}</Text>
             <TouchableOpacity style={{ marginBottom: 21, marginTop: 5 }}>
               <Text style={{ color: GLOBALS.COLOR.PRIMARY }}>
@@ -83,7 +82,7 @@ const RecruiterCard = ({ data }) => {
             </TouchableOpacity>
           </View>
           <View style={styles.footer}>
-            <Text style={''}>{`Les compétences de ${profile.firstname}`}</Text>
+            <Text>{`Les compétences de ${profile.firstname}`}</Text>
             <LogoCompetences data={data.competences} />
             <View style={{ alignItems: 'center' }}>
               <CustomButton
