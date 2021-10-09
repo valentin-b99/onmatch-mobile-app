@@ -64,7 +64,7 @@ const RecruiterCard = ({ data }) => {
               <View style={{ flexDirection: 'row' }}>
                 <Icon name="location" type="evilicon" size={21} />
                 <Text>{`~${profile.location} km`}</Text>
-              </View>
+             </View>
             </View>
           </View>
           <View style={styles.body}>
