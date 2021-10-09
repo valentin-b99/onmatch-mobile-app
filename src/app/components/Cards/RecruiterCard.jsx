@@ -74,7 +74,7 @@ const RecruiterCard = ({ data }) => {
             <TouchableOpacity style={{ marginBottom: 21, marginTop: 5 }}>
               <Text style={{ color: GLOBALS.COLOR.PRIMARY }}>Voir son CV</Text>
             </TouchableOpacity>
-            <Text style={''}>A postulé à:</Text>
+            <Text>A postulé à:</Text>
             <Text style={{ fontWeight: 'bold' }}>{profile.applied}</Text>
             <TouchableOpacity style={{ marginBottom: 21, marginTop: 5 }}>
               <Text style={{ color: GLOBALS.COLOR.PRIMARY }}>
