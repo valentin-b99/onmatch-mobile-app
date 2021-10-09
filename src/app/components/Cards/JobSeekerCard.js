@@ -86,7 +86,7 @@ const JobSeekerCard = ({ data }) => {
             <InfoContrat type="Salaire (eu euros)" name="25/35K annuel" />
           </View>
           <View style={styles.footer}>
-            <Text style={''}>Compétences requises:</Text>
+            <Text>Compétences requises:</Text>
             <LogoCompetences data={data.competences} />
             <View style={{ alignItems: 'center' }}>
               <CustomButton
