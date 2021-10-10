@@ -1,7 +1,7 @@
-import React from "react";
-import { Image, TouchableOpacity, StyleSheet } from "react-native";
+import React from 'react';
+import { Image, TouchableOpacity, StyleSheet } from 'react-native';
 
-export default function PlusButton({onPress = null}) {
+export default function PlusButton({ onPress = null }) {
   return (
     <TouchableOpacity style={styles.plusButton} onPress={onPress}>
       <Image source={require('../../assets/usefull-icon/plus.png')} />
@@ -12,6 +12,6 @@ export default function PlusButton({onPress = null}) {
 const styles = StyleSheet.create({
    plusButton: {
        marginTop: '7%',
-       marginBottom: 20
+       marginBottom: 20,
    },
 });

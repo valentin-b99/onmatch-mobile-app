@@ -49,7 +49,7 @@ export default function OvalTopBar({ text = '', onPress = () => null }) {
         <Text
           style={{
             fontSize: 50,
-            fontWeight: "bold",
+            fontWeight: 'bold',
             color: GLOBALS.DEFAULT_COLOR.WHITE,
           }}
         >

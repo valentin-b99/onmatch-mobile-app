@@ -3,49 +3,110 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import * as React from 'react';
 
-import Welcome from '../containers/Welcome/Welcome'
-import Login from '../containers/Login/Login'
-import Register from '../containers/Register/Register'
-import WhoAreYou from '../containers/Register/WhoAreYou'
-import PersonalInformations from '../containers/Register/JobSeeker/PersonalInformations'
-import DoYouHaveCv from '../containers/Register/JobSeeker/DoYouHaveCv'
-import GlobalInformations from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/GlobalInformations'
-import Formations from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/Formations'
-import Experience from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/Experience'
-import Competence from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/Competence'
-import Loisir from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/Loisir'
-import FewInformations from '../containers/Register/Recruiter/FewInformations'
-import Research from '../containers/Register/Recruiter/Research'
-import BottomBarJobSeeker from '../containers/BottomBarJobSeeker/BottomBarJobSeeker'
-import BottomBarRecruiter from '../containers/BottomBarRecruiter/BottomBarRecruiter'
-
+import Welcome from '../containers/Welcome/Welcome';
+import Login from '../containers/Login/Login';
+import Register from '../containers/Register/Register';
+import WhoAreYou from '../containers/Register/WhoAreYou';
+import PersonalInformations from '../containers/Register/JobSeeker/PersonalInformations';
+import DoYouHaveCv from '../containers/Register/JobSeeker/DoYouHaveCv';
+import GlobalInformations from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/GlobalInformations';
+import Formations from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/Formations';
+import Experience from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/Experience';
+import Competence from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/Competence';
+import Loisir from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/Loisir';
+import FewInformations from '../containers/Register/Recruiter/FewInformations';
+import Research from '../containers/Register/Recruiter/Research';
+import BottomBarJobSeeker from '../containers/BottomBarJobSeeker/BottomBarJobSeeker';
+import BottomBarRecruiter from '../containers/BottomBarRecruiter/BottomBarRecruiter';
 
 const Stack = createStackNavigator();
+// eslint-disable-next-line no-unused-vars
 const Tab = createBottomTabNavigator();
 
-
 function Navigation() {
-    return (
-        <NavigationContainer>
-            <Stack.Navigator>
-                <Stack.Screen name="Welcome" component={Welcome} options={{header: () => null}}/>
-                <Stack.Screen name="Login" component={Login} options={{header: () => null}}/>
-                <Stack.Screen name="Register" component={Register} options={{header: () => null}}/>
-                <Stack.Screen name="WhoAreYou" component={WhoAreYou} options={{header: () => null}}/>
-                <Stack.Screen name="PersonalInformations" component={PersonalInformations} options={{header: () => null}}/>
-                <Stack.Screen name="DoYouHaveCv" component={DoYouHaveCv} options={{header: () => null}}/>
-                <Stack.Screen name="GlobalInformations" component={GlobalInformations} options={{header: () => null}}/>
-                <Stack.Screen name="Formations" component={Formations} options={{header: () => null}}/>
-                <Stack.Screen name="Experience" component={Experience} options={{header: () => null}}/>
-                <Stack.Screen name="Competence" component={Competence} options={{header: () => null}}/>
-                <Stack.Screen name="Loisir" component={Loisir} options={{header: () => null}}/>
-                <Stack.Screen name="FewInformations" component={FewInformations} options={{header: () => null}}/>
-                <Stack.Screen name="Research" component={Research} options={{header: () => null}}/>
-                <Stack.Screen name="BottomBarRecruiter" component={BottomBarRecruiter} options={{header: () => null}}/>
-                <Stack.Screen name="BottomBarJobSeeker" component={BottomBarJobSeeker} options={{header: () => null}}/>
-            </Stack.Navigator>
-        </NavigationContainer>
-    );
+  const noop = React.useMemo(() => ({ header: () => null }), []);
+
+  return (
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen
+          name="Welcome"
+          component={Welcome}
+          options={noop}
+        />
+        <Stack.Screen
+          name="Login"
+          component={Login}
+          options={noop}
+        />
+        <Stack.Screen
+          name="Register"
+          component={Register}
+          options={noop}
+        />
+        <Stack.Screen
+          name="WhoAreYou"
+          component={WhoAreYou}
+          options={noop}
+        />
+        <Stack.Screen
+          name="PersonalInformations"
+          component={PersonalInformations}
+          options={noop}
+        />
+        <Stack.Screen
+          name="DoYouHaveCv"
+          component={DoYouHaveCv}
+          options={noop}
+        />
+        <Stack.Screen
+          name="GlobalInformations"
+          component={GlobalInformations}
+          options={noop}
+        />
+        <Stack.Screen
+          name="Formations"
+          component={Formations}
+          options={noop}
+        />
+        <Stack.Screen
+          name="Experience"
+          component={Experience}
+          options={noop}
+        />
+        <Stack.Screen
+          name="Competence"
+          component={Competence}
+          options={noop}
+        />
+        <Stack.Screen
+          name="Loisir"
+          component={Loisir}
+          options={noop}
+        />
+        <Stack.Screen
+          name="FewInformations"
+          component={FewInformations}
+          options={noop}
+        />
+        <Stack.Screen
+          name="Research"
+          component={Research}
+          options={noop}
+        />
+        <Stack.Screen
+          name="BottomBarRecruiter"
+          component={BottomBarRecruiter}
+          options={noop}
+        />
+        <Stack.Screen
+          name="BottomBarJobSeeker"
+          component={BottomBarJobSeeker}
+          options={noop}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
 }
 
 export default Navigation;

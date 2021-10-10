@@ -1,29 +1,29 @@
-import React from "react";
-import { Text, TouchableOpacity, Dimensions, View } from "react-native";
+import React from 'react';
+import { Text, TouchableOpacity, Dimensions, View } from 'react-native';
 
-import { Entypo } from "@expo/vector-icons";
-import WaveBar from "./Icons/WaveBar";
+import { Entypo } from '@expo/vector-icons';
+import WaveBar from './Icons/WaveBar';
 
-export default function WaveTopBar({ title = "", text = "", onPress = () => null }) {
-    const windowWidth = Dimensions.get("window").width;
-    const windowHeight = Dimensions.get("window").height;
+export default function WaveTopBar({ title = '', text = '', onPress = () => null }) {
+    const windowWidth = Dimensions.get('window').width;
+    const windowHeight = Dimensions.get('window').height;
 
     const ovalShape = {
-        position: "absolute",
+        position: 'absolute',
         top: 0,
         left: 0,
     };
 
     const textPos = {
-        position: "absolute",
-        justifyContent: "center",
-        height: "30%",
+        position: 'absolute',
+        justifyContent: 'center',
+        height: '30%',
         top: windowHeight * 0.12,
         left: windowWidth * 0.08,
     };
 
     const returnButton = {
-        position: "absolute",
+        position: 'absolute',
         top: windowHeight * 0.05,
         left: windowWidth * 0.01,
     };
@@ -42,8 +42,8 @@ export default function WaveTopBar({ title = "", text = "", onPress = () => null
                 <Text
                     style={{
                         fontSize: 50,
-                        fontWeight: "bold",
-                        color: "#fff",
+                        fontWeight: 'bold',
+                        color: '#fff',
                     }}
                 >
                     OnMatch.
@@ -51,8 +51,8 @@ export default function WaveTopBar({ title = "", text = "", onPress = () => null
                 <Text
                     style={{
                         fontSize: 36,
-                        fontWeight: "bold",
-                        color: "#ffffffAF",
+                        fontWeight: 'bold',
+                        color: '#ffffffAF',
                     }}
                 >
                     {title}
@@ -60,9 +60,9 @@ export default function WaveTopBar({ title = "", text = "", onPress = () => null
                 <Text
                     style={{
                         fontSize: 18,
-                        fontWeight: "bold",
+                        fontWeight: 'bold',
                         marginTop: 15,
-                        color: "#ffffffAF",
+                        color: '#ffffffAF',
                     }}
                 >
                     {text}

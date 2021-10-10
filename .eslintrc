@@ -1,34 +1,17 @@
 {
   "parser": "babel-eslint",
   "parserOptions": {
-    "allowImportExportEverywhere": false,
-    "codeFrame": false,
     "ecmaFeatures": {
       "jsx": true
-    },
-    "ecmaVersion": 2018,
-    "sourceType": "module"
-  },
-  "extends": [
-    "airbnb",
-    "eslint:recommended",
-    "plugin:react/recommended",
-    "prettier"
-  ],
-  "plugins": ["react-native", "import", "jest"],
-  "env": {
-    "react-native/react-native": true,
-    "browser": true,
-    "jest": true,
-    "commonjs": true
-  },
-  "settings": {
-    "import/resolver": {
-      "node": {
-        "paths": ["."]
-      }
     }
   },
+  "env": {
+    "browser": true,
+    "react-native/react-native": true
+  },
+  "plugins": ["react", "react-native"],
+  "extends": ["eslint:recommended", "plugin:react/recommended"],
+  
   "rules": {
     "prefer-promise-reject-errors": "off",
     "react/jsx-filename-extension": "off",
@@ -83,12 +66,7 @@
     "jsx-a11y/anchor-is-valid": 0,
     "jsx-a11y/no-autofocus": "off",
     "no-nested-ternary": "off",
-    "guard-for-in": "off",
-    "import/order": ["error", {
-      "groups": [
-        ["external", "builtin"],
-        ["index", "sibling", "parent", "internal", "object"]
-      ]
-    }]
+    "guard-for-in": "off"
   }
+
 }

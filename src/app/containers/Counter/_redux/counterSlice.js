@@ -1,5 +1,3 @@
-/* eslint-disable import/prefer-default-export */
-
 /* TODO Fix redux & remove these both eslint disable */
 /* eslint-disable no-param-reassign */
 /* eslint-disable no-unused-vars */

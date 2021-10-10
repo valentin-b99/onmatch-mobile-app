@@ -20,7 +20,7 @@ export default function Experience({navigation}) {
     }
 
     const onNextPress = async () => {
-        navigation.navigate("");
+        navigation.navigate("BottomBarRecruiter");
     }
 
     return (
@@ -54,7 +54,6 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
     },
-
     informationsView: {
         marginTop: "80%",
         alignItems: "center",
