@@ -1,27 +1,26 @@
-import React, { useState } from "react";
-import { TextInput, TouchableOpacity } from "react-native";
-import { StyleSheet, Text, View } from "react-native";
+import React, { useState } from 'react';
+import { TextInput, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import CustomButton from "../../components/Buttons/CustomButton";
-import OvalTopBar from "../../components/OvalTopBar";
+import CustomButton from '../../components/Buttons/CustomButton';
+import OvalTopBar from '../../components/OvalTopBar';
 
-import GLOBALS from "../../../../constants";
+import GLOBALS from '../../../../constants';
 
-
-import CustomTextInput from "../../components/TextInput/CustomTextInput";
+import CustomTextInput from '../../components/TextInput/CustomTextInput';
 
 export default function Login({ navigation }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
   const onNavigationPress = async () => {
-    navigation.navigate("Welcome");
-  } 
+    navigation.navigate('Welcome');
+  };
 
   const onLoginPress = async () => {
-    navigation.navigate("BottomBarJobSeeker");
-  }
-  
+    navigation.navigate('BottomBarJobSeeker');
+  };
+
   return (
     <View style={styles.container}>
       <OvalTopBar text="Bon Retour" onPress={onNavigationPress} />
@@ -47,10 +46,11 @@ export default function Login({ navigation }) {
       </View>
       <View style={styles.buttonView}>
         <CustomButton
-            backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color="#fff"
-            text="Se connecter"
-            marginBottom="1%"
+          backgroundColor={GLOBALS.COLOR.PRIMARY}
+          color="#fff"
+          text="Se connecter"
+          onPress={onLoginPress}
+          marginBottom="1%"
         />
         <CustomButton
           backgroundColor=""
@@ -69,9 +69,9 @@ const styles = StyleSheet.create({
   },
 
   inputViews: {
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: "45%",
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: '45%',
   },
 
   inputView: {
@@ -88,21 +88,21 @@ const styles = StyleSheet.create({
     width: '50%',
     borderRadius: 10,
     height: 30,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     marginTop: '1%',
     marginLeft: '40%',
   },
 
   forgotPasswordText: {
     fontSize: 13,
-    fontWeight: "bold",
+    fontWeight: 'bold',
     color: '#004E92',
   },
 
   buttonView: {
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: "20%",
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: '20%',
   },
 });
