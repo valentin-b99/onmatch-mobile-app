@@ -8,6 +8,7 @@ import OvalTopBar from '../../../components/OvalTopBar';
 import GLOBALS from '../../../../../constants';
 
 import CustomTextInput from '../../../components/TextInput/CustomTextInput';
+import i18n from 'i18n-js';
 
 export default function PersonalInformations({ navigation }) {
   const [firstName, setFirstName] = useState({ value: '', error: '' });
@@ -24,27 +25,27 @@ export default function PersonalInformations({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <OvalTopBar text="S'enregistrer" onPress={onNavigationPress} />
+      <OvalTopBar text={i18n.t('register')} onPress={onNavigationPress} />
       <View style={styles.inputViews}>
         <CustomTextInput
           style={styles.firstInputView}
           value={firstName}
           onChangeText={text => setFirstName({ value: text, error: '' })}
-          placeholder="Prénom"
+          placeholder={i18n.t('name')}
         />
         <TouchableOpacity style={styles.photo} />
         <CustomTextInput
           style={styles.inputView}
           value={lastName}
           onChangeText={text => setLastName({ value: text, error: '' })}
-          placeholder="Nom de famille"
+          placeholder={i18n.t('surname')}
         />
         <CustomTextInput
           style={styles.inputView}
           value={dateOfBirth}
           onChangeText={text => setDateOfBirth({ value: text, error: '' })}
           done
-          placeholder="Date de naissance"
+          placeholder={i18n.t('dateOfBirth')}
         />
       </View>
       <View style={styles.buttonView}>

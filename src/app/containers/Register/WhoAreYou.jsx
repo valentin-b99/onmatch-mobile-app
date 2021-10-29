@@ -5,10 +5,9 @@ import CustomButton from '../../components/Buttons/CustomButton';
 import OvalTopBar from '../../components/OvalTopBar';
 
 import GLOBALS from '../../../../constants';
-
+import i18n from 'i18n-js';
 
 export default function Register({ navigation }) {
-
   const onNavigationPress = async () => {
     navigation.navigate('Register');
   };
@@ -33,14 +32,14 @@ export default function Register({ navigation }) {
         <CustomButton
             backgroundColor={GLOBALS.COLOR.PRIMARY}
             color={GLOBALS.DEFAULT_COLOR.WHITE}
-            text="Chercheur d'emploi"
+            text={i18n.t('jobSeeker')}
             marginBottom="8%"
             onPress={JobSeekerPress}
         />
         <CustomButton
             backgroundColor={GLOBALS.COLOR.PRIMARY}
             color={GLOBALS.DEFAULT_COLOR.WHITE}
-            text="Recruteur"
+            text={i18n.t('recruiter')}
             marginBottom="0%"
             onPress={RecruiterPress}
         />

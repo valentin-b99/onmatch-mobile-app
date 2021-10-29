@@ -1,16 +1,20 @@
 import * as React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import * as Sentry from 'sentry-expo';
 import LoadScreen from './src/app/loadScreen/loadScreen';
-
-Sentry.init({
-  dsn: 'https://0e5ebd1ff2a640648f4d1d563c78cfc3@o999310.ingest.sentry.io/5965979',
-  enableInExpoDevelopment: true,
-  debug: true,
-});
+import i18n from 'i18n-js';
+import Translate from './src/app/translate/i18n';
+import * as Localization from 'expo-localization';
 
 function App() {
+  i18n.translations = Translate.allTranslation;
+  if (Localization.locale === 'fr-FR' || Localization.locale === 'en-FR' || Localization.locale === 'fr') {
+    i18n.locale = 'fr';
+  } else {
+    i18n.locale = 'en';
+  }
+  i18n.fallbacks = true;
+
   return (
     <SafeAreaProvider>
         <LoadScreen/>
