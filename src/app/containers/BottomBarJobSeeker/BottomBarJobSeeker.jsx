@@ -1,9 +1,9 @@
-import React from "react";
+import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { JobSeekerHome } from "../JobSeekerHome/JobSeekerHome"
+import { JobSeekerHome } from '../JobSeekerHome/JobSeekerHome';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
-import GLOBALS from "../../../../constants";
+import GLOBALS from '../../../../constants';
 
 
 const Tab = createBottomTabNavigator();
@@ -21,13 +21,13 @@ export default function BottomBarJobSeeker({ }) {
         component={JobSeekerHome}
         options={{
           tabBarLabel: () => null,
-          tabBarIcon: ({ color, size }) => (
+          tabBarIcon: ({ color }) => (
             <MaterialCommunityIcons
               name="home"
               color={color}
               size={35}
             />
-          )
+          ),
         }}
       />
       <Tab.Screen
@@ -35,7 +35,7 @@ export default function BottomBarJobSeeker({ }) {
         component={JobSeekerHome}
         options={{
           tabBarLabel: () => null,
-          tabBarIcon: ({ color, size }) => (
+          tabBarIcon: ({ color }) => (
             <MaterialCommunityIcons
               name="message"
               color={color}
@@ -50,7 +50,7 @@ export default function BottomBarJobSeeker({ }) {
         options={{
 
           tabBarLabel: () => null,
-          tabBarIcon: ({ color, size }) => (
+          tabBarIcon: ({ color }) => (
             <MaterialCommunityIcons
               name="file"
               color={color}
@@ -58,8 +58,8 @@ export default function BottomBarJobSeeker({ }) {
             />
           ),
           tabBarOptions: {
-            showLabel: false
-          }
+            showLabel: false,
+          },
         }}
       />
 
@@ -68,7 +68,7 @@ export default function BottomBarJobSeeker({ }) {
         component={JobSeekerHome}
         options={{
           tabBarLabel: () => null,
-          tabBarIcon: ({ color, size }) => (
+          tabBarIcon: ({ color }) => (
             <MaterialCommunityIcons
               name="account"
               color={color}
@@ -78,5 +78,5 @@ export default function BottomBarJobSeeker({ }) {
         }}
       />
     </Tab.Navigator>
-  )
+  );
 }

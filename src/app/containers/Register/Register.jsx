@@ -1,19 +1,19 @@
-import React, { useState } from "react";
-import { TextInput, TouchableOpacity } from "react-native";
-import { StyleSheet, Text, View } from "react-native";
+import React, { useState } from 'react';
+import { TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import CustomButton from "../../components/Buttons/CustomButton";
-import OvalTopBar from "../../components/OvalTopBar";
+import CustomButton from '../../components/Buttons/CustomButton';
+import OvalTopBar from '../../components/OvalTopBar';
 
-import GLOBALS from "../../../../constants";
+import GLOBALS from '../../../../constants';
 
-import CustomTextInput from "../../components/TextInput/CustomTextInput";
+import CustomTextInput from '../../components/TextInput/CustomTextInput';
 
 
 export default function Register({ navigation }) {
-  const [email, setEmail] = useState({ value: "", error: "" });
-  const [password, setPassword] = useState({ value: "", error: "" });
-  const [confirmPassword, setConfirmPassword] = useState({ value: "", error: "" });
+  const [email, setEmail] = useState({ value: '', error: '' });
+  const [password, setPassword] = useState({ value: '', error: '' });
+  const [confirmPassword, setConfirmPassword] = useState({ value: '', error: '' });
   const [agreeColor, setAgreeColor] = useState(GLOBALS.DEFAULT_COLOR.WHITE);
 
   const onTickAgreePress = async () => {
@@ -22,7 +22,7 @@ export default function Register({ navigation }) {
     } else {
       setAgreeColor(GLOBALS.DEFAULT_COLOR.WHITE);
     }
-  }
+  };
 
   const tickStyle = {
     agree: {
@@ -33,19 +33,19 @@ export default function Register({ navigation }) {
       borderColor: GLOBALS.DEFAULT_COLOR.BLACK,
       backgroundColor: agreeColor,
     },
-  }
+  };
 
   const onNavigationPress = async () => {
-    navigation.navigate("Welcome");
-  }
+    navigation.navigate('Welcome');
+  };
 
   const alreadyHaveAccountPress = async () => {
-    navigation.navigate("Login");
-  }
+    navigation.navigate('Login');
+  };
 
   const onRegisterPress = async () => {
-    navigation.navigate("WhoAreYou");
-  }
+    navigation.navigate('WhoAreYou');
+  };
 
   return (
     <View style={styles.container}>
@@ -54,21 +54,21 @@ export default function Register({ navigation }) {
         <CustomTextInput
           style={styles.inputView}
           value={email}
-          onChangeText={(text) => setEmail({ value: text, error: "" })}
+          onChangeText={text => setEmail({ value: text, error: '' })}
           placeholder="Email"
           email={true}
         />
         <CustomTextInput
           style={styles.inputView}
           value={password}
-          onChangeText={(text) => setPassword({ value: text, error: "" })}
+          onChangeText={text => setPassword({ value: text, error: '' })}
           placeholder="Mot de passe"
           password={true}
         />
         <CustomTextInput
           style={styles.inputView}
           value={confirmPassword}
-          onChangeText={(text) => setConfirmPassword({ value: text, error: "" })}
+          onChangeText={text => setConfirmPassword({ value: text, error: '' })}
           placeholder="Confirmer votre mot de passe"
           done
           password={true}
@@ -106,9 +106,9 @@ const styles = StyleSheet.create({
   },
 
   inputViews: {
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: "30%",
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: '30%',
   },
 
   inputView: {
@@ -122,15 +122,15 @@ const styles = StyleSheet.create({
   },
 
   buttonView: {
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: "15%",
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: '15%',
   },
 
   row: {
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: '8%'
+    marginBottom: '8%',
   },
 });

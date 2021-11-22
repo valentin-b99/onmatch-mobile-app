@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { TextInput, TouchableOpacity } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import { StyleSheet, Text, View } from 'react-native';
 
 import CustomButton from '../../components/Buttons/CustomButton';
@@ -28,14 +28,14 @@ export default function Login({ navigation }) {
         <CustomTextInput
           style={styles.inputView}
           value={email}
-          onChangeText={(text) => setEmail(text)}
+          onChangeText={text => setEmail(text)}
           placeholder="Email"
           email={true}
         />
         <CustomTextInput
           style={styles.inputView}
           value={password}
-          onChangeText={(text) => setPassword(text)}
+          onChangeText={text => setPassword(text)}
           placeholder="Mot de passe"
           done
           password={true}

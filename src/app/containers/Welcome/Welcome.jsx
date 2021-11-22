@@ -1,23 +1,23 @@
-import React from "react";
-import { LinearGradient } from "expo-linear-gradient";
-import { StyleSheet, Text, View } from "react-native";
+import React from 'react';
+import { LinearGradient } from 'expo-linear-gradient';
+import { StyleSheet, Text, View } from 'react-native';
 
-import CustomButton from "../../components/Buttons/CustomButton";
-import Logo from "../../components/Icons/Logo";
-import OnMatch from "../../components/Icons/OnMatch";
+import CustomButton from '../../components/Buttons/CustomButton';
+import Logo from '../../components/Icons/Logo';
+import OnMatch from '../../components/Icons/OnMatch';
 
 export default function Welcome({ navigation }) {
 
   const onLoginPressed = async () => {
     navigation.navigate('Login');
-  }
+  };
 
     const onRegisterPressed = async () => {
         navigation.navigate('Register');
-    }
+    };
 
   return (
-    <LinearGradient colors={["#000428", "#004E92"]} style={styles.container}>
+    <LinearGradient colors={['#000428', '#004E92']} style={styles.container}>
       <View style={styles.logoView}>
         <Logo />
         <OnMatch />
@@ -25,9 +25,9 @@ export default function Welcome({ navigation }) {
       <Text
         style={{
           fontSize: 36,
-          fontWeight: "bold",
-          color: "#fff",
-          marginBottom: "35%",
+          fontWeight: 'bold',
+          color: '#fff',
+          marginBottom: '35%',
         }}
       >
         Bienvenue
@@ -45,17 +45,17 @@ export default function Welcome({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   logoView: {
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: "15%",
-    marginTop: "2%",
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: '15%',
+    marginTop: '2%',
   },
   buttonView: {
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

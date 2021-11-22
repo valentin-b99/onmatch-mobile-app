@@ -1,5 +1,5 @@
-import * as React from "react"
-import Svg, { Path, Defs, LinearGradient, Stop } from "react-native-svg"
+import * as React from 'react'
+import Svg, { Path, Defs, LinearGradient, Stop } from 'react-native-svg'
 
 function WaveBar(props) {
   return (
@@ -29,7 +29,7 @@ function WaveBar(props) {
         </LinearGradient>
       </Defs>
     </Svg>
-  )
+  );
 }
 
-export default WaveBar
+export default WaveBar;

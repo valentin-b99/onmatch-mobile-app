@@ -13,7 +13,7 @@ const Background = props => {
         colors={[GLOBALS.COLOR.PRIMARY_DARK, GLOBALS.COLOR.PRIMARY]}
         style={styles.ovale}
       />
-      <View style={styles.ovale}></View>
+      <View style={styles.ovale}/>
       {props.children}
     </View>
   );
@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
   ovale: {
     position: 'absolute',
     height: windowHeight * 0.7,
-    width: windowWidth * 1,
+    width: windowWidth,
     borderRadius: 100,
     top: windowHeight * -0.3,
     transform: [{ scaleX: 1.2 }],

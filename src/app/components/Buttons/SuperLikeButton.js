@@ -12,7 +12,8 @@ const SuperLikeButton = ({ onPress = () => null }) => {
           style={styles.icon}
           type="fontisto"
           name="star"
-          color={GLOBALS.COLOR.PRIMARY_LIGHT}></Icon>
+          color={GLOBALS.COLOR.PRIMARY_LIGHT}
+        />
       </View>
     </TouchableOpacity>
   );

@@ -16,7 +16,7 @@ export const LogoCompetence = ({ data }) => {
   return (
     <View style={styles.logo_outside}>
       <View style={styles.logo}>
-        <Icon name={data.logo} type="fontisto"></Icon>
+        <Icon name={data.logo} type="fontisto"/>
       </View>
       <Text style={{ fontSize: 13, fontWeight: 'bold' }}>{data.name}</Text>
       {data.common && (

@@ -41,14 +41,14 @@ export function RecruiterHome() {
   return (
     <Background>
       <View style={styles.main}>
-        <TopBarRecruiter name={mock_recruiter.name}></TopBarRecruiter>
-        <RecruiterCard data={mock_data}></RecruiterCard>
+        <TopBarRecruiter name={mock_recruiter.name}/>
+        <RecruiterCard data={mock_data}/>
         <View style={styles.control}>
-          <DislikeButton onPress={() => null}></DislikeButton>
+          <DislikeButton onPress={() => null}/>
           <View style={styles.spacing}>
-            <SuperLikeButton onPress={() => null}></SuperLikeButton>
+            <SuperLikeButton onPress={() => null}/>
           </View>
-          <LikeButton onPress={() => null}></LikeButton>
+          <LikeButton onPress={() => null}/>
         </View>
       </View>
     </Background>

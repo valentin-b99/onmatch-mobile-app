@@ -1,9 +1,9 @@
-import React from "react";
+import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { RecruiterHome } from "../RecruiterHome/RecruiterHome"
+import { RecruiterHome } from '../RecruiterHome/RecruiterHome';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
-import GLOBALS from "../../../../constants";
+import GLOBALS from '../../../../constants';
 
 
 const Tab = createBottomTabNavigator();
@@ -21,13 +21,13 @@ export default function BottomBarRecruiter({ }) {
         component={RecruiterHome}
         options={{
           tabBarLabel: () => null,
-          tabBarIcon: ({ color, size }) => (
+          tabBarIcon: ({ color }) => (
             <MaterialCommunityIcons
               name="home"
               color={color}
               size={35}
             />
-          )
+          ),
         }}
       />
       <Tab.Screen
@@ -35,7 +35,7 @@ export default function BottomBarRecruiter({ }) {
         component={RecruiterHome}
         options={{
           tabBarLabel: () => null,
-          tabBarIcon: ({ color, size }) => (
+          tabBarIcon: ({ color }) => (
             <MaterialCommunityIcons
               name="message"
               color={color}
@@ -50,7 +50,7 @@ export default function BottomBarRecruiter({ }) {
         options={{
 
           tabBarLabel: () => null,
-          tabBarIcon: ({ color, size }) => (
+          tabBarIcon: ({ color }) => (
             <MaterialCommunityIcons
               name="file"
               color={color}
@@ -58,8 +58,8 @@ export default function BottomBarRecruiter({ }) {
             />
           ),
           tabBarOptions: {
-            showLabel: false
-          }
+            showLabel: false,
+          },
         }}
       />
       <Tab.Screen
@@ -67,7 +67,7 @@ export default function BottomBarRecruiter({ }) {
         component={RecruiterHome}
         options={{
           tabBarLabel: () => null,
-          tabBarIcon: ({ color, size }) => (
+          tabBarIcon: ({ color }) => (
             <MaterialCommunityIcons
               name="bookshelf"
               color={color}
@@ -77,5 +77,5 @@ export default function BottomBarRecruiter({ }) {
         }}
       />
     </Tab.Navigator>
-  )
+  );
 }

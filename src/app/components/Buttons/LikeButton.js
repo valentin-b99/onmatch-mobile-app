@@ -12,7 +12,8 @@ const LikeButton = ({ onPress = () => null }) => {
           style={styles.icon}
           type="fontisto"
           name="like"
-          color={GLOBALS.DEFAULT_COLOR.WHITE}></Icon>
+          color={GLOBALS.DEFAULT_COLOR.WHITE}
+        />
       </View>
     </TouchableOpacity>
   );

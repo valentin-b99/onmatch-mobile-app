@@ -1,5 +1,5 @@
-import * as React from "react"
-import Svg, { Path, Circle, Rect } from "react-native-svg"
+import * as React from 'react'
+import Svg, { Path, Circle, Rect } from 'react-native-svg'
 
 function Logo(props) {
   return (
@@ -54,7 +54,7 @@ function Logo(props) {
         fill="#17C7FF"
       />
     </Svg>
-  )
+  );
 }
 
-export default Logo
+export default Logo;

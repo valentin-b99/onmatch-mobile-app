@@ -12,7 +12,8 @@ const DislikeButton = ({ onPress = () => null }) => {
           style={styles.icon}
           type="fontisto"
           name="dislike"
-          color={GLOBALS.DEFAULT_COLOR.WHITE}></Icon>
+          color={GLOBALS.DEFAULT_COLOR.WHITE}
+        />
       </View>
     </TouchableOpacity>
   );

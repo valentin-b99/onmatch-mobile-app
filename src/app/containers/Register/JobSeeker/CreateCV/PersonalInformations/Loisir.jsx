@@ -1,28 +1,28 @@
-import React, {useState} from "react";
-import {StyleSheet, View} from "react-native";
+import React, { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
-import CustomButton from "../../../../../components/Buttons/CustomButton";
+import CustomButton from '../../../../../components/Buttons/CustomButton';
 
-import GLOBALS from "../../../../../../../constants";
+import GLOBALS from '../../../../../../../constants';
 
-import CustomTextInput from "../../../../../components/TextInput/CustomTextInput";
+import CustomTextInput from '../../../../../components/TextInput/CustomTextInput';
 
-import WaveTopBar from "../../../../../components/WaveTopBar";
-import Title from "../../../../../components/Title/Title";
-import PlusButton from "../../../../../components/Buttons/PlusButton";
+import WaveTopBar from '../../../../../components/WaveTopBar';
+import Title from '../../../../../components/Title/Title';
+import PlusButton from '../../../../../components/Buttons/PlusButton';
 
 
-export default function Experience({navigation}) {
-    const [titre, setTitre] = useState({value: "", error: ""});
-    const [description, setDescription] = useState({value: "", error: ""});
+export default function Experience({ navigation }) {
+    const [titre, setTitre] = useState({ value: '', error: '' });
+    const [description, setDescription] = useState({ value: '', error: '' });
 
     const onNavigationPress = async () => {
-        navigation.navigate("Competence");
-    }
+        navigation.navigate('Competence');
+    };
 
     const onNextPress = async () => {
-        navigation.navigate("");
-    }
+        navigation.navigate('');
+    };
 
     return (
         <View style={styles.container}>
@@ -33,7 +33,7 @@ export default function Experience({navigation}) {
                     <CustomTextInput
                         style={styles.inputView}
                         value={titre}
-                        onChangeText={(text) => setTitre({value: text, error: ""})}
+                        onChangeText={text => setTitre({ value: text, error: '' })}
                         placeholder="Titre"
                     />
                 </View>
@@ -41,7 +41,7 @@ export default function Experience({navigation}) {
                     <CustomTextInput
                         style={styles.secondInputView}
                         value={description}
-                        onChangeText={(text) => setDescription({value: text, error: ""})}
+                        onChangeText={text => setDescription({ value: text, error: '' })}
                         placeholder="Description"
                     />
                 </View>
@@ -65,23 +65,23 @@ const styles = StyleSheet.create({
     },
 
     informationsView: {
-        marginTop: "80%",
-        alignItems: "center",
-        justifyContent: "center",
-        height: "40%",
+        marginTop: '80%',
+        alignItems: 'center',
+        justifyContent: 'center',
+        height: '40%',
     },
 
     inputViews: {
-        width: "100%",
+        width: '100%',
     },
 
     row: {
         flexDirection: 'row',
-        width: "100%",
+        width: '100%',
     },
 
     littleInputView: {
-        width: "30%",
+        width: '30%',
         alignSelf: 'stretch',
         padding: 5,
         marginLeft: '10%',
@@ -116,6 +116,6 @@ const styles = StyleSheet.create({
         right: 0,
         bottom: 10,
         justifyContent: 'center',
-        alignItems: 'center'
+        alignItems: 'center',
     },
 });
