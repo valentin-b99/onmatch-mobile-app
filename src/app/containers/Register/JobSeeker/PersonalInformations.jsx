@@ -1,26 +1,26 @@
-import React, { useState } from "react";
-import { TouchableOpacity } from "react-native";
-import { StyleSheet, View } from "react-native";
+import React, { useState } from 'react';
+import { TouchableOpacity } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import CustomButton from "../../../components/Buttons/CustomButton";
-import OvalTopBar from "../../../components/OvalTopBar";
+import CustomButton from '../../../components/Buttons/CustomButton';
+import OvalTopBar from '../../../components/OvalTopBar';
 
-import GLOBALS from "../../../../../constants";
+import GLOBALS from '../../../../../constants';
 
-import CustomTextInput from "../../../components/TextInput/CustomTextInput";
+import CustomTextInput from '../../../components/TextInput/CustomTextInput';
 
 export default function PersonalInformations({ navigation }) {
-  const [firstName, setFirstName] = useState({ value: "", error: "" });
-  const [lastName, setLastName] = useState({ value: "", error: "" });
-  const [dateOfBirth, setDateOfBirth] = useState({ value: "", error: "" });
+  const [firstName, setFirstName] = useState({ value: '', error: '' });
+  const [lastName, setLastName] = useState({ value: '', error: '' });
+  const [dateOfBirth, setDateOfBirth] = useState({ value: '', error: '' });
 
   const onNavigationPress = async () => {
-    navigation.navigate("WhoAreYou");
-  }
+    navigation.navigate('WhoAreYou');
+  };
 
   const onNextPress = async () => {
-    navigation.navigate("DoYouHaveCv");
-  }
+    navigation.navigate('DoYouHaveCv');
+  };
 
   return (
     <View style={styles.container}>
@@ -29,20 +29,20 @@ export default function PersonalInformations({ navigation }) {
         <CustomTextInput
           style={styles.firstInputView}
           value={firstName}
-          onChangeText={(text) => setFirstName({ value: text, error: "" })}
+          onChangeText={text => setFirstName({ value: text, error: '' })}
           placeholder="Prénom"
         />
         <TouchableOpacity style={styles.photo} />
         <CustomTextInput
           style={styles.inputView}
           value={lastName}
-          onChangeText={(text) => setLastName({ value: text, error: "" })}
+          onChangeText={text => setLastName({ value: text, error: '' })}
           placeholder="Nom de famille"
         />
         <CustomTextInput
           style={styles.inputView}
           value={dateOfBirth}
-          onChangeText={(text) => setDateOfBirth({ value: text, error: "" })}
+          onChangeText={text => setDateOfBirth({ value: text, error: '' })}
           done
           placeholder="Date de naissance"
         />
@@ -65,13 +65,13 @@ const styles = StyleSheet.create({
   },
 
   inputViews: {
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: "40%",
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: '40%',
   },
 
   photo: {
-    position: "absolute",
+    position: 'absolute',
     top: '-15%',
     left: '60%',
     height: 100,
@@ -103,8 +103,8 @@ const styles = StyleSheet.create({
   },
 
   buttonView: {
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: "15%",
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: '15%',
   },
 });

@@ -49,7 +49,8 @@ const RecruiterCard = ({ data }) => {
                 size={90}
                 source={{
                   url: profile.img,
-                }}></Avatar>
+                }}
+              />
             </View>
             <View style={styles.header_name}>
               <Text

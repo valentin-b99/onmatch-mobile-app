@@ -1,30 +1,30 @@
-import React, {useState} from "react";
-import {StyleSheet, View} from "react-native";
+import React, { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
-import CustomButton from "../../../../../components/Buttons/CustomButton";
+import CustomButton from '../../../../../components/Buttons/CustomButton';
 
-import GLOBALS from "../../../../../../../constants";
+import GLOBALS from '../../../../../../../constants';
 
-import CustomTextInput from "../../../../../components/TextInput/CustomTextInput";
+import CustomTextInput from '../../../../../components/TextInput/CustomTextInput';
 
-import WaveTopBar from "../../../../../components/WaveTopBar";
-import Title from "../../../../../components/Title/Title";
-import PlusButton from "../../../../../components/Buttons/PlusButton";
+import WaveTopBar from '../../../../../components/WaveTopBar';
+import Title from '../../../../../components/Title/Title';
+import PlusButton from '../../../../../components/Buttons/PlusButton';
 
 
-export default function Formations({navigation}) {
-    const [titleOfFormation, setTitleOfFormation] = useState({value: "", error: ""});
-    const [where, setWhere] = useState({value: "", error: ""});
-    const [fromDate, setFromDate] = useState({value: "", error: ""});
-    const [toDate, setToDate] = useState({value: "", error: ""});
+export default function Formations({ navigation }) {
+    const [titleOfFormation, setTitleOfFormation] = useState({ value: '', error: '' });
+    const [where, setWhere] = useState({ value: '', error: '' });
+    const [fromDate, setFromDate] = useState({ value: '', error: '' });
+    const [toDate, setToDate] = useState({ value: '', error: '' });
 
     const onNavigationPress = async () => {
-        navigation.navigate("GlobalInformations");
-    }
+        navigation.navigate('GlobalInformations');
+    };
 
     const onNextPress = async () => {
-        navigation.navigate("Experience");
-    }
+        navigation.navigate('Experience');
+    };
 
     return (
         <View style={styles.container}>
@@ -35,26 +35,26 @@ export default function Formations({navigation}) {
                     <CustomTextInput
                         style={styles.inputView}
                         value={titleOfFormation}
-                        onChangeText={(text) => setTitleOfFormation({value: text, error: ""})}
+                        onChangeText={text => setTitleOfFormation({ value: text, error: '' })}
                         placeholder="Titre"
                     />
                     <CustomTextInput
                         style={styles.inputView}
                         value={where}
-                        onChangeText={(text) => setWhere({value: text, error: ""})}
+                        onChangeText={text => setWhere({ value: text, error: '' })}
                         placeholder="Où ?"
                     />
                     <View style={styles.row}>
                         <CustomTextInput
                             style={styles.littleInputView}
                             value={fromDate}
-                            onChangeText={(text) => setFromDate({value: text, error: ""})}
+                            onChangeText={text => setFromDate({ value: text, error: '' })}
                             placeholder="De"
                         />
                         <CustomTextInput
                             style={styles.littleInputView}
                             value={toDate}
-                            onChangeText={(text) => setToDate({value: text, error: ""})}
+                            onChangeText={text => setToDate({ value: text, error: '' })}
                             placeholder="À"
                         />
                     </View>
@@ -79,24 +79,24 @@ const styles = StyleSheet.create({
     },
 
     informationsView: {
-        marginTop: "75%",
-        alignItems: "center",
-        justifyContent: "center",
+        marginTop: '75%',
+        alignItems: 'center',
+        justifyContent: 'center',
     },
 
     inputViews: {
-        width: "100%",
-        height: "45%",
+        width: '100%',
+        height: '45%',
         marginTop: '10%',
     },
 
     row: {
         flexDirection: 'row',
-        width: "100%",
+        width: '100%',
     },
 
     littleInputView: {
-        width: "30%",
+        width: '30%',
         alignSelf: 'stretch',
         padding: 5,
         marginLeft: '10%',
@@ -122,6 +122,6 @@ const styles = StyleSheet.create({
         right: 0,
         bottom: 10,
         justifyContent: 'center',
-        alignItems: 'center'
+        alignItems: 'center',
     },
 });

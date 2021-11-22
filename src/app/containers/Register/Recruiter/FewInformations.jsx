@@ -1,27 +1,27 @@
-import React, { useState } from "react";
-import { TouchableOpacity, StyleSheet, View, ScrollView } from "react-native";
+import React, { useState } from 'react';
+import { TouchableOpacity, StyleSheet, View, ScrollView } from 'react-native';
 
-import CustomButton from "../../../components/Buttons/CustomButton";
-import OvalTopBar from "../../../components/OvalTopBar";
+import CustomButton from '../../../components/Buttons/CustomButton';
+import OvalTopBar from '../../../components/OvalTopBar';
 
-import GLOBALS from "../../../../../constants";
+import GLOBALS from '../../../../../constants';
 
-import CustomTextInput from "../../../components/TextInput/CustomTextInput";
+import CustomTextInput from '../../../components/TextInput/CustomTextInput';
 
 export default function FewInformations({ navigation }) {
-  const [firstName, setFirstName] = useState({ value: "", error: "" });
-  const [lastName, setLastName] = useState({ value: "", error: "" });
-  const [companyName, setCompanyName] = useState({ value: "", error: "" });
-  const [address, setAddress] = useState({ value: "", error: "" });
-  const [city, setCity] = useState({ value: "", error: "" });
+  const [firstName, setFirstName] = useState({ value: '', error: '' });
+  const [lastName, setLastName] = useState({ value: '', error: '' });
+  const [companyName, setCompanyName] = useState({ value: '', error: '' });
+  const [address, setAddress] = useState({ value: '', error: '' });
+  const [city, setCity] = useState({ value: '', error: '' });
 
   const onNavigationPress = async () => {
-    navigation.navigate("WhoAreYou");
-  }
+    navigation.navigate('WhoAreYou');
+  };
 
   const onNextPress = async () => {
-    navigation.navigate("Research");
-  }
+    navigation.navigate('Research');
+  };
 
   return (
     <ScrollView style={styles.container}>
@@ -30,34 +30,34 @@ export default function FewInformations({ navigation }) {
         <CustomTextInput
           style={styles.firstInputView}
           value={firstName}
-          onChangeText={(text) => setFirstName({ value: text, error: "" })}
+          onChangeText={text => setFirstName({ value: text, error: '' })}
           placeholder="Prénom"
         />
         <TouchableOpacity style={styles.photo} />
         <CustomTextInput
           style={styles.inputView}
           value={lastName}
-          onChangeText={(text) => setLastName({ value: text, error: "" })}
+          onChangeText={text => setLastName({ value: text, error: '' })}
           placeholder="Nom de famille"
         />
         <CustomTextInput
           style={styles.inputView}
           value={companyName}
-          onChangeText={(text) => setCompanyName({ value: text, error: "" })}
+          onChangeText={text => setCompanyName({ value: text, error: '' })}
           done
           placeholder="Nom de l'entreprise"
         />
         <CustomTextInput
           style={styles.inputView}
           value={address}
-          onChangeText={(text) => setAddress({ value: text, error: "" })}
+          onChangeText={text => setAddress({ value: text, error: '' })}
           done
           placeholder="Adresse"
         />
         <CustomTextInput
           style={styles.inputView}
           value={city}
-          onChangeText={(text) => setCity({ value: text, error: "" })}
+          onChangeText={text => setCity({ value: text, error: '' })}
           done
           placeholder="Ville"
         />
@@ -80,13 +80,13 @@ const styles = StyleSheet.create({
   },
 
   inputViews: {
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: "40%",
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: '40%',
   },
 
   photo: {
-    position: "absolute",
+    position: 'absolute',
     top: '-5%',
     left: '60%',
     height: 100,
@@ -118,8 +118,8 @@ const styles = StyleSheet.create({
   },
 
   buttonView: {
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: "15%",
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: '15%',
   },
 });

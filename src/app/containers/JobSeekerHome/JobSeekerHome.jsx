@@ -46,14 +46,14 @@ export function JobSeekerHome() {
   return (
     <Background>
       <View style={styles.main}>
-        <TopBarJobSeeker name={mock_jobseeker.name}></TopBarJobSeeker>
-        <JobSeekerCard data={mock_data}></JobSeekerCard>
+        <TopBarJobSeeker name={mock_jobseeker.name}/>
+        <JobSeekerCard data={mock_data}/>
         <View style={styles.control}>
-          <DislikeButton onPress={() => null}></DislikeButton>
+          <DislikeButton onPress={() => null}/>
           <View style={styles.spacing}>
-            <SuperLikeButton onPress={() => null}></SuperLikeButton>
+            <SuperLikeButton onPress={() => null}/>
           </View>
-          <LikeButton onPress={() => null}></LikeButton>
+          <LikeButton onPress={() => null}/>
         </View>
       </View>
     </Background>
