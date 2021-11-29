@@ -14,15 +14,18 @@ export default function Register({ navigation }) {
   };
 
   const createCVPress = async () => {
-    navigation.navigate('GlobalInformations');
+    navigation.navigate('PersonalInformations');
   };
 
   return (
     <View style={styles.container}>
       <OvalTopBar text={i18n.t('register')} onPress={onNavigationPress}/>
 
-      <View style={styles.textView}>
-        <Text style={{ fontSize: 18, color: '#444444', fontWeight: 'bold' }}>Avez-vous un CV ?</Text>
+      <View style={styles.messageViews}>
+        <Text style={{ color: '#000000', fontWeight: 'bold', fontSize:15 }}>Créer un CV pour postuler</Text>
+        <Text style={{ color: '#000000' }}>
+          Pour postuler aux offres d'emplois que vous propose OnMatch, vous devez d'abord créer un CV ou un téléverser un
+        </Text>
       </View>
 
       <View style={styles.buttonView}>
@@ -38,12 +41,6 @@ export default function Register({ navigation }) {
             text={i18n.t('createCV')}
             marginBottom="8%"
             onPress={createCVPress}
-        />
-        <CustomButton
-            backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color={GLOBALS.DEFAULT_COLOR.WHITE}
-            text={i18n.t('linkedIn')}
-            marginBottom="0%"
         />
       </View>
     </View>
@@ -65,5 +62,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: '15%',
+  },
+   messageViews: {
+    alignItems: 'flex-start',
+    justifyContent: 'center',
+    marginTop: '60%',
   },
 });

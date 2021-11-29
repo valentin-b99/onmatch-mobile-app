@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, Text } from 'react-native';
 
 import CustomButton from '../../../../../components/Buttons/CustomButton';
 
@@ -68,6 +68,13 @@ export default function Experience({navigation}) {
                     </View>
                 </View>
                 <PlusButton />
+            </View>
+            <View style={styles.buttonView}>
+                <Text style={{ color: "blue", fontWeight: "bold", alignItems: 'center',
+            justifyContent: 'center',
+                marginTop: '15%',}}>
+                        Sauvegarder
+                </Text>
             </View>
             <View style={styles.buttonView}>
                 <CustomButton

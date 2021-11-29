@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, Text } from 'react-native';
 
 import CustomButton from '../../../../../components/Buttons/CustomButton';
 
@@ -10,6 +10,7 @@ import CustomTextInput from '../../../../../components/TextInput/CustomTextInput
 import WaveTopBar from '../../../../../components/WaveTopBar';
 import Title from '../../../../../components/Title/Title';
 import PlusButton from '../../../../../components/Buttons/PlusButton';
+import { ScrollView } from 'react-native-gesture-handler';
 
 import i18n from 'i18n-js';
 
@@ -18,18 +19,23 @@ export default function Formations({ navigation }) {
     const [where, setWhere] = useState({ value: '', error: '' });
     const [fromDate, setFromDate] = useState({ value: '', error: '' });
     const [toDate, setToDate] = useState({ value: '', error: '' });
+    const [company, setCompany] = useState({ value: '', error: '' });
+    const [description, setDescription] = useState({ value: '', error: '' });
+
+
 
     const onNavigationPress = async () => {
-        navigation.navigate('GlobalInformations');
+        navigation.navigate('Etudes');
     };
 
     const onNextPress = async () => {
-        navigation.navigate('Experience');
+        navigation.navigate('SaveFormations');
     };
 
     return (
-        <View style={styles.container}>
-            <WaveTopBar text={i18n.t('personalInformation')} title={i18n.t('createCV')} onPress={onNavigationPress}/>
+        <ScrollView>
+            <View style={styles.container} >
+            <WaveTopBar text="informations personnelles" title="Créer un CV" onPress={onNavigationPress}/>
             <View style={styles.informationsView}>
                 <Title title={i18n.t('formation')} text={i18n.t('FromNewestToOldest')}/>
                 <View style={styles.inputViews}>
@@ -40,6 +46,12 @@ export default function Formations({ navigation }) {
                         placeholder={i18n.t('jobTitle')}
                     />
                     <CustomTextInput
+                        style={styles.inputView}
+                        value={company}
+                        onChangeText={text => setCompany({ value: text, error: '' })}
+                        placeholder="Entreprise"
+                    />
+                     <CustomTextInput
                         style={styles.inputView}
                         value={where}
                         onChangeText={(text) => setWhere({ value: text, error: '' })}
@@ -63,6 +75,13 @@ export default function Formations({ navigation }) {
                 <PlusButton />
             </View>
             <View style={styles.buttonView}>
+                <Text style={{ color: "blue", fontWeight: "bold", alignItems: 'center',
+            justifyContent: 'center',
+                marginTop: '15%',}}>
+                        Sauvegarder
+                </Text>
+            </View>
+            <View style={styles.buttonView}>
                 <CustomButton
                     backgroundColor={GLOBALS.COLOR.PRIMARY}
                     color={GLOBALS.DEFAULT_COLOR.WHITE}
@@ -70,14 +89,16 @@ export default function Formations({ navigation }) {
                     onPress={onNextPress}
                 />
             </View>
-        </View>
+            </View>
+        </ScrollView>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
+        marginBottom: 200,
         flex: 1,
-    },
+      },
 
     informationsView: {
         marginTop: '75%',

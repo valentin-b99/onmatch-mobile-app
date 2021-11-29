@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {StyleSheet, View} from 'react-native';
+import { StyleSheet, View, ScrollView, Text } from 'react-native';
 
 import CustomButton from '../../../../../components/Buttons/CustomButton';
 
@@ -18,14 +18,15 @@ export default function Experience({ navigation }) {
     const [langue, setLangue] = useState({ value: '', error: '' });
 
     const onNavigationPress = async () => {
-        navigation.navigate('Experience');
+        navigation.navigate('SaveFormations');
     };
 
     const onNextPress = async () => {
-        navigation.navigate('Loisir');
+        navigation.navigate('BottomBarJobSeeker');
     };
 
     return (
+        <ScrollView>
         <View style={styles.container}>
             <WaveTopBar text={i18n.t('personalInformation')} title="S'enregistrer" onPress={onNavigationPress}/>
             <View style={styles.informationsView}>
@@ -51,6 +52,13 @@ export default function Experience({ navigation }) {
                 <PlusButton />
             </View>
             <View style={styles.buttonView}>
+              <Text style={{ color: "blue", fontWeight: "bold", alignItems: 'center',
+        justifyContent: 'center',
+            marginTop: '15%',}}>
+                    Sauvegarder
+                  </Text>
+            </View>
+            <View style={styles.buttonView}>
                 <CustomButton
                     backgroundColor={GLOBALS.COLOR.PRIMARY}
                     color={GLOBALS.DEFAULT_COLOR.WHITE}
@@ -59,14 +67,15 @@ export default function Experience({ navigation }) {
                 />
             </View>
         </View>
+        </ScrollView>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
+        marginBottom: 200,
         flex: 1,
-    },
-
+      },
     informationsView: {
         marginTop: '90%',
         alignItems: 'center',

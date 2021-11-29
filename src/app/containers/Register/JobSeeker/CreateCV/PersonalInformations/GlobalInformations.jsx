@@ -112,8 +112,9 @@ export default function PersonalInformations({ navigation }) {
 
 const styles = StyleSheet.create({
     container: {
+        marginBottom: 200,
         flex: 1,
-    },
+      },
 
     inputViews: {
         alignItems: 'center',
