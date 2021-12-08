@@ -2,6 +2,7 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { RecruiterHome } from '../RecruiterHome/RecruiterHome';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import RecruiterProfile from '../Profile/RecruiterProfile';
 
 import GLOBALS from '../../../../constants';
 
@@ -64,7 +65,7 @@ export default function BottomBarRecruiter({ }) {
       />
       <Tab.Screen
         name="Test3"
-        component={RecruiterHome}
+        component={RecruiterProfile}
         options={{
           tabBarLabel: () => null,
           tabBarIcon: ({ color }) => (
