@@ -4,6 +4,7 @@ import { JobSeekerHome } from '../JobSeekerHome/JobSeekerHome';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import GLOBALS from '../../../../constants';
+import JobSeekerProfile from '../Profile/JobSeekerProfile';
 
 
 const Tab = createBottomTabNavigator();
@@ -65,7 +66,7 @@ export default function BottomBarJobSeeker({ }) {
 
       <Tab.Screen
         name="Test3"
-        component={JobSeekerHome}
+        component={JobSeekerProfile}
         options={{
           tabBarLabel: () => null,
           tabBarIcon: ({ color }) => (

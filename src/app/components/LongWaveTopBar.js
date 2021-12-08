@@ -21,9 +21,9 @@ export default function LongWaveTopBar(props) {
   return (
     <View style={ovalShape}>
       {props.isRecruiter ? (
-        <WaveBar height={windowHeight * 0.8} width={windowWidth} />
-      ) : (
         <WaveBarRecruiter height={windowHeight * 0.8} width={windowWidth} />
+      ) : (
+        <WaveBar height={windowHeight * 0.8} width={windowWidth} />
       )}
       <View style={textPos}>{props.children}</View>
     </View>
