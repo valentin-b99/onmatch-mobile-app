@@ -1,5 +1,12 @@
-import React from 'react';
-import { StyleSheet, View } from 'react-native';
+/* eslint-disable arrow-parens */
+import React, { useRef, useState, useCallback, useEffect } from 'react';
+import {
+  Animated,
+  Dimensions,
+  PanResponder,
+  StyleSheet,
+  View,
+} from 'react-native';
 import DislikeButton from '../../components/Buttons/DislikeButton';
 import LikeButton from '../../components/Buttons/LikeButton';
 import SuperLikeButton from '../../components/Buttons/SuperLikeButton';
@@ -7,12 +14,8 @@ import JobSeekerCard from '../../components/Cards/JobSeekerCard';
 import Background from './components/Background';
 import TopBarJobSeeker from './components/TopBarJobSeeker';
 
-export function JobSeekerHome() {
-  const mock_jobseeker = {
-    name: 'Julien',
-  };
-
-  const mock_data = {
+const mock_data = [
+  {
     id: 0,
     // eslint-disable-next-line max-len
     img: 'https://www.mecagine.com/wp-content/uploads/2019/04/picto-avisto-600px.jpg',
@@ -41,19 +44,95 @@ export function JobSeekerHome() {
         common: false,
       },
     ],
-  };
+  },
+];
+
+const mock_jobseeker = {
+  name: 'Julien',
+};
+
+export function JobSeekerHome() {
+  const height = Dimensions.get('window').height;
+  const swipe = useRef(new Animated.ValueXY()).current;
+  const tiltSign = useRef(new Animated.Value(1)).current;
+  const [cards, setCards] = useState(mock_data);
+
+  useEffect(() => {
+    if (!cards.length) {
+      setCards(mock_data);
+    }
+  }, [cards.length]);
+
+  const panResponder = PanResponder.create({
+    onMoveShouldSetPanResponder: () => true,
+    onPanResponderMove: (_, { dx, dy, y0 }) => {
+      swipe.setValue({ x: dx, y: dy });
+      tiltSign.setValue(y0 > height / 2 ? 1 : -1);
+    },
+    onPanResponderRelease: (_, { dx, dy }) => {
+      const direction = Math.sign(dx);
+      const isActionActive = Math.abs(dx) > 100;
+
+      if (isActionActive) {
+        Animated.timing(swipe, {
+          duration: 200,
+          toValue: {
+            x: direction * 500,
+            y: dy,
+          },
+          useNativeDriver: true,
+        }).start(removeTopCard);
+      } else {
+        Animated.spring(swipe, {
+          toValue: {
+            x: 0,
+            y: 0,
+          },
+          useNativeDriver: true,
+          friction: 5,
+        }).start();
+      }
+    },
+  });
+
+  const removeTopCard = useCallback(() => {
+    setCards((prevState) => prevState.slice(1));
+    swipe.setValue({ x: 0, y: 0 });
+  }, [swipe]);
+
+  const handleChoice = useCallback((direction) => {
+    Animated.timing(swipe.x, {
+      toValue: direction * 500,
+      duration: 400,
+      useNativeDriver: true,
+    }).start(removeTopCard);
+  }, []);
 
   return (
     <Background>
       <View style={styles.main}>
-        <TopBarJobSeeker name={mock_jobseeker.name}/>
-        <JobSeekerCard data={mock_data}/>
+        <TopBarJobSeeker name={mock_jobseeker.name} />
+        {cards.map((data, index) => {
+          const isFirst = index === 0;
+          const dragHandlers = isFirst ? panResponder.panHandlers : {};
+
+          return (
+            <JobSeekerCard
+              key={data.id}
+              data={data}
+              isFirst={isFirst}
+              swipe={swipe}
+              tiltSign={tiltSign}
+              {...dragHandlers}
+            />
+          );
+        })}
         <View style={styles.control}>
-          <DislikeButton onPress={() => null}/>
+          <DislikeButton onPress={() => handleChoice(-1)} />
           <View style={styles.spacing}>
-            <SuperLikeButton onPress={() => null}/>
+            <SuperLikeButton onPress={() => null} />
           </View>
-          <LikeButton onPress={() => null}/>
+          <LikeButton onPress={() => handleChoice(1)} />
         </View>
       </View>
     </Background>
@@ -70,6 +149,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     padding: 10,
     marginTop: 10,
+    zIndex: -1,
   },
   spacing: {
     paddingTop: 5,
