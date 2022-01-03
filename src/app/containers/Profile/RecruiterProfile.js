@@ -25,7 +25,7 @@ export default function RecruiterProfile() {
   });
 
   return (
-    <ProfileLayout>
+    <ProfileLayout isRecuiter={true}>
       <View style={styles.buttonBarContainer}>
         <TouchableOpacity onPress={noop}>
           <View style={styles.buttonBarIconContainer}>
