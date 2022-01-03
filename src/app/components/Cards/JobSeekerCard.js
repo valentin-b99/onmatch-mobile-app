@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, StyleSheet, Dimensions } from 'react-native';
+import React, { useCallback } from 'react';
+import { Animated, View, Text, StyleSheet, Dimensions } from 'react-native';
 import { Avatar, Icon } from 'react-native-elements';
 import CustomButton from '../Buttons/CustomButton';
 
@@ -9,7 +9,7 @@ import LogoCompetences from './components/LogoCompetences';
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
-const JobSeekerCard = ({ data }) => {
+const JobSeekerCard = ({ data, isFirst, swipe, tiltSign, ...rest }) => {
   const profile = {
     id: data.id,
     img: data.img,
@@ -35,20 +35,59 @@ const JobSeekerCard = ({ data }) => {
 
   const InfoContrat = ({ type = 'Type de contrat', name = 'CDD' }) => {
     return (
-      <View style={{ flexDirection: 'row', marginBottom: 5 }}>
+      <Animated.View style={{ flexDirection: 'row', marginBottom: 5 }}>
         <Text style={styles.infotext}>{type + ': '}</Text>
         <Text style={styles.infotext_contour}>{name}</Text>
-      </View>
+      </Animated.View>
     );
   };
 
+  const rotate = Animated.multiply(swipe.x, tiltSign).interpolate({
+    inputRange: [-100, 0, 100],
+    outputRange: ['8deg', '0deg', '-8deg'],
+  });
+
+  const animatedCardStyle = {
+    transform: [...swipe.getTranslateTransform(), { rotate }],
+  };
+
+  const likeOpacity = swipe.x.interpolate({
+    inputRange: [35, 100],
+    outputRange: [0, 1],
+    extrapolate: 'clamp',
+  });
+
+  const dislikeOpacity = swipe.x.interpolate({
+    inputRange: [-100, -35],
+    outputRange: [1, 0],
+    extrapolate: 'clamp',
+  });
+
+  const renderChoice = useCallback(() => {
+    return (
+      <>
+        <Animated.View
+          style={[styles.choice_box_like, { opacity: likeOpacity }]}>
+          <Text style={styles.choice_text_like}>LIKE</Text>
+        </Animated.View>
+        <Animated.View
+          style={[styles.choice_box_dislike, { opacity: dislikeOpacity }]}>
+          <Text style={styles.choice_text_dislike}>NOPE</Text>
+        </Animated.View>
+      </>
+    );
+  }, []);
+
   return (
-    <View style={styles.card}>
-      <View style={{ ...StyleSheet.absoluteFill }}>
+    <Animated.View
+      style={[styles.card, isFirst && animatedCardStyle]}
+      {...rest}>
+      <Animated.View style={{ ...StyleSheet.absoluteFill }}>
+        {isFirst && renderChoice()}
         {/* <Image style={styles.image} source={require('../../assets/icon.png')} /> */}
-        <View style={styles.overlay}>
-          <View style={styles.header}>
-            <View style={styles.header_img}>
+        <Animated.View style={styles.overlay}>
+          <Animated.View style={styles.header}>
+            <Animated.View style={styles.header_img}>
               <Avatar
                 rounded
                 title="HD"
@@ -57,8 +96,8 @@ const JobSeekerCard = ({ data }) => {
                   url: profile.img,
                 }}
               />
-            </View>
-            <View style={styles.header_name}>
+            </Animated.View>
+            <Animated.View style={styles.header_name}>
               <Text
                 style={{
                   fontWeight: 'bold',
@@ -72,9 +111,9 @@ const JobSeekerCard = ({ data }) => {
                 <Icon name="location" type="evilicon" size={21} />
                 <Text>{`~${profile.location} km`}</Text>
               </View>
-            </View>
-          </View>
-          <View style={styles.body}>
+            </Animated.View>
+          </Animated.View>
+          <Animated.View style={styles.body}>
             <Text style={styles.title}>{profile.title}</Text>
             <Text style={{ fontSize: 11, marginBottom: 15 }}>
               {profile.desc}
@@ -84,11 +123,11 @@ const JobSeekerCard = ({ data }) => {
             <InfoContrat type="Formation" name="Bac +4" />
             <InfoContrat type="Expérience" name="Développement web: 1 an" />
             <InfoContrat type="Salaire (eu euros)" name="25/35K annuel" />
-          </View>
-          <View style={styles.footer}>
+          </Animated.View>
+          <Animated.View style={styles.footer}>
             <Text>Compétences requises:</Text>
             <LogoCompetences data={data.competences} />
-            <View style={{ alignItems: 'center' }}>
+            <Animated.View style={{ alignItems: 'center' }}>
               <CustomButton
                 backgroundColor={GLOBALS.COLOR.PRIMARY}
                 color="white"
@@ -97,11 +136,11 @@ const JobSeekerCard = ({ data }) => {
                 marginBottom={0}
                 text="En savoir plus"
               />
-            </View>
-          </View>
-        </View>
-      </View>
-    </View>
+            </Animated.View>
+          </Animated.View>
+        </Animated.View>
+      </Animated.View>
+    </Animated.View>
   );
 };
 
@@ -189,6 +228,42 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     alignItems: 'center',
     marginBottom: 8,
+  },
+  choice_box_like: {
+    position: 'absolute',
+    borderWidth: 8,
+    borderColor: GLOBALS.COLOR.LIKE,
+    borderRadius: 15,
+    zIndex: 1,
+    transform: [{ rotateZ: '-25deg' }],
+    top: 50,
+    left: 50,
+    padding: 2,
+    paddingLeft: 10,
+    paddingRight: 10,
+  },
+  choice_text_like: {
+    fontSize: 50,
+    color: GLOBALS.COLOR.LIKE,
+    fontWeight: 'bold',
+  },
+  choice_box_dislike: {
+    position: 'absolute',
+    borderWidth: 8,
+    borderColor: GLOBALS.COLOR.DISLIKE,
+    borderRadius: 15,
+    zIndex: 1,
+    transform: [{ rotateZ: '25deg' }],
+    top: 50,
+    right: 50,
+    padding: 2,
+    paddingLeft: 10,
+    paddingRight: 10,
+  },
+  choice_text_dislike: {
+    fontSize: 50,
+    color: GLOBALS.COLOR.DISLIKE,
+    fontWeight: 'bold',
   },
 });
 
