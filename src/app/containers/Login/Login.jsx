@@ -9,6 +9,8 @@ import GLOBALS from '../../../../constants';
 
 import CustomTextInput from '../../components/TextInput/CustomTextInput';
 import i18n from 'i18n-js';
+import ForgetPassword from './ForgotPassword';
+import { Button } from 'react-native-elements';
 
 export default function Login({ navigation }) {
   const [email, setEmail] = useState('');
@@ -20,6 +22,10 @@ export default function Login({ navigation }) {
 
   const onLoginPress = async () => {
     navigation.navigate('BottomBarJobSeeker');
+  };
+
+  const onForgetPassword = async () => {
+    navigation.navigate('ForgotPassword');
   };
 
   return (
@@ -42,7 +48,7 @@ export default function Login({ navigation }) {
           password={true}
         />
         <TouchableOpacity style={styles.forgotPassword}>
-          <Text style={styles.forgotPasswordText}>{i18n.t('forgotPassword')}</Text>
+          <Text style={styles.forgotPasswordText} onPress={onForgetPassword} >Mot de passe oublié ?</Text>
         </TouchableOpacity>
       </View>
       <View style={styles.buttonView}>
