@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
+<<<<<<< HEAD
 import { TouchableOpacity } from 'react-native';
+=======
+>>>>>>> 79af29e (Forget Password)
 import { StyleSheet, Text, View } from 'react-native';
 import Title from '../../../components/Title/Title';
 
@@ -12,11 +15,15 @@ import CustomTextInput from '../../../components/TextInput/CustomTextInput';
 
 export default function ForgetPassword({ navigation }) {
   const [email, setEmail] = useState('');
+<<<<<<< HEAD
   const [password, setPassword] = useState('');
+=======
+>>>>>>> 79af29e (Forget Password)
 
   const onNavigationPress = async () => {
     navigation.navigate('Login');
   };
+<<<<<<< HEAD
 
   const onLoginPress = async () => {
     navigation.navigate('BottomBarJobSeeker');
@@ -24,6 +31,8 @@ export default function ForgetPassword({ navigation }) {
   const onForgetPassword = async () => {
     navigation.navigate('ForgetPassword');
   };
+=======
+>>>>>>> 79af29e (Forget Password)
   const onNewPassword = async () => {
     navigation.navigate('NewPassword');
   };

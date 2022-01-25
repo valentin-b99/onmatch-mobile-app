@@ -1,13 +1,18 @@
 import React, { useState } from 'react';
+<<<<<<< HEAD
 import { TouchableOpacity } from 'react-native';
 import { StyleSheet, Text, View } from 'react-native';
 import Title from '../../../components/Title/Title';
+=======
+import { StyleSheet, Text, View } from 'react-native';
+>>>>>>> 79af29e (Forget Password)
 
 import CustomButton from '../../../components/Buttons/CustomButton';
 import OvalTopBar from '../../../components/OvalTopBar';
 
 import GLOBALS from '../../../../../constants';
 
+<<<<<<< HEAD
 import CustomTextInput from '../../../components/TextInput/CustomTextInput';
 
 export default function ForgetPassword({ navigation }) {
@@ -24,6 +29,12 @@ export default function ForgetPassword({ navigation }) {
   };
   const onForgetPassword = async () => {
     navigation.navigate('ChangementDone');
+=======
+
+export default function ForgetPassword({ navigation }) {
+  const onNavigationPress = async () => {
+    navigation.navigate('ConfirmChangePassword');
+>>>>>>> 79af29e (Forget Password)
   };
   const onNewPassword = async () => {
     navigation.navigate('Login');

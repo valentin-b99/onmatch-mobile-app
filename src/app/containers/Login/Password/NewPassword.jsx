@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
+<<<<<<< HEAD
 import { TouchableOpacity } from 'react-native';
+=======
+>>>>>>> 79af29e (Forget Password)
 import { StyleSheet, Text, View } from 'react-native';
 import Title from '../../../components/Title/Title';
 
@@ -13,6 +16,7 @@ import CustomTextInput from '../../../components/TextInput/CustomTextInput';
 export default function ForgetPassword({ navigation }) {
   const [verificationCode, setVerificationCode] = useState('');
   const onNavigationPress = async () => {
+<<<<<<< HEAD
     navigation.navigate('Login');
   };
 
@@ -22,6 +26,11 @@ export default function ForgetPassword({ navigation }) {
   const onForgetPassword = async () => {
     navigation.navigate('ForgetPassword');
   };
+=======
+    navigation.navigate('ForgotPassword');
+  };
+
+>>>>>>> 79af29e (Forget Password)
   const onNewPassword = async () => {
     navigation.navigate('ConfirmChangePassword');
   };
@@ -32,7 +41,10 @@ export default function ForgetPassword({ navigation }) {
       <Title  marginTop= "20" title= "Envoi de votre code de vérification"/>
         <Text style={styles.forgotPasswordText}> 
         Nous vous avons envoyé un mail avec un code. Veuillez remplir le champ afin de vous authentifier et de modifier votre mot de passe </Text>
+<<<<<<< HEAD
 
+=======
+>>>>>>> 79af29e (Forget Password)
         <CustomTextInput
           style={styles.inputView}
           value={verificationCode}
