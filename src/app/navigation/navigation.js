@@ -17,6 +17,8 @@ import FewInformations from '../containers/Register/Recruiter/FewInformations';
 import Research from '../containers/Register/Recruiter/Research';
 import BottomBarJobSeeker from '../containers/BottomBarJobSeeker/BottomBarJobSeeker';
 import BottomBarRecruiter from '../containers/BottomBarRecruiter/BottomBarRecruiter';
+import Candidature from '../containers/Candidatures/Candidature';
+import Candidatures from '../containers/Candidatures/Candidatures';
 
 const Stack = createStackNavigator();
 
@@ -26,26 +28,10 @@ function Navigation() {
   return (
     <NavigationContainer>
       <Stack.Navigator>
-        <Stack.Screen
-          name="Welcome"
-          component={Welcome}
-          options={noop}
-        />
-        <Stack.Screen
-          name="Login"
-          component={Login}
-          options={noop}
-        />
-        <Stack.Screen
-          name="Register"
-          component={Register}
-          options={noop}
-        />
-        <Stack.Screen
-          name="WhoAreYou"
-          component={WhoAreYou}
-          options={noop}
-        />
+        <Stack.Screen name="Welcome" component={Welcome} options={noop} />
+        <Stack.Screen name="Login" component={Login} options={noop} />
+        <Stack.Screen name="Register" component={Register} options={noop} />
+        <Stack.Screen name="WhoAreYou" component={WhoAreYou} options={noop} />
         <Stack.Screen
           name="PersonalInformations"
           component={PersonalInformations}
@@ -61,36 +47,16 @@ function Navigation() {
           component={GlobalInformations}
           options={noop}
         />
-        <Stack.Screen
-          name="Formations"
-          component={Formations}
-          options={noop}
-        />
-        <Stack.Screen
-          name="Experience"
-          component={Experience}
-          options={noop}
-        />
-        <Stack.Screen
-          name="Competence"
-          component={Competence}
-          options={noop}
-        />
-        <Stack.Screen
-          name="Loisir"
-          component={Loisir}
-          options={noop}
-        />
+        <Stack.Screen name="Formations" component={Formations} options={noop} />
+        <Stack.Screen name="Experience" component={Experience} options={noop} />
+        <Stack.Screen name="Competence" component={Competence} options={noop} />
+        <Stack.Screen name="Loisir" component={Loisir} options={noop} />
         <Stack.Screen
           name="FewInformations"
           component={FewInformations}
           options={noop}
         />
-        <Stack.Screen
-          name="Research"
-          component={Research}
-          options={noop}
-        />
+        <Stack.Screen name="Research" component={Research} options={noop} />
         <Stack.Screen
           name="BottomBarRecruiter"
           component={BottomBarRecruiter}
@@ -99,6 +65,18 @@ function Navigation() {
         <Stack.Screen
           name="BottomBarJobSeeker"
           component={BottomBarJobSeeker}
+          options={noop}
+        />
+
+        <Stack.Screen
+          name="Candidature"
+          component={Candidature}
+          options={noop}
+        />
+
+<Stack.Screen
+          name="Candidatures"
+          component={Candidatures}
           options={noop}
         />
       </Stack.Navigator>

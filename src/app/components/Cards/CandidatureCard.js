@@ -16,6 +16,7 @@ function CandidatureCard({
   uri = '',
   hour = '*',
   status = 0,
+  onPress,
 }) {
   const statusList = [
     {
@@ -65,7 +66,7 @@ function CandidatureCard({
           }`}</Text>
         </View>
         <View>
-          <TouchableOpacity onClick={() => null}>
+          <TouchableOpacity onPress={onPress}>
             <Text style={styles.text}>Consulter l&apos;offre &gt;</Text>
           </TouchableOpacity>
         </View>
