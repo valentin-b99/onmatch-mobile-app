@@ -36,7 +36,7 @@ export default function ForgetPassword({ navigation }) {
   };
   return (
     <View style={styles.container}>
-      <OvalTopBar text="Code de vérification" onPress={onNavigationPress} />
+      <OvalTopBar text="Mot de Passe" onPress={onNavigationPress} />
       <View style={styles.inputViews}>
       <Title  marginTop= "20" title= "Envoi de votre code de vérification"/>
         <Text style={styles.forgotPasswordText}> 
@@ -77,8 +77,9 @@ const styles = StyleSheet.create({
   },
 
   inputView: {
+    backgroundColor: '#B8C5D0',
     alignSelf: 'stretch',
-    padding: 5,
+    padding: 13,
     marginLeft: '10%',
     borderBottomColor: '#000',
     marginRight: '10%',
@@ -97,9 +98,14 @@ const styles = StyleSheet.create({
   },
 
   forgotPasswordText: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: '10%',
+    marginRight: '10%',
+    marginTop: '5%',
     fontSize: 13,
     fontWeight: 'bold',
-    color: '#004E92',
+    color: '#000000',
   },
 
   messageViews: {

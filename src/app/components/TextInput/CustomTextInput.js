@@ -7,6 +7,7 @@ import GLOBALS from '../../../../constants';
 export default function CustomTextInput({
   style,
   placeholder = 'placehold',
+  exemple = 'example',
   done = false,
   value,
   onChangeText,
@@ -19,6 +20,7 @@ export default function CustomTextInput({
         <TextInput
           style={{ color: GLOBALS.DEFAULT_COLOR.BLACK, fontSize: 18 }}
           placeholder={placeholder}
+          exemple={exemple}
           placeholderTextColor={GLOBALS.DEFAULT_COLOR.GREY_PLACEHORLDER}
           returnKeyType={!done ? 'next' : 'done'}
           value={value.value}
@@ -34,6 +36,7 @@ export default function CustomTextInput({
         <TextInput
           style={{ color: GLOBALS.DEFAULT_COLOR.BLACK, fontSize: 18 }}
           placeholder={placeholder}
+          exemple={exemple}
           placeholderTextColor={GLOBALS.DEFAULT_COLOR.GREY_PLACEHORLDER}
           returnKeyType={!done ? 'next' : 'done'}
           value={value.value}
@@ -55,6 +58,7 @@ export default function CustomTextInput({
             fontSize: 18,
             height: 18,
           }}
+          exemple={exemple}
           placeholder={placeholder}
           placeholderTextColor={GLOBALS.DEFAULT_COLOR.GREY_PLACEHORLDER}
           returnKeyType={!done ? 'next' : 'done'}

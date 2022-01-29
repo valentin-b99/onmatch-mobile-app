@@ -32,16 +32,16 @@ export default function ForgetPassword({ navigation }) {
   };
   return (
     <View style={styles.container}>
-      <OvalTopBar marginRight="200px" text="Nouveau mot de passe" onPress={onNavigationPress} />
+      <OvalTopBar text="Mot de passe" onPress={onNavigationPress} />
       <View style={styles.inputViews}>
       <Title  marginTop= "20" title= "Mot de passe oublié"/>
-        <Text marginRight="80%"style={styles.forgotPasswordText}> 
+        <Text style={styles.forgotPasswordText}> 
         Nouveau mot de passe </Text>
         <CustomTextInput
           style={styles.inputView}
           value={newPassword}
           onChangeText={text => setNewPassword(text)}
-          placeholder="Mot de passe"
+          placeholder="Nouveau mot de passe"
           newPassword={true}
         />
         <Text style={styles.forgotPasswordText}> 
@@ -50,7 +50,7 @@ export default function ForgetPassword({ navigation }) {
           style={styles.inputView}
           value={confirmNewPassword}
           onChangeText={text => setConfirmPassword(text)}
-          placeholder="Mot de passe"
+          placeholder="Confirmer votre mot de passe"
           confirmNewPassword={true}
           />
         <View style={styles.buttonView}>
@@ -78,8 +78,9 @@ const styles = StyleSheet.create({
   },
 
   inputView: {
+    backgroundColor: '#B8C5D0',
     alignSelf: 'stretch',
-    padding: 5,
+    padding: 13,
     marginLeft: '10%',
     borderBottomColor: '#000',
     marginRight: '10%',
@@ -98,11 +99,15 @@ const styles = StyleSheet.create({
   },
 
   forgotPasswordText: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: '10%',
+    marginRight: '10%',
+    marginTop: '5%',
     fontSize: 13,
     fontWeight: 'bold',
-    color: '#004E92',
+    color: '#000000',
   },
-
   messageViews: {
     alignItems: 'flex-start',
     justifyContent: 'center',

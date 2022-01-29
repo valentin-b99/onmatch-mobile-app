@@ -36,11 +36,16 @@ export default function ForgetPassword({ navigation }) {
   const onNewPassword = async () => {
     navigation.navigate('NewPassword');
   };
+  const onForgetPassword = async () => {
+    navigation.navigate('Login');
+  };
   return (
     <View style={styles.container}>
-      <OvalTopBar text="Mot de passe oublié" onPress={onNavigationPress} />
+      <OvalTopBar text="Mot de passe" onPress={onNavigationPress} />
       <View style={styles.inputViews}>
-      <Title  marginTop= "20" title= "Mot de passe oublié"/>
+      <Title  marginTop= "20" title= "Mot de passe oublié?"/>
+      <Title  marginTop= "30" title= "Réinitialiser votre mot de passe"/>
+
         <Text style={styles.forgotPasswordText}> 
         Veuillez indiquer l’adresse e-mail utilisee pour vous connecter. 
         Si nous trouvons un compte associe, nous vous enverrons des instructions 
@@ -49,7 +54,8 @@ export default function ForgetPassword({ navigation }) {
           style={styles.inputView}
           value={email}
           onChangeText={text => setEmail(text)}
-          placeholder="Email"
+          placeholder="Adresse e-mail"
+          exemple='example@example.com'
           email={true}
         />
         <View style={styles.buttonView}>
@@ -60,6 +66,8 @@ export default function ForgetPassword({ navigation }) {
                 onPress={onNewPassword}
             />
         </View>
+        <Text style={styles.returnLogin} onPress={onForgetPassword} >Retour sur la page de login</Text>
+
       </View>
     </View>
   );
@@ -77,8 +85,9 @@ const styles = StyleSheet.create({
   },
 
   inputView: {
+    backgroundColor: '#B8C5D0',
     alignSelf: 'stretch',
-    padding: 5,
+    padding: 13,
     marginLeft: '10%',
     borderBottomColor: '#000',
     marginRight: '10%',
@@ -97,6 +106,22 @@ const styles = StyleSheet.create({
   },
 
   forgotPasswordText: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: '10%',
+    marginRight: '10%',
+    marginTop: '10%',
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: '#000000',
+  },
+
+  returnLogin: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: '10%',
+    marginRight: '10%',
+    marginTop: '10%',
     fontSize: 13,
     fontWeight: 'bold',
     color: '#004E92',

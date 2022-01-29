@@ -41,9 +41,9 @@ export default function ForgetPassword({ navigation }) {
   };
   return (
     <View style={styles.container}>
-      <OvalTopBar marginRight="200px" text="Changement effectué" onPress={onNavigationPress} />
+      <OvalTopBar marginRight="200px" text="Mot de passe" onPress={onNavigationPress} />
       <View style={styles.inputViews}>
-        <Text marginRight="80%"style={styles.forgotPasswordText}> 
+        <Text style={styles.forgotPasswordText}> 
         Votre mot de passe à bien été modifié. Veuillez retourner sur la page de connexion </Text>
         <View style={styles.buttonView}>
             <CustomButton
@@ -90,9 +90,14 @@ const styles = StyleSheet.create({
   },
 
   forgotPasswordText: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: '15%',
+    marginRight: '15%',
+    marginTop: '5%',
     fontSize: 13,
     fontWeight: 'bold',
-    color: '#004E92',
+    color: '#000000',
   },
 
   messageViews: {
