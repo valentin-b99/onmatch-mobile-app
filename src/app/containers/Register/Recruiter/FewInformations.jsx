@@ -5,8 +5,9 @@ import CustomButton from '../../../components/Buttons/CustomButton';
 import OvalTopBar from '../../../components/OvalTopBar';
 
 import GLOBALS from '../../../../../constants';
-
 import CustomTextInput from '../../../components/TextInput/CustomTextInput';
+
+import i18n from 'i18n-js';
 
 export default function FewInformations({ navigation }) {
   const [firstName, setFirstName] = useState({ value: '', error: '' });
@@ -25,41 +26,41 @@ export default function FewInformations({ navigation }) {
 
   return (
     <ScrollView style={styles.container}>
-      <OvalTopBar text="S'enregistrer" onPress={onNavigationPress} />
+      <OvalTopBar text={i18n.t('register')} onPress={onNavigationPress} />
       <View style={styles.inputViews}>
         <CustomTextInput
           style={styles.firstInputView}
           value={firstName}
-          onChangeText={text => setFirstName({ value: text, error: '' })}
-          placeholder="Prénom"
+          onChangeText={(text) => setFirstName({ value: text, error: '' })}
+          placeholder={i18n.t('name')}
         />
         <TouchableOpacity style={styles.photo} />
         <CustomTextInput
           style={styles.inputView}
           value={lastName}
-          onChangeText={text => setLastName({ value: text, error: '' })}
-          placeholder="Nom de famille"
+          onChangeText={(text) => setLastName({ value: text, error: '' })}
+          placeholder={i18n.t('surname')}
         />
         <CustomTextInput
           style={styles.inputView}
           value={companyName}
           onChangeText={text => setCompanyName({ value: text, error: '' })}
           done
-          placeholder="Nom de l'entreprise"
+          placeholder={i18n.t('companyName')}
         />
         <CustomTextInput
           style={styles.inputView}
           value={address}
           onChangeText={text => setAddress({ value: text, error: '' })}
           done
-          placeholder="Adresse"
+          placeholder={i18n.t('address')}
         />
         <CustomTextInput
           style={styles.inputView}
           value={city}
           onChangeText={text => setCity({ value: text, error: '' })}
           done
-          placeholder="Ville"
+          placeholder={i18n.t('city')}
         />
       </View>
       <View style={styles.buttonView}>
