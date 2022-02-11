@@ -13,10 +13,10 @@ import BackgroundWave from './components/BackgroundWave';
 import { Avatar } from 'react-native-elements/dist/avatar/Avatar';
 import { Entypo } from '@expo/vector-icons';
 
+const height = Dimensions.get('window').height;
+const width = Dimensions.get('window').width;
 function Candidature({ navigation }) {
   const [candidature, setCandidature] = useState(null);
-  const height = Dimensions.get('window').height;
-  const width = Dimensions.get('window').width;
 
   useEffect(() => {
     setCandidature({
@@ -43,8 +43,6 @@ function Candidature({ navigation }) {
           <View
             style={{
               top: 60,
-              alignSelf: 'center',
-              alignItems: 'center',
             }}>
             <View
               style={{
@@ -70,12 +68,14 @@ function Candidature({ navigation }) {
                 />
               </View>
             </View>
-            <Text style={styles.topTitre}>{candidature.name}</Text>
-            <Text style={styles.topSousTitre}>{candidature.entreprise}</Text>
-            <Text style={styles.topStatus}>Pré-entretien visionné</Text>
+            <View style={{ alignItems: 'center' }}>
+              <Text style={styles.topTitre}>{candidature.name}</Text>
+              <Text style={styles.topSousTitre}>{candidature.entreprise}</Text>
+              <Text style={styles.topStatus}>Pré-entretien visionné</Text>
+            </View>
           </View>
         )}
-        <ScrollView style={{ top: 250 }}>
+        <ScrollView style={{ top: 150 }}>
           {candidature && (
             <View>
               <View style={styles.partie}>
@@ -121,10 +121,9 @@ function Candidature({ navigation }) {
 
 const styles = StyleSheet.create({
   main: {
-    alignItems: 'flex-start',
-    justifyContent: 'center',
-    marginLeft: 30,
-    marginRight: 30,
+    marginLeft: '5%',
+    marginRight: '5%',
+    // width: width,
     color: '#444444',
   },
   topTitre: {
