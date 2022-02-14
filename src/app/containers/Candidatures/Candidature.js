@@ -12,9 +12,10 @@ import BackgroundWave from './components/BackgroundWave';
 
 import { Avatar } from 'react-native-elements/dist/avatar/Avatar';
 import { Entypo } from '@expo/vector-icons';
+import PreEntretienCard from '../../components/Cards/PreEntretienCard';
 
 const height = Dimensions.get('window').height;
-const width = Dimensions.get('window').width;
+
 function Candidature({ navigation }) {
   const [candidature, setCandidature] = useState(null);
 
@@ -31,7 +32,15 @@ function Candidature({ navigation }) {
       competences: ['React', 'Node.js', 'Anglais'],
       description:
         'Au sein d’une équipe conviviale de 4 personnes vous serez rattaché vous travaillerez de manière transversale avec le reste de l’équipe.',
-      entretien: [],
+      entretien: [{
+        id: 0,
+        number: 1,
+        question: 'Présentez-vous.',
+      }, {
+        id: 1,
+        number: 2,
+        question: 'Quelles sont vos qualités.',
+      }],
       status: 0,
     });
   }, []);
@@ -54,7 +63,7 @@ function Candidature({ navigation }) {
                 onPress={() => navigation.navigate('Candidatures')}
                 //   style={returnButton}
                 activeOpacity={0.7}>
-                <Entypo name="chevron-left" size={32} color="#fff" />
+                <Entypo name="chevron-left" size={32} color="#fff"/>
               </TouchableOpacity>
 
               <View style={styles.avatar}>
@@ -75,7 +84,7 @@ function Candidature({ navigation }) {
             </View>
           </View>
         )}
-        <ScrollView style={{ top: 150 }}>
+        <ScrollView style={{ top: 150, height: height * 0.60 }}>
           {candidature && (
             <View>
               <View style={styles.partie}>
@@ -109,7 +118,19 @@ function Candidature({ navigation }) {
               </View>
               <View style={styles.partie}>
                 <Text style={styles.titre}>Pre-entretien</Text>
-                <Text>carte</Text>
+                {
+                  candidature.entretien.map((value, index) => {
+                    return (
+                      <PreEntretienCard
+                        key={index}
+                        id={value.id}
+                        number={value.number}
+                        question={value.question}
+                        onPress={() => null}>
+                      </PreEntretienCard>
+                    );
+                  })
+                }
               </View>
             </View>
           )}
