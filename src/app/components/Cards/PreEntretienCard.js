@@ -50,10 +50,10 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   textSubTitle: {
-    fontWeight: 'bold',
+    fontWeight: '500',
     fontSize: 15,
     left: width * 0.1,
-  }
+  },
 });
 
 export default PreEntretienCard;
