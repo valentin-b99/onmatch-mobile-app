@@ -56,6 +56,12 @@ const RecruiterCard = ({ data, isFirst, swipe, tiltSign, ...rest }) => {
     extrapolate: 'clamp',
   });
 
+  const superlikeOpacity = swipe.y.interpolate({
+    inputRange: [-200, -100],
+    outputRange: [1, 0],
+    extrapolate: 'clamp',
+  });
+
   const renderChoice = useCallback(() => {
     return (
       <>
@@ -66,6 +72,10 @@ const RecruiterCard = ({ data, isFirst, swipe, tiltSign, ...rest }) => {
         <Animated.View
           style={[styles.choice_box_dislike, { opacity: dislikeOpacity }]}>
           <Text style={styles.choice_text_dislike}>NOPE</Text>
+        </Animated.View>
+        <Animated.View
+            style={[styles.choice_box_superlike, { opacity: superlikeOpacity }]}>
+          <Text style={styles.choice_text_superlike}>SUPER LIKE</Text>
         </Animated.View>
       </>
     );
@@ -241,6 +251,23 @@ const styles = StyleSheet.create({
   choice_text_dislike: {
     fontSize: 50,
     color: GLOBALS.COLOR.DISLIKE,
+    fontWeight: 'bold',
+  },
+  choice_box_superlike: {
+    position: 'absolute',
+    borderWidth: 8,
+    borderColor: GLOBALS.COLOR.PRIMARY_LIGHT,
+    borderRadius: 15,
+    zIndex: 1,
+    transform: [{ rotateZ: '300deg' }],
+    top: 150,
+    padding: 2,
+    paddingLeft: 10,
+    paddingRight: 10,
+  },
+  choice_text_superlike: {
+    fontSize: 50,
+    color: GLOBALS.COLOR.PRIMARY_LIGHT,
     fontWeight: 'bold',
   },
 });

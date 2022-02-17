@@ -70,14 +70,25 @@ export function JobSeekerHome() {
       tiltSign.setValue(y0 > height / 2 ? 1 : -1);
     },
     onPanResponderRelease: (_, { dx, dy }) => {
-      const direction = Math.sign(dx);
-      const isActionActive = Math.abs(dx) > 100;
+      const directionX = Math.sign(dx);
+      const directionY = Math.sign(dy);
+      const isActionActiveX = Math.abs(dx) > 150;
+      const isActionActiveY = Math.abs(dy) > 300;
 
-      if (isActionActive) {
+      if (isActionActiveY === true) {
         Animated.timing(swipe, {
           duration: 200,
           toValue: {
-            x: direction * 500,
+            x: dx,
+            y: directionY * 700,
+          },
+          useNativeDriver: true,
+        }).start(removeTopCard);
+      } else if (isActionActiveY !== true && isActionActiveX !== false){
+        Animated.timing(swipe, {
+          duration: 200,
+          toValue: {
+            x: directionX * 500,
             y: dy,
           },
           useNativeDriver: true,
@@ -101,11 +112,19 @@ export function JobSeekerHome() {
   }, [swipe]);
 
   const handleChoice = useCallback((direction) => {
-    Animated.timing(swipe.x, {
-      toValue: direction * 500,
-      duration: 400,
-      useNativeDriver: true,
-    }).start(removeTopCard);
+    if (direction !== 0) {
+      Animated.timing(swipe.x, {
+        toValue: direction * 500,
+        duration: 400,
+        useNativeDriver: true,
+      }).start(removeTopCard);
+    } else {
+      Animated.timing(swipe.y, {
+        toValue: (direction - 1) * 700,
+        duration: 400,
+        useNativeDriver: true,
+      }).start(removeTopCard);
+    }
   }, []);
 
   return (
@@ -130,7 +149,7 @@ export function JobSeekerHome() {
         <View style={styles.control}>
           <DislikeButton onPress={() => handleChoice(-1)} />
           <View style={styles.spacing}>
-            <SuperLikeButton onPress={() => null} />
+            <SuperLikeButton onPress={() => handleChoice(0)}/>
           </View>
           <LikeButton onPress={() => handleChoice(1)} />
         </View>
