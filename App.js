@@ -17,10 +17,9 @@ function App() {
 
   return (
     <SafeAreaProvider>
-        <LoadScreen/>
-        <StatusBar/>
+      <LoadScreen/>
+        <StatusBar style='light' translucent backgroundColor='black'/>
     </SafeAreaProvider>
   );
 }
-
 export default App;
