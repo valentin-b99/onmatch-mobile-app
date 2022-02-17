@@ -75,10 +75,10 @@ function Navigation() {
           options={noop}
         />
 
-<Stack.Screen
+      <Stack.Screen
           name="Candidatures"
           component={Candidatures}
-/>
+      />
         <Stack.Screen
           name="Record"
           component={Record}
