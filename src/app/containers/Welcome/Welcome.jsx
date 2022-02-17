@@ -5,9 +5,10 @@ import { StyleSheet, Text, View } from 'react-native';
 import CustomButton from '../../components/Buttons/CustomButton';
 import Logo from '../../components/Icons/Logo';
 import OnMatch from '../../components/Icons/OnMatch';
+import i18n from 'i18n-js';
+
 
 export default function Welcome({ navigation }) {
-
   const onLoginPressed = async () => {
     navigation.navigate('Login');
   };
@@ -30,13 +31,13 @@ export default function Welcome({ navigation }) {
           marginBottom: '35%',
         }}
       >
-        Bienvenue
+       {i18n.t('welcome')}
       </Text>
       <CustomButton
-        text="Se connecter" onPress={onLoginPressed}
+        text={i18n.t('login')} onPress={onLoginPressed}
       />
       <CustomButton
-        text="S'enregistrer" onPress={onRegisterPressed}
+        text={i18n.t('register')} onPress={onRegisterPressed}
       />
     </LinearGradient>
   );

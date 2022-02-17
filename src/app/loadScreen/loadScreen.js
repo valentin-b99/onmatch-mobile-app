@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Dimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Logo from '../assets/onmatch_small_logo.png';
+import Logo from '../components/Icons/Logo';
+import OnMatch from '../components/Icons/OnMatch';
 import Load from '../assets/load.png';
 import Navigation from '../navigation/navigation';
 
@@ -114,25 +115,15 @@ export default function SplashScreen() {
             alignItems: 'center',
             justifyContent: 'center',
           }}>
-          <Animated.Image
-            source={Logo}
-            style={{
-              width: 128,
-              height: 128,
-              marginBottom: 20,
-              transform: [
-                { translateX: moveLogo.x },
-                { translateY: moveLogo.y },
-                { scale: scaleLogo },
-              ],
-            }}/>
+          <Logo/>
+          <OnMatch/>
 
           <Animated.Image
             source={Load}
             style={{
               width: 128,
               height: 128,
-              marginBottom: 20,
+              marginBottom: 35,
               transform: [
                 { rotate: spin },
                 { translateX:0 },

@@ -6,15 +6,13 @@ import CustomButton from '../../components/Buttons/CustomButton';
 import OvalTopBar from '../../components/OvalTopBar';
 
 import GLOBALS from '../../../../constants';
-
 import CustomTextInput from '../../components/TextInput/CustomTextInput';
-
+import i18n from 'i18n-js';
 
 export default function Register({ navigation }) {
   const [email, setEmail] = useState({ value: '', error: '' });
   const [password, setPassword] = useState({ value: '', error: '' });
   const [confirmPassword, setConfirmPassword] = useState({ value: '', error: '' });
-  const [agreeColor, setAgreeColor] = useState(GLOBALS.DEFAULT_COLOR.WHITE);
 
   const onTickAgreePress = async () => {
     if (agreeColor === GLOBALS.DEFAULT_COLOR.WHITE) {
@@ -49,27 +47,27 @@ export default function Register({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <OvalTopBar text="S'enregistrer" onPress={onNavigationPress} />
+      <OvalTopBar text={i18n.t('register')} onPress={onNavigationPress} />
       <View style={styles.inputViews}>
         <CustomTextInput
           style={styles.inputView}
           value={email}
           onChangeText={text => setEmail({ value: text, error: '' })}
-          placeholder="Email"
+          placeholder={i18n.t('email')}
           email={true}
         />
         <CustomTextInput
           style={styles.inputView}
           value={password}
           onChangeText={text => setPassword({ value: text, error: '' })}
-          placeholder="Mot de passe"
+          placeholder={i18n.t('password')}
           password={true}
         />
         <CustomTextInput
           style={styles.inputView}
           value={confirmPassword}
           onChangeText={text => setConfirmPassword({ value: text, error: '' })}
-          placeholder="Confirmer votre mot de passe"
+          placeholder={i18n.t('confirmPassword')}
           done
           password={true}
         />
@@ -78,20 +76,20 @@ export default function Register({ navigation }) {
         <CustomButton
           backgroundColor={GLOBALS.COLOR.PRIMARY}
           color="#fff"
-          text="S'enregistrer"
+          text={i18n.t('register')}
           marginBottom="8%"
           onPress={onRegisterPress}
         />
         <View style={styles.row}>
           <TouchableOpacity style={tickStyle.agree} onPress={onTickAgreePress} />
           <Text style={{ color: GLOBALS.DEFAULT_COLOR.BLACK, height: 20, marginLeft: 20, marginTop: 3, fontSize: 13 }}>
-            J'accepte les conditions
+          {i18n.t('conditionAccept')}
           </Text>
         </View>
         <CustomButton
           backgroundColor=""
           color={GLOBALS.COLOR.PRIMARY}
-          text="Vous avez déjà un compte ?"
+          text={i18n.t('haveAccount')}
           fontSize={13}
           onPress={alreadyHaveAccountPress}
         />

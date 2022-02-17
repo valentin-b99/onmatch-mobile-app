@@ -11,6 +11,7 @@ import WaveTopBar from '../../../../../components/WaveTopBar';
 import Title from '../../../../../components/Title/Title';
 import PlusButton from '../../../../../components/Buttons/PlusButton';
 
+import i18n from 'i18n-js';
 
 export default function Experience({ navigation }) {
     const [titre, setTitre] = useState({ value: '', error: '' });
@@ -26,15 +27,15 @@ export default function Experience({ navigation }) {
 
     return (
         <View style={styles.container}>
-            <WaveTopBar text="informations personnelles" title="S'enregistrer" onPress={onNavigationPress}/>
+            <WaveTopBar text={i18n.t('personalInformation')} title={i18n.t('createCV')} onPress={onNavigationPress}/>
             <View style={styles.informationsView}>
-                <Title title="Loisir"/>
+                <Title title={i18n.t('hobbies')}/>
                 <View style={styles.inputViews}>
                     <CustomTextInput
                         style={styles.inputView}
                         value={titre}
                         onChangeText={text => setTitre({ value: text, error: '' })}
-                        placeholder="Titre"
+                        placeholder={i18n.t('surname')}
                     />
                 </View>
                 <View style={styles.inputViews}>
@@ -42,7 +43,7 @@ export default function Experience({ navigation }) {
                         style={styles.secondInputView}
                         value={description}
                         onChangeText={text => setDescription({ value: text, error: '' })}
-                        placeholder="Description"
+                        placeholder={i18n.t('describe')}
                     />
                 </View>
                 <PlusButton />
@@ -51,7 +52,7 @@ export default function Experience({ navigation }) {
                 <CustomButton
                     backgroundColor={GLOBALS.COLOR.PRIMARY}
                     color={GLOBALS.DEFAULT_COLOR.WHITE}
-                    text="Suivant"
+                    text={i18n.t('next')}
                     onPress={onNextPress}
                 />
             </View>
