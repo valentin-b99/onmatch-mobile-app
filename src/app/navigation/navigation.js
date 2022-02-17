@@ -19,6 +19,7 @@ import BottomBarJobSeeker from '../containers/BottomBarJobSeeker/BottomBarJobSee
 import BottomBarRecruiter from '../containers/BottomBarRecruiter/BottomBarRecruiter';
 import Candidature from '../containers/Candidatures/Candidature';
 import Candidatures from '../containers/Candidatures/Candidatures';
+import Record from '../containers/RecordScreen/Record';
 
 const Stack = createStackNavigator();
 
@@ -74,9 +75,13 @@ function Navigation() {
           options={noop}
         />
 
-<Stack.Screen
+      <Stack.Screen
           name="Candidatures"
           component={Candidatures}
+      />
+        <Stack.Screen
+          name="Record"
+          component={Record}
           options={noop}
         />
       </Stack.Navigator>

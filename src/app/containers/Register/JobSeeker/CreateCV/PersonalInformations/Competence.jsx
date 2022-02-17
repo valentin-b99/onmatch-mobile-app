@@ -11,6 +11,7 @@ import WaveTopBar from '../../../../../components/WaveTopBar';
 import Title from '../../../../../components/Title/Title';
 import PlusButton from '../../../../../components/Buttons/PlusButton';
 
+import i18n from 'i18n-js';
 
 export default function Experience({ navigation }) {
     const [competence, setCompetence] = useState({ value: '', error: '' });
@@ -26,25 +27,25 @@ export default function Experience({ navigation }) {
 
     return (
         <View style={styles.container}>
-            <WaveTopBar text="informations personnelles" title="S'enregistrer" onPress={onNavigationPress}/>
+            <WaveTopBar text={i18n.t('personalInformation')} title="S'enregistrer" onPress={onNavigationPress}/>
             <View style={styles.informationsView}>
-                <Title title="Compétences"/>
+                <Title title={i18n.t('skills')}/>
                 <View style={styles.inputViews}>
                     <CustomTextInput
                         style={styles.inputView}
                         value={competence}
-                        onChangeText={text => setCompetence({ value: text, error: '' })}
-                        placeholder="Développeur web"
+                        onChangeText={text => setCompetence({ value: text, error: "" })}
+                        placeholder={i18n.t('webDeveloper')}
                     />
                 </View>
                 <PlusButton/>
-                <Title title="Langue"/>
+                <Title title={i18n.t('language')}/>
                 <View style={styles.inputViews}>
                     <CustomTextInput
                         style={styles.inputView}
                         value={langue}
-                        onChangeText={text => setLangue({ value: text, error: '' })}
-                        placeholder="Anglais"
+                        onChangeText={text => setLangue({ value: text, error: "" })}
+                        placeholder="ex: English"
                     />
                 </View>
                 <PlusButton />
@@ -53,7 +54,7 @@ export default function Experience({ navigation }) {
                 <CustomButton
                     backgroundColor={GLOBALS.COLOR.PRIMARY}
                     color={GLOBALS.DEFAULT_COLOR.WHITE}
-                    text="Suivant"
+                    text={i18n.t('next')}
                     onPress={onNextPress}
                 />
             </View>

@@ -8,7 +8,7 @@ import GLOBALS from '../../../../../../../constants';
 import CustomTextInput from '../../../../../components/TextInput/CustomTextInput';
 
 import WaveTopBar from '../../../../../components/WaveTopBar';
-
+import i18n from 'i18n-js';
 
 export default function PersonalInformations({ navigation }) {
     const [workTitle, setWorkTitle] = useState({ value: '', error: '' });
@@ -32,57 +32,57 @@ export default function PersonalInformations({ navigation }) {
 
     return (
         <ScrollView style={styles.container}>
-            <WaveTopBar text="informations personnelles" title="Créer un CV" onPress={onNavigationPress} />
+            <WaveTopBar text={i18n.t('personalInformation')} title={i18n.t('createCV')} onPress={onNavigationPress} />
             <View style={styles.inputViews}>
                 <CustomTextInput
                     style={styles.inputView}
                     value={workTitle}
-                    onChangeText={text => setWorkTitle({ value: text, error: '' })}
-                    placeholder="Titre de travail"
+                    onChangeText={(text) => setWorkTitle({ value: text, error: '' })}
+                    placeholder={i18n.t('jobHeld')}
                 />
 
                 <CustomTextInput
                     style={styles.inputView}
                     value={aboutMe}
-                    onChangeText={text => setAboutMe({ value: text, error: '' })}
-                    placeholder="À propos de moi"
+                    onChangeText={(text) => setAboutMe({ value: text, error: '' })}
+                    placeholder={i18n.t('aboutMe')}
                 />
                 <CustomTextInput
                     style={styles.inputView}
                     value={contactMail}
                     onChangeText={text => setContactMail({ value: text, error: '' })}
                     mail={true}
-                    placeholder="Email de contact"
+                    placeholder={i18n.t('email')}
                 />
                 <CustomTextInput
                     style={styles.inputView}
                     value={phoneNumber}
                     onChangeText={text => setPhoneNumber({ value: text, error: '' })}
-                    placeholder="Numéro de téléphone"
+                    placeholder={i18n.t('phoneNumber')}
                 />
                 <CustomTextInput
                     style={styles.inputView}
                     value={adresse}
                     onChangeText={text => setAdresse({ value: text, error: '' })}
-                    placeholder="Adresse"
+                    placeholder={i18n.t('address')}
                 />
                 <CustomTextInput
                     style={styles.inputView}
                     value={city}
                     onChangeText={text => setCity({ value: text, error: '' })}
-                    placeholder="Ville"
+                    placeholder={i18n.t('city')}
                 />
                 <CustomTextInput
                     style={styles.inputView}
                     value={country}
                     onChangeText={text => setCountry({ value: text, error: '' })}
-                    placeholder="Pays"
+                    placeholder={i18n.t('country')}
                 />
                 <CustomTextInput
                     style={styles.inputView}
                     value={licence}
                     onChangeText={text => setLicence({ value: text, error: '' })}
-                    placeholder="Permis"
+                    placeholder={i18n.t('permis')}
                 />
                 <CustomTextInput
                     style={styles.inputView}
@@ -94,7 +94,7 @@ export default function PersonalInformations({ navigation }) {
                     style={styles.inputView}
                     value={webSite}
                     onChangeText={text => setWebSite({ value: text, error: '' })}
-                    placeholder="Site web"
+                    placeholder={i18n.t('website')}
                     done
                 />
             </View>
@@ -102,7 +102,7 @@ export default function PersonalInformations({ navigation }) {
                 <CustomButton
                     backgroundColor={GLOBALS.COLOR.PRIMARY}
                     color="#fff"
-                    text="Suivant"
+                    text={i18n.t('next')}
                     onPress={onNextPress}
                 />
             </View>

@@ -11,6 +11,7 @@ import WaveTopBar from '../../../../../components/WaveTopBar';
 import Title from '../../../../../components/Title/Title';
 import PlusButton from '../../../../../components/Buttons/PlusButton';
 
+import i18n from 'i18n-js';
 
 export default function Experience({navigation}) {
     const [position, setPosition] = useState({ value: '', error: '' });
@@ -29,40 +30,40 @@ export default function Experience({navigation}) {
 
     return (
         <View style={styles.container}>
-            <WaveTopBar text="informations personnelles" title="Créer un CV" onPress={onNavigationPress}/>
+            <WaveTopBar text={i18n.t('personalInformation')} title={i18n.t('createCV')} onPress={onNavigationPress}/>
             <View style={styles.informationsView}>
-                <Title title="Expériences" text="(de la plus récente à la plus ancienne)"/>
+                <Title title={i18n.t('experiences')} text={i18n.t('fromNewestToOldest')}/>
                 <View style={styles.inputViews}>
                     <CustomTextInput
                         style={styles.inputView}
                         value={position}
                         onChangeText={text => setPosition({ value: text, error: '' })}
-                        placeholder="Poste Occupé"
+                        placeholder={i18n.t('jobHeld')}
                     />
                     <CustomTextInput
                         style={styles.inputView}
                         value={where}
                         onChangeText={text => setWhere({ value: text, error: '' })}
-                        placeholder="Où ?"
+                        placeholder={i18n.t('where')}
                     />
                     <CustomTextInput
                         style={styles.inputView}
                         value={workTitle}
                         onChangeText={text => setWorkTitle({ value: text, error: '' })}
-                        placeholder="Titre du travail"
+                        placeholder={i18n.t('jobTitle')}
                     />
                     <View style={styles.row}>
                         <CustomTextInput
                             style={styles.littleInputView}
                             value={fromDate}
                             onChangeText={text => setFromDate({ value: text, error: '' })}
-                            placeholder="De"
+                            placeholder={i18n.t('from')}
                         />
                         <CustomTextInput
                             style={styles.littleInputView}
                             value={toDate}
                             onChangeText={text => setToDate({ value: text, error: '' })}
-                            placeholder="À"
+                            placeholder={i18n.t('to')}
                         />
                     </View>
                 </View>
@@ -72,7 +73,7 @@ export default function Experience({navigation}) {
                 <CustomButton
                     backgroundColor={GLOBALS.COLOR.PRIMARY}
                     color={GLOBALS.DEFAULT_COLOR.WHITE}
-                    text="Suivant"
+                    text={i18n.t('next')}
                     onPress={onNextPress}
                 />
             </View>

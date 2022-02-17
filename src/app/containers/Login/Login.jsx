@@ -8,6 +8,7 @@ import OvalTopBar from '../../components/OvalTopBar';
 import GLOBALS from '../../../../constants';
 
 import CustomTextInput from '../../components/TextInput/CustomTextInput';
+import i18n from 'i18n-js';
 
 export default function Login({ navigation }) {
   const [email, setEmail] = useState('');
@@ -23,39 +24,39 @@ export default function Login({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <OvalTopBar text="Bon Retour" onPress={onNavigationPress} />
+      <OvalTopBar text={i18n.t('welcomeBack')} onPress={onNavigationPress} />
       <View style={styles.inputViews}>
         <CustomTextInput
           style={styles.inputView}
           value={email}
           onChangeText={text => setEmail(text)}
-          placeholder="Email"
+          placeholder={i18n.t('email')}
           email={true}
         />
         <CustomTextInput
           style={styles.inputView}
           value={password}
           onChangeText={text => setPassword(text)}
-          placeholder="Mot de passe"
+          placeholder={i18n.t('password')}
           done
           password={true}
         />
         <TouchableOpacity style={styles.forgotPassword}>
-          <Text style={styles.forgotPasswordText}>Mot de passe oublié ?</Text>
+          <Text style={styles.forgotPasswordText}>{i18n.t('forgotPassword')}</Text>
         </TouchableOpacity>
       </View>
       <View style={styles.buttonView}>
         <CustomButton
           backgroundColor={GLOBALS.COLOR.PRIMARY}
           color="#fff"
-          text="Se connecter"
+          text={i18n.t('login')}
           onPress={onLoginPress}
           marginBottom="1%"
         />
         <CustomButton
           backgroundColor=""
           color={GLOBALS.COLOR.PRIMARY}
-          text="Pas encore enregistré ?"
+          text={i18n.t('notRegistered')}
           fontSize={13}
         />
       </View>
