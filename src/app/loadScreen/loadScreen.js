@@ -18,7 +18,7 @@ export default function SplashScreen() {
   const scaleLogo = useRef(new Animated.Value(1)).current;
   const scaleTitle = useRef(new Animated.Value(1)).current;
   const spinValue = useRef(new Animated.Value(0)).current;
-  const BGColor = '#001743'; 
+  const BGColor = '#000943'; 
   // Offset Animation....
   const moveLogo = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
   const moveTitle = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
@@ -53,7 +53,7 @@ export default function SplashScreen() {
       Animated.parallel([
         Animated.timing(startAnimation, {
           // For same Height for non safe Area Devices...
-          toValue: -Dimensions.get('window').height + (edges.top),
+          toValue: -Dimensions.get('window').height,
           useNativeDriver: true,
         }),
         Animated.timing(scaleLogo, {
@@ -124,6 +124,7 @@ export default function SplashScreen() {
               width: 128,
               height: 128,
               marginBottom: 35,
+              backgroundColor: 'transparent',
               transform: [
                 { rotate: spin },
                 { translateX:0 },
@@ -141,7 +142,7 @@ export default function SplashScreen() {
           bottom: 0,
           left: 0,
           right: 0,
-          backgroundColor: 'rgba(0,0,0,0.04)',
+          backgroundColor: 'transparent',
           zIndex: 0,
           transform: [{ translateY: contentTransition }],
         }}
