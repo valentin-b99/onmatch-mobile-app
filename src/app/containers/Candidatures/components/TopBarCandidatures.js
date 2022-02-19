@@ -10,17 +10,10 @@ import {
 import { Avatar } from 'react-native-elements/dist/avatar/Avatar';
 import GLOBALS from '../../../../../constants';
 
-const TopBarCandidatures = ({ name = 'User' }) => {
+const TopBarCandidatures = ({ name = 'User', OnPress = () => null }) => {
   return (
     <View style={styles.topbar}>
       <View style={styles.topContainer}>
-        <TouchableOpacity activeOpacity={0.7}>
-          <Entypo
-            name="chevron-left"
-            size={32}
-            color={GLOBALS.DEFAULT_COLOR.WHITE}
-          />
-        </TouchableOpacity>
         <View style={styles.avatar}>
           <Avatar
             rounded
@@ -47,18 +40,19 @@ const styles = StyleSheet.create({
   topbar: {
     marginTop: 40,
     width: '100%',
+    display: 'flex',
     paddingLeft: '5%',
     paddingRight: '5%',
   },
   topContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'flex-end',
+    alignContent: 'flex-end',
+    width: '100%',
     alignItems: 'center',
   },
   avatar: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'flex-start',
     marginBottom: 10,
   },
   title: {

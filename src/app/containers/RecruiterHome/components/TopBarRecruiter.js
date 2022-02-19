@@ -1,9 +1,11 @@
 import React from 'react';
-import { StyleSheet, View, Text } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity } from 'react-native';
 import { Avatar } from 'react-native-elements/dist/avatar/Avatar';
 import GLOBALS from '../../../../../constants';
+import { AntDesign } from '@expo/vector-icons';
+import navigation from '../../../navigation/navigation';
 
-const TopBarRecruiter = ({ name = 'User' }) => {
+const TopBarRecruiter = ({ name = 'User', onPress }) => {
   return (
     <View style={styles.topbar}>
       <View style={styles.avatar}>
@@ -16,10 +18,15 @@ const TopBarRecruiter = ({ name = 'User' }) => {
         />
       </View>
 
-      <Text style={styles.title}>
-        Bonjour&nbsp;
-        {name}
-      </Text>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
+        <Text style={styles.title}>
+          Bonjour&nbsp;
+          {name}
+        </Text>
+        <TouchableOpacity>
+          <AntDesign name="plussquareo" size={24} color="white" onPress={onPress}/>
+        </TouchableOpacity>
+      </View>
       <Text style={styles.subtitle}>
         Ces candidats ont aimé vos offres d’emploi
       </Text>
