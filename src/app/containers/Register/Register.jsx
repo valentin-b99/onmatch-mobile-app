@@ -13,6 +13,7 @@ export default function Register({ navigation }) {
   const [email, setEmail] = useState({ value: '', error: '' });
   const [password, setPassword] = useState({ value: '', error: '' });
   const [confirmPassword, setConfirmPassword] = useState({ value: '', error: '' });
+  const [agreeColor, setAgreeColor] = useState(null);
 
   const onTickAgreePress = async () => {
     if (agreeColor === GLOBALS.DEFAULT_COLOR.WHITE) {

@@ -33,7 +33,7 @@ function Candidatures({ navigation }) {
   return (
     <Background>
       <View style={styles.main}>
-        <TopBarCandidatures></TopBarCandidatures>
+        <TopBarCandidatures OnPress={() => navigation.navigate('BottomBarJobSeeker')}></TopBarCandidatures>
         <ScrollView>
           {candidatures &&
             candidatures.map((data, index) => {

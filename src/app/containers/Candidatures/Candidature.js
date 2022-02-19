@@ -60,7 +60,7 @@ function Candidature({ navigation }) {
                 justifyContent: 'space-between',
               }}>
               <TouchableOpacity
-                onPress={() => navigation.navigate('Candidatures')}
+                onPress={() => navigation.navigate('BottomBarJobSeeker')}
                 //   style={returnButton}
                 activeOpacity={0.7}>
                 <Entypo name="chevron-left" size={32} color="#fff"/>

@@ -68,17 +68,16 @@ function Navigation() {
           component={BottomBarJobSeeker}
           options={noop}
         />
-
         <Stack.Screen
           name="Candidature"
           component={Candidature}
           options={noop}
         />
-
-      <Stack.Screen
+        <Stack.Screen
           name="Candidatures"
           component={Candidatures}
-      />
+          options={noop}
+        />
         <Stack.Screen
           name="Record"
           component={Record}

@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
   cardBase: {
     display: 'flex',
     height: height / 8,
-    width: width / 1.25,
+    width: width / 1.1,
     backgroundColor: GLOBALS.DEFAULT_COLOR.WHITE,
     borderRadius: 8,
     shadowColor: '#000',
