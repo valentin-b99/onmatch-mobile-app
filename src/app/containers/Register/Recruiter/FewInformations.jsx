@@ -122,5 +122,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: '15%',
+    marginBottom: '35%',
   },
 });
