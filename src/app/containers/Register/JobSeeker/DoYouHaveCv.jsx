@@ -59,9 +59,11 @@ const styles = StyleSheet.create({
   },
 
   buttonView: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: '15%',
+    marginTop: '7%',
+    marginBottom: '20%',
   },
    messageViews: {
     alignItems: 'flex-start',

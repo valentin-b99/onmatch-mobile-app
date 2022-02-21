@@ -10,7 +10,6 @@ import CustomTextInput from '../../../components/TextInput/CustomTextInput';
 
 import WaveTopBar from '../../../components/WaveTopBar';
 import Title from '../../../components/Title/Title';
-import PlusButton from '../../../components/Buttons/PlusButton';
 
 import i18n from 'i18n-js';
 
@@ -38,7 +37,6 @@ export default function Experience({ navigation }) {
                         placeholder={i18n.t('job')}
                     />
                 </View>
-                <PlusButton />
             </View>
             <View style={styles.buttonView}>
                 <CustomButton
@@ -83,22 +81,26 @@ const styles = StyleSheet.create({
         marginTop: '7%',
     },
 
-    inputView: {
-        alignSelf: 'stretch',
-        padding: 5,
-        marginLeft: '10%',
-        borderBottomColor: GLOBALS.COLOR.PRIMARY,
-        marginRight: '10%',
-        borderBottomWidth: 1,
-        marginTop: '7%',
-    },
+  inputView: {
+    alignSelf: 'stretch',
+    backgroundColor: '#DCDCDC',
+    padding: 15,
+    marginLeft: '10%',
+    borderBottomColor: GLOBALS.COLOR.PRIMARY,
+    marginRight: '10%',
+    borderBottomWidth: 1,
+    marginTop: '7%',
+    borderBottomLeftRadius: 5,
+    borderBottomRightRadius: 5,
+    borderTopLeftRadius: 5,
+    borderTopRightRadius: 5,
+  },
 
-    buttonView: {
-        position: 'absolute', 
-        left: 0,
-        right: 0,
-        bottom: 10,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
+  buttonView: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: '7%',
+    marginBottom: '20%',
+  },
 });

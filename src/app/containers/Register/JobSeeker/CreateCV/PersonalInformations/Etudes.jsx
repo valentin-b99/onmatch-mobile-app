@@ -10,9 +10,6 @@ import CustomTextInput from '../../../../../components/TextInput/CustomTextInput
 import OvalTopBar from '../../../../../components/OvalTopBar';
 
 
-import WaveTopBar from '../../../../../components/WaveTopBar';
-import Title from '../../../../../components/Title/Title';
-import PlusButton from '../../../../../components/Buttons/PlusButton';
 
 export default function Etudes({ navigation }) {
   const [firstName, setFirstName] = useState({ value: '', error: '' });
@@ -115,28 +112,38 @@ const styles = StyleSheet.create({
   },
 
   firstInputView: {
+    backgroundColor: '#DCDCDC',
     alignSelf: 'stretch',
     padding: 5,
     marginLeft: '10%',
     borderBottomColor: GLOBALS.COLOR.PRIMARY,
     width: '40%',
     borderBottomWidth: 1,
-    marginTop: '7%',
+    borderBottomLeftRadius: 5,
+    borderBottomRightRadius: 5,
+    borderTopLeftRadius: 5,
+    borderTopRightRadius: 5,
   },
-
   inputView: {
     alignSelf: 'stretch',
-    padding: 5,
+    backgroundColor: '#DCDCDC',
+    padding: 15,
     marginLeft: '10%',
     borderBottomColor: GLOBALS.COLOR.PRIMARY,
     marginRight: '10%',
     borderBottomWidth: 1,
     marginTop: '7%',
+    borderBottomLeftRadius: 5,
+    borderBottomRightRadius: 5,
+    borderTopLeftRadius: 5,
+    borderTopRightRadius: 5,
   },
 
   buttonView: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: '15%',
+    marginTop: '7%',
+    marginBottom: '20%',
   },
 });

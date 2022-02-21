@@ -9,7 +9,6 @@ import CustomTextInput from '../../../../../components/TextInput/CustomTextInput
 
 import WaveTopBar from '../../../../../components/WaveTopBar';
 import Title from '../../../../../components/Title/Title';
-import PlusButton from '../../../../../components/Buttons/PlusButton';
 
 import i18n from 'i18n-js';
 
@@ -46,7 +45,6 @@ export default function Experience({ navigation }) {
                         placeholder={i18n.t('describe')}
                     />
                 </View>
-                <PlusButton />
             </View>
             <View style={styles.buttonView}>
                 <CustomButton
