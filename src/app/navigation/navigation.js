@@ -4,6 +4,10 @@ import * as React from 'react';
 
 import Welcome from '../containers/Welcome/Welcome';
 import Login from '../containers/Login/Login';
+import ForgotPassword from '../containers/Login/Password/ForgotPassword';
+import NewPassword from '../containers/Login/Password/NewPassword';
+import ConfirmChangePassword from '../containers/Login/Password/ConfirmChangePassword';
+import ChangementDone from '../containers/Login/Password/ChangementDone';
 import Register from '../containers/Register/Register';
 import WhoAreYou from '../containers/Register/WhoAreYou';
 import PersonalInformations from '../containers/Register/JobSeeker/PersonalInformations';
@@ -29,10 +33,46 @@ function Navigation() {
   return (
     <NavigationContainer>
       <Stack.Navigator>
-        <Stack.Screen name="Welcome" component={Welcome} options={noop} />
-        <Stack.Screen name="Login" component={Login} options={noop} />
-        <Stack.Screen name="Register" component={Register} options={noop} />
-        <Stack.Screen name="WhoAreYou" component={WhoAreYou} options={noop} />
+        <Stack.Screen
+          name="Welcome"
+          component={Welcome}
+          options={noop}
+        />
+        <Stack.Screen
+          name="Login"
+          component={Login}
+          options={noop}
+        />
+         <Stack.Screen
+          name="ForgotPassword"
+          component={ForgotPassword}
+          options={noop}
+        />
+        <Stack.Screen
+          name="NewPassword"
+          component={NewPassword}
+          options={noop}
+        />
+        <Stack.Screen
+          name="ConfirmChangePassword"
+          component={ConfirmChangePassword}
+          options={noop}
+        />
+         <Stack.Screen
+          name="ChangementDone"
+          component={ChangementDone}
+          options={noop}
+        />
+        <Stack.Screen
+          name="Register"
+          component={Register}
+          options={noop}
+        />
+        <Stack.Screen
+          name="WhoAreYou"
+          component={WhoAreYou}
+          options={noop}
+        />
         <Stack.Screen
           name="PersonalInformations"
           component={PersonalInformations}
