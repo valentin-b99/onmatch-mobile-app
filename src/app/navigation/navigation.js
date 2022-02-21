@@ -4,14 +4,10 @@ import * as React from 'react';
 
 import Welcome from '../containers/Welcome/Welcome';
 import Login from '../containers/Login/Login';
-<<<<<<< HEAD
 import ForgotPassword from '../containers/Login/Password/ForgotPassword';
 import NewPassword from '../containers/Login/Password/NewPassword';
 import ConfirmChangePassword from '../containers/Login/Password/ConfirmChangePassword';
 import ChangementDone from '../containers/Login/Password/ChangementDone';
-=======
-import ForgetPassword from '../containers/Login/ForgetPassword';
->>>>>>> 3519dd5 (feature/DEV-88: Changement enregistrement chercheur d'emplois)
 import Register from '../containers/Register/Register';
 import WhoAreYou from '../containers/Register/WhoAreYou';
 import PersonalInformations from '../containers/Register/JobSeeker/PersonalInformations';
@@ -49,7 +45,6 @@ function Navigation() {
           component={Login}
           options={noop}
         />
-<<<<<<< HEAD
          <Stack.Screen
           name="ForgotPassword"
           component={ForgotPassword}
@@ -68,11 +63,6 @@ function Navigation() {
          <Stack.Screen
           name="ChangementDone"
           component={ChangementDone}
-=======
-        <Stack.Screen
-          name="ForgetPassword"
-          component={ForgetPassword}
->>>>>>> 3519dd5 (feature/DEV-88: Changement enregistrement chercheur d'emplois)
           options={noop}
         />
         <Stack.Screen
