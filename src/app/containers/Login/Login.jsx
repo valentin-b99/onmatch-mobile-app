@@ -8,9 +8,6 @@ import OvalTopBar from '../../components/OvalTopBar';
 import GLOBALS from '../../../../constants';
 
 import CustomTextInput from '../../components/TextInput/CustomTextInput';
-import i18n from 'i18n-js';
-import ForgetPassword from './ForgotPassword';
-import { Button } from 'react-native-elements';
 
 export default function Login({ navigation }) {
   const [email, setEmail] = useState('');
@@ -30,20 +27,20 @@ export default function Login({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <OvalTopBar text={i18n.t('welcomeBack')} onPress={onNavigationPress} />
+      <OvalTopBar text="Bon Retour" onPress={onNavigationPress} />
       <View style={styles.inputViews}>
         <CustomTextInput
           style={styles.inputView}
           value={email}
           onChangeText={text => setEmail(text)}
-          placeholder={i18n.t('email')}
+          placeholder="Email"
           email={true}
         />
         <CustomTextInput
           style={styles.inputView}
           value={password}
           onChangeText={text => setPassword(text)}
-          placeholder={i18n.t('password')}
+          placeholder="Mot de passe"
           done
           password={true}
         />
@@ -55,14 +52,14 @@ export default function Login({ navigation }) {
         <CustomButton
           backgroundColor={GLOBALS.COLOR.PRIMARY}
           color="#fff"
-          text={i18n.t('login')}
+          text="Se connecter"
           onPress={onLoginPress}
           marginBottom="1%"
         />
         <CustomButton
           backgroundColor=""
           color={GLOBALS.COLOR.PRIMARY}
-          text={i18n.t('notRegistered')}
+          text="Pas encore enregistré ?"
           fontSize={13}
         />
       </View>
