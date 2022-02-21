@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { TouchableOpacity } from 'react-native';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, ScrollView, View, Text } from 'react-native';
 
 import CustomButton from '../../../components/Buttons/CustomButton';
 import OvalTopBar from '../../../components/OvalTopBar';
@@ -13,17 +13,20 @@ import i18n from 'i18n-js';
 export default function PersonalInformations({ navigation }) {
   const [firstName, setFirstName] = useState({ value: '', error: '' });
   const [lastName, setLastName] = useState({ value: '', error: '' });
-  const [dateOfBirth, setDateOfBirth] = useState({ value: '', error: '' });
+  const [country, setCountry] = useState({ value: '', error: '' });
+  const [city, setCity] = useState({ value: '', error: '' });
+  const [phoneNumber, setPhoneNumber] = useState({ value: '', error: '' });
 
   const onNavigationPress = async () => {
     navigation.navigate('WhoAreYou');
   };
 
   const onNextPress = async () => {
-    navigation.navigate('DoYouHaveCv');
+    navigation.navigate('Etudes');
   };
 
   return (
+    <ScrollView>
     <View style={styles.container}>
       <OvalTopBar text={i18n.t('register')} onPress={onNavigationPress} />
       <View style={styles.inputViews}>
@@ -42,11 +45,31 @@ export default function PersonalInformations({ navigation }) {
         />
         <CustomTextInput
           style={styles.inputView}
-          value={dateOfBirth}
-          onChangeText={text => setDateOfBirth({ value: text, error: '' })}
+          value={country}
+          onChangeText={text => setCountry({ value: text, error: '' })}
           done
           placeholder={i18n.t('dateOfBirth')}
         />
+         <CustomTextInput
+          style={styles.inputView}
+          value={city}
+          onChangeText={text => setCity({ value: text, error: '' })}
+          done
+          placeholder="Ville"
+        /> 
+        <CustomTextInput
+        style={styles.inputView}
+        value={phoneNumber}
+        onChangeText={text => setPhoneNumber({ value: text, error: '' })}
+        done
+        placeholder="Numéro de Téléphone"
+      />
+
+      </View>
+      <View style={styles.buttonView}>
+        <Text style={{ color: "blue", fontWeight: "bold",}}>
+            Sauvegarder
+        </Text>
       </View>
       <View style={styles.buttonView}>
         <CustomButton
@@ -56,12 +79,14 @@ export default function PersonalInformations({ navigation }) {
           onPress={onNextPress}
         />
       </View>
-    </View>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
+    marginBottom: 200,
     flex: 1,
   },
 
@@ -84,28 +109,38 @@ const styles = StyleSheet.create({
   },
 
   firstInputView: {
+    backgroundColor: '#DCDCDC',
     alignSelf: 'stretch',
     padding: 5,
     marginLeft: '10%',
     borderBottomColor: GLOBALS.COLOR.PRIMARY,
     width: '40%',
     borderBottomWidth: 1,
-    marginTop: '7%',
+    borderBottomLeftRadius: 5,
+    borderBottomRightRadius: 5,
+    borderTopLeftRadius: 5,
+    borderTopRightRadius: 5,
   },
-
   inputView: {
     alignSelf: 'stretch',
-    padding: 5,
+    backgroundColor: '#DCDCDC',
+    padding: 15,
     marginLeft: '10%',
     borderBottomColor: GLOBALS.COLOR.PRIMARY,
     marginRight: '10%',
     borderBottomWidth: 1,
     marginTop: '7%',
+    borderBottomLeftRadius: 5,
+    borderBottomRightRadius: 5,
+    borderTopLeftRadius: 5,
+    borderTopRightRadius: 5,
   },
 
   buttonView: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: '15%',
+    marginTop: '7%',
+    marginBottom: '20%',
   },
 });

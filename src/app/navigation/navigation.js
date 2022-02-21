@@ -14,6 +14,8 @@ import PersonalInformations from '../containers/Register/JobSeeker/PersonalInfor
 import DoYouHaveCv from '../containers/Register/JobSeeker/DoYouHaveCv';
 import GlobalInformations from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/GlobalInformations';
 import Formations from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/Formations';
+import Etudes from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/Etudes';
+import SaveFormations from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/SaveFormation';
 import Experience from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/Experience';
 import Competence from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/Competence';
 import Loisir from '../containers/Register/JobSeeker/CreateCV/PersonalInformations/Loisir';
@@ -88,10 +90,36 @@ function Navigation() {
           component={GlobalInformations}
           options={noop}
         />
-        <Stack.Screen name="Formations" component={Formations} options={noop} />
-        <Stack.Screen name="Experience" component={Experience} options={noop} />
-        <Stack.Screen name="Competence" component={Competence} options={noop} />
-        <Stack.Screen name="Loisir" component={Loisir} options={noop} />
+        <Stack.Screen
+          name="Formations"
+          component={Formations}
+          options={noop}
+        />
+        <Stack.Screen
+          name="Etudes"
+          component={Etudes}
+          options={noop}
+        />
+        <Stack.Screen
+          name="SaveFormations"
+          component={SaveFormations}
+          options={noop}
+        />
+        <Stack.Screen
+          name="Experience"
+          component={Experience}
+          options={noop}
+        />
+        <Stack.Screen
+          name="Competence"
+          component={Competence}
+          options={noop}
+        />
+        <Stack.Screen
+          name="Loisir"
+          component={Loisir}
+          options={noop}
+        />
         <Stack.Screen
           name="FewInformations"
           component={FewInformations}

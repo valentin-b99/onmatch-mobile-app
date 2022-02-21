@@ -112,8 +112,9 @@ export default function PersonalInformations({ navigation }) {
 
 const styles = StyleSheet.create({
     container: {
+        marginBottom: 200,
         flex: 1,
-    },
+      },
 
     inputViews: {
         alignItems: 'center',
@@ -131,15 +132,20 @@ const styles = StyleSheet.create({
         marginTop: '7%',
     },
 
-    inputView: {
-        alignSelf: 'stretch',
-        padding: 5,
-        marginLeft: '10%',
-        borderBottomColor: GLOBALS.COLOR.PRIMARY,
-        marginRight: '10%',
-        borderBottomWidth: 1,
-        marginTop: '7%',
-    },
+  inputView: {
+    alignSelf: 'stretch',
+    backgroundColor: '#DCDCDC',
+    padding: 15,
+    marginLeft: '10%',
+    borderBottomColor: GLOBALS.COLOR.PRIMARY,
+    marginRight: '10%',
+    borderBottomWidth: 1,
+    marginTop: '7%',
+    borderBottomLeftRadius: 5,
+    borderBottomRightRadius: 5,
+    borderTopLeftRadius: 5,
+    borderTopRightRadius: 5,
+  },
 
     buttonView: {
         alignItems: 'center',

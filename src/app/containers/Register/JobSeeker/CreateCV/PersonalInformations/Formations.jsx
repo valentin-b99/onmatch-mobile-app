@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, Text } from 'react-native';
 
 import CustomButton from '../../../../../components/Buttons/CustomButton';
 
@@ -9,7 +9,7 @@ import CustomTextInput from '../../../../../components/TextInput/CustomTextInput
 
 import WaveTopBar from '../../../../../components/WaveTopBar';
 import Title from '../../../../../components/Title/Title';
-import PlusButton from '../../../../../components/Buttons/PlusButton';
+import { ScrollView } from 'react-native-gesture-handler';
 
 import i18n from 'i18n-js';
 
@@ -18,18 +18,23 @@ export default function Formations({ navigation }) {
     const [where, setWhere] = useState({ value: '', error: '' });
     const [fromDate, setFromDate] = useState({ value: '', error: '' });
     const [toDate, setToDate] = useState({ value: '', error: '' });
+    const [company, setCompany] = useState({ value: '', error: '' });
+    const [description, setDescription] = useState({ value: '', error: '' });
+
+
 
     const onNavigationPress = async () => {
-        navigation.navigate('GlobalInformations');
+        navigation.navigate('Etudes');
     };
 
     const onNextPress = async () => {
-        navigation.navigate('Experience');
+        navigation.navigate('SaveFormations');
     };
 
     return (
-        <View style={styles.container}>
-            <WaveTopBar text={i18n.t('personalInformation')} title={i18n.t('createCV')} onPress={onNavigationPress}/>
+        <ScrollView>
+            <View style={styles.container} >
+            <WaveTopBar text="informations personnelles" title="Créer un CV" onPress={onNavigationPress}/>
             <View style={styles.informationsView}>
                 <Title title={i18n.t('formation')} text={i18n.t('FromNewestToOldest')}/>
                 <View style={styles.inputViews}>
@@ -40,6 +45,12 @@ export default function Formations({ navigation }) {
                         placeholder={i18n.t('jobTitle')}
                     />
                     <CustomTextInput
+                        style={styles.inputView}
+                        value={company}
+                        onChangeText={text => setCompany({ value: text, error: '' })}
+                        placeholder="Entreprise"
+                    />
+                     <CustomTextInput
                         style={styles.inputView}
                         value={where}
                         onChangeText={(text) => setWhere({ value: text, error: '' })}
@@ -60,7 +71,13 @@ export default function Formations({ navigation }) {
                         />
                     </View>
                 </View>
-                <PlusButton />
+            </View>
+            <View style={styles.buttonView}>
+                <Text style={{ color: "blue", fontWeight: "bold", alignItems: 'center',
+            justifyContent: 'center',
+                marginTop: '15%',}}>
+                        Sauvegarder
+                </Text>
             </View>
             <View style={styles.buttonView}>
                 <CustomButton
@@ -70,14 +87,16 @@ export default function Formations({ navigation }) {
                     onPress={onNextPress}
                 />
             </View>
-        </View>
+            </View>
+        </ScrollView>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
+        marginBottom: 200,
         flex: 1,
-    },
+      },
 
     informationsView: {
         marginTop: '75%',
@@ -107,22 +126,26 @@ const styles = StyleSheet.create({
         marginTop: '7%',
     },
 
-    inputView: {
-        alignSelf: 'stretch',
-        padding: 5,
-        marginLeft: '10%',
-        borderBottomColor: GLOBALS.COLOR.PRIMARY,
-        marginRight: '10%',
-        borderBottomWidth: 1,
-        marginTop: '7%',
-    },
+  inputView: {
+    alignSelf: 'stretch',
+    backgroundColor: '#DCDCDC',
+    padding: 15,
+    marginLeft: '10%',
+    borderBottomColor: GLOBALS.COLOR.PRIMARY,
+    marginRight: '10%',
+    borderBottomWidth: 1,
+    marginTop: '7%',
+    borderBottomLeftRadius: 5,
+    borderBottomRightRadius: 5,
+    borderTopLeftRadius: 5,
+    borderTopRightRadius: 5,
+  },
 
-    buttonView: {
-        position: 'absolute', 
-        left: 0,
-        right: 0,
-        bottom: 10,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
+  buttonView: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: '7%',
+    marginBottom: '20%',
+  },
 });

@@ -13,7 +13,7 @@ export default function Register({ navigation }) {
   };
 
   const JobSeekerPress = async () => {
-    navigation.navigate('PersonalInformations');
+    navigation.navigate('DoYouHaveCv');
   };
 
   const RecruiterPress = async () => {

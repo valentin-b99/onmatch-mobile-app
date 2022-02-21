@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { TouchableOpacity } from 'react-native';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet,ScrollView, Text, View } from 'react-native';
 
 import CustomButton from '../../components/Buttons/CustomButton';
 import OvalTopBar from '../../components/OvalTopBar';
@@ -47,6 +47,7 @@ export default function Register({ navigation }) {
   };
 
   return (
+    <ScrollView>
     <View style={styles.container}>
       <OvalTopBar text={i18n.t('register')} onPress={onNavigationPress} />
       <View style={styles.inputViews}>
@@ -96,6 +97,7 @@ export default function Register({ navigation }) {
         />
       </View>
     </View>
+    </ScrollView>
   );
 }
 
@@ -112,12 +114,17 @@ const styles = StyleSheet.create({
 
   inputView: {
     alignSelf: 'stretch',
-    padding: 5,
+    backgroundColor: '#DCDCDC',
+    padding: 15,
     marginLeft: '10%',
     borderBottomColor: GLOBALS.COLOR.PRIMARY,
     marginRight: '10%',
     borderBottomWidth: 1,
     marginTop: '7%',
+    borderBottomLeftRadius: 5,
+    borderBottomRightRadius: 5,
+    borderTopLeftRadius: 5,
+    borderTopRightRadius: 5,
   },
 
   buttonView: {
