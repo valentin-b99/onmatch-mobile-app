@@ -12,18 +12,23 @@ Mobile version of the OnMatch's product.
 
 <br/>
 
-## Dependencies :
-- Axios `^0.21.1`
-- Expo `^42.0.1`
-- React `^16.13.1`
-- Redux `^4.1.0`
+### Mandatory:
+> **It is Really important to use this versions! If you don't have these, install it (nvm it's kdo c: )**
+- Node `^16.14.0`
+- Npm `^8.0.0`
+
+## Dependencies:
+- React `^17.0.2`
+- Expo `^44.0.6`
+- Redux `^4.1.2`
+- jest `^27.0.6`
 
 ## Scripts usefull :
 - `npm run start`: Launch mobile app on default config
 - `npm run android `: Launch an android version of the mobile app
-- `npm run ios`: Launch an ios's version of the mobile app 
-- `npm run web`: Launch an web's version of the mobile app 
-- `npm run lint` : Enlight see nomenclature error 
+- `npm run ios`: Launch an ios's version of the mobile app
+- `npm run web`: Launch an web's version of the mobile app
+- `npm run lint` : Enlight see nomenclature error
 - `npm run lint:fix`: Automatically fix nomenclature
 - `npm run test` : Execute the unit test detailled in `__tests__` folder (with Jest's lib)
 
