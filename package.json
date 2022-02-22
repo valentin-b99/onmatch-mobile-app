@@ -68,6 +68,7 @@
     "node": "^16.14.0",
     "npm" : "^8.0.0"
   },
+  "engineStrict" : true,
   "lint-staged": {
     "**/*.{js,jsx}": [
       "eslint --fix"
