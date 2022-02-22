@@ -26,6 +26,8 @@ import BottomBarRecruiter from '../containers/BottomBarRecruiter/BottomBarRecrui
 import Candidature from '../containers/Candidatures/Candidature';
 import Candidatures from '../containers/Candidatures/Candidatures';
 import Record from '../containers/RecordScreen/Record';
+import { CVTheque } from '../containers/CVTheque/CVTheque';
+import OneCV from '../containers/CVTheque/OneCV';
 
 const Stack = createStackNavigator();
 
@@ -149,6 +151,16 @@ function Navigation() {
         <Stack.Screen
           name="Record"
           component={Record}
+          options={noop}
+        />
+        <Stack.Screen
+          name="CVTheque"
+          component={CVTheque}
+          options={noop}
+        />
+        <Stack.Screen
+          name="OneCV"
+          component={OneCV}
           options={noop}
         />
       </Stack.Navigator>

@@ -16,7 +16,7 @@ export const LogoCompetence = ({ data }) => {
   return (
     <View style={styles.logo_outside}>
       <View style={styles.logo}>
-        <Icon name={data.logo} type="fontisto"/>
+        <Icon name={data.logo} size={18} type="fontisto"/>
       </View>
       <Text style={{ fontSize: 13, fontWeight: 'bold' }}>{data.name}</Text>
       {data.common && (
@@ -35,9 +35,9 @@ export const LogoCompetence = ({ data }) => {
 
 const styles = StyleSheet.create({
   logo: {
-    margin: 8,
-    height: 41,
-    width: 41,
+    margin: 4,
+    height: 34,
+    width: 34,
     marginBottom: 0,
     padding: 5,
     borderRadius: 50,
