@@ -2,12 +2,14 @@ import React from 'react';
 import { View } from 'react-native';
 import LongWaveTopBar from '../../../components/LongWaveTopBar';
 
-export default function Background(props) {
+const Background = ({ isRecruiter, children }) => {
   return (
     <View>
-      <LongWaveTopBar isRecruiter={props.isRecruiter}>
-        {props.children}
+      <LongWaveTopBar isRecruiter={isRecruiter}>
+        {children}
       </LongWaveTopBar>
     </View>
   );
-}
+};
+
+export default Background;

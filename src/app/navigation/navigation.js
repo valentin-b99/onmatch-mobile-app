@@ -31,7 +31,7 @@ import OneCV from '../containers/CVTheque/OneCV';
 
 const Stack = createStackNavigator();
 
-function Navigation() {
+const Navigation = () => {
   const noop = React.useMemo(() => ({ header: () => null }), []);
 
   return (
@@ -47,7 +47,7 @@ function Navigation() {
           component={Login}
           options={noop}
         />
-         <Stack.Screen
+        <Stack.Screen
           name="ForgotPassword"
           component={ForgotPassword}
           options={noop}
@@ -62,7 +62,7 @@ function Navigation() {
           component={ConfirmChangePassword}
           options={noop}
         />
-         <Stack.Screen
+        <Stack.Screen
           name="ChangementDone"
           component={ChangementDone}
           options={noop}
@@ -166,6 +166,6 @@ function Navigation() {
       </Stack.Navigator>
     </NavigationContainer>
   );
-}
+};
 
 export default Navigation;

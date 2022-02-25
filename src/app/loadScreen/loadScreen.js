@@ -1,16 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Dimensions, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Logo from '../components/Icons/Logo';
 import OnMatch from '../components/Icons/OnMatch';
 import Load from '../assets/load.png';
 import Navigation from '../navigation/navigation';
 
 
-export default function SplashScreen() {
-  // SafeArea Value...
-  const edges = useSafeAreaInsets();
-
+const SplashScreen = () => {
   // Animation Values....
   const startAnimation = useRef(new Animated.Value(0)).current;
 
@@ -18,7 +14,7 @@ export default function SplashScreen() {
   const scaleLogo = useRef(new Animated.Value(1)).current;
   const scaleTitle = useRef(new Animated.Value(1)).current;
   const spinValue = useRef(new Animated.Value(0)).current;
-  const BGColor = '#000943'; 
+  const BGColor = '#000943';
   // Offset Animation....
   const moveLogo = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
   const moveTitle = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
@@ -151,4 +147,6 @@ export default function SplashScreen() {
       </Animated.View>
     </View>
   );
-}
+};
+
+export default SplashScreen;

@@ -2,7 +2,7 @@ import React from 'react';
 import { Dimensions, View } from 'react-native';
 import WaveBar, { WaveBarRecruiter } from './Icons/WaveBar';
 
-export default function LongWaveTopBar(props) {
+const LongWaveTopBar = ({ isRecruiter, children }) => {
   const windowWidth = Dimensions.get('window').width;
   const windowHeight = Dimensions.get('window').height;
 
@@ -20,12 +20,14 @@ export default function LongWaveTopBar(props) {
 
   return (
     <View style={ovalShape}>
-      {props.isRecruiter ? (
+      {isRecruiter ? (
         <WaveBarRecruiter height={windowHeight * 0.8} width={windowWidth} />
       ) : (
         <WaveBar height={windowHeight * 0.6} width={windowWidth * 1.7} />
       )}
-      <View style={textPos}>{props.children}</View>
+      <View style={textPos}>{children}</View>
     </View>
   );
-}
+};
+
+export default LongWaveTopBar;

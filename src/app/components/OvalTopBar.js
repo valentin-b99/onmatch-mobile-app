@@ -6,7 +6,7 @@ import { Entypo } from '@expo/vector-icons';
 
 import GLOBALS from '../../../constants';
 
-export default function OvalTopBar({ text = '', onPress = () => null }) {
+const OvalTopBar = ({ text = '', onPress = () => null }) => {
   const windowWidth = Dimensions.get('window').width;
   const windowHeight = Dimensions.get('window').height;
 
@@ -67,4 +67,6 @@ export default function OvalTopBar({ text = '', onPress = () => null }) {
       </View>
     </View>
   );
-}
+};
+
+export default OvalTopBar;

@@ -10,14 +10,13 @@ import {
 
 import GLOBALS from '../../../../constants';
 
-function CandidatureCard({
-  id,
+const CandidatureCard = ({
   name = 'undefined',
   uri = '',
   hour = '*',
   status = 0,
   onPress,
-}) {
+}) => {
   const statusList = [
     {
       status: 'Candidature acceptée',
@@ -61,9 +60,11 @@ function CandidatureCard({
       </View>
       <View style={styles.bottomContainer}>
         <View>
-          <Text style={styles.text}>{`il y a ${hour} ${
-            hour > 1 ? 'heures' : 'heure'
-          }`}</Text>
+          <Text style={styles.text}>
+            {`il y a ${hour} ${
+              hour > 1 ? 'heures' : 'heure'
+            }`}
+          </Text>
         </View>
         <View>
           <TouchableOpacity onPress={onPress}>
@@ -73,7 +74,7 @@ function CandidatureCard({
       </View>
     </View>
   );
-}
+};
 
 const height = Dimensions.get('window').height;
 const width = Dimensions.get('window').width;

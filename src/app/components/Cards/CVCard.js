@@ -1,14 +1,14 @@
 import React from 'react';
-import { View, StyleSheet, Dimensions, Text, Image, TouchableOpacity } from 'react-native';
-import GLOBALS from '../../../../constants';
-import LogoCompetences from './components/LogoCompetences';
+import { View, StyleSheet, Dimensions, Text, TouchableOpacity } from 'react-native';
 import { Avatar } from 'react-native-elements';
 import { Ionicons } from '@expo/vector-icons';
+import GLOBALS from '../../../../constants';
+import LogoCompetences from './components/LogoCompetences';
 
 const height = Dimensions.get('window').height;
 const width = Dimensions.get('window').width;
 
-function CVCard({ name, profession, uri, competences, onPress = () => null }) {
+const CVCard = ({ name, profession, uri, competences, onPress = () => null }) => {
   return (
     <TouchableOpacity onPress={onPress}>
       <View style={styles.cardBase}>
@@ -36,7 +36,7 @@ function CVCard({ name, profession, uri, competences, onPress = () => null }) {
       </View>
     </TouchableOpacity>
   );
-}
+};
 
 const styles = StyleSheet.create({
   cardBase: {

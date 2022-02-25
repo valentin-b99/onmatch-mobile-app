@@ -1,14 +1,14 @@
 import { TextInput, StyleSheet } from 'react-native';
 import React from 'react';
 
-function RoundedTextInput({ placeholder }) {
+const RoundedTextInput = ({ placeholder }) => {
   return (
     <TextInput
       placeholder={placeholder}
       style={styles.textInput}>
     </TextInput>
   );
-}
+};
 
 const styles = StyleSheet.create({
   textInput: {

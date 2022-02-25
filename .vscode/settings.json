@@ -1,0 +1,18 @@
+{
+  "eslint.format.enable": true,
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": true
+  },
+  "eslint.alwaysShowStatus": true,
+  "search.exclude": {
+    "**/node_modules/**": true,
+    "**/.git": true,
+    "**/.expo*": true,
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/.git": true,
+    "**/.expo*": true,
+  }
+}

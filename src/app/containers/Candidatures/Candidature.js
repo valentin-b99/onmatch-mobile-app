@@ -1,22 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import {
-  StyleSheet,
-  ScrollView,
-  View,
-  Text,
-  Dimensions,
-  Image,
-  TouchableOpacity,
-} from 'react-native';
-import BackgroundWave from './components/BackgroundWave';
+import { StyleSheet, ScrollView, View, Text, Dimensions, Image, TouchableOpacity } from 'react-native';
 
 import { Avatar } from 'react-native-elements/dist/avatar/Avatar';
 import { Entypo } from '@expo/vector-icons';
+import BackgroundWave from './components/BackgroundWave';
 import PreEntretienCard from '../../components/Cards/PreEntretienCard';
 
 const height = Dimensions.get('window').height;
 
-function Candidature({ navigation }) {
+const Candidature = ({ navigation }) => {
   const [candidature, setCandidature] = useState(null);
 
   useEffect(() => {
@@ -30,8 +22,8 @@ function Candidature({ navigation }) {
       hour: '1',
       type: ['CDI', 'Temps plein'],
       competences: ['React', 'Node.js', 'Anglais'],
-      description:
-        'Au sein d’une équipe conviviale de 4 personnes vous serez rattaché vous travaillerez de manière transversale avec le reste de l’équipe.',
+      description: 'Au sein d’une équipe conviviale de 4 personnes vous serez rattaché vous '
+        + 'travaillerez de manière transversale avec le reste de l’équipe.',
       entretien: [{
         id: 0,
         number: 1,
@@ -138,7 +130,7 @@ function Candidature({ navigation }) {
       </View>
     </BackgroundWave>
   );
-}
+};
 
 const styles = StyleSheet.create({
   main: {

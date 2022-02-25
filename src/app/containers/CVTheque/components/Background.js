@@ -1,12 +1,12 @@
 import { Dimensions, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import GLOBALS from '../../../../../constants';
 import React from 'react';
+import GLOBALS from '../../../../../constants';
 
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
-export default function Background(props) {
+const Background = ({ children }) => {
   return (
     <View style={styles.container}>
       <LinearGradient
@@ -14,10 +14,12 @@ export default function Background(props) {
         style={styles.ovale}
       />
       <View style={styles.ovale}/>
-      {props.children}
+      {children}
     </View>
   );
-}
+};
+
+export default Background;
 
 const styles = StyleSheet.create({
   container: {

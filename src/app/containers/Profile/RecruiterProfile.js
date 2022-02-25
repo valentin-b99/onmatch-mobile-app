@@ -1,17 +1,10 @@
 import React from 'react';
-import ProfileLayout from './ProfileLayout';
-import {
-  View,
-  TouchableOpacity,
-  Text,
-  StyleSheet,
-  Dimensions,
-} from 'react-native';
+import { View, TouchableOpacity, Text, StyleSheet, Dimensions } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import ProfileLayout from './ProfileLayout';
 
-export default function RecruiterProfile() {
+const RecruiterProfile = () => {
   const windowHeight = Dimensions.get('window').height;
-  const windowWidth = Dimensions.get('window').width;
   const noop = React.useMemo(() => null);
 
   const styles = StyleSheet.create({
@@ -48,4 +41,6 @@ export default function RecruiterProfile() {
       </View>
     </ProfileLayout>
   );
-}
+};
+
+export default RecruiterProfile;

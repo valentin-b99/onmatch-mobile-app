@@ -6,7 +6,7 @@ import GLOBALS from '../../../../constants';
 
 const width = Dimensions.get('window').width;
 
-function PreEntretienCard({ id, number, question, onPress = () => null }) {
+const PreEntretienCard = ({ number, question, onPress = () => null }) => {
   return (
     <TouchableOpacity onPress={onPress}>
       <View style={styles.card}>
@@ -16,12 +16,12 @@ function PreEntretienCard({ id, number, question, onPress = () => null }) {
             <Text style={styles.textSubTitle}>{question}</Text>
           </View>
           <AntDesign style={{ alignSelf: 'center' }} name="caretright" size={35}
-                     color={GLOBALS.COLOR.PRIMARY_LIGHT}/>
+            color={GLOBALS.COLOR.PRIMARY_LIGHT}/>
         </View>
       </View>
     </TouchableOpacity>
   );
-}
+};
 
 const styles = StyleSheet.create({
   card: {

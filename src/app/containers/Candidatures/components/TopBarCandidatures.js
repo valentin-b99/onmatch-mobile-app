@@ -1,16 +1,9 @@
-import { Entypo } from '@expo/vector-icons';
 import React from 'react';
-import {
-  StyleSheet,
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-} from 'react-native';
+import { StyleSheet, View, Text, TextInput } from 'react-native';
 import { Avatar } from 'react-native-elements/dist/avatar/Avatar';
 import GLOBALS from '../../../../../constants';
 
-const TopBarCandidatures = ({ name = 'User', OnPress = () => null }) => {
+const TopBarCandidatures = () => {
   return (
     <View style={styles.topbar}>
       <View style={styles.topContainer}>
@@ -87,6 +80,5 @@ const styles = StyleSheet.create({
     elevation: 4,
     marginBottom: 30,
     marginTop: 15,
-    // color: "#44444480"
   },
 });

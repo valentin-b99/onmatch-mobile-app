@@ -46,9 +46,9 @@ export default {
       experiences: 'Experiences *',
       typeOffre: 'Type of job offer',
       preEntretien: 'Pré-Interview',
-      newPost: "Create job offer",
+      newPost: 'Create job offer',
       requiredField: '* Required fields',
-      newPosts: "Offer Create ",
+      newPosts: 'Offer Create ',
 
     },
     'fr': { 
@@ -100,7 +100,7 @@ export default {
       preEntretien: 'Pré-entretien',
       newPost: "Créer Offre d'Emploi",
       requiredField: '* Champs Obligatoires',
-      newPosts: "Créer Offre ",
+      newPosts: 'Créer Offre ',
 
 
     },

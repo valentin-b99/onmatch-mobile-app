@@ -4,7 +4,7 @@ import CandidatureCard from '../../components/Cards/CandidatureCard';
 import Background from './components/Background';
 import TopBarCandidatures from './components/TopBarCandidatures';
 
-function Candidatures({ navigation }) {
+const Candidatures = ({ navigation }) => {
   const [candidatures, setCandidatures] = useState(null);
 
   useEffect(() => {
@@ -35,8 +35,8 @@ function Candidatures({ navigation }) {
       <View style={styles.main}>
         <TopBarCandidatures OnPress={() => navigation.navigate('BottomBarJobSeeker')}></TopBarCandidatures>
         <ScrollView>
-          {candidatures &&
-            candidatures.map((data, index) => {
+          {candidatures
+            && candidatures.map((data, index) => {
               return (
                 <CandidatureCard
                   key={index}
@@ -52,7 +52,7 @@ function Candidatures({ navigation }) {
       </View>
     </Background>
   );
-}
+};
 
 const styles = StyleSheet.create({
   main: {

@@ -1,15 +1,9 @@
 import React from 'react';
-import ProfileLayout from './ProfileLayout';
-import {
-  View,
-  TouchableOpacity,
-  Text,
-  StyleSheet,
-  Dimensions,
-} from 'react-native';
+import { View, TouchableOpacity, Text, StyleSheet, Dimensions } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import ProfileLayout from './ProfileLayout';
 
-export default function JobSeekerProfile() {
+const JobSeekerProfile = () => {
   const windowHeight = Dimensions.get('window').height;
   const windowWidth = Dimensions.get('window').width;
   const noop = React.useMemo(() => null);
@@ -59,4 +53,6 @@ export default function JobSeekerProfile() {
       </View>
     </ProfileLayout>
   );
-}
+};
+
+export default JobSeekerProfile;

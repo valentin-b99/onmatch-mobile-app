@@ -2,14 +2,16 @@ import React from 'react';
 import { Text, StyleSheet, View } from 'react-native';
 
 
-export default function Title({ title, text }) {
+const Title = ({ title, text }) => {
   return (
-      <View style={styles.container}>
-        <Text style={styles.title}>{title}</Text>
-        <Text style={styles.text}>{text}</Text>
-      </View>
+    <View style={styles.container}>
+      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.text}>{text}</Text>
+    </View>
   );
-}
+};
+
+export default Title;
 
 const styles = StyleSheet.create({
   container: {

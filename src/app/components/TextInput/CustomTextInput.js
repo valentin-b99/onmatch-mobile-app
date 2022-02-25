@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import GLOBALS from '../../../../constants';
 
-export default function CustomTextInput({
+const CustomTextInput = ({
   style,
   placeholder = 'placehold',
   exemple = 'example',
@@ -13,7 +13,7 @@ export default function CustomTextInput({
   onChangeText,
   password = false,
   email = false,
-}) {
+}) => {
   if (password) {
     return (
       <View style={style}>
@@ -69,4 +69,6 @@ export default function CustomTextInput({
       </View>
     );
   }
-}
+};
+
+export default CustomTextInput;

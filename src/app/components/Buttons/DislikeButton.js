@@ -1,8 +1,8 @@
 import React from 'react';
 import { Icon } from 'react-native-elements';
 import { StyleSheet, View } from 'react-native';
-import GLOBALS from '../../../../constants';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import GLOBALS from '../../../../constants';
 
 const DislikeButton = ({ onPress = () => null }) => {
   return (

@@ -1,9 +1,8 @@
 import React from 'react';
 import { StyleSheet, View, Text, TouchableOpacity } from 'react-native';
 import { Avatar } from 'react-native-elements/dist/avatar/Avatar';
-import GLOBALS from '../../../../../constants';
 import { AntDesign } from '@expo/vector-icons';
-import navigation from '../../../navigation/navigation';
+import GLOBALS from '../../../../../constants';
 
 const TopBarRecruiter = ({ name = 'User', onPress }) => {
   return (
