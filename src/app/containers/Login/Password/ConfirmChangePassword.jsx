@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { TouchableOpacity } from 'react-native';
 import { StyleSheet, Text, View } from 'react-native';
 import Title from '../../../components/Title/Title';
 
@@ -10,10 +9,10 @@ import GLOBALS from '../../../../../constants';
 
 import CustomTextInput from '../../../components/TextInput/CustomTextInput';
 
-export default function ForgetPassword({ navigation }) {
+const ForgetPassword = ({ navigation }) => {
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmPassword] = useState('');
- 
+
   const onNavigationPress = async () => {
     navigation.navigate('NewPassword');
   };
@@ -24,9 +23,11 @@ export default function ForgetPassword({ navigation }) {
     <View style={styles.container}>
       <OvalTopBar text="Mot de passe" onPress={onNavigationPress} />
       <View style={styles.inputViews}>
-      <Title  marginTop= "20" title= "Mot de passe oublié"/>
-        <Text style={styles.forgotPasswordText}> 
-        Nouveau mot de passe </Text>
+        <Title  marginTop="20" title="Mot de passe oublié"/>
+        <Text style={styles.forgotPasswordText}>
+          Nouveau mot de passe
+          {' '}
+        </Text>
         <CustomTextInput
           style={styles.inputView}
           value={newPassword}
@@ -34,27 +35,31 @@ export default function ForgetPassword({ navigation }) {
           placeholder="Nouveau mot de passe"
           newPassword={true}
         />
-        <Text style={styles.forgotPasswordText}> 
-        Confirmer votre nouveau mot de passe </Text>
+        <Text style={styles.forgotPasswordText}>
+          Confirmer votre nouveau mot de passe
+          {' '}
+        </Text>
         <CustomTextInput
           style={styles.inputView}
           value={confirmNewPassword}
           onChangeText={text => setConfirmPassword(text)}
           placeholder="Confirmer votre mot de passe"
           confirmNewPassword={true}
-          />
+        />
         <View style={styles.buttonView}>
-            <CustomButton
-                backgroundColor={GLOBALS.COLOR.PRIMARY}
-                color={GLOBALS.DEFAULT_COLOR.WHITE}
-                text="Réinitialiser mon mot de passe"
-                onPress={onNewPassword}
-            />
+          <CustomButton
+            backgroundColor={GLOBALS.COLOR.PRIMARY}
+            color={GLOBALS.DEFAULT_COLOR.WHITE}
+            text="Réinitialiser mon mot de passe"
+            onPress={onNewPassword}
+          />
         </View>
       </View>
     </View>
   );
-}
+};
+
+export default ForgetPassword;
 
 const styles = StyleSheet.create({
   container: {
@@ -111,5 +116,5 @@ const styles = StyleSheet.create({
     bottom: -100,
     justifyContent: 'center',
     alignItems: 'center',
-},
+  },
 });

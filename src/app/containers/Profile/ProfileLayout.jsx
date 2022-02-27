@@ -6,7 +6,7 @@ import { Avatar } from 'react-native-elements/dist/avatar/Avatar';
 import { Badge } from 'react-native-elements/dist/badge/Badge';
 import Background from './containers/Background';
 
-export default function ProfileLayout({ isRecruiter = false, children }) {
+const ProfileLayout = ({ isRecruiter = false, children }) => {
   const windowHeight = Dimensions.get('window').height;
 
   // eslint-disable-next-line no-unused-vars
@@ -103,4 +103,6 @@ export default function ProfileLayout({ isRecruiter = false, children }) {
       </Background>
     </View>
   );
-}
+};
+
+export default ProfileLayout;

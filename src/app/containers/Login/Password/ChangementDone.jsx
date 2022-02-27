@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import CustomButton from '../../../components/Buttons/CustomButton';
@@ -7,7 +7,7 @@ import OvalTopBar from '../../../components/OvalTopBar';
 import GLOBALS from '../../../../../constants';
 
 
-export default function ForgetPassword({ navigation }) {
+const ForgetPassword = ({ navigation }) => {
   const onNavigationPress = async () => {
     navigation.navigate('ConfirmChangePassword');
   };
@@ -18,20 +18,24 @@ export default function ForgetPassword({ navigation }) {
     <View style={styles.container}>
       <OvalTopBar marginRight="200px" text="Mot de passe" onPress={onNavigationPress} />
       <View style={styles.inputViews}>
-        <Text style={styles.forgotPasswordText}> 
-        Votre mot de passe à bien été modifié. Veuillez retourner sur la page de connexion </Text>
+        <Text style={styles.forgotPasswordText}>
+          Votre mot de passe à bien été modifié. Veuillez retourner sur la page de connexion
+          {' '}
+        </Text>
         <View style={styles.buttonView}>
-            <CustomButton
-                backgroundColor={GLOBALS.COLOR.PRIMARY}
-                color={GLOBALS.DEFAULT_COLOR.WHITE}
-                text="Retour sur la page de connexion"
-                onPress={onNewPassword}
-            />
+          <CustomButton
+            backgroundColor={GLOBALS.COLOR.PRIMARY}
+            color={GLOBALS.DEFAULT_COLOR.WHITE}
+            text="Retour sur la page de connexion"
+            onPress={onNewPassword}
+          />
         </View>
       </View>
     </View>
   );
-}
+};
+
+export default ForgetPassword;
 
 const styles = StyleSheet.create({
   container: {
@@ -88,5 +92,5 @@ const styles = StyleSheet.create({
     bottom: -100,
     justifyContent: 'center',
     alignItems: 'center',
-},
+  },
 });

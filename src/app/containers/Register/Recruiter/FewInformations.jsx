@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { TouchableOpacity, StyleSheet, View, ScrollView } from 'react-native';
 
+import i18n from 'i18n-js';
 import CustomButton from '../../../components/Buttons/CustomButton';
 import OvalTopBar from '../../../components/OvalTopBar';
 
 import GLOBALS from '../../../../../constants';
 import CustomTextInput from '../../../components/TextInput/CustomTextInput';
 
-import i18n from 'i18n-js';
 
-export default function FewInformations({ navigation }) {
+const FewInformations = ({ navigation }) => {
   const [firstName, setFirstName] = useState({ value: '', error: '' });
   const [lastName, setLastName] = useState({ value: '', error: '' });
   const [companyName, setCompanyName] = useState({ value: '', error: '' });
@@ -31,14 +31,14 @@ export default function FewInformations({ navigation }) {
         <CustomTextInput
           style={styles.firstInputView}
           value={firstName}
-          onChangeText={(text) => setFirstName({ value: text, error: '' })}
+          onChangeText={text => setFirstName({ value: text, error: '' })}
           placeholder={i18n.t('name')}
         />
         <TouchableOpacity style={styles.photo} />
         <CustomTextInput
           style={styles.inputView}
           value={lastName}
-          onChangeText={(text) => setLastName({ value: text, error: '' })}
+          onChangeText={text => setLastName({ value: text, error: '' })}
           placeholder={i18n.t('surname')}
         />
         <CustomTextInput
@@ -73,7 +73,7 @@ export default function FewInformations({ navigation }) {
       </View>
     </ScrollView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {
@@ -133,3 +133,5 @@ const styles = StyleSheet.create({
     marginBottom: '35%',
   },
 });
+
+export default FewInformations;

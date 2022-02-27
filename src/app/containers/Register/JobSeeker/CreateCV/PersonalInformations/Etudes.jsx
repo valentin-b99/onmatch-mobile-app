@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { TouchableOpacity } from 'react-native';
 import { StyleSheet, View, ScrollView, Text } from 'react-native';
 
 import CustomButton from '../../../../../components/Buttons/CustomButton';
@@ -11,7 +10,7 @@ import OvalTopBar from '../../../../../components/OvalTopBar';
 
 
 
-export default function Etudes({ navigation }) {
+const Etudes = ({ navigation }) => {
   const [firstName, setFirstName] = useState({ value: '', error: '' });
   const [lastName, setLastName] = useState({ value: '', error: '' });
   const [country, setCountry] = useState({ value: '', error: '' });
@@ -27,65 +26,66 @@ export default function Etudes({ navigation }) {
   };
 
   return (
-    
     <ScrollView>
-    <View style={styles.container}>
-      <OvalTopBar text="Etudes" onPress={onNavigationPress} />
-      <View style={styles.inputViews}>
-        <CustomTextInput
-          style={styles.firstInputView}
-          value={firstName}
-          onChangeText={text => setFirstName({ value: text, error: '' })}
-          placeholder="Diplome *"
-        />
-        <CustomTextInput
-          style={styles.inputView}
-          value={lastName}
-          onChangeText={text => setLastName({ value: text, error: '' })}
-          placeholder="Domaine d'étude"
-        />
-        <CustomTextInput
-          style={styles.inputView}
-          value={country}
-          onChangeText={text => setCountry({ value: text, error: '' })}
-          done
-          placeholder="Etablissement"
-        />
-         <CustomTextInput
-          style={styles.inputView}
-          value={city}
-          onChangeText={text => setCity({ value: text, error: '' })}
-          done
-          placeholder="Ville"
-        /> 
-        <CustomTextInput
-        style={styles.inputView}
-        value={phoneNumber}
-        onChangeText={text => setPhoneNumber({ value: text, error: '' })}
-        done
-        placeholder="Numéro de Téléphone"
-      />
+      <View style={styles.container}>
+        <OvalTopBar text="Etudes" onPress={onNavigationPress} />
+        <View style={styles.inputViews}>
+          <CustomTextInput
+            style={styles.firstInputView}
+            value={firstName}
+            onChangeText={text => setFirstName({ value: text, error: '' })}
+            placeholder="Diplome *"
+          />
+          <CustomTextInput
+            style={styles.inputView}
+            value={lastName}
+            onChangeText={text => setLastName({ value: text, error: '' })}
+            placeholder="Domaine d'étude"
+          />
+          <CustomTextInput
+            style={styles.inputView}
+            value={country}
+            onChangeText={text => setCountry({ value: text, error: '' })}
+            done
+            placeholder="Etablissement"
+          />
+          <CustomTextInput
+            style={styles.inputView}
+            value={city}
+            onChangeText={text => setCity({ value: text, error: '' })}
+            done
+            placeholder="Ville"
+          /> 
+          <CustomTextInput
+            style={styles.inputView}
+            value={phoneNumber}
+            onChangeText={text => setPhoneNumber({ value: text, error: '' })}
+            done
+            placeholder="Numéro de Téléphone"
+          />
 
-      </View>
-      <View style={styles.buttonView}>
-            <Text style={{ color: "blue", fontWeight: "bold", alignItems: 'center',
-            justifyContent: 'center',
-                marginTop: '15%',}}>
-                        Sauvegarder
-            </Text>
         </View>
         <View style={styles.buttonView}>
-        <CustomButton
-          backgroundColor={GLOBALS.COLOR.PRIMARY}
-          color="#fff"
-          text="Continuer"
-          onPress={onNextPress}
-        />
+          <Text style={{ color: 'blue', fontWeight: 'bold', alignItems: 'center',
+            justifyContent: 'center',
+            marginTop: '15%' }}>
+            Sauvegarder
+          </Text>
+        </View>
+        <View style={styles.buttonView}>
+          <CustomButton
+            backgroundColor={GLOBALS.COLOR.PRIMARY}
+            color="#fff"
+            text="Continuer"
+            onPress={onNextPress}
+          />
+        </View>
       </View>
-    </View>
     </ScrollView>
   );
-}
+};
+
+export default Etudes;
 
 const styles = StyleSheet.create({
   container: {

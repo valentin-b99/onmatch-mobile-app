@@ -1,7 +1,7 @@
 import * as React from 'react';
 import Svg, { Path, Defs, LinearGradient, Stop } from 'react-native-svg';
 
-function WaveBar(props) {
+const WaveBar = props => {
   return (
     <Svg
       width={375}
@@ -11,6 +11,7 @@ function WaveBar(props) {
       xmlns="http://www.w3.org/2000/svg"
       {...props}>
       <Path
+        // eslint-disable-next-line max-len
         d="M66.5 218.5C28 217 0 208 0 208v-386h375.5v414.5s-3.5 2-43.5 4-67.5-14.5-87-22-34-19-65.5-20-74.5 21.5-113 20z"
         fill="url(#prefix__paint0_linear)"
       />
@@ -28,9 +29,9 @@ function WaveBar(props) {
       </Defs>
     </Svg>
   );
-}
+};
 
-export function WaveBarRecruiter(props) {
+export const WaveBarRecruiter = props => {
   return (
     <Svg
       width={375}
@@ -40,6 +41,7 @@ export function WaveBarRecruiter(props) {
       xmlns="http://www.w3.org/2000/svg"
       {...props}>
       <Path
+        // eslint-disable-next-line max-len
         d="M66.5 218.5C28 217 0 208 0 208v-386h375.5v414.5s-3.5 2-43.5 4-67.5-14.5-87-22-34-19-65.5-20-74.5 21.5-113 20z"
         fill="url(#prefix__paint0_linear)"
       />
@@ -57,6 +59,6 @@ export function WaveBarRecruiter(props) {
       </Defs>
     </Svg>
   );
-}
+};
 
 export default WaveBar;

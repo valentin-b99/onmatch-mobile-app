@@ -2,20 +2,20 @@ import React from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text, View } from 'react-native';
 
+import i18n from 'i18n-js';
 import CustomButton from '../../components/Buttons/CustomButton';
 import Logo from '../../components/Icons/Logo';
 import OnMatch from '../../components/Icons/OnMatch';
-import i18n from 'i18n-js';
 
 
-export default function Welcome({ navigation }) {
+const Welcome = ({ navigation }) => {
   const onLoginPressed = async () => {
     navigation.navigate('Login');
   };
 
-    const onRegisterPressed = async () => {
-        navigation.navigate('Register');
-    };
+  const onRegisterPressed = async () => {
+    navigation.navigate('Register');
+  };
 
   return (
     <LinearGradient colors={['#000428', '#004E92']} style={styles.container}>
@@ -31,7 +31,7 @@ export default function Welcome({ navigation }) {
           marginBottom: '35%',
         }}
       >
-       {i18n.t('welcome')}
+        {i18n.t('welcome')}
       </Text>
       <CustomButton
         text={i18n.t('login')} onPress={onLoginPressed}
@@ -41,7 +41,9 @@ export default function Welcome({ navigation }) {
       />
     </LinearGradient>
   );
-}
+};
+
+export default Welcome;
 
 const styles = StyleSheet.create({
   container: {

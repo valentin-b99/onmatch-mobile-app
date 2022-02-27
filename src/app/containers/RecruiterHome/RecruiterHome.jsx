@@ -46,7 +46,7 @@ const mock_data = [
   },
 ];
 
-export function RecruiterHome() {
+export const RecruiterHome = () => {
   const height = Dimensions.get('window').height;
   const swipe = useRef(new Animated.ValueXY()).current;
   const tiltSign = useRef(new Animated.Value(1)).current;
@@ -151,7 +151,7 @@ export function RecruiterHome() {
       </View>
     </Background>
   );
-}
+};
 
 const styles = StyleSheet.create({
   main: {

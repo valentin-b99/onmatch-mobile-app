@@ -1,7 +1,7 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { RecruiterHome } from '../RecruiterHome/RecruiterHome';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { RecruiterHome } from '../RecruiterHome/RecruiterHome';
 // import RecruiterProfile from '../Profile/RecruiterProfile';
 import { CVTheque } from '../CVTheque/CVTheque';
 
@@ -10,12 +10,12 @@ import GLOBALS from '../../../../constants';
 
 const Tab = createBottomTabNavigator();
 
-export default function BottomBarRecruiter({ }) {
+const BottomBarRecruiter = () => {
   return (
     <Tab.Navigator
       tabBarOptions={{
         inactiveTintColor: '#444444',
-        activeTintColor: GLOBALS.COLOR.PRIMARY
+        activeTintColor: GLOBALS.COLOR.PRIMARY,
       }}
     >
       <Tab.Screen
@@ -80,4 +80,6 @@ export default function BottomBarRecruiter({ }) {
       />
     </Tab.Navigator>
   );
-}
+};
+
+export default BottomBarRecruiter;

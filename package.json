@@ -6,8 +6,8 @@
     "ios": "expo start --clear --ios",
     "web": "expo start --clear --web",
     "eject": "expo eject",
-    "lint": "eslint .",
-    "lint:fix": "eslint --fix .",
+    "lint": "eslint --ext .js --ext .jsx .",
+    "lint:fix": "eslint --fix --ext .js --ext .jsx .",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"

@@ -9,7 +9,7 @@ import GLOBALS from '../../../../constants';
 
 import CustomTextInput from '../../components/TextInput/CustomTextInput';
 
-export default function Login({ navigation }) {
+const Login = ({ navigation }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
@@ -65,7 +65,9 @@ export default function Login({ navigation }) {
       </View>
     </View>
   );
-}
+};
+
+export default Login;
 
 const styles = StyleSheet.create({
   container: {

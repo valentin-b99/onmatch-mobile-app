@@ -1,13 +1,13 @@
 import React, {} from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import i18n from 'i18n-js';
 import CustomButton from '../../components/Buttons/CustomButton';
 import OvalTopBar from '../../components/OvalTopBar';
 
 import GLOBALS from '../../../../constants';
-import i18n from 'i18n-js';
 
-export default function Register({ navigation }) {
+const Register = ({ navigation }) => {
   const onNavigationPress = async () => {
     navigation.navigate('Register');
   };
@@ -30,23 +30,25 @@ export default function Register({ navigation }) {
 
       <View style={styles.buttonView}>
         <CustomButton
-            backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color={GLOBALS.DEFAULT_COLOR.WHITE}
-            text={i18n.t('jobSeeker')}
-            marginBottom="8%"
-            onPress={JobSeekerPress}
+          backgroundColor={GLOBALS.COLOR.PRIMARY}
+          color={GLOBALS.DEFAULT_COLOR.WHITE}
+          text={i18n.t('jobSeeker')}
+          marginBottom="8%"
+          onPress={JobSeekerPress}
         />
         <CustomButton
-            backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color={GLOBALS.DEFAULT_COLOR.WHITE}
-            text={i18n.t('recruiter')}
-            marginBottom="0%"
-            onPress={RecruiterPress}
+          backgroundColor={GLOBALS.COLOR.PRIMARY}
+          color={GLOBALS.DEFAULT_COLOR.WHITE}
+          text={i18n.t('recruiter')}
+          marginBottom="0%"
+          onPress={RecruiterPress}
         />
       </View>
     </View>
   );
-}
+};
+
+export default Register;
 
 const styles = StyleSheet.create({
   container: {

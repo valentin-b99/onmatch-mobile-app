@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { TouchableOpacity } from 'react-native';
 import { StyleSheet, Text, View } from 'react-native';
 import Title from '../../../components/Title/Title';
 
@@ -10,9 +9,8 @@ import GLOBALS from '../../../../../constants';
 
 import CustomTextInput from '../../../components/TextInput/CustomTextInput';
 
-export default function ForgetPassword({ navigation }) {
+const ForgetPassword = ({ navigation }) => {
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
 
   const onNavigationPress = async () => {
     navigation.navigate('Login');
@@ -27,35 +25,39 @@ export default function ForgetPassword({ navigation }) {
     <View style={styles.container}>
       <OvalTopBar text="Mot de passe" onPress={onNavigationPress} />
       <View style={styles.inputViews}>
-      <Title  marginTop= "20" title= "Mot de passe oublié?"/>
-      <Title  marginTop= "30" title= "Réinitialiser votre mot de passe"/>
+        <Title  marginTop= "20" title= "Mot de passe oublié?"/>
+        <Title  marginTop= "30" title= "Réinitialiser votre mot de passe"/>
 
-        <Text style={styles.forgotPasswordText}> 
-        Veuillez indiquer l’adresse e-mail utilisee pour vous connecter. 
-        Si nous trouvons un compte associe, nous vous enverrons des instructions 
-        pour reinitialiser votre mot de passe </Text>
+        <Text style={styles.forgotPasswordText}>
+          Veuillez indiquer l’adresse e-mail utilisee pour vous connecter. 
+          Si nous trouvons un compte associe, nous vous enverrons des instructions 
+          pour reinitialiser votre mot de passe
+          {' '}
+        </Text>
         <CustomTextInput
           style={styles.inputView}
           value={email}
           onChangeText={text => setEmail(text)}
           placeholder="Adresse e-mail"
-          exemple='example@example.com'
+          exemple="example@example.com"
           email={true}
         />
         <View style={styles.buttonView}>
-            <CustomButton
-                backgroundColor={GLOBALS.COLOR.PRIMARY}
-                color={GLOBALS.DEFAULT_COLOR.WHITE}
-                text="Envoyer la demande"
-                onPress={onNewPassword}
-            />
+          <CustomButton
+            backgroundColor={GLOBALS.COLOR.PRIMARY}
+            color={GLOBALS.DEFAULT_COLOR.WHITE}
+            text="Envoyer la demande"
+            onPress={onNewPassword}
+          />
         </View>
         <Text style={styles.returnLogin} onPress={onForgetPassword} >Retour sur la page de login</Text>
 
       </View>
     </View>
   );
-}
+};
+
+export default ForgetPassword;
 
 const styles = StyleSheet.create({
   container: {
@@ -124,5 +126,5 @@ const styles = StyleSheet.create({
     bottom: -100,
     justifyContent: 'center',
     alignItems: 'center',
-},
+  },
 });

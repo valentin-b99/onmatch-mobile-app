@@ -2,15 +2,15 @@ import React, { useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { StyleSheet, ScrollView, View, Text } from 'react-native';
 
+import i18n from 'i18n-js';
 import CustomButton from '../../../components/Buttons/CustomButton';
 import OvalTopBar from '../../../components/OvalTopBar';
 
 import GLOBALS from '../../../../../constants';
 
 import CustomTextInput from '../../../components/TextInput/CustomTextInput';
-import i18n from 'i18n-js';
 
-export default function PersonalInformations({ navigation }) {
+const PersonalInformations = ({ navigation }) => {
   const [firstName, setFirstName] = useState({ value: '', error: '' });
   const [lastName, setLastName] = useState({ value: '', error: '' });
   const [country, setCountry] = useState({ value: '', error: '' });
@@ -27,62 +27,62 @@ export default function PersonalInformations({ navigation }) {
 
   return (
     <ScrollView>
-    <View style={styles.container}>
-      <OvalTopBar text={i18n.t('register')} onPress={onNavigationPress} />
-      <View style={styles.inputViews}>
-        <CustomTextInput
-          style={styles.firstInputView}
-          value={firstName}
-          onChangeText={text => setFirstName({ value: text, error: '' })}
-          placeholder={i18n.t('name')}
-        />
-        <TouchableOpacity style={styles.photo} />
-        <CustomTextInput
-          style={styles.inputView}
-          value={lastName}
-          onChangeText={text => setLastName({ value: text, error: '' })}
-          placeholder={i18n.t('surname')}
-        />
-        <CustomTextInput
-          style={styles.inputView}
-          value={country}
-          onChangeText={text => setCountry({ value: text, error: '' })}
-          done
-          placeholder={i18n.t('dateOfBirth')}
-        />
-         <CustomTextInput
-          style={styles.inputView}
-          value={city}
-          onChangeText={text => setCity({ value: text, error: '' })}
-          done
-          placeholder="Ville"
-        /> 
-        <CustomTextInput
-        style={styles.inputView}
-        value={phoneNumber}
-        onChangeText={text => setPhoneNumber({ value: text, error: '' })}
-        done
-        placeholder="Numéro de Téléphone"
-      />
+      <View style={styles.container}>
+        <OvalTopBar text={i18n.t('register')} onPress={onNavigationPress} />
+        <View style={styles.inputViews}>
+          <CustomTextInput
+            style={styles.firstInputView}
+            value={firstName}
+            onChangeText={text => setFirstName({ value: text, error: '' })}
+            placeholder={i18n.t('name')}
+          />
+          <TouchableOpacity style={styles.photo} />
+          <CustomTextInput
+            style={styles.inputView}
+            value={lastName}
+            onChangeText={text => setLastName({ value: text, error: '' })}
+            placeholder={i18n.t('surname')}
+          />
+          <CustomTextInput
+            style={styles.inputView}
+            value={country}
+            onChangeText={text => setCountry({ value: text, error: '' })}
+            done
+            placeholder={i18n.t('dateOfBirth')}
+          />
+          <CustomTextInput
+            style={styles.inputView}
+            value={city}
+            onChangeText={text => setCity({ value: text, error: '' })}
+            done
+            placeholder="Ville"
+          /> 
+          <CustomTextInput
+            style={styles.inputView}
+            value={phoneNumber}
+            onChangeText={text => setPhoneNumber({ value: text, error: '' })}
+            done
+            placeholder="Numéro de Téléphone"
+          />
 
-      </View>
-      <View style={styles.buttonView}>
-        <Text style={{ color: "blue", fontWeight: "bold",}}>
+        </View>
+        <View style={styles.buttonView}>
+          <Text style={{ color: 'blue', fontWeight: 'bold' }}>
             Sauvegarder
-        </Text>
-      </View>
-      <View style={styles.buttonView}>
-        <CustomButton
-          backgroundColor={GLOBALS.COLOR.PRIMARY}
-          color="#fff"
-          text="Suivant"
-          onPress={onNextPress}
-        />
-      </View>
+          </Text>
+        </View>
+        <View style={styles.buttonView}>
+          <CustomButton
+            backgroundColor={GLOBALS.COLOR.PRIMARY}
+            color="#fff"
+            text="Suivant"
+            onPress={onNextPress}
+          />
+        </View>
       </View>
     </ScrollView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {
@@ -144,3 +144,5 @@ const styles = StyleSheet.create({
     marginBottom: '20%',
   },
 });
+
+export default PersonalInformations;

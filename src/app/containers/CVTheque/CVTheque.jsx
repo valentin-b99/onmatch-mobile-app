@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
+import { Text, StyleSheet, Dimensions, View, ScrollView, ActivityIndicator } from 'react-native';
 import Background from './components/Background';
 import RoundedTextInput from '../../components/TextInput/RoundedTextInput';
-import { Text, StyleSheet, Dimensions, View, ScrollView, ActivityIndicator } from 'react-native';
 
 import GLOBALS from '../../../../constants';
 import CVCard from '../../components/Cards/CVCard';
 
 const height = Dimensions.get('window').height;
 
-export function CVTheque({ navigation }) {
+const CVTheque = ({ navigation }) => {
   const [cv, setCv] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -19,6 +19,7 @@ export function CVTheque({ navigation }) {
       id: 1,
       name: 'Andrew Jacobi',
       profession: 'Développeur Web',
+      // eslint-disable-next-line max-len
       uri: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
       competences: [{
         logo: 'react',
@@ -39,6 +40,7 @@ export function CVTheque({ navigation }) {
       id: 3,
       name: 'Antoni Bascarenno',
       profession: 'Architecte Logiciel',
+      // eslint-disable-next-line max-len
       uri: 'https://gal.img.pmdstatic.net/scale/https.3A.2F.2Fi.2Epmdstatic.2Enet.2Fgal.2F2022.2F01.2F26.2Fd8c7ca4f-1d18-47ca-a559-c9ec14f707a4.2Ejpeg/autox600/quality/65/depute-europeen-de-26-ans-jordan-bardella-remplace-marine-le-pen-a-la-tete-du-rn-pendant-la-presidentielle.jpg',
       competences: [{
         logo: 'php',
@@ -101,7 +103,9 @@ export function CVTheque({ navigation }) {
       </ScrollView>
     </Background>
   );
-}
+};
+
+export default CVTheque;
 
 const styles = StyleSheet.create({
   boxTitle: {

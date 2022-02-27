@@ -1,7 +1,7 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { JobSeekerHome } from '../JobSeekerHome/JobSeekerHome';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { JobSeekerHome } from '../JobSeekerHome/JobSeekerHome';
 
 import GLOBALS from '../../../../constants';
 import JobSeekerProfile from '../Profile/JobSeekerProfile';
@@ -10,12 +10,12 @@ import Candidatures from '../Candidatures/Candidatures';
 
 const Tab = createBottomTabNavigator();
 
-export default function BottomBarJobSeeker({ }) {
+const BottomBarJobSeeker = () => {
   return (
     <Tab.Navigator
       tabBarOptions={{
         inactiveTintColor: '#444444',
-        activeTintColor: GLOBALS.COLOR.PRIMARY
+        activeTintColor: GLOBALS.COLOR.PRIMARY,
       }}
     >
       <Tab.Screen
@@ -81,4 +81,6 @@ export default function BottomBarJobSeeker({ }) {
       />
     </Tab.Navigator>
   );
-}
+};
+
+export default BottomBarJobSeeker;

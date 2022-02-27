@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { TouchableOpacity } from 'react-native';
 import { StyleSheet, Text, View } from 'react-native';
 import Title from '../../../components/Title/Title';
 
@@ -10,7 +9,7 @@ import GLOBALS from '../../../../../constants';
 
 import CustomTextInput from '../../../components/TextInput/CustomTextInput';
 
-export default function ForgetPassword({ navigation }) {
+const ForgetPassword = ({ navigation }) => {
   const [verificationCode, setVerificationCode] = useState('');
   const onNavigationPress = async () => {
     navigation.navigate('ForgotPassword');
@@ -23,9 +22,12 @@ export default function ForgetPassword({ navigation }) {
     <View style={styles.container}>
       <OvalTopBar text="Mot de Passe" onPress={onNavigationPress} />
       <View style={styles.inputViews}>
-      <Title  marginTop= "20" title= "Envoi de votre code de vérification"/>
-        <Text style={styles.forgotPasswordText}> 
-        Nous vous avons envoyé un mail avec un code. Veuillez remplir le champ afin de vous authentifier et de modifier votre mot de passe </Text>
+        <Title  marginTop= "20" title= "Envoi de votre code de vérification"/>
+        <Text style={styles.forgotPasswordText}>
+          Nous vous avons envoyé un mail avec un code. Veuillez remplir le champ afin de vous
+          authentifier et de modifier votre mot de passe
+          {' '}
+        </Text>
         <CustomTextInput
           style={styles.inputView}
           value={verificationCode}
@@ -34,17 +36,19 @@ export default function ForgetPassword({ navigation }) {
           verificationCode={true}
         />
         <View style={styles.buttonView}>
-            <CustomButton
-                backgroundColor={GLOBALS.COLOR.PRIMARY}
-                color={GLOBALS.DEFAULT_COLOR.WHITE}
-                text="Vérifier le code"
-                onPress={onNewPassword}
-            />
+          <CustomButton
+            backgroundColor={GLOBALS.COLOR.PRIMARY}
+            color={GLOBALS.DEFAULT_COLOR.WHITE}
+            text="Vérifier le code"
+            onPress={onNewPassword}
+          />
         </View>
       </View>
     </View>
   );
-}
+};
+
+export default ForgetPassword;
 
 const styles = StyleSheet.create({
   container: {
@@ -102,5 +106,5 @@ const styles = StyleSheet.create({
     bottom: -100,
     justifyContent: 'center',
     alignItems: 'center',
-},
+  },
 });

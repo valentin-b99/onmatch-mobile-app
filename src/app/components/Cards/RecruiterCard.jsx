@@ -74,7 +74,7 @@ const RecruiterCard = ({ data, isFirst, swipe, tiltSign, ...rest }) => {
           <Text style={styles.choice_text_dislike}>NOPE</Text>
         </Animated.View>
         <Animated.View
-            style={[styles.choice_box_superlike, { opacity: superlikeOpacity }]}>
+          style={[styles.choice_box_superlike, { opacity: superlikeOpacity }]}>
           <Text style={styles.choice_text_superlike}>SUPER LIKE</Text>
         </Animated.View>
       </>

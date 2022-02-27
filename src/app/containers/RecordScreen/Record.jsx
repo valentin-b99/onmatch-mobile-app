@@ -6,7 +6,7 @@ import { Icon } from 'react-native-elements';
 
 import GLOBALS from '../../../../constants';
 
-export default function Record({ navigation }) {
+const Record = ({ navigation }) => {
   const [hasAudioPermission, setHasAudioPermission] = useState(null);
   const [hasCameraPermission, setHasCameraPermission] = useState(null);
   const [camera, setCamera] = useState(null);
@@ -41,7 +41,7 @@ export default function Record({ navigation }) {
     camera.stopRecording();
   };
 
-  if (hasCameraPermission === null || hasAudioPermission === null ) {
+  if (hasCameraPermission === null || hasAudioPermission === null) {
     return <View />;
   }
   if (hasCameraPermission === false || hasAudioPermission === false) {
@@ -98,7 +98,9 @@ export default function Record({ navigation }) {
 
     );
   }
-}
+};
+
+export default Record;
 
 const styles = StyleSheet.create({
   cameraContainer: {
