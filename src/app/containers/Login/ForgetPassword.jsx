@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import COLORS from 'constants/colors';
 import Title from '../../components/Title/Title';
 
 import CustomButton from '../../components/Buttons/CustomButton';
 import OvalTopBar from '../../components/OvalTopBar';
 
-import GLOBALS from '../../../../constants';
 
 import CustomTextInput from '../../components/TextInput/CustomTextInput';
 
@@ -22,7 +22,7 @@ const ForgetPassword = ({ navigation }) => {
       <View style={styles.inputViews}>
         <View style={styles.messageViews}>
           <Title title= "Mot de passe oublié"/>
-          <Text color="black">
+          <Text color={COLORS.BLACK}>
             Veuillez indiquer l’adresse e-mail utilisee pour vous connecter. Si nous trouvons un compte associe,
             nous vous enverrons des instructions pour reinitialiser votre mot de passe
           </Text>
@@ -35,11 +35,7 @@ const ForgetPassword = ({ navigation }) => {
           email={true}
         />
         <View style={styles.buttonView}>
-          <CustomButton
-            backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color={GLOBALS.DEFAULT_COLOR.WHITE}
-            text="Envoyer la demande"
-          />
+          <CustomButton text="Envoyer la demande" />
         </View>
       </View>
     </View>
@@ -63,7 +59,7 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
     padding: 5,
     marginLeft: '10%',
-    borderBottomColor: '#000',
+    borderBottomColor: COLORS.BLACK,
     marginRight: '10%',
     borderBottomWidth: 1,
     marginTop: '7%',
@@ -82,7 +78,7 @@ const styles = StyleSheet.create({
   forgotPasswordText: {
     fontSize: 13,
     fontWeight: 'bold',
-    color: '#004E92',
+    color: COLORS.BLUE,
   },
   messageViews: {
     alignItems: 'flex-start',
@@ -91,7 +87,7 @@ const styles = StyleSheet.create({
   },
 
   buttonView: {
-    position: 'absolute', 
+    position: 'absolute',
     left: 0,
     right: 0,
     bottom: -100,

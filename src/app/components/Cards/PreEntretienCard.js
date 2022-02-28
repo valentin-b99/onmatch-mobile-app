@@ -2,7 +2,7 @@ import React from 'react';
 import { Dimensions, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { AntDesign } from '@expo/vector-icons';
 
-import GLOBALS from '../../../../constants';
+import COLORS from 'constants/colors';
 
 const width = Dimensions.get('window').width;
 
@@ -16,7 +16,7 @@ const PreEntretienCard = ({ number, question, onPress = () => null }) => {
             <Text style={styles.textSubTitle}>{question}</Text>
           </View>
           <AntDesign style={{ alignSelf: 'center' }} name="caretright" size={35}
-            color={GLOBALS.COLOR.PRIMARY_LIGHT}/>
+            color={COLORS.BLUE_LIGHT}/>
         </View>
       </View>
     </TouchableOpacity>
@@ -25,13 +25,13 @@ const PreEntretienCard = ({ number, question, onPress = () => null }) => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: GLOBALS.DEFAULT_COLOR.WHITE,
+    backgroundColor: COLORS.WHITE,
     display: 'flex',
     padding: 15,
     marginBottom: 5,
     paddingHorizontal: 30,
     borderRadius: 8,
-    shadowColor: '#000',
+    shadowColor: COLORS.BLACK,
     shadowOffset: {
       width: 0,
       height: 2,

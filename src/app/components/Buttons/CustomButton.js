@@ -1,11 +1,11 @@
 import React from 'react';
 import { Text, TouchableOpacity } from 'react-native';
 
-import GLOBALS from '../../../../constants';
+import COLORS from 'constants/colors';
 
 const CustomButton = ({
-  backgroundColor = GLOBALS.DEFAULT_COLOR.WHITE,
-  color = GLOBALS.COLOR.PRIMARY,
+  backgroundColor = COLORS.BLUE,
+  color = COLORS.WHITE,
   text = '',
   height = 50,
   width = '80%',

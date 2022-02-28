@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import i18n from 'i18n-js';
+import COLORS from 'constants/colors';
 import CustomButton from '../../../components/Buttons/CustomButton';
 
-import GLOBALS from '../../../../../constants';
 
 import CustomTextInput from '../../../components/TextInput/CustomTextInput';
 
@@ -40,8 +40,6 @@ const Experience = ({ navigation }) => {
       </View>
       <View style={styles.buttonView}>
         <CustomButton
-          backgroundColor={GLOBALS.COLOR.PRIMARY}
-          color={GLOBALS.DEFAULT_COLOR.WHITE}
           text={i18n.t('next')}
           onPress={onNextPress}
         />
@@ -75,7 +73,7 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
     padding: 5,
     marginLeft: '10%',
-    borderBottomColor: GLOBALS.COLOR.PRIMARY,
+    borderBottomColor: COLORS.BLUE,
     marginRight: '10%',
     borderBottomWidth: 1,
     marginTop: '7%',
@@ -83,10 +81,10 @@ const styles = StyleSheet.create({
 
   inputView: {
     alignSelf: 'stretch',
-    backgroundColor: '#DCDCDC',
+    backgroundColor: COLORS.GREY_LIGHT_SHADE,
     padding: 15,
     marginLeft: '10%',
-    borderBottomColor: GLOBALS.COLOR.PRIMARY,
+    borderBottomColor: COLORS.BLUE,
     marginRight: '10%',
     borderBottomWidth: 1,
     marginTop: '7%',

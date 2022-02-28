@@ -4,7 +4,7 @@ import { Camera } from 'expo-camera';
 import { Video } from 'expo-av';
 import { Icon } from 'react-native-elements';
 
-import GLOBALS from '../../../../constants';
+import COLORS from 'constants/colors';
 
 const Record = ({ navigation }) => {
   const [hasAudioPermission, setHasAudioPermission] = useState(null);
@@ -50,7 +50,7 @@ const Record = ({ navigation }) => {
 
   if (record !== null) {
     return (
-      <View style={{ flex: 1, backgroundColor: GLOBALS.COLOR.PRIMARY_DARK }}>
+      <View style={{ flex: 1, backgroundColor: COLORS.BLUE_DARK }}>
         <Video
           ref={video}
           style={styles.video}
@@ -80,7 +80,7 @@ const Record = ({ navigation }) => {
                 style={styles.icon}
                 type="fontisto"
                 name="camera"
-                color={GLOBALS.DEFAULT_COLOR.WHITE}>
+                color={COLORS.WHITE}>
               </Icon>
             </TouchableOpacity>
           ) : (
@@ -89,7 +89,7 @@ const Record = ({ navigation }) => {
                 style={styles.icon}
                 type="fontisto"
                 name="camera"
-                color={GLOBALS.DEFAULT_COLOR.WHITE}>
+                color={COLORS.WHITE}>
               </Icon>
             </TouchableOpacity>
           )}
@@ -127,14 +127,14 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     borderColor: 'transparent',
     alignItems: 'center',
-    shadowColor: '#000',
+    shadowColor: COLORS.BLACK,
     shadowOffset: {
       width: 0,
       height: 2,
     },
     shadowOpacity: 0.23,
     shadowRadius: 2.62,
-    backgroundColor: 'red',
+    backgroundColor: COLORS.RED,
   },
   recordBtn: {
     height: 100,
@@ -142,14 +142,14 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     borderColor: 'transparent',
     alignItems: 'center',
-    shadowColor: '#000',
+    shadowColor: COLORS.BLACK,
     shadowOffset: {
       width: 0,
       height: 2,
     },
     shadowOpacity: 0.23,
     shadowRadius: 2.62,
-    backgroundColor: GLOBALS.COLOR.PRIMARY_DARK,
+    backgroundColor: COLORS.BLUE_DARK,
   },
   icon: {
     paddingTop: '35%',

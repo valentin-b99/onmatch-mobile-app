@@ -4,7 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 import { Entypo } from '@expo/vector-icons';
 
-import GLOBALS from '../../../constants';
+import COLORS from 'constants/colors';
 
 const OvalTopBar = ({ text = '', onPress = () => null }) => {
   const windowWidth = Dimensions.get('window').width;
@@ -35,7 +35,7 @@ const OvalTopBar = ({ text = '', onPress = () => null }) => {
   return (
     <View>
       <LinearGradient
-        colors={[GLOBALS.COLOR.PRIMARY_DARK, GLOBALS.COLOR.PRIMARY]}
+        colors={[COLORS.BLUE_DARK, COLORS.BLUE]}
         style={ovalShape}
       />
       <TouchableOpacity
@@ -43,14 +43,14 @@ const OvalTopBar = ({ text = '', onPress = () => null }) => {
         style={returnButton}
         activeOpacity={0.7}
       >
-        <Entypo name="chevron-left" size={32} color={GLOBALS.DEFAULT_COLOR.WHITE} />
+        <Entypo name="chevron-left" size={32} color={COLORS.WHITE} />
       </TouchableOpacity>
       <View style={textPos}>
         <Text
           style={{
             fontSize: 50,
             fontWeight: 'bold',
-            color: GLOBALS.DEFAULT_COLOR.WHITE,
+            color: COLORS.WHITE,
           }}
         >
           OnMatch.
@@ -59,7 +59,7 @@ const OvalTopBar = ({ text = '', onPress = () => null }) => {
           style={{
             fontSize: 36,
             fontWeight: 'bold',
-            color: '#ffffffAF',
+            color: COLORS.WHITE_07,
           }}
         >
           {text}

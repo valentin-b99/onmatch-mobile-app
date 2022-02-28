@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { StyleSheet, Text, View } from 'react-native';
 
+import COLORS from 'constants/colors';
 import CustomButton from '../../components/Buttons/CustomButton';
 import OvalTopBar from '../../components/OvalTopBar';
 
-import GLOBALS from '../../../../constants';
 
 import CustomTextInput from '../../components/TextInput/CustomTextInput';
 
@@ -50,15 +50,13 @@ const Login = ({ navigation }) => {
       </View>
       <View style={styles.buttonView}>
         <CustomButton
-          backgroundColor={GLOBALS.COLOR.PRIMARY}
-          color="#fff"
           text="Se connecter"
           onPress={onLoginPress}
           marginBottom="1%"
         />
         <CustomButton
-          backgroundColor=""
-          color={GLOBALS.COLOR.PRIMARY}
+          backgroundColor={COLORS.TRANSPARENT}
+          color={COLORS.BLUE}
           text="Pas encore enregistré ?"
           fontSize={13}
         />
@@ -84,7 +82,7 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
     padding: 5,
     marginLeft: '10%',
-    borderBottomColor: '#000',
+    borderBottomColor: COLORS.BLACK,
     marginRight: '10%',
     borderBottomWidth: 1,
     marginTop: '7%',
@@ -103,7 +101,7 @@ const styles = StyleSheet.create({
   forgotPasswordText: {
     fontSize: 13,
     fontWeight: 'bold',
-    color: '#004E92',
+    color: COLORS.BLUE,
   },
 
   buttonView: {

@@ -1,10 +1,10 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import COLORS from 'constants/colors';
 import CustomButton from '../../../components/Buttons/CustomButton';
 import OvalTopBar from '../../../components/OvalTopBar';
 
-import GLOBALS from '../../../../../constants';
 
 
 const ForgetPassword = ({ navigation }) => {
@@ -24,8 +24,6 @@ const ForgetPassword = ({ navigation }) => {
         </Text>
         <View style={styles.buttonView}>
           <CustomButton
-            backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color={GLOBALS.DEFAULT_COLOR.WHITE}
             text="Retour sur la page de connexion"
             onPress={onNewPassword}
           />
@@ -52,7 +50,7 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
     padding: 5,
     marginLeft: '10%',
-    borderBottomColor: '#000',
+    borderBottomColor: COLORS.BLACK,
     marginRight: '10%',
     borderBottomWidth: 1,
     marginTop: '7%',
@@ -76,7 +74,7 @@ const styles = StyleSheet.create({
     marginTop: '5%',
     fontSize: 13,
     fontWeight: 'bold',
-    color: '#000000',
+    color: COLORS.BLACK,
   },
 
   messageViews: {
@@ -86,7 +84,7 @@ const styles = StyleSheet.create({
   },
 
   buttonView: {
-    position: 'absolute', 
+    position: 'absolute',
     left: 0,
     right: 0,
     bottom: -100,

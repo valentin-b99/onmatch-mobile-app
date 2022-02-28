@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import GLOBALS from '../../../../../constants';
+import COLORS from 'constants/colors';
 
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
@@ -10,7 +10,7 @@ const Background = props => {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={[GLOBALS.COLOR.PRIMARY_DARK, GLOBALS.COLOR.PRIMARY]}
+        colors={[COLORS.BLUE_DARK, COLORS.BLUE]}
         style={styles.ovale}
       />
       <View style={styles.ovale}/>

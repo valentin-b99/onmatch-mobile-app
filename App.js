@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import i18n from 'i18n-js';
 import * as Localization from 'expo-localization';
+import COLORS from 'constants/colors';
 import LoadScreen from './src/app/loadScreen/loadScreen';
 import Translate from './src/app/translate/i18n';
 
@@ -18,7 +19,7 @@ const App = () => {
   return (
     <SafeAreaProvider>
       <LoadScreen/>
-      <StatusBar style="light" translucent backgroundColor="black"/>
+      <StatusBar style="light" translucent backgroundColor={COLORS.BLACK} />
     </SafeAreaProvider>
   );
 };

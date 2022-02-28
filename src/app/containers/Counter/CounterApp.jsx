@@ -2,6 +2,7 @@ import { StatusBar } from 'expo-status-bar';
 import React from 'react';
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
+import COLORS from 'constants/colors';
 import * as actions from './_redux/counterActions';
 
 const CounterApp = () => {
@@ -40,7 +41,7 @@ const CounterApp = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: COLORS.WHITE,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Text, StyleSheet, Dimensions, View, ScrollView, ActivityIndicator } from 'react-native';
+import COLORS from 'constants/colors';
 import Background from './components/Background';
 import RoundedTextInput from '../../components/TextInput/RoundedTextInput';
 
-import GLOBALS from '../../../../constants';
 import CVCard from '../../components/Cards/CVCard';
 
 const height = Dimensions.get('window').height;
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    color: GLOBALS.DEFAULT_COLOR.WHITE,
+    color: COLORS.WHITE,
     fontWeight: 'bold',
     fontSize: 27,
     alignSelf: 'center',

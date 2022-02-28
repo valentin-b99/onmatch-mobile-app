@@ -3,10 +3,10 @@ import { TouchableOpacity } from 'react-native';
 import { StyleSheet,ScrollView, Text, View } from 'react-native';
 
 import i18n from 'i18n-js';
+import COLORS from 'constants/colors';
 import CustomButton from '../../components/Buttons/CustomButton';
 import OvalTopBar from '../../components/OvalTopBar';
 
-import GLOBALS from '../../../../constants';
 import CustomTextInput from '../../components/TextInput/CustomTextInput';
 
 const Register = ({ navigation }) => {
@@ -16,10 +16,10 @@ const Register = ({ navigation }) => {
   const [agreeColor, setAgreeColor] = useState(null);
 
   const onTickAgreePress = async () => {
-    if (agreeColor === GLOBALS.DEFAULT_COLOR.WHITE) {
-      setAgreeColor(GLOBALS.COLOR.PRIMARY);
+    if (agreeColor === COLORS.WHITE) {
+      setAgreeColor(COLORS.BLUE);
     } else {
-      setAgreeColor(GLOBALS.DEFAULT_COLOR.WHITE);
+      setAgreeColor(COLORS.WHITE);
     }
   };
 
@@ -29,7 +29,7 @@ const Register = ({ navigation }) => {
       width: 22,
       borderRadius: 11,
       borderWidth: 1,
-      borderColor: GLOBALS.DEFAULT_COLOR.BLACK,
+      borderColor: COLORS.BLACK,
       backgroundColor: agreeColor,
     },
   };
@@ -76,8 +76,6 @@ const Register = ({ navigation }) => {
         </View>
         <View style={styles.buttonView}>
           <CustomButton
-            backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color="#fff"
             text={i18n.t('register')}
             marginBottom="8%"
             onPress={onRegisterPress}
@@ -85,14 +83,14 @@ const Register = ({ navigation }) => {
           <View style={styles.row}>
             <TouchableOpacity style={tickStyle.agree} onPress={onTickAgreePress} />
             <Text
-              style={{ color: GLOBALS.DEFAULT_COLOR.BLACK, height: 20, marginLeft: 20, marginTop: 3, fontSize: 13 }}
+              style={{ color: COLORS.BLACK, height: 20, marginLeft: 20, marginTop: 3, fontSize: 13 }}
             >
               {i18n.t('conditionAccept')}
             </Text>
           </View>
           <CustomButton
-            backgroundColor=""
-            color={GLOBALS.COLOR.PRIMARY}
+            backgroundColor={COLORS.TRANSPARENT}
+            color={COLORS.BLUE}
             text={i18n.t('haveAccount')}
             fontSize={13}
             onPress={alreadyHaveAccountPress}
@@ -116,10 +114,10 @@ const styles = StyleSheet.create({
 
   inputView: {
     alignSelf: 'stretch',
-    backgroundColor: '#DCDCDC',
+    backgroundColor: COLORS.GREY_LIGHT_SHADE,
     padding: 15,
     marginLeft: '10%',
-    borderBottomColor: GLOBALS.COLOR.PRIMARY,
+    borderBottomColor: COLORS.BLUE,
     marginRight: '10%',
     borderBottomWidth: 1,
     marginTop: '7%',

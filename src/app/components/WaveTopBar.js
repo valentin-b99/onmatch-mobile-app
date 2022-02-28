@@ -2,6 +2,7 @@ import React from 'react';
 import { Text, TouchableOpacity, Dimensions, View } from 'react-native';
 
 import { Entypo } from '@expo/vector-icons';
+import COLORS from 'constants/colors';
 import WaveBar from './Icons/WaveBar';
 
 const WaveTopBar = ({ title = '', text = '', onPress = () => null }) => {
@@ -36,14 +37,14 @@ const WaveTopBar = ({ title = '', text = '', onPress = () => null }) => {
         style={returnButton}
         activeOpacity={0.7}
       >
-        <Entypo name="chevron-left" size={32} color="#fff" />
+        <Entypo name="chevron-left" size={32} color={COLORS.WHITE} /> 
       </TouchableOpacity>
       <View style={textPos}>
         <Text
           style={{
             fontSize: 50,
             fontWeight: 'bold',
-            color: '#fff',
+            color: COLORS.WHITE,
           }}
         >
           OnMatch.
@@ -52,7 +53,7 @@ const WaveTopBar = ({ title = '', text = '', onPress = () => null }) => {
           style={{
             fontSize: 36,
             fontWeight: 'bold',
-            color: '#ffffffAF',
+            color: COLORS.WHITE_07,
           }}
         >
           {title}
@@ -62,7 +63,7 @@ const WaveTopBar = ({ title = '', text = '', onPress = () => null }) => {
             fontSize: 18,
             fontWeight: 'bold',
             marginTop: 15,
-            color: '#ffffffAF',
+            color: COLORS.WHITE_07,
           }}
         >
           {text}

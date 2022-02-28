@@ -1,5 +1,6 @@
 import React from 'react';
 import { Text, StyleSheet, View } from 'react-native';
+import COLORS from 'constants/colors';
 
 
 const Title = ({ title, text }) => {
@@ -20,14 +21,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   title: {
-    color: '#000',
+    color: COLORS.BLACK,
     fontSize: 18,
     fontWeight: 'bold',
   },
   text: {
     marginLeft: 10,
     marginTop: '2.3%',
-    color: '#444444',
+    color: COLORS.DARK_GREY,
     fontSize: 9,
     fontWeight: 'bold',
   },

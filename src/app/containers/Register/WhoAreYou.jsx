@@ -2,10 +2,10 @@ import React, {} from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import i18n from 'i18n-js';
+import COLORS from 'constants/colors';
 import CustomButton from '../../components/Buttons/CustomButton';
 import OvalTopBar from '../../components/OvalTopBar';
 
-import GLOBALS from '../../../../constants';
 
 const Register = ({ navigation }) => {
   const onNavigationPress = async () => {
@@ -25,20 +25,16 @@ const Register = ({ navigation }) => {
       <OvalTopBar text="S'enregistrer" onPress={onNavigationPress}/>
 
       <View style={styles.textView}>
-        <Text style={{ fontSize: 18, color: '#444444', fontWeight: 'bold' }}>Vous êtes ?</Text>
+        <Text style={{ fontSize: 18, color: COLORS.DARK_GREY, fontWeight: 'bold' }}>Vous êtes ?</Text>
       </View>
 
       <View style={styles.buttonView}>
         <CustomButton
-          backgroundColor={GLOBALS.COLOR.PRIMARY}
-          color={GLOBALS.DEFAULT_COLOR.WHITE}
           text={i18n.t('jobSeeker')}
           marginBottom="8%"
           onPress={JobSeekerPress}
         />
         <CustomButton
-          backgroundColor={GLOBALS.COLOR.PRIMARY}
-          color={GLOBALS.DEFAULT_COLOR.WHITE}
           text={i18n.t('recruiter')}
           marginBottom="0%"
           onPress={RecruiterPress}

@@ -1,5 +1,6 @@
 import * as React from 'react';
 import Svg, { Path, Defs, LinearGradient, Stop } from 'react-native-svg';
+import COLORS from 'constants/colors';
 
 const WaveBar = props => {
   return (
@@ -23,8 +24,9 @@ const WaveBar = props => {
           x2={187.75}
           y2={240.667}
           gradientUnits="userSpaceOnUse">
-          <Stop stopColor="#000428" />
-          <Stop offset={1} stopColor="#004E92" />
+          <Stop stopColor={COLORS.BLUE_DARK} />
+          {/** // TODO COLORS */}
+          <Stop offset={1} stopColor={COLORS.BLUE} />
         </LinearGradient>
       </Defs>
     </Svg>
@@ -54,6 +56,7 @@ export const WaveBarRecruiter = props => {
           y2={240.667}
           gradientUnits="userSpaceOnUse">
           <Stop stopColor="#004E92" />
+          {/**// TODO COLORS */}
           <Stop offset={1} stopColor="#17C7FF" />
         </LinearGradient>
       </Defs>

@@ -3,10 +3,10 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text, View } from 'react-native';
 
 import i18n from 'i18n-js';
+import COLORS from 'constants/colors';
 import CustomButton from '../../components/Buttons/CustomButton';
 import Logo from '../../components/Icons/Logo';
 import OnMatch from '../../components/Icons/OnMatch';
-
 
 const Welcome = ({ navigation }) => {
   const onLoginPressed = async () => {
@@ -18,7 +18,7 @@ const Welcome = ({ navigation }) => {
   };
 
   return (
-    <LinearGradient colors={['#000428', '#004E92']} style={styles.container}>
+    <LinearGradient colors={[COLORS.BLUE_DARK, COLORS.BLUE]} style={styles.container}>
       <View style={styles.logoView}>
         <Logo />
         <OnMatch />
@@ -27,17 +27,23 @@ const Welcome = ({ navigation }) => {
         style={{
           fontSize: 36,
           fontWeight: 'bold',
-          color: '#fff',
+          color: COLORS.WHITE,
           marginBottom: '35%',
         }}
       >
         {i18n.t('welcome')}
       </Text>
       <CustomButton
-        text={i18n.t('login')} onPress={onLoginPressed}
+        backgroundColor={COLORS.WHITE}
+        color={COLORS.BLUE}
+        text={i18n.t('login')}
+        onPress={onLoginPressed}
       />
       <CustomButton
-        text={i18n.t('register')} onPress={onRegisterPressed}
+        backgroundColor={COLORS.WHITE}
+        color={COLORS.BLUE}
+        text={i18n.t('register')}
+        onPress={onRegisterPressed}
       />
     </LinearGradient>
   );

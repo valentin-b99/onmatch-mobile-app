@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View, Text, TouchableOpacity } from 'react-native';
 import { Avatar } from 'react-native-elements/dist/avatar/Avatar';
 import { AntDesign } from '@expo/vector-icons';
-import GLOBALS from '../../../../../constants';
+import COLORS from 'constants/colors';
 
 const TopBarRecruiter = ({ name = 'User', onPress }) => {
   return (
@@ -23,7 +23,7 @@ const TopBarRecruiter = ({ name = 'User', onPress }) => {
           {name}
         </Text>
         <TouchableOpacity>
-          <AntDesign name="plussquareo" size={24} color="white" onPress={onPress}/>
+          <AntDesign name="plussquareo" size={24} color={COLORS.WHITE} onPress={onPress}/>
         </TouchableOpacity>
       </View>
       <Text style={styles.subtitle}>
@@ -48,13 +48,13 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 25,
     fontWeight: 'bold',
-    color: GLOBALS.DEFAULT_COLOR.WHITE,
+    color: COLORS.WHITE,
     marginBottom: 10,
   },
   subtitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: GLOBALS.DEFAULT_COLOR.WHITE,
+    color: COLORS.WHITE,
     marginBottom: 25,
   },
 });

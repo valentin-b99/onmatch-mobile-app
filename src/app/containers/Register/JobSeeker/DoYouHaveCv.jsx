@@ -3,10 +3,10 @@ import { StyleSheet, Text, View } from 'react-native';
 
 
 import i18n from 'i18n-js';
+import COLORS from 'constants/colors';
 import CustomButton from '../../../components/Buttons/CustomButton';
 import OvalTopBar from '../../../components/OvalTopBar';
 
-import GLOBALS from '../../../../../constants';
 
 const Register = ({ navigation }) => {
   const onNavigationPress = async () => {
@@ -22,8 +22,8 @@ const Register = ({ navigation }) => {
       <OvalTopBar text={i18n.t('register')} onPress={onNavigationPress}/>
 
       <View style={styles.messageViews}>
-        <Text style={{ color: '#000000', fontWeight: 'bold', fontSize:15 }}>Créer un CV pour postuler</Text>
-        <Text style={{ color: '#000000' }}>
+        <Text style={{ color: COLORS.BLACK, fontWeight: 'bold', fontSize:15 }}>Créer un CV pour postuler</Text>
+        <Text style={{ color: COLORS.BLACK }}>
           Pour postuler aux offres d&apos;emplois que vous propose OnMatch,
           vous devez d&apos;abord créer un CV ou un téléverser un
         </Text>
@@ -31,14 +31,10 @@ const Register = ({ navigation }) => {
 
       <View style={styles.buttonView}>
         <CustomButton
-          backgroundColor={GLOBALS.COLOR.PRIMARY}
-          color={GLOBALS.DEFAULT_COLOR.WHITE}
           text={i18n.t('downloadCV')}
           marginBottom="8%"
         />
         <CustomButton
-          backgroundColor={GLOBALS.COLOR.PRIMARY}
-          color={GLOBALS.DEFAULT_COLOR.WHITE}
           text={i18n.t('createCV')}
           marginBottom="8%"
           onPress={createCVPress}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, TouchableOpacity, Text, StyleSheet, Dimensions } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import COLORS from 'constants/colors';
 import ProfileLayout from './ProfileLayout';
 
 const JobSeekerProfile = () => {
@@ -23,8 +24,8 @@ const JobSeekerProfile = () => {
       <View style={styles.buttonBarContainer}>
         <TouchableOpacity onPress={noop}>
           <View style={styles.buttonBarIconContainer}>
-            <MaterialCommunityIcons name="cog" color={'#ffffff'} size={75} />
-            <Text style={{ color: 'white' }}>Paramètres</Text>
+            <MaterialCommunityIcons name="cog" color={COLORS.WHITE} size={75} />
+            <Text style={{ color: COLORS.WHITE }}>Paramètres</Text>
           </View>
         </TouchableOpacity>
         <TouchableOpacity onPress={noop}>
@@ -34,22 +35,22 @@ const JobSeekerProfile = () => {
               alignItems: 'center',
               marginHorizontal: windowWidth * 0.14,
             }}>
-            <MaterialCommunityIcons name="eye" color={'#ffffff'} size={75} />
-            <Text style={{ color: 'white' }}>CV</Text>
+            <MaterialCommunityIcons name="eye" color={COLORS.WHITE} size={75} />
+            <Text style={{ color: COLORS.WHITE }}>CV</Text>
           </View>
         </TouchableOpacity>
         <TouchableOpacity onPress={noop}>
           <View style={styles.buttonBarIconContainer}>
-            <MaterialCommunityIcons name="shield" color={'#ffffff'} size={75} />
-            <Text style={{ color: 'white' }}>Abonnements</Text>
+            <MaterialCommunityIcons name="shield" color={COLORS.WHITE} size={75} />
+            <Text style={{ color: COLORS.WHITE }}>Abonnements</Text>
           </View>
         </TouchableOpacity>
       </View>
       <View style={{ marginTop: windowHeight * 0.08 }}>
-        <Text style={{ color: 'black', fontSize: 18 }}>
+        <Text style={{ color: COLORS.BLACK, fontSize: 18 }}>
           Dernieres candidatures
         </Text>
-        <Text style={{ color: 'black', fontSize: 18 }}>Derniers messages</Text>
+        <Text style={{ color: COLORS.BLACK, fontSize: 18 }}>Derniers messages</Text>
       </View>
     </ProfileLayout>
   );

@@ -2,7 +2,7 @@ import React from 'react';
 import { TextInput } from 'react-native';
 import { View } from 'react-native';
 
-import GLOBALS from '../../../../constants';
+import COLORS from 'constants/colors';
 
 const CustomTextInput = ({
   style,
@@ -18,10 +18,10 @@ const CustomTextInput = ({
     return (
       <View style={style}>
         <TextInput
-          style={{ color: GLOBALS.DEFAULT_COLOR.BLACK, fontSize: 18 }}
+          style={{ color: COLORS.BLACK, fontSize: 18 }}
           placeholder={placeholder}
           exemple={exemple}
-          placeholderTextColor={GLOBALS.DEFAULT_COLOR.GREY_PLACEHORLDER}
+          placeholderTextColor={COLORS.GREY_PLACEHORLDER}
           returnKeyType={!done ? 'next' : 'done'}
           value={value.value}
           onChangeText={onChangeText}
@@ -34,10 +34,10 @@ const CustomTextInput = ({
     return (
       <View style={style}>
         <TextInput
-          style={{ color: GLOBALS.DEFAULT_COLOR.BLACK, fontSize: 18 }}
+          style={{ color: COLORS.BLACK, fontSize: 18 }}
           placeholder={placeholder}
           exemple={exemple}
-          placeholderTextColor={GLOBALS.DEFAULT_COLOR.GREY_PLACEHORLDER}
+          placeholderTextColor={COLORS.GREY_PLACEHORLDER}
           returnKeyType={!done ? 'next' : 'done'}
           value={value.value}
           onChangeText={onChangeText}
@@ -54,13 +54,13 @@ const CustomTextInput = ({
       <View style={style}>
         <TextInput
           style={{
-            color: GLOBALS.DEFAULT_COLOR.BLACK,
+            color: COLORS.BLACK,
             fontSize: 18,
             height: 18,
           }}
           exemple={exemple}
           placeholder={placeholder}
-          placeholderTextColor={GLOBALS.DEFAULT_COLOR.GREY_PLACEHORLDER}
+          placeholderTextColor={COLORS.GREY_PLACEHORLDER}
           returnKeyType={!done ? 'next' : 'done'}
           value={value.value}
           onChangeText={onChangeText}

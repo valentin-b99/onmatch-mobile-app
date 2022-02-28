@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native';
 import { Dimensions, Text, View } from 'react-native';
 import { Avatar } from 'react-native-elements/dist/avatar/Avatar';
 import { Badge } from 'react-native-elements/dist/badge/Badge';
+import COLORS from 'constants/colors';
 import Background from './containers/Background';
 
 const ProfileLayout = ({ isRecruiter = false, children }) => {
@@ -23,7 +24,7 @@ const ProfileLayout = ({ isRecruiter = false, children }) => {
   const styles = StyleSheet.create({
     welcomeText: {
       fontSize: 28,
-      color: 'white',
+      color: COLORS.WHITE,
       fontWeight: 'bold',
       marginBottom: windowHeight * 0.02,
     },
@@ -35,20 +36,20 @@ const ProfileLayout = ({ isRecruiter = false, children }) => {
     },
     nameText: {
       fontSize: 21,
-      color: 'white',
+      color: COLORS.WHITE,
       fontWeight: 'bold',
       marginBottom: windowHeight * 0.003,
       marginTop: windowHeight * 0.01,
     },
     occupationContainer: {
       fontSize: 21,
-      color: 'white',
+      color: COLORS.WHITE,
       fontWeight: 'bold',
       flexDirection: 'row',
     },
     occupationText: {
       fontSize: 18,
-      color: 'white',
+      color: COLORS.WHITE,
       flexDirection: 'row',
     },
     buttonBarContainer: {
@@ -79,7 +80,7 @@ const ProfileLayout = ({ isRecruiter = false, children }) => {
                 value={
                   <MaterialCommunityIcons
                     name="pencil"
-                    color={'#004E92'}
+                    color={COLORS.BLUE}
                     size={20}
                   />
                 }

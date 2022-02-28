@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View, Text, TextInput } from 'react-native';
 import { Avatar } from 'react-native-elements/dist/avatar/Avatar';
-import GLOBALS from '../../../../../constants';
+import COLORS from 'constants/colors';
 
 const TopBarCandidatures = () => {
   return (
@@ -51,26 +51,26 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 35,
     fontWeight: 'bold',
-    color: GLOBALS.DEFAULT_COLOR.WHITE,
+    color: COLORS.WHITE,
     marginBottom: 10,
     alignSelf: 'center',
   },
   subtitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: GLOBALS.DEFAULT_COLOR.WHITE,
+    color: COLORS.WHITE,
     marginBottom: 25,
   },
   textInput: {
     alignSelf: 'center',
-    backgroundColor: '#F2F2F2',
+    backgroundColor: COLORS.GREY_EXTRA_LIGHT,
     width: '90%',
     height: 45,
     borderRadius: 50,
     paddingLeft: '5%',
     paddingRight: '5%',
     fontSize: 18,
-    shadowColor: '#000',
+    shadowColor: COLORS.BLACK,
     shadowOffset: {
       width: 0,
       height: 2,

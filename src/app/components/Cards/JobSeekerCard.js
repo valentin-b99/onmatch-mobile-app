@@ -1,9 +1,9 @@
 import React, { useCallback } from 'react';
 import { Animated, View, Text, StyleSheet, Dimensions } from 'react-native';
 import { Avatar, Icon } from 'react-native-elements';
+import COLORS from 'constants/colors';
 import CustomButton from '../Buttons/CustomButton';
 
-import GLOBALS from '../../../../constants.js';
 import LogoCompetences from './components/LogoCompetences';
 
 const windowWidth = Dimensions.get('window').width;
@@ -139,8 +139,6 @@ const JobSeekerCard = ({ data, isFirst, swipe, tiltSign, ...rest }) => {
             <LogoCompetences data={data.competences}/>
             <Animated.View style={{ alignItems: 'center' }}>
               <CustomButton
-                backgroundColor={GLOBALS.COLOR.PRIMARY}
-                color="white"
                 fontSize={16}
                 height={30}
                 marginBottom={0}
@@ -158,9 +156,9 @@ const styles = StyleSheet.create({
   card: {
     height: windowHeight * 0.55,
     width: windowWidth * 0.8,
-    backgroundColor: 'white',
+    backgroundColor: COLORS.WHITE,
     borderRadius: 14,
-    shadowColor: '#000',
+    shadowColor: COLORS.BLACK,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -181,7 +179,7 @@ const styles = StyleSheet.create({
   infotext_contour: {
     borderWidth: 1,
     fontWeight: 'bold',
-    borderColor: GLOBALS.COLOR.PRIMARY_LIGHT,
+    borderColor: COLORS.BLUE_LIGHT,
     borderRadius: 10,
     paddingStart: 10,
     paddingEnd: 10,
@@ -216,11 +214,11 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
   },
   name: {
-    color: 'black',
+    color: COLORS.BLACK,
     fontSize: 32,
   },
   title: {
-    color: 'black',
+    color: COLORS.BLACK,
     fontWeight: 'bold',
     fontSize: 21,
   },
@@ -232,7 +230,7 @@ const styles = StyleSheet.create({
     padding: 5,
     borderRadius: 50,
     borderWidth: 2,
-    borderColor: GLOBALS.COLOR.PRIMARY_LIGHT,
+    borderColor: COLORS.BLUE_LIGHT,
   },
   logo_outside: {
     flexDirection: 'column',
@@ -242,7 +240,7 @@ const styles = StyleSheet.create({
   choice_box_like: {
     position: 'absolute',
     borderWidth: 8,
-    borderColor: GLOBALS.COLOR.LIKE,
+    borderColor: COLORS.GREEN,
     borderRadius: 15,
     zIndex: 1,
     transform: [{ rotateZ: '-25deg' }],
@@ -254,13 +252,13 @@ const styles = StyleSheet.create({
   },
   choice_text_like: {
     fontSize: 50,
-    color: GLOBALS.COLOR.LIKE,
+    color: COLORS.GREEN,
     fontWeight: 'bold',
   },
   choice_box_dislike: {
     position: 'absolute',
     borderWidth: 8,
-    borderColor: GLOBALS.COLOR.DISLIKE,
+    borderColor: COLORS.RED,
     borderRadius: 15,
     zIndex: 1,
     transform: [{ rotateZ: '25deg' }],
@@ -272,13 +270,13 @@ const styles = StyleSheet.create({
   },
   choice_text_dislike: {
     fontSize: 50,
-    color: GLOBALS.COLOR.DISLIKE,
+    color: COLORS.RED,
     fontWeight: 'bold',
   },
   choice_box_superlike: {
     position: 'absolute',
     borderWidth: 8,
-    borderColor: GLOBALS.COLOR.PRIMARY_LIGHT,
+    borderColor: COLORS.BLUE_LIGHT,
     borderRadius: 15,
     zIndex: 1,
     transform: [{ rotateZ: '300deg' }],
@@ -289,7 +287,7 @@ const styles = StyleSheet.create({
   },
   choice_text_superlike: {
     fontSize: 50,
-    color: GLOBALS.COLOR.PRIMARY_LIGHT,
+    color: COLORS.BLUE_LIGHT,
     fontWeight: 'bold',
   },
 });

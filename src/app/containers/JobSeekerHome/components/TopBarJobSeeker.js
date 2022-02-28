@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View, Text } from 'react-native';
 import { Avatar } from 'react-native-elements/dist/avatar/Avatar';
-import GLOBALS from '../../../../../constants';
+import COLORS from 'constants/colors';
 
 const TopBarJobSeeker = ({ name = 'User' }) => {
   return (
@@ -40,13 +40,13 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 25,
     fontWeight: 'bold',
-    color: GLOBALS.DEFAULT_COLOR.WHITE,
+    color: COLORS.WHITE,
     marginBottom: 10,
   },
   subtitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: GLOBALS.DEFAULT_COLOR.WHITE,
+    color: COLORS.WHITE,
     marginBottom: 25,
   },
 });

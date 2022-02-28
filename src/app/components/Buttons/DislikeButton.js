@@ -2,7 +2,7 @@ import React from 'react';
 import { Icon } from 'react-native-elements';
 import { StyleSheet, View } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import GLOBALS from '../../../../constants';
+import COLORS from 'constants/colors';
 
 const DislikeButton = ({ onPress = () => null }) => {
   return (
@@ -12,7 +12,7 @@ const DislikeButton = ({ onPress = () => null }) => {
           style={styles.icon}
           type="fontisto"
           name="dislike"
-          color={GLOBALS.DEFAULT_COLOR.WHITE}
+          color={COLORS.WHITE}
         />
       </View>
     </TouchableOpacity>
@@ -26,14 +26,14 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     borderColor: 'transparent',
     alignItems: 'center',
-    shadowColor: '#000',
+    shadowColor: COLORS.BLACK,
     shadowOffset: {
       width: 0,
       height: 2,
     },
     shadowOpacity: 0.23,
     shadowRadius: 2.62,
-    backgroundColor: GLOBALS.COLOR.DISLIKE,
+    backgroundColor: COLORS.RED,
   },
   icon: {
     paddingTop: '30%',

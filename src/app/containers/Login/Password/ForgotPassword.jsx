@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import COLORS from 'constants/colors';
 import Title from '../../../components/Title/Title';
 
 import CustomButton from '../../../components/Buttons/CustomButton';
 import OvalTopBar from '../../../components/OvalTopBar';
 
-import GLOBALS from '../../../../../constants';
 
 import CustomTextInput from '../../../components/TextInput/CustomTextInput';
 
@@ -44,8 +44,6 @@ const ForgetPassword = ({ navigation }) => {
         />
         <View style={styles.buttonView}>
           <CustomButton
-            backgroundColor={GLOBALS.COLOR.PRIMARY}
-            color={GLOBALS.DEFAULT_COLOR.WHITE}
             text="Envoyer la demande"
             onPress={onNewPassword}
           />
@@ -71,11 +69,11 @@ const styles = StyleSheet.create({
   },
 
   inputView: {
-    backgroundColor: '#B8C5D0',
+    backgroundColor: COLORS.GREY_LIGHT_SHADE,
     alignSelf: 'stretch',
     padding: 13,
     marginLeft: '10%',
-    borderBottomColor: '#000',
+    borderBottomColor: COLORS.BLACK,
     marginRight: '10%',
     borderBottomWidth: 1,
     marginTop: '7%',
@@ -99,7 +97,7 @@ const styles = StyleSheet.create({
     marginTop: '10%',
     fontSize: 13,
     fontWeight: 'bold',
-    color: '#000000',
+    color: COLORS.BLACK,
   },
 
   returnLogin: {
@@ -110,7 +108,7 @@ const styles = StyleSheet.create({
     marginTop: '10%',
     fontSize: 13,
     fontWeight: 'bold',
-    color: '#004E92',
+    color: COLORS.BLUE,
   },
 
   messageViews: {
@@ -120,7 +118,7 @@ const styles = StyleSheet.create({
   },
 
   buttonView: {
-    position: 'absolute', 
+    position: 'absolute',
     left: 0,
     right: 0,
     bottom: -100,

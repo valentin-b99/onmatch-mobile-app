@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 
-import GLOBALS from '../../../../constants';
+import COLORS from 'constants/colors';
 
 const CandidatureCard = ({
   name = 'undefined',
@@ -21,21 +21,21 @@ const CandidatureCard = ({
     {
       status: 'Candidature acceptée',
       style: {
-        color: 'green',
+        color: COLORS.GREEN,
         fontWeight: 'bold',
       },
     },
     {
       status: 'Pré-entretien visionné',
       style: {
-        color: 'orange',
+        color: COLORS.ORANGE,
         fontWeight: 'bold',
       },
     },
     {
       status: 'Candidature refusée',
       style: {
-        color: 'red',
+        color: COLORS.RED,
         fontWeight: 'bold',
       },
     },
@@ -84,9 +84,9 @@ const styles = StyleSheet.create({
     display: 'flex',
     height: height / 8,
     width: width / 1.1,
-    backgroundColor: GLOBALS.DEFAULT_COLOR.WHITE,
+    backgroundColor: COLORS.WHITE,
     borderRadius: 8,
-    shadowColor: '#000',
+    shadowColor: COLORS.BLACK,
     shadowOffset: {
       width: 0,
       height: 2,

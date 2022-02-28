@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { TouchableOpacity, StyleSheet, View, ScrollView } from 'react-native';
 
 import i18n from 'i18n-js';
+import COLORS from 'constants/colors';
 import CustomButton from '../../../components/Buttons/CustomButton';
 import OvalTopBar from '../../../components/OvalTopBar';
 
-import GLOBALS from '../../../../../constants';
 import CustomTextInput from '../../../components/TextInput/CustomTextInput';
 
 
@@ -65,8 +65,6 @@ const FewInformations = ({ navigation }) => {
       </View>
       <View style={styles.buttonView}>
         <CustomButton
-          backgroundColor={GLOBALS.COLOR.PRIMARY}
-          color="#fff"
           text="Suivant"
           onPress={onNextPress}
         />
@@ -94,16 +92,16 @@ const styles = StyleSheet.create({
     width: 100,
     borderRadius: 50,
     borderWidth: 1,
-    borderColor: GLOBALS.DEFAULT_COLOR.BLACK,
-    backgroundColor: GLOBALS.DEFAULT_COLOR.WHITE,
+    borderColor: COLORS.BLACK,
+    backgroundColor: COLORS.WHITE,
   },
 
   firstInputView: {
-    backgroundColor: '#DCDCDC',
+    backgroundColor: COLORS.GREY_LIGHT_SHADE,
     alignSelf: 'stretch',
     padding: 5,
     marginLeft: '10%',
-    borderBottomColor: GLOBALS.COLOR.PRIMARY,
+    borderBottomColor: COLORS.BLUE,
     width: '40%',
     borderBottomWidth: 1,
     borderBottomLeftRadius: 5,
@@ -113,10 +111,10 @@ const styles = StyleSheet.create({
   },
   inputView: {
     alignSelf: 'stretch',
-    backgroundColor: '#DCDCDC',
+    backgroundColor: COLORS.GREY_LIGHT_SHADE,
     padding: 15,
     marginLeft: '10%',
-    borderBottomColor: GLOBALS.COLOR.PRIMARY,
+    borderBottomColor: COLORS.BLUE,
     marginRight: '10%',
     borderBottomWidth: 1,
     marginTop: '7%',

@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Icon } from 'react-native-elements';
 
-import GLOBALS from '../../../../../constants.js';
+import COLORS from 'constants/colors';
 
 const LogoCompetences = ({ data }) => (
   <View style={{ flexDirection: 'row' }}>
@@ -23,7 +23,7 @@ export const LogoCompetence = ({ data }) => {
         <Text
           style={{
             fontSize: 11,
-            color: GLOBALS.DEFAULT_COLOR.GREY_PLACEHORLDER,
+            color: COLORS.GREY_PLACEHORLDER,
             fontWeight: 'bold',
           }}>
           (courant)
@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
     padding: 5,
     borderRadius: 50,
     borderWidth: 2,
-    borderColor: GLOBALS.COLOR.PRIMARY_LIGHT,
+    borderColor: COLORS.BLUE_LIGHT,
   },
   logo_outside: {
     flexDirection: 'column',

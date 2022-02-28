@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet, Dimensions, Text, TouchableOpacity } from 'react-native';
 import { Avatar } from 'react-native-elements';
 import { Ionicons } from '@expo/vector-icons';
-import GLOBALS from '../../../../constants';
+import COLORS from 'constants/colors';
 import LogoCompetences from './components/LogoCompetences';
 
 const height = Dimensions.get('window').height;
@@ -31,7 +31,7 @@ const CVCard = ({ name, profession, uri, competences, onPress = () => null }) =>
           </LogoCompetences>
         </View>
         <View style={{ flex: 1, alignItems: 'flex-end' }}>
-          <Ionicons name="eye-sharp" size={34} color="#444444"/>
+          <Ionicons name="eye-sharp" size={34} color={COLORS.DARK_GREY} />
         </View>
       </View>
     </TouchableOpacity>
@@ -43,9 +43,9 @@ const styles = StyleSheet.create({
     display: 'flex',
     height: height / 8,
     width: width / 1.1,
-    backgroundColor: GLOBALS.DEFAULT_COLOR.WHITE,
+    backgroundColor: COLORS.WHITE,
     borderRadius: 8,
-    shadowColor: '#000',
+    shadowColor: COLORS.BLACK,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -63,12 +63,12 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   textName: {
-    color: '#444444',
+    color: COLORS.DARK_GREY,
     fontWeight: 'bold',
     fontSize: 17,
   },
   textPro: {
-    color: '#444444',
+    color: COLORS.DARK_GREY,
     fontWeight: '100',
     fontSize: 17,
   },

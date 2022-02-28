@@ -3,6 +3,7 @@ import { StyleSheet, ScrollView, View, Text, Dimensions, Image, TouchableOpacity
 
 import { Avatar } from 'react-native-elements/dist/avatar/Avatar';
 import { Entypo } from '@expo/vector-icons';
+import COLORS from 'constants/colors';
 import BackgroundWave from './components/BackgroundWave';
 import PreEntretienCard from '../../components/Cards/PreEntretienCard';
 
@@ -55,7 +56,7 @@ const Candidature = ({ navigation }) => {
                 onPress={() => navigation.navigate('BottomBarJobSeeker')}
                 //   style={returnButton}
                 activeOpacity={0.7}>
-                <Entypo name="chevron-left" size={32} color="#fff"/>
+                <Entypo name="chevron-left" size={32} color={COLORS.WHITE} />
               </TouchableOpacity>
 
               <View style={styles.avatar}>
@@ -85,8 +86,10 @@ const Candidature = ({ navigation }) => {
                   style={styles.logo}
                   source={{ uri: candidature.uri }}></Image>
                 <Text>{`${candidature.city}, ${candidature.cp}`}</Text>
-                <Text style={{ color: '#89969F' }}>
-                  {`La recruteur a visionné cette offre il y a une ${candidature.hour} heure`}
+                <Text style={{ color: COLORS.GREY_MIDDLE }}>
+                  Le recruteur a visionné cette offre il y a 
+                  {candidature.hour}
+                  heure
                 </Text>
               </View>
               <View style={styles.partie}>
@@ -137,21 +140,21 @@ const styles = StyleSheet.create({
     marginLeft: '5%',
     marginRight: '5%',
     // width: width,
-    color: '#444444',
+    color: COLORS.DARK_GREY,
   },
   topTitre: {
     fontWeight: 'bold',
     fontSize: 30,
-    color: '#fff',
+    color: COLORS.WHITE,
   },
   topSousTitre: {
     fontSize: 20,
-    color: '#fff',
+    color: COLORS.WHITE,
   },
   topStatus: {
     fontWeight: 'bold',
     fontSize: 30,
-    color: 'orange',
+    color: COLORS.ORANGE,
   },
   titre: {
     fontWeight: '500',
