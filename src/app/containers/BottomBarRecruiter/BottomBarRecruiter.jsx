@@ -3,7 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { RecruiterHome } from '../RecruiterHome/RecruiterHome';
 // import RecruiterProfile from '../Profile/RecruiterProfile';
-import { CVTheque } from '../CVTheque/CVTheque';
+import CVTheque from '../CVTheque/CVTheque';
 
 import GLOBALS from '../../../../constants';
 

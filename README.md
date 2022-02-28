@@ -15,7 +15,7 @@ Mobile version of the OnMatch's product.
 ### Mandatory:
 > **It is Really important to use this versions! If you don't have these, install it (nvm it's kdo c: )**
 - Node `^16.14.0`
-- Npm `^8.0.0`
+- Npm `^8.5.2`
 
 ## Dependencies:
 - React `^17.0.2`
