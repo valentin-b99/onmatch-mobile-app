@@ -6,7 +6,7 @@ import window from 'constants/window';
 import COLORS from 'constants/colors';
 
 const styles = StyleSheet.create({
-  ovalShape: {
+  shape: {
     zIndex: -1,
     position: 'absolute',
     height: window.height * 0.7,
@@ -16,10 +16,13 @@ const styles = StyleSheet.create({
     left: window.width * -0.3,
     transform: [{ scaleX: 1.2 }],
   },
+  large: {
+    top: window.height * -0.1,
+  },
 });
 
-const OvalGradient = ({ size }) => (
-  <LinearGradient colors={[COLORS.BLUE_DARK, COLORS.BLUE]} style={styles.ovalShape} />
+const TiltedOvalGradient = ({ large }) => (
+  <LinearGradient colors={[COLORS.BLUE_DARK, COLORS.BLUE]} style={[styles.shape, large && styles.large]} />
 );
 
-export default OvalGradient;
+export default TiltedOvalGradient;
