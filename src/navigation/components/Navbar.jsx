@@ -4,37 +4,18 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
-import Welcome from 'containers/Welcome/Welcome';
-import Welcome2 from 'containers/Welcome2/Welcome';
-
-const TABS = {
-  jobSeeker: [
-    {
-      name: 'Welcome',
-      component: Welcome,
-      icon: 'home',
-    },
-    {
-      name: 'Welcome2',
-      component: Welcome2,
-      icon: 'message',
-    },
-  ],
-  recruiter: [
-
-  ],
-};
+import { NAVBAR_JOB_SEEKER_TABS, NAVBAR_RECRUITER_TABS } from '../Navigation';
 
 const Tab = createBottomTabNavigator();
 
-const Navbar = ({ isRecruiter }) => (
+const Navbar = ({ tabs }) => (
   <Tab.Navigator
     tabBarOptions={{
       inactiveTintColor: COLORS.DARK_GREY,
       activeTintColor: COLORS.BLUE,
     }}
   >
-    {TABS[isRecruiter ? 'recruiter' : 'jobSeeker'].map(tab => (
+    {tabs.map(tab => (
       <Tab.Screen
         key={tab.name}
         name={tab.name}
@@ -48,10 +29,17 @@ const Navbar = ({ isRecruiter }) => (
               size={35}
             />
           ),
+          header: () => null,
         }}
       />
     ))}
   </Tab.Navigator>
 );
 
-export default Navbar;
+const jobSeeker = () => <Navbar tabs={NAVBAR_JOB_SEEKER_TABS} />;
+const recruiter = () => <Navbar tabs={NAVBAR_RECRUITER_TABS} />;
+
+export default {
+  jobSeeker,
+  recruiter,
+};

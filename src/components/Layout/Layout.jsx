@@ -8,7 +8,6 @@ import COLORS from 'constants/colors';
 import WaveGradient from './components/WaveGradient';
 import TiltedOvalGradient from './components/TiltedOvalGradient';
 import CenteredOvalGradient from './components/CenteredOvalGradient';
-import Navbar from './components/Navbar';
 
 const styles = StyleSheet.create({
   container: {
@@ -37,11 +36,9 @@ const Layout = ({
   onPressAvatar,
   backButton = false,
   closeButton = false,
-  hideNavbar = false,
-  isRecruiter = false,
   children,
 }) => (
-  <View>
+  <View style={{ flex: 1 }}>
     {type === 'wave' ? (
       <WaveGradient large={large} />
     ) : type === 'tiltedOval' ? (
@@ -78,7 +75,6 @@ const Layout = ({
         </View>
       )}
       {children}
-      {!hideNavbar && <Navbar isRecruiter={isRecruiter} />}
     </View>
   </View>
 );
