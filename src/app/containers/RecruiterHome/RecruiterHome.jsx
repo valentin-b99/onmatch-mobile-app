@@ -126,14 +126,14 @@ export const RecruiterHome = () => {
     <Background>
       <View style={styles.main}>
         <TopBarRecruiter name={mock_recruiter.name} onPress={() => null}/>
-        {cards.map((data, index) => {
+        {cards.map((profile, index) => {
           const isFirst = index === 0;
           const dragHandlers = isFirst ? panResponder.panHandlers : {};
 
           return (
             <RecruiterCard
-              key={data.id}
-              data={data}
+              key={profile.id}
+              profile={profile}
               isFirst={isFirst}
               swipe={swipe}
               tiltSign={tiltSign}

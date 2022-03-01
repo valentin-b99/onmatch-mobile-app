@@ -1,7 +1,19 @@
 import React from 'react';
-import { Text, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity } from 'react-native';
 
 import COLORS from 'constants/colors';
+
+
+const styles = StyleSheet.create({
+  customButton: {
+    borderRadius: 50,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  textButton: {
+    fontWeight: 'bold',
+  },
+});
 
 const CustomButton = ({
   backgroundColor = COLORS.BLUE,
@@ -12,29 +24,15 @@ const CustomButton = ({
   onPress = () => null,
   marginBottom = '7%',
   fontSize = 18,
-}) => {
-  const style = {
-    customButton: {
-      width,
-      borderRadius: 50,
-      height,
-      justifyContent: 'center',
-      alignItems: 'center',
-      backgroundColor,
-      marginBottom,
-    },
-    textButton: {
-      color,
-      fontSize,
-      fontWeight: 'bold',
-    },
-  };
-
-  return (
-    <TouchableOpacity style={style.customButton} onPress={onPress}>
-      <Text style={style.textButton}>{text}</Text>
-    </TouchableOpacity>
-  );
-};
+}) => (
+  <TouchableOpacity
+    style={[styles.customButton, { width, height, backgroundColor, marginBottom }]}
+    onPress={onPress}
+  >
+    <Text style={[styles.textButton, { color, fontSize }]}>
+      {text}
+    </Text>
+  </TouchableOpacity>
+);
 
 export default CustomButton;

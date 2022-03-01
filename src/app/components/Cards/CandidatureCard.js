@@ -1,80 +1,8 @@
 import React from 'react';
-import {
-  StyleSheet,
-  View,
-  Dimensions,
-  Text,
-  Image,
-  TouchableOpacity,
-} from 'react-native';
+import { StyleSheet, View, Dimensions, Text, Image, TouchableOpacity } from 'react-native';
 
 import COLORS from 'constants/colors';
 
-const CandidatureCard = ({
-  name = 'undefined',
-  uri = '',
-  hour = '*',
-  status = 0,
-  onPress,
-}) => {
-  const statusList = [
-    {
-      status: 'Candidature acceptée',
-      style: {
-        color: COLORS.GREEN,
-        fontWeight: 'bold',
-      },
-    },
-    {
-      status: 'Pré-entretien visionné',
-      style: {
-        color: COLORS.ORANGE,
-        fontWeight: 'bold',
-      },
-    },
-    {
-      status: 'Candidature refusée',
-      style: {
-        color: COLORS.RED,
-        fontWeight: 'bold',
-      },
-    },
-  ];
-
-  return (
-    <View style={styles.cardBase}>
-      <View style={styles.topContainer}>
-        <Text style={styles.text}>{name}</Text>
-        <View>
-          <Text style={statusList[status].style}>
-            {statusList[status].status}
-          </Text>
-        </View>
-      </View>
-      <View>
-        <Image
-          style={styles.logo}
-          source={{
-            uri: uri,
-          }}></Image>
-      </View>
-      <View style={styles.bottomContainer}>
-        <View>
-          <Text style={styles.text}>
-            {`il y a ${hour} ${
-              hour > 1 ? 'heures' : 'heure'
-            }`}
-          </Text>
-        </View>
-        <View>
-          <TouchableOpacity onPress={onPress}>
-            <Text style={styles.text}>Consulter l&apos;offre &gt;</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-    </View>
-  );
-};
 
 const height = Dimensions.get('window').height;
 const width = Dimensions.get('window').width;
@@ -116,5 +44,58 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
 });
+
+const STATUS_LIST = {
+  accepted: {
+    status: 'Candidature acceptée',
+    color: COLORS.GREEN,
+  },
+  viewed: {
+    status: 'Pré-entretien visionné',
+    color: COLORS.ORANGE,
+  },
+  refused: {
+    status: 'Candidature refusée',
+    color: COLORS.RED,
+  },
+};
+
+const CandidatureCard = ({
+  name = 'undefined',
+  uri = '',
+  hour = '*',
+  status = 'accepted',
+  onPress,
+}) => (
+  <View style={styles.cardBase}>
+    <View style={styles.topContainer}>
+      <Text style={styles.text}>{name}</Text>
+      <View>
+        <Text style={{ ...styles.text, color: STATUS_LIST[status].color }}>
+          {STATUS_LIST[status].status}
+        </Text>
+      </View>
+    </View>
+    <View>
+      <Image
+        style={styles.logo}
+        source={{
+          uri: uri,
+        }}></Image>
+    </View>
+    <View style={styles.bottomContainer}>
+      <View>
+        <Text style={styles.text}>
+          {`il y a ${hour} ${hour > 1 ? 'heures' : 'heure'}`}
+        </Text>
+      </View>
+      <View>
+        <TouchableOpacity onPress={onPress}>
+          <Text style={styles.text}>Consulter l&apos;offre &gt;</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  </View>
+);
 
 export default CandidatureCard;

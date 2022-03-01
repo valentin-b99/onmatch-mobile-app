@@ -2,41 +2,12 @@ import React from 'react';
 import { View, StyleSheet, Dimensions, Text, TouchableOpacity } from 'react-native';
 import { Avatar } from 'react-native-elements';
 import { Ionicons } from '@expo/vector-icons';
+
 import COLORS from 'constants/colors';
 import LogoCompetences from './components/LogoCompetences';
 
 const height = Dimensions.get('window').height;
 const width = Dimensions.get('window').width;
-
-const CVCard = ({ name, profession, uri, competences, onPress = () => null }) => {
-  return (
-    <TouchableOpacity onPress={onPress}>
-      <View style={styles.cardBase}>
-        <View style={{
-          justifyContent: 'center',
-        }}>
-          <Avatar
-            rounded
-            size={60}
-            containerStyle={{ marginRight: 15 }}
-            source={{
-              uri: uri,
-            }}>
-          </Avatar>
-        </View>
-        <View style={{ marginVertical: 0 }}>
-          <Text style={styles.textName}>{name}</Text>
-          <Text>{profession}</Text>
-          <LogoCompetences data={competences}>
-          </LogoCompetences>
-        </View>
-        <View style={{ flex: 1, alignItems: 'flex-end' }}>
-          <Ionicons name="eye-sharp" size={34} color={COLORS.DARK_GREY} />
-        </View>
-      </View>
-    </TouchableOpacity>
-  );
-};
 
 const styles = StyleSheet.create({
   cardBase: {
@@ -73,5 +44,32 @@ const styles = StyleSheet.create({
     fontSize: 17,
   },
 });
+
+const CVCard = ({ name, profession, uri, competences, onPress = () => null }) => (
+  <TouchableOpacity onPress={onPress}>
+    <View style={styles.cardBase}>
+      <View style={{ justifyContent: 'center' }}>
+        <Avatar
+          rounded
+          size={60}
+          containerStyle={{ marginRight: 15 }}
+          source={{ uri: uri }}
+        />
+      </View>
+      <View style={{ marginVertical: 0 }}>
+        <Text style={styles.textName}>
+          {name}
+        </Text>
+        <Text>
+          {profession}
+        </Text>
+        <LogoCompetences data={competences} />
+      </View>
+      <View style={{ flex: 1, alignItems: 'flex-end' }}>
+        <Ionicons name="eye-sharp" size={34} color={COLORS.DARK_GREY} />
+      </View>
+    </View>
+  </TouchableOpacity>
+);
 
 export default CVCard;

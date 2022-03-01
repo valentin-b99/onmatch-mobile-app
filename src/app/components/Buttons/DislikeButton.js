@@ -1,30 +1,17 @@
 import React from 'react';
-import { Icon } from 'react-native-elements';
 import { StyleSheet, View } from 'react-native';
+import { Icon } from 'react-native-elements';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+
 import COLORS from 'constants/colors';
 
-const DislikeButton = ({ onPress = () => null }) => {
-  return (
-    <TouchableOpacity onPress={onPress}>
-      <View style={styles.btn}>
-        <Icon
-          style={styles.icon}
-          type="fontisto"
-          name="dislike"
-          color={COLORS.WHITE}
-        />
-      </View>
-    </TouchableOpacity>
-  );
-};
 
 const styles = StyleSheet.create({
   btn: {
     height: 61,
     width: 61,
     borderRadius: 50,
-    borderColor: 'transparent',
+    borderColor: COLORS.TRANSPARENT,
     alignItems: 'center',
     shadowColor: COLORS.BLACK,
     shadowOffset: {
@@ -39,5 +26,18 @@ const styles = StyleSheet.create({
     paddingTop: '30%',
   },
 });
+
+const DislikeButton = ({ onPress = () => null }) => (
+  <TouchableOpacity onPress={onPress}>
+    <View style={styles.btn}>
+      <Icon
+        style={styles.icon}
+        type="fontisto"
+        name="dislike"
+        color={COLORS.WHITE}
+      />
+    </View>
+  </TouchableOpacity>
+);
 
 export default DislikeButton;

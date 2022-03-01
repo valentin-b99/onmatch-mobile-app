@@ -14,14 +14,14 @@ const Candidatures = ({ navigation }) => {
         name: 'UI/UX Designer',
         uri: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Thales_Logo.svg/2560px-Thales_Logo.svg.png',
         hour: '1',
-        status: 0,
+        status: 'accepted',
       },
       {
         id: 31,
         name: 'Front-end developpeur',
         uri: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Thales_Logo.svg/2560px-Thales_Logo.svg.png',
         hour: '12',
-        status: 2,
+        status: 'refused',
       },
     ]);
   }, []);

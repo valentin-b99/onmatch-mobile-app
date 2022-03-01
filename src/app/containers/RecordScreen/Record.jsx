@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     height: 100,
     width: 100,
     borderRadius: 50,
-    borderColor: 'transparent',
+    borderColor: COLORS.TRANSPARENT,
     alignItems: 'center',
     shadowColor: COLORS.BLACK,
     shadowOffset: {
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
     height: 100,
     width: 100,
     borderRadius: 50,
-    borderColor: 'transparent',
+    borderColor: COLORS.TRANSPARENT,
     alignItems: 'center',
     shadowColor: COLORS.BLACK,
     shadowOffset: {

@@ -4,34 +4,6 @@ import { Icon } from 'react-native-elements';
 
 import COLORS from 'constants/colors';
 
-const LogoCompetences = ({ data }) => (
-  <View style={{ flexDirection: 'row' }}>
-    {data.map(value => (
-      <LogoCompetence key={value.name} data={value} />
-    ))}
-  </View>
-);
-
-export const LogoCompetence = ({ data }) => {
-  return (
-    <View style={styles.logo_outside}>
-      <View style={styles.logo}>
-        <Icon name={data.logo} size={18} type="fontisto"/>
-      </View>
-      <Text style={{ fontSize: 13, fontWeight: 'bold' }}>{data.name}</Text>
-      {data.common && (
-        <Text
-          style={{
-            fontSize: 11,
-            color: COLORS.GREY_PLACEHORLDER,
-            fontWeight: 'bold',
-          }}>
-          (courant)
-        </Text>
-      )}
-    </View>
-  );
-};
 
 const styles = StyleSheet.create({
   logo: {
@@ -44,11 +16,41 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: COLORS.BLUE_LIGHT,
   },
-  logo_outside: {
+  logoOutside: {
     flexDirection: 'column',
     alignItems: 'center',
     marginBottom: 8,
   },
 });
+
+export const LogoCompetence = ({ data }) => (
+  <View style={styles.logoOutside}>
+    <View style={styles.logo}>
+      <Icon name={data.logo} size={18} type="fontisto" />
+    </View>
+    <Text style={{ fontSize: 13, fontWeight: 'bold' }}>
+      {data.name}
+    </Text>
+    {data.common && (
+      <Text
+        style={{
+          fontSize: 11,
+          color: COLORS.GREY_PLACEHORLDER,
+          fontWeight: 'bold',
+        }}
+      >
+        (courant)
+      </Text>
+    )}
+  </View>
+);
+
+const LogoCompetences = ({ data }) => (
+  <View style={{ flexDirection: 'row' }}>
+    {data.map(value => (
+      <LogoCompetence key={value.name} data={value} />
+    ))}
+  </View>
+);
 
 export default LogoCompetences;

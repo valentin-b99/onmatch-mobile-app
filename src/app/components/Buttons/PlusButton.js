@@ -1,6 +1,14 @@
 import React from 'react';
 import { Image, TouchableOpacity, StyleSheet } from 'react-native';
 
+
+const styles = StyleSheet.create({
+  plusButton: {
+    marginTop: '7%',
+    marginBottom: 20,
+  },
+});
+
 const PlusButton = ({ onPress = null }) => {
   return (
     <TouchableOpacity style={styles.plusButton} onPress={onPress}>
@@ -10,10 +18,3 @@ const PlusButton = ({ onPress = null }) => {
 };
 
 export default PlusButton;
-
-const styles = StyleSheet.create({
-  plusButton: {
-    marginTop: '7%',
-    marginBottom: 20,
-  },
-});

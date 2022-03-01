@@ -1,8 +1,31 @@
 import React from 'react';
-import { Icon } from 'react-native-elements';
 import { StyleSheet, View } from 'react-native';
+import { Icon } from 'react-native-elements';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+
 import COLORS from 'constants/colors';
+
+
+const styles = StyleSheet.create({
+  btn: {
+    height: 51,
+    width: 51,
+    borderRadius: 50,
+    borderColor: COLORS.TRANSPARENT,
+    alignItems: 'center',
+    shadowColor: COLORS.BLACK,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.23,
+    shadowRadius: 2.62,
+    backgroundColor: COLORS.WHITE,
+  },
+  icon: {
+    paddingTop: '25%',
+  },
+});
 
 const SuperLikeButton = ({ onPress = () => null }) => {
   return (
@@ -18,26 +41,5 @@ const SuperLikeButton = ({ onPress = () => null }) => {
     </TouchableOpacity>
   );
 };
-
-const styles = StyleSheet.create({
-  btn: {
-    height: 51,
-    width: 51,
-    borderRadius: 50,
-    borderColor: 'transparent',
-    alignItems: 'center',
-    shadowColor: COLORS.BLACK,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.23,
-    shadowRadius: 2.62,
-    backgroundColor: COLORS.WHITE,
-  },
-  icon: {
-    paddingTop: '25%',
-  },
-});
 
 export default SuperLikeButton;

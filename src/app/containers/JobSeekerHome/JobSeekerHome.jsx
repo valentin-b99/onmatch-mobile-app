@@ -131,14 +131,14 @@ export const JobSeekerHome = () => {
     <Background>
       <View style={styles.main}>
         <TopBarJobSeeker name={mock_jobseeker.name} />
-        {cards.map((data, index) => {
+        {cards.map((profile, index) => {
           const isFirst = index === 0;
           const dragHandlers = isFirst ? panResponder.panHandlers : {};
 
           return (
             <JobSeekerCard
-              key={data.id}
-              data={data}
+              key={profile.id}
+              profile={profile}
               isFirst={isFirst}
               swipe={swipe}
               tiltSign={tiltSign}

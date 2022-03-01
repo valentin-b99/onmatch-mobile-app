@@ -120,7 +120,7 @@ const SplashScreen = () => {
               width: 128,
               height: 128,
               marginBottom: 35,
-              backgroundColor: 'transparent',
+              backgroundColor: COLORS.TRANSPARENT,
               transform: [
                 { rotate: spin },
                 { translateX:0 },
@@ -138,7 +138,7 @@ const SplashScreen = () => {
           bottom: 0,
           left: 0,
           right: 0,
-          backgroundColor: 'transparent',
+          backgroundColor: COLORS.TRANSPARENT,
           zIndex: 0,
           transform: [{ translateY: contentTransition }],
         }}

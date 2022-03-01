@@ -4,24 +4,8 @@ import { AntDesign } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
-const width = Dimensions.get('window').width;
 
-const PreEntretienCard = ({ number, question, onPress = () => null }) => {
-  return (
-    <TouchableOpacity onPress={onPress}>
-      <View style={styles.card}>
-        <View style={styles.insideCard}>
-          <View style={{ flexDirection: 'column' }}>
-            <Text style={styles.textTitle}>{`Question ${number}`}</Text>
-            <Text style={styles.textSubTitle}>{question}</Text>
-          </View>
-          <AntDesign style={{ alignSelf: 'center' }} name="caretright" size={35}
-            color={COLORS.BLUE_LIGHT}/>
-        </View>
-      </View>
-    </TouchableOpacity>
-  );
-};
+const width = Dimensions.get('window').width;
 
 const styles = StyleSheet.create({
   card: {
@@ -55,5 +39,25 @@ const styles = StyleSheet.create({
     left: width * 0.1,
   },
 });
+
+const PreEntretienCard = ({ number, question, onPress = () => null }) => {
+  return (
+    <TouchableOpacity onPress={onPress}>
+      <View style={styles.card}>
+        <View style={styles.insideCard}>
+          <View style={{ flexDirection: 'column' }}>
+            <Text style={styles.textTitle}>
+              {`Question ${number}`}
+            </Text>
+            <Text style={styles.textSubTitle}>
+              {question}
+            </Text>
+          </View>
+          <AntDesign style={{ alignSelf: 'center' }} name="caretright" size={35} color={COLORS.BLUE_LIGHT} />
+        </View>
+      </View>
+    </TouchableOpacity>
+  );
+};
 
 export default PreEntretienCard;
