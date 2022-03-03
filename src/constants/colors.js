@@ -12,6 +12,7 @@ export default {
   GREY_MIDDLE: '#9d9d9d',
   GREY_LIGHT_SHADE: '#ccc',
   GREY_PLACEHORLDER: '#6D6E70',
+  GREY_LIGHT_08: 'rgba(242, 242, 242, 0.8)',
 
   DARK_BLUE: '#001743',
   DARK_BLUE_HOVER: '#00266d',
@@ -20,6 +21,7 @@ export default {
   BLUE: '#004e92',
   BLUE_MIDDLE: '#5984aa',
   BLUE_LIGHT: '#17c7ff',
+  BLUE_GREY: '#B8C5D0',
 
   BLACK: '#000',
   BLACK_025: 'rgba(0, 0, 0, 0.25)',
