@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const RoundButton = ({ onPress = () => null, dislike = false, superlike = false }) => {
+const RoundButton = ({ onPress = () => null, dislike = false, superlike = false, style = null }) => {
   let icon;
   let color;
   let iconColor;
@@ -46,7 +46,7 @@ const RoundButton = ({ onPress = () => null, dislike = false, superlike = false 
 
   return (
     <TouchableOpacity onPress={onPress}>
-      <View style={[styles.boxButton, { backgroundColor: color, height: size.height, width: size.width }]}>
+      <View style={[styles.boxButton, { backgroundColor: color, height: size.height, width: size.width }, style]}>
         <MaterialCommunityIcons name={icon} size={23} color={iconColor}/>
       </View>
     </TouchableOpacity>
