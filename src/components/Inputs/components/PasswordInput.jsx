@@ -5,7 +5,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import COLORS from 'constants/colors';
 import inputStyles from '../inputStyles';
 
-const PasswordInput = ({ placeholder, setSelected }) => {
+const PasswordInput = ({ value, onChange, placeholder, setSelected }) => {
   const [show, setShow] = useState(true);
 
   return (
@@ -13,6 +13,8 @@ const PasswordInput = ({ placeholder, setSelected }) => {
       <TextInput
         style={[inputStyles.inputInput, { width: '92%' }]}
         placeholder={placeholder}
+        value={value}
+        onChange={onChange}
         onFocus={() => setSelected(true)}
         onBlur={() => setSelected(false)}
         secureTextEntry={show}
