@@ -5,9 +5,10 @@ import { AntDesign , Entypo } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
-import WaveGradient from './components/WaveGradient';
-import TiltedOvalGradient from './components/TiltedOvalGradient';
 import CenteredOvalGradient from './components/CenteredOvalGradient';
+import TiltedOvalGradient from './components/TiltedOvalGradient';
+import WaveGradient from './components/WaveGradient';
+import FullGradient from './components/FullGradient';
 
 const styles = StyleSheet.create({
   container: {
@@ -29,23 +30,40 @@ const styles = StyleSheet.create({
   },
 });
 
+/**
+ * This is our layout for all pages. This one is use in all pages.
+ * Paddings and background gradients are setup.
+ *
+ * @param {string} type - Define the type of the background.
+ *                        Choices: centeredOval (default) / tiltedOval / wave / full / none
+ * @param {boolean} large - Define if the background gradient is large.
+ *                          Only for type centeredOval / tiltedOval / wave
+ * @param {string} avatar - Define the avatar link of the user connected if we want to display it.
+ * @param {Function} onPressAvatar - Define the action when user click on the avatar. Only used if avatar is display.
+ * @param {boolean} backButton - Define if the back button is display & the action on click.
+ * @param {boolean} closeButton - Define if the close button is display & the action on click.
+ *                                Cannot be use with backButton.
+ * @param {object} children - Define the content of the page.
+ */
 const Layout = ({
   type = 'centeredOval',
   large = false,
   avatar = null,
   onPressAvatar,
-  backButton = false,
-  closeButton = false,
+  backButton,
+  closeButton,
   children,
 }) => (
   <View style={{ flex: 1 }}>
-    {type === 'wave' ? (
-      <WaveGradient large={large} />
+    {type === 'centeredOval' ? (
+      <CenteredOvalGradient large={large} />
     ) : type === 'tiltedOval' ? (
       <TiltedOvalGradient large={large} />
-    ) : (
-      <CenteredOvalGradient large={large} />
-    )}
+    ) : type === 'wave' ? (
+      <WaveGradient large={large} />
+    ) : type === 'full' ? (
+      <FullGradient />
+    ) : null}
     <View style={styles.container}>
       {(backButton || closeButton || avatar) && (
         <View style={styles.topElements}>
