@@ -10,9 +10,9 @@ const Tab = createBottomTabNavigator();
 
 const Navbar = ({ tabs }) => (
   <Tab.Navigator
-    tabBarOptions={{
-      inactiveTintColor: COLORS.DARK_GREY,
-      activeTintColor: COLORS.BLUE,
+    screenOptions={{
+      tabBarActiveTintColor: COLORS.BLUE,
+      tabBarInactiveTintColor: COLORS.DARK_GREY,
     }}
   >
     {tabs.map(tab => (
