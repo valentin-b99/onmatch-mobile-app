@@ -1,8 +1,14 @@
 import React from 'react';
 import { StyleSheet, TouchableOpacity } from 'react-native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import Icons from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
+
+const SIZE_MAPPING = {
+  normal: 55,
+  small: 35,
+  large: 75,
+};
 
 const styles = StyleSheet.create({
   boxIcon: {
@@ -17,28 +23,30 @@ const styles = StyleSheet.create({
   },
 });
 
+/**
+ * This icon button is used only if you need to have an icon clickable.
+ *
+ * @param {string} name - Define the icon name.
+ * @param {object} Library - Define the icon library.
+ *                           Choices: MaterialCommunityIcons (default) / AntDesign / Entypo / EvilIcons /
+ *                                    Feather / Fontisto / FontAwesome / FontAwesome5 / Foundation /
+ *                                    Ionicons / MaterialIcons / Octicons / SimpleLineIcons / Zocial
+ * @param {string} color - Define the icon color.
+ *                         Default: COLORS.WHITE_08
+ * @param {Function} onPress - Define the fuction when the button is pressed.
+ * @param {string} size - Define if the button size.
+ *                        Choices: normal (default) / small / large
+ */
 const IconButton = ({
-  small = false,
-  large = false,
+  name,
+  Library = Icons.MaterialCommunityIcons,
   color = COLORS.WHITE_08,
-  name = 'help-circle-outline',
-  onPress = () => null,
-}) => {
-  let iconSize;
-
-  if (large) {
-    iconSize = 75;
-  } else if (small) {
-    iconSize = 35;
-  } else {
-    iconSize = 55;
-  }
-
-  return (
-    <TouchableOpacity onPress={onPress}>
-      <MaterialCommunityIcons style={styles.boxIcon} name={name} size={iconSize} color={color}/>
-    </TouchableOpacity>
-  );
-};
+  onPress,
+  size = 'normal',
+}) => (
+  <TouchableOpacity onPress={onPress}>
+    <Library style={styles.boxIcon} name={name} size={SIZE_MAPPING[size]} color={color}/>
+  </TouchableOpacity>
+);
 
 export default IconButton;
