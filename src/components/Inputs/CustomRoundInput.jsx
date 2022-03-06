@@ -1,7 +1,7 @@
 import React from 'react';
 import { TextInput, StyleSheet } from 'react-native';
 
-import COLORS from '../../constants/colors';
+import COLORS from 'constants/colors';
 
 const styles = StyleSheet.create({
   textRoundInput: {
@@ -22,13 +22,21 @@ const styles = StyleSheet.create({
   },
 });
 
-const CustomRoundInput = ({ placeholder = '', style = null }) => {
-  return (
-    <TextInput
-      placeholder={placeholder}
-      style={[styles.textRoundInput, style]}>
-    </TextInput>
-  );
-};
+/**
+ * This is our input rounded with all style needed. This input is mainly used for search bar.
+ *
+ * @param {string} placeholder - Define the placeholder of the input.
+ * @param {string} value - Define the value in the input.
+ * @param {Function} onChange - Define the fuction when the input value is changed.
+ * @param {object} style - Define more style on the input if needed.
+ */
+const CustomRoundInput = ({ placeholder = '', value, onChange, style }) => (
+  <TextInput
+    placeholder={placeholder}
+    value={value}
+    onChange={onChange}
+    style={[styles.textRoundInput, style]}>
+  </TextInput>
+);
 
 export default CustomRoundInput;

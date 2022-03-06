@@ -29,7 +29,7 @@ const inputStyles = StyleSheet.create({
   textSelectedInput: {
     color: COLORS.BLUE,
   },
-  boxWrongInput: {
+  boxErrorInput: {
     borderBottomColor: COLORS.RED,
     borderColor: COLORS.RED,
     borderWidth: 1,
@@ -41,7 +41,7 @@ const inputStyles = StyleSheet.create({
   inputInput: {
     fontWeight: '600',
   },
-  wrongInput: {
+  errorInput: {
     color: COLORS.RED,
     fontSize: 12,
     marginTop: 1,

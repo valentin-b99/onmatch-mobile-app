@@ -3,10 +3,11 @@ import { TextInput, TouchableOpacity, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
+
 import inputStyles from '../inputStyles';
 
 const PasswordInput = ({ value, onChange, placeholder, setSelected }) => {
-  const [show, setShow] = useState(true);
+  const [obscures, setObscures] = useState(true);
 
   return (
     <View style={{ flexDirection: 'row' }}>
@@ -17,12 +18,12 @@ const PasswordInput = ({ value, onChange, placeholder, setSelected }) => {
         onChange={onChange}
         onFocus={() => setSelected(true)}
         onBlur={() => setSelected(false)}
-        secureTextEntry={show}
+        secureTextEntry={obscures}
       />
-      <TouchableOpacity onPress={() => setShow(!show)}>
+      <TouchableOpacity onPress={() => setObscures(!obscures)}>
         <MaterialCommunityIcons
           name="eye"
-          color={show ? COLORS.DARK_GREY : COLORS.BLUE}
+          color={obscures ? COLORS.DARK_GREY : COLORS.BLUE}
           size={20}
         />
       </TouchableOpacity>

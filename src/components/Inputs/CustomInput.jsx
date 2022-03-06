@@ -2,25 +2,51 @@ import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 
 import COLORS from 'constants/colors';
-import inputStyles from './inputStyles';
+
 import EmailInput from './components/EmailInput';
 import PasswordInput from './components/PasswordInput';
-import NormalInput from './components/NormalInput';
+import TextInput from './components/TextInput';
 
-// mode: "" = normal, "email" = input pour email, "password" = input pour mot de passe
-const CustomInput = ({ value, onChange, title = '', placeholder = '', mode = '', style = null, mandatory = false }) => {
+import inputStyles from './inputStyles';
+
+const INPUT_COMPONENT_MAPPING = {
+  text: TextInput,
+  email: EmailInput,
+  password: PasswordInput,
+};
+
+/**
+ * This is our input with all style needed. If you should add an input, use this one!
+ *
+ * @param {string} type - Define the type of the input.
+ *                        Choices: text (default) / email / password
+ * @param {string} label - Define the label above the input.
+ * @param {string} placeholder - Define the placeholder of the input.
+ * @param {string} value - Define the value in the input.
+ * @param {Function} onChange - Define the fuction when the input value is changed.
+ * @param {boolean} required - Define if the input is required and if we should display the star after the label.
+ * @param {object} style - Define more style on the input if needed.
+ * @param {string} error - Define if the input is in error mode & the error text.
+ */
+const CustomInput = ({
+  type = 'text',
+  label = '',
+  placeholder = '',
+  value,
+  onChange,
+  required = false,
+  style,
+  error,
+}) => {
   const [selected, setSelected] = useState(false);
-  //TODO: faire le setWrong
-  const [wrong, setWrong] = useState(false);
-  let inputMode;
+  const [reqError, setReqError] = useState(false);
+  const InputComponent = INPUT_COMPONENT_MAPPING[type] || TextInput;
 
-  if (mode === 'email') {
-    inputMode = <EmailInput value={value} onChange={onChange} placeholder={placeholder} setSelected={setSelected}/>;
-  } else if (mode === 'password') {
-    inputMode = <PasswordInput value={value} onChange={onChange} placeholder={placeholder} setSelected={setSelected}/>;
-  } else {
-    inputMode = <NormalInput value={value} onChange={onChange} placeholder={placeholder} setSelected={setSelected}/>;
-  }
+  const handleChange = e => {
+    setReqError(required && !e.nativeEvent.text);
+
+    if (onChange) onChange(e);
+  };
 
   return (
     <View>
@@ -28,15 +54,19 @@ const CustomInput = ({ value, onChange, title = '', placeholder = '', mode = '',
         style={[
           inputStyles.boxInput,
           selected && inputStyles.boxSelectedInput,
-          wrong && inputStyles.boxWrongInput, style,
+          (error || reqError) && inputStyles.boxErrorInput,
+          style,
         ]}>
         <View style={{ flexDirection: 'row' }}>
-          <Text style={[inputStyles.textInput, selected && inputStyles.textSelectedInput]}>{title}</Text>
-          {mandatory && <Text style={{ color: COLORS.RED }}> *</Text>}
+          <Text style={[inputStyles.textInput, selected && inputStyles.textSelectedInput]}>
+            {label}
+          </Text>
+          {required && <Text style={{ color: COLORS.RED }}> *</Text>}
         </View>
-        {inputMode}
+        <InputComponent value={value} onChange={handleChange} placeholder={placeholder} setSelected={setSelected} />
       </View>
-      {wrong && <Text style={inputStyles.wrongInput}>Ce champ est obligatoire</Text>}
+      {reqError && <Text style={inputStyles.errorInput}>Ce champ est obligatoire</Text>}
+      {error && <Text style={inputStyles.errorInput}>{error}</Text>}
     </View>
   );
 };
