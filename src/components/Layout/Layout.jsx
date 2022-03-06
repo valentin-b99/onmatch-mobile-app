@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, TouchableOpacity, StyleSheet, StatusBar } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, StatusBar, ScrollView } from 'react-native';
 import { Avatar } from 'react-native-elements';
 import { AntDesign , Entypo } from '@expo/vector-icons';
 
@@ -11,9 +11,13 @@ import WaveGradient from './components/WaveGradient';
 import FullGradient from './components/FullGradient';
 
 const styles = StyleSheet.create({
+  containerWrapper: {
+    paddingTop: StatusBar.currentHeight,
+    flex: 1,
+  },
   container: {
-    padding: 20,
-    paddingTop: StatusBar.currentHeight + 10,
+    paddingStart: 20,
+    paddingEnd: 20,
   },
   topElements: {
     flexDirection: 'row',
@@ -34,6 +38,7 @@ const styles = StyleSheet.create({
  * This is our layout for all pages. This one is use in all pages.
  * Paddings and background gradients are setup.
  *
+ * @param {boolean} scrollable - Define if the page is scrollable (with the gradient).
  * @param {string} type - Define the type of the background.
  *                        Choices: centeredOval (default) / tiltedOval / wave / full / none
  * @param {boolean} large - Define if the background gradient is large.
@@ -43,58 +48,67 @@ const styles = StyleSheet.create({
  * @param {boolean} backButton - Define if the back button is display & the action on click.
  * @param {boolean} closeButton - Define if the close button is display & the action on click.
  *                                Cannot be use with backButton.
+ * @param {object} containerStyle - Define more container style if needed.
  * @param {object} children - Define the content of the page.
  */
 const Layout = ({
+  scrollable = false,
   type = 'centeredOval',
   large = false,
   avatar = null,
   onPressAvatar,
   backButton,
   closeButton,
+  containerStyle,
   children,
-}) => (
-  <View style={{ flex: 1 }}>
-    {type === 'centeredOval' ? (
-      <CenteredOvalGradient large={large} />
-    ) : type === 'tiltedOval' ? (
-      <TiltedOvalGradient large={large} />
-    ) : type === 'wave' ? (
-      <WaveGradient large={large} />
-    ) : type === 'full' ? (
-      <FullGradient />
-    ) : null}
-    <View style={styles.container}>
-      {(backButton || closeButton || avatar) && (
-        <View style={styles.topElements}>
-          {(backButton || closeButton) && (
-            <TouchableOpacity
-              onPress={backButton || closeButton}
-              style={styles.leftButton}
-              activeOpacity={0.7}
-            >
-              {backButton && (
-                <Entypo name="chevron-thin-left" size={32} color={COLORS.WHITE} />
+}) => {
+  const ContainerComponent = scrollable ? ScrollView : View;
+
+  return (
+    <View style={styles.containerWrapper}>
+      <ContainerComponent>
+        {type === 'centeredOval' ? (
+          <CenteredOvalGradient large={large} />
+        ) : type === 'tiltedOval' ? (
+          <TiltedOvalGradient large={large} />
+        ) : type === 'wave' ? (
+          <WaveGradient large={large} />
+        ) : type === 'full' ? (
+          <FullGradient />
+        ) : null}
+        <View style={[styles.container, containerStyle]}>
+          {(backButton || closeButton || avatar) && (
+            <View style={styles.topElements}>
+              {(backButton || closeButton) && (
+                <TouchableOpacity
+                  onPress={backButton || closeButton}
+                  style={styles.leftButton}
+                  activeOpacity={0.7}
+                >
+                  {backButton && (
+                    <Entypo name="chevron-thin-left" size={32} color={COLORS.WHITE} />
+                  )}
+                  {closeButton && (
+                    <AntDesign name="close" size={32} color={COLORS.WHITE} />
+                  )}
+                </TouchableOpacity>
               )}
-              {closeButton && (
-                <AntDesign name="close" size={32} color={COLORS.WHITE} />
+              {avatar && (
+                <Avatar
+                  rounded
+                  size={50}
+                  containerStyle={styles.avatar}
+                  source={{ uri: avatar }}
+                  onPress={onPressAvatar}
+                />
               )}
-            </TouchableOpacity>
+            </View>
           )}
-          {avatar && (
-            <Avatar
-              rounded
-              size={50}
-              containerStyle={styles.avatar}
-              source={{ uri: avatar }}
-              onPress={onPressAvatar}
-            />
-          )}
+          {children}
         </View>
-      )}
-      {children}
+      </ContainerComponent>
     </View>
-  </View>
-);
+  );
+};
 
 export default Layout;
