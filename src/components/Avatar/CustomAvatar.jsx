@@ -1,9 +1,9 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { Avatar, Badge } from 'react-native-elements';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 const styles = StyleSheet.create({
   connectedBadge: {
@@ -59,22 +59,20 @@ const CustomAvatar = ({
   }
 
   return (
-    <>
-      <Avatar
-        size={avatarSize}
-        rounded
-        source={{ uri: uri }}
-        onPress={onPress}
-        title="Bj"
-      >
-        {showBadge && connectionColor}
-        {editable && <Badge
-          value={<MaterialCommunityIcons name="pencil" color={COLORS.BLUE} size={xs ? 12 : 18}/>}
-          status={null}
-          containerStyle={[styles.editableBadge, small ? styles.smallBadge : styles.bigBadge]}
-        />}
-      </Avatar>
-    </>
+    <Avatar
+      size={avatarSize}
+      rounded
+      source={{ uri: uri }}
+      onPress={onPress}
+      title="Bj"
+    >
+      {showBadge && connectionColor}
+      {editable && <Badge
+        value={<MaterialCommunityIcons name="pencil" color={COLORS.BLUE} size={xs ? 12 : 18}/>}
+        status={null}
+        containerStyle={[styles.editableBadge, small ? styles.smallBadge : styles.bigBadge]}
+      />}
+    </Avatar>
   );
 };
 
