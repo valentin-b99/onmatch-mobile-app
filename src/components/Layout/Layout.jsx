@@ -1,10 +1,11 @@
 import React from 'react';
-import { View, TouchableOpacity, StyleSheet, StatusBar, ScrollView } from 'react-native';
+import { View, StyleSheet, StatusBar, ScrollView } from 'react-native';
 import { AntDesign , Entypo } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
 import CustomAvatar from 'components/Avatar/CustomAvatar';
+import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import CenteredOvalGradient from './components/CenteredOvalGradient';
 import TiltedOvalGradient from './components/TiltedOvalGradient';
 import WaveGradient from './components/WaveGradient';
@@ -81,7 +82,7 @@ const Layout = ({
           {(backButton || closeButton || avatar) && (
             <View style={styles.topElements}>
               {(backButton || closeButton) && (
-                <TouchableOpacity
+                <CustomTouchableOpacity
                   onPress={backButton || closeButton}
                   style={styles.leftButton}
                   activeOpacity={0.7}
@@ -92,7 +93,7 @@ const Layout = ({
                   {closeButton && (
                     <AntDesign name="close" size={32} color={COLORS.WHITE} />
                   )}
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               )}
               {avatar && (
                 <CustomAvatar uri={avatar} onPress={onPressAvatar} style={styles.avatar} />

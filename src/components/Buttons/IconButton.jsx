@@ -1,8 +1,10 @@
 import React from 'react';
-import { StyleSheet, TouchableOpacity } from 'react-native';
+import { StyleSheet } from 'react-native';
 import Icons from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
+
+import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 
 const SIZE_MAPPING = {
   normal: 55,
@@ -44,9 +46,9 @@ const IconButton = ({
   onPress,
   size = 'normal',
 }) => (
-  <TouchableOpacity onPress={onPress}>
+  <CustomTouchableOpacity onPress={onPress}>
     <Library style={styles.boxIcon} name={name} size={SIZE_MAPPING[size]} color={color}/>
-  </TouchableOpacity>
+  </CustomTouchableOpacity>
 );
 
 export default IconButton;
