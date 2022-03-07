@@ -1,10 +1,10 @@
 import React from 'react';
 import { View, TouchableOpacity, StyleSheet, StatusBar, ScrollView } from 'react-native';
-import { Avatar } from 'react-native-elements';
 import { AntDesign , Entypo } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
+import CustomAvatar from 'components/Avatar/CustomAvatar';
 import CenteredOvalGradient from './components/CenteredOvalGradient';
 import TiltedOvalGradient from './components/TiltedOvalGradient';
 import WaveGradient from './components/WaveGradient';
@@ -22,7 +22,8 @@ const styles = StyleSheet.create({
   topElements: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 50,
+    height: 54,
+    marginTop: 10,
     marginBottom: 20,
   },
   leftButton: {
@@ -94,13 +95,7 @@ const Layout = ({
                 </TouchableOpacity>
               )}
               {avatar && (
-                <Avatar
-                  rounded
-                  size={50}
-                  containerStyle={styles.avatar}
-                  source={{ uri: avatar }}
-                  onPress={onPressAvatar}
-                />
+                <CustomAvatar uri={avatar} onPress={onPressAvatar} style={styles.avatar} />
               )}
             </View>
           )}
