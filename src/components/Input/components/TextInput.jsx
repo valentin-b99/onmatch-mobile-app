@@ -1,19 +1,20 @@
 import React from 'react';
-
 import { TextInput } from 'react-native';
+
+import COLORS from 'constants/colors';
 
 import inputStyles from '../inputStyles';
 
-const EmailInput = ({ value, onChange, placeholder, setSelected }) => (
+const NormalInput = ({ value, onChange, placeholder, setSelected }) => (
   <TextInput
     style={inputStyles.inputInput}
-    placeholder={placeholder}
     value={value}
     onChange={onChange}
+    placeholder={placeholder}
     onFocus={() => setSelected(true)}
     onBlur={() => setSelected(false)}
-    keyboardType="email-address"
+    selectionColor={COLORS.BLUE_LIGHT}
   />
 );
 
-export default EmailInput;
+export default NormalInput;

@@ -1,10 +1,11 @@
 import React from 'react';
-import { View, TouchableOpacity, StyleSheet, StatusBar, ScrollView } from 'react-native';
-import { Avatar } from 'react-native-elements';
+import { View, StyleSheet, StatusBar, ScrollView } from 'react-native';
 import { AntDesign , Entypo } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
+import CustomAvatar from 'components/Avatar/CustomAvatar';
+import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import CenteredOvalGradient from './components/CenteredOvalGradient';
 import TiltedOvalGradient from './components/TiltedOvalGradient';
 import WaveGradient from './components/WaveGradient';
@@ -14,6 +15,7 @@ const styles = StyleSheet.create({
   containerWrapper: {
     paddingTop: StatusBar.currentHeight,
     flex: 1,
+    backgroundColor: COLORS.WHITE,
   },
   container: {
     paddingStart: 20,
@@ -22,7 +24,8 @@ const styles = StyleSheet.create({
   topElements: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 50,
+    height: 54,
+    marginTop: 10,
     marginBottom: 20,
   },
   leftButton: {
@@ -80,7 +83,7 @@ const Layout = ({
           {(backButton || closeButton || avatar) && (
             <View style={styles.topElements}>
               {(backButton || closeButton) && (
-                <TouchableOpacity
+                <CustomTouchableOpacity
                   onPress={backButton || closeButton}
                   style={styles.leftButton}
                   activeOpacity={0.7}
@@ -91,16 +94,10 @@ const Layout = ({
                   {closeButton && (
                     <AntDesign name="close" size={32} color={COLORS.WHITE} />
                   )}
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               )}
               {avatar && (
-                <Avatar
-                  rounded
-                  size={50}
-                  containerStyle={styles.avatar}
-                  source={{ uri: avatar }}
-                  onPress={onPressAvatar}
-                />
+                <CustomAvatar uri={avatar} onPress={onPressAvatar} style={styles.avatar} />
               )}
             </View>
           )}

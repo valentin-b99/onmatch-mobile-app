@@ -5,9 +5,9 @@ import COLORS from '../../constants/colors';
 const inputStyles = StyleSheet.create({
   boxInput: {
     display: 'flex',
-    backgroundColor: COLORS.GREY_LIGHT_08,
-    borderTopLeftRadius: 3,
-    borderTopRightRadius: 3,
+    backgroundColor: COLORS.GREY_EXTRA_LIGHT,
+    borderTopLeftRadius: 4,
+    borderTopRightRadius: 4,
     paddingHorizontal: 5,
     paddingVertical: 7,
     borderBottomWidth: 2,

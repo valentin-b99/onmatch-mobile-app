@@ -13,6 +13,9 @@ const Navbar = ({ tabs }) => (
     screenOptions={{
       tabBarActiveTintColor: COLORS.BLUE,
       tabBarInactiveTintColor: COLORS.DARK_GREY,
+      tabBarHideOnKeyboard: true,
+      tabBarShowLabel: false,
+      headerShown: false,
     }}
   >
     {tabs.map(tab => (
@@ -21,7 +24,6 @@ const Navbar = ({ tabs }) => (
         name={tab.name}
         component={tab.component}
         options={{
-          tabBarLabel: () => null,
           tabBarIcon: ({ color }) => (
             <MaterialCommunityIcons
               name={tab.icon}
@@ -29,7 +31,6 @@ const Navbar = ({ tabs }) => (
               size={35}
             />
           ),
-          header: () => null,
         }}
       />
     ))}

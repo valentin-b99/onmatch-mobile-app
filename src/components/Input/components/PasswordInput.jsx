@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { TextInput, TouchableOpacity, View } from 'react-native';
+import { TextInput, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
+import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import inputStyles from '../inputStyles';
 
 const PasswordInput = ({ value, onChange, placeholder, setSelected }) => {
@@ -18,15 +19,16 @@ const PasswordInput = ({ value, onChange, placeholder, setSelected }) => {
         onChange={onChange}
         onFocus={() => setSelected(true)}
         onBlur={() => setSelected(false)}
+        selectionColor={COLORS.BLUE_LIGHT}
         secureTextEntry={obscures}
       />
-      <TouchableOpacity onPress={() => setObscures(!obscures)}>
+      <CustomTouchableOpacity onPress={() => setObscures(!obscures)}>
         <MaterialCommunityIcons
           name="eye"
           color={obscures ? COLORS.DARK_GREY : COLORS.BLUE}
           size={20}
         />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </View>
   );
 };

@@ -1,8 +1,10 @@
 import React from 'react';
-import { TouchableOpacity, View, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import Icons from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
+
+import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 
 const styles = StyleSheet.create({
   boxButton: {
@@ -50,11 +52,11 @@ const RoundedIconButton = ({
   iconSize = 23,
   style,
 }) => (
-  <TouchableOpacity onPress={onPress}>
+  <CustomTouchableOpacity onPress={onPress}>
     <View style={[styles.boxButton, { backgroundColor, height: buttonSize, width: buttonSize }, style]}>
       <Library name={name} size={iconSize} color={iconColor}/>
     </View>
-  </TouchableOpacity>
+  </CustomTouchableOpacity>
 );
 
 export default RoundedIconButton;
