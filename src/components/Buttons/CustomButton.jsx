@@ -4,6 +4,10 @@ import { TouchableOpacity, View, StyleSheet, Text } from 'react-native';
 import COLORS from 'constants/colors';
 
 const styles = StyleSheet.create({
+  container: {
+    width: '100%',
+    paddingHorizontal: 15
+  },
   boxButton: {
     height: 50,
     borderRadius: 50,
@@ -14,7 +18,7 @@ const styles = StyleSheet.create({
   },
   textButton: {
     fontWeight: 'bold',
-    fontSize: 18,
+    fontSize: 16,
   },
   buttonBlue: {
     backgroundColor: COLORS.BLUE,
@@ -45,7 +49,7 @@ const styles = StyleSheet.create({
  * @param {object} style - Define more style on the button if needed.
  */
 const CustomButton = ({ text = '', onPress, invertColor = false, squared = false, disabled = false, style }) => (
-  <TouchableOpacity onPress={!disabled ? onPress : null}>
+  <TouchableOpacity style={styles.container} onPress={!disabled ? onPress : null}>
     <View
       style={[
         styles.boxButton,
