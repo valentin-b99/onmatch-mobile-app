@@ -56,18 +56,33 @@ const styles = StyleSheet.create({
   },
 });
 
+/**
+ * This is our custom picker (multiple value) with all style needed.
+ *
+ * @param {string} label - Define the text above the select.
+ * @param {string} inputPlaceholder - Define the text in the input.
+ * @param {object[]} options - Define all options list.
+ *                             Data structure: {
+ *                              id: "technical value of the option / should be unique and not null! / required",
+ *                              item: "Text displayed for this option / required"
+ *                             }
+ * @param {string[]} selectedValues - Define the selected values of the picker.
+ * @param {Function} onValueChange - Define the action when the selected value change.
+ * @param {boolean} hideInputFilter - Define if there is an input filter.
+ *                                    Default: false
+ */
 const CustomPickerMultiple = ({
   label,
   inputPlaceholder,
   options = [],
   selectedValues = [],
-  onSelect,
+  onValueChange,
   hideInputFilter = false,
 }) => {
   const handleOnSelect = item => {
-    if (!onSelect) return;
+    if (!onValueChange) return;
 
-    onSelect(xorBy(selectedValues, [item], 'id'));
+    onValueChange(xorBy(selectedValues, [item], 'id'));
   };
 
   return (
