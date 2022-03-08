@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { BottomSheet } from 'react-native-elements';
-import { Button, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import COLORS from 'constants/colors';
-import CustomButton from '../Buttons/CustomButton';
+import CustomButton from '../Button/CustomButton';
 
 
 const styles = StyleSheet.create({
@@ -21,44 +21,30 @@ const styles = StyleSheet.create({
 });
 
 
-const CustomBottomModal = ({ title = '', setButtons = [] }) => {
-  const [isVisible, setIsVisible] = useState(false);
+const CustomBottomModal = ({ title = '', setButtons = [], isVisible = false, onCancelPress = () => null }) => (
+  <BottomSheet modalProps={{}} isVisible={isVisible}>
 
-  return (
-    <>
-
-      <TouchableOpacity onPress={() => setIsVisible(true)}>
-        <Button
-          title="Open Bottom Sheet"
-          onPress={() => setIsVisible(true)}
-          buttonStyle={styles.button}
-        />
+    <View style={styles.container}>
+      <Text style={{ marginBottom: 20 }}>{title}</Text>
+      {
+        setButtons.map((value, index) => {
+          return (
+            <CustomButton
+              key={index}
+              invertColor={value.invertColor}
+              text={value.text}
+              disabled={value.disabled}
+              onPress={value.onPress}
+              style={[{ marginBottom: 5 }, value.style]}
+            />
+          );
+        })
+      }
+      <TouchableOpacity onPress={onCancelPress}>
+        <Text style={{ fontWeight: 'bold' }}>Annuler</Text>
       </TouchableOpacity>
-      <BottomSheet modalProps={{}} isVisible={isVisible}>
-
-        <View style={styles.container}>
-          <Text style={{ marginBottom: 20 }}>{title}</Text>
-          {
-            setButtons.map((value, index) => {
-              return (
-                <CustomButton
-                  key={index}
-                  invertColor={value.invertColor}
-                  text={value.text}
-                  disabled={value.disabled}
-                  onPress={value.onPress}
-                  style={[{ marginBottom: 5 }, value.style]}
-                />
-              );
-            })
-          }
-          <TouchableOpacity onPress={() => setIsVisible(false)}>
-            <Text style={{ fontWeight: 'bold' }}>Annuler</Text>
-          </TouchableOpacity>
-        </View>
-      </BottomSheet>
-    </>
-  );
-};
+    </View>
+  </BottomSheet>
+);
 
 export default CustomBottomModal;
