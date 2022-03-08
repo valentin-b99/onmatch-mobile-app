@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Switch, Text, View } from 'react-native';
 
 import COLORS from 'constants/colors';
+import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 
 const styles = StyleSheet.create({
   container: {
@@ -16,6 +17,10 @@ const styles = StyleSheet.create({
   },
   switch: {
     marginRight: 5,
+  },
+  textWrapper: {
+    paddingTop: 8,
+    paddingBottom: 8,
   },
   text: {
     color: COLORS.DARK_GREY,
@@ -53,9 +58,11 @@ const CustomSwitch = ({
       ios_backgroundColor={COLORS.GREY_MIDDLE}
       style={[styles.switch, style]}
     />
-    <Text style={[styles.text, textStyle]}>
-      {title}
-    </Text>
+    <CustomTouchableOpacity onPress={onPress} style={styles.textWrapper}>
+      <Text style={[styles.text, textStyle]}>
+        {title}
+      </Text>
+    </CustomTouchableOpacity>
   </View>
 );
 
