@@ -6,6 +6,7 @@ import COLORS from 'constants/colors';
 import EmailInput from './components/EmailInput';
 import PasswordInput from './components/PasswordInput';
 import TextInput from './components/TextInput';
+import NumericInput from './components/NumericInput';
 
 import inputStyles from './inputStyles';
 
@@ -13,6 +14,7 @@ const INPUT_COMPONENT_MAPPING = {
   text: TextInput,
   email: EmailInput,
   password: PasswordInput,
+  numeric: NumericInput,
 };
 
 /**
@@ -27,6 +29,11 @@ const INPUT_COMPONENT_MAPPING = {
  * @param {boolean} required - Define if the input is required and if we should display the star after the label.
  * @param {object} style - Define more style on the input if needed.
  * @param {string} error - Define if the input is in error mode & the error text.
+ * @param {boolean} multiline - Define if the text input can accept multiple lines.
+ *                              Available only with the type "text".
+ * @param {number} numberOfLines - Define the number of lines of the input.
+ *                                 Default: 4
+ *                                 Avalable only with the type "text" and multiline "true"
  */
 const CustomInput = ({
   type = 'text',
@@ -37,6 +44,8 @@ const CustomInput = ({
   required = false,
   style,
   error,
+  multiline = false,
+  numberOfLines,
 }) => {
   const [selected, setSelected] = useState(false);
   const [reqError, setReqError] = useState(false);
@@ -63,7 +72,14 @@ const CustomInput = ({
           </Text>
           {required && <Text style={{ color: COLORS.RED }}> *</Text>}
         </View>
-        <InputComponent value={value} onChange={handleChange} placeholder={placeholder} setSelected={setSelected} />
+        <InputComponent
+          value={value}
+          onChange={handleChange}
+          placeholder={placeholder}
+          setSelected={setSelected}
+          multiline={type === 'text' && multiline}
+          numberOfLines={type === 'text' && numberOfLines}
+        />
       </View>
       {reqError && <Text style={inputStyles.errorInput}>Ce champ est obligatoire</Text>}
       {error && <Text style={inputStyles.errorInput}>{error}</Text>}
