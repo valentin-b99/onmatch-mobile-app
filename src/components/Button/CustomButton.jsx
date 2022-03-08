@@ -1,9 +1,7 @@
 import React from 'react';
-import { View, StyleSheet, Text } from 'react-native';
+import { TouchableOpacity, View, StyleSheet, Text } from 'react-native';
 
 import COLORS from 'constants/colors';
-
-import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 
 const styles = StyleSheet.create({
   boxButton: {
@@ -47,7 +45,7 @@ const styles = StyleSheet.create({
  * @param {object} style - Define more style on the button if needed.
  */
 const CustomButton = ({ text = '', onPress, invertColor = false, squared = false, disabled = false, style }) => (
-  <CustomTouchableOpacity onPress={!disabled ? onPress : null}>
+  <TouchableOpacity onPress={!disabled ? onPress : null}>
     <View
       style={[
         styles.boxButton,
@@ -58,7 +56,7 @@ const CustomButton = ({ text = '', onPress, invertColor = false, squared = false
       ]}>
       <Text style={[styles.textButton, invertColor ? styles.buttonWhite : styles.buttonBlue]}>{text}</Text>
     </View>
-  </CustomTouchableOpacity>
+  </TouchableOpacity>
 );
 
 export default CustomButton;
