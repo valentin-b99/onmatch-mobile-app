@@ -19,6 +19,7 @@ const PasswordInput = ({ value, onChange, placeholder, setSelected }) => {
         onChange={onChange}
         onFocus={() => setSelected(true)}
         onBlur={() => setSelected(false)}
+        selectionColor={COLORS.BLUE_LIGHT}
         secureTextEntry={obscures}
       />
       <CustomTouchableOpacity onPress={() => setObscures(!obscures)}>
