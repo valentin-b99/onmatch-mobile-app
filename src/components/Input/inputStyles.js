@@ -36,10 +36,12 @@ const inputStyles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   textInput: {
+    color: COLORS.DARK_GREY,
     marginBottom: 7,
   },
   inputInput: {
     fontWeight: '600',
+    textAlignVertical: 'top',
   },
   errorInput: {
     color: COLORS.RED,
