@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, StatusBar, ScrollView } from 'react-native';
-import { AntDesign , Entypo } from '@expo/vector-icons';
+import { AntDesign, Entypo } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
