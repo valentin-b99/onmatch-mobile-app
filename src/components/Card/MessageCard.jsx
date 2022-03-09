@@ -62,16 +62,17 @@ const STATUS_MAPPING = {
 };
 
 /**
- * This is the card of offers used in the offers list for job seeker & recruiter
+ * This is the card of message used in the messages list for job seeker & recruiter
  *
- * @param {boolean} isRecruiter - Define if the style mode of the card is for the recruiter of not.
- *                                Default: false
- * @param {string} title - Define the title of the offer.
- * @param {string} logo - Define the uri of the logo image of the company.
- * @param {string|Date} date - Define the date of when the job seeker applied for it or when the recruiter created it.
+ * @param {string} fullName - Define if the name of the contact.
+ * @param {string} avatar - Define the avatar's uri of the contact.
+ * @param {string} avatarStatus - Define the contact status.
+ *                                Choices avatar's status: connected / disconected / idle
+ * @param {string} lastMessageContent - Define the content text of the last message sent.
+ * @param {string|Date} lastMessageDate - Define the date of when the last message was sent.
  * @param {Function} onPress - Define the action of the card when it press.
  * @param {string} status - Define the status of the application of the job seeker.
- *                          Used only if prop "isRecruiter" is false.
+ *                          Choices: noPlanned / planned / done
  */
 const MessageCard = ({ fullName, avatar, avatarStatus, lastMessageContent, lastMessageDate, onPress, status }) => (
   <CustomCard onPress={onPress}>
