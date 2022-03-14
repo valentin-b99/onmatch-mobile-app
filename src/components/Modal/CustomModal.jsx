@@ -34,7 +34,30 @@ const styles = StyleSheet.create({
   },
 });
 
-const CustomModal = ({ text = '', setButtons = [], isVisible = false, onCancelPress = () => null }) => (
+/**
+ * This is our custom modal.
+ *
+ * @param {string} title - Define the title of the modal (explain why the modal is here)
+ * @param {Object[]} buttons - Define the list of the buttons available.
+ *                             This is the structure of one object button: {
+ *                              key: "unique-key-of-the-button",
+ *                              invertColor: false (default) / true, // used to display white button
+ *                              text: "Text in the button action",
+ *                              disabled: false (default) / true, // display the button as disabled
+ *                              onPress: () => { Method executed when the button is press },
+ *                              style: { add more style on the current button },
+ *                             }
+ * @param {boolean} isVisible - Define if the modal is open or not.
+ *                              Default: false
+ * @param {Function} onCancelPress - Define the method of the cancel button.
+ *                                   If it is not defined, the button is not display.
+ */
+const CustomModal = ({
+  title = '',
+  buttons = [],
+  isVisible = false,
+  onCancelPress,
+}) => (
   <View>
     <Button
       title="Open Overlay"
@@ -42,24 +65,22 @@ const CustomModal = ({ text = '', setButtons = [], isVisible = false, onCancelPr
       buttonStyle={styles.button}
     />
     <Overlay isVisible={isVisible} onBackdropPress={onCancelPress} overlayStyle={styles.containerOverlay}>
-      <Text style={styles.textPrimary}>{text}</Text>
-      {
-        setButtons.map((value, index) => {
-          return (
-            <CustomButton
-              key={index}
-              invertColor={value.invertColor}
-              text={value.text}
-              disabled={value.disabled}
-              onPress={value.onPress}
-              style={[styles.button, value.style]}
-            />
-          );
-        })
-      }
-      <TouchableOpacity onPress={onCancelPress}>
-        <Text style={styles.textSecondary}>Annuler</Text>
-      </TouchableOpacity>
+      <Text style={styles.textPrimary}>{title}</Text>
+      {buttons.map(value => (
+        <CustomButton
+          key={value.key}
+          invertColor={value.invertColor}
+          text={value.text}
+          disabled={value.disabled}
+          onPress={value.onPress}
+          style={[styles.button, value.style]}
+        />
+      ))}
+      {onCancelPress && (
+        <TouchableOpacity onPress={onCancelPress}>
+          <Text style={styles.textSecondary}>Annuler</Text>
+        </TouchableOpacity>
+      )}
     </Overlay>
   </View>
 );

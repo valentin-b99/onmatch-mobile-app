@@ -1,7 +1,9 @@
 import React from 'react';
 import { BottomSheet } from 'react-native-elements';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
 import COLORS from 'constants/colors';
+
 import CustomButton from '../Button/CustomButton';
 
 
@@ -20,29 +22,48 @@ const styles = StyleSheet.create({
   },
 });
 
-
-const CustomBottomModal = ({ title = '', setButtons = [], isVisible = false, onCancelPress = () => null }) => (
-  <BottomSheet modalProps={{}} isVisible={isVisible}>
-
+/**
+ * This is our custom bottom modal.
+ *
+ * @param {string} title - Define the title of the modal (explain why the modal is here)
+ * @param {Object[]} buttons - Define the list of the buttons available.
+ *                             This is the structure of one object button: {
+ *                              key: "unique-key-of-the-button",
+ *                              invertColor: false (default) / true, // used to display white button
+ *                              text: "Text in the button action",
+ *                              disabled: false (default) / true, // display the button as disabled
+ *                              onPress: () => { Method executed when the button is press },
+ *                              style: { add more style on the current button },
+ *                             }
+ * @param {boolean} open - Define if the modal is opem or not.
+ *                         Default: false
+ * @param {Function} onCancelPress - Define the method of the cancel button.
+ *                                   If it is not defined, the button is not display.
+ */
+const CustomBottomModal = ({
+  title = '',
+  buttons = [],
+  open = false,
+  onCancelPress,
+}) => (
+  <BottomSheet modalProps={{}} isVisible={open}>
     <View style={styles.container}>
       <Text style={{ marginBottom: 20 }}>{title}</Text>
-      {
-        setButtons.map((value, index) => {
-          return (
-            <CustomButton
-              key={index}
-              invertColor={value.invertColor}
-              text={value.text}
-              disabled={value.disabled}
-              onPress={value.onPress}
-              style={[{ marginBottom: 5 }, value.style]}
-            />
-          );
-        })
-      }
-      <TouchableOpacity onPress={onCancelPress}>
-        <Text style={{ fontWeight: 'bold' }}>Annuler</Text>
-      </TouchableOpacity>
+      {buttons.map(value => (
+        <CustomButton
+          key={value.key}
+          ionCancelPressnvertColor={value.invertColor}
+          text={value.text}
+          disabled={value.disabled}
+          onPress={value.onPress}
+          style={[{ marginBottom: 5 }, value.style]}
+        />
+      ))}
+      {onCancelPress && (
+        <TouchableOpacity onPress={onCancelPress}>
+          <Text style={{ fontWeight: 'bold' }}>Annuler</Text>
+        </TouchableOpacity>
+      )}
     </View>
   </BottomSheet>
 );
