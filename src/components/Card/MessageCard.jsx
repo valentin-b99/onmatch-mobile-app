@@ -73,9 +73,27 @@ const STATUS_MAPPING = {
  * @param {Function} onPress - Define the action of the card when it press.
  * @param {string} status - Define the status of the application of the job seeker.
  *                          Choices: noPlanned / planned / done
+ * @param {object} longPressBottomModalProps - Define if long time press display a bottom modal and
+ *                                             define also the props of the modal. (Same as Custom Card props)
+ *                                             Data structure: {
+ *                                              title: "Title of the modal",
+ *                                              buttons: [
+ *                                                ... // normal custon bottom modal button data
+ *                                                onPress: this method get one param: "handleClose" to close the modal
+ *                                              ]
+ *                                             }
  */
-const MessageCard = ({ fullName, avatar, avatarStatus, lastMessageContent, lastMessageDate, onPress, status }) => (
-  <CustomCard onPress={onPress}>
+const MessageCard = ({
+  fullName,
+  avatar,
+  avatarStatus,
+  lastMessageContent,
+  lastMessageDate,
+  onPress,
+  status,
+  longPressBottomModalProps,
+}) => (
+  <CustomCard onPress={onPress} longPressBottomModalProps={longPressBottomModalProps}>
     {status && (
       <MaterialCommunityIcons
         name={STATUS_MAPPING[status]?.icon}

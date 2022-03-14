@@ -1,6 +1,6 @@
 import React from 'react';
 import { BottomSheet } from 'react-native-elements';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import COLORS from 'constants/colors';
 
@@ -20,6 +20,11 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 15,
     alignItems: 'center',
   },
+  cancelButtonText: {
+    color: COLORS.BLACK,
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
 });
 
 /**
@@ -35,24 +40,24 @@ const styles = StyleSheet.create({
  *                              onPress: () => { Method executed when the button is press },
  *                              style: { add more style on the current button },
  *                             }
- * @param {boolean} open - Define if the modal is opem or not.
- *                         Default: false
+ * @param {boolean} isVisible - Define if the modal is open or not.
+ *                              Default: false
  * @param {Function} onCancelPress - Define the method of the cancel button.
  *                                   If it is not defined, the button is not display.
  */
 const CustomBottomModal = ({
   title = '',
   buttons = [],
-  open = false,
+  isVisible = false,
   onCancelPress,
 }) => (
-  <BottomSheet modalProps={{}} isVisible={open}>
+  <BottomSheet modalProps={{ onRequestClose: onCancelPress }} isVisible={isVisible}>
     <View style={styles.container}>
       <Text style={{ marginBottom: 20 }}>{title}</Text>
       {buttons.map(value => (
         <CustomButton
           key={value.key}
-          ionCancelPressnvertColor={value.invertColor}
+          invertColor={value.invertColor}
           text={value.text}
           disabled={value.disabled}
           onPress={value.onPress}
@@ -60,9 +65,12 @@ const CustomBottomModal = ({
         />
       ))}
       {onCancelPress && (
-        <TouchableOpacity onPress={onCancelPress}>
-          <Text style={{ fontWeight: 'bold' }}>Annuler</Text>
-        </TouchableOpacity>
+        <CustomButton
+          invertColor
+          text="Annuler"
+          onPress={onCancelPress}
+          textStyle={styles.cancelButtonText}
+        />
       )}
     </View>
   </BottomSheet>

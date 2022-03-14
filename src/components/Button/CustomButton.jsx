@@ -43,8 +43,17 @@ const styles = StyleSheet.create({
  *                            By default the button is completly rounded.
  * @param {boolean} disabled - Define if the button is disqbled.
  * @param {object} style - Define more style on the button if needed.
+ * @param {object} textStyle - Define more style on the text if needed.
  */
-const CustomButton = ({ text = '', onPress, invertColor = false, squared = false, disabled = false, style }) => (
+const CustomButton = ({
+  text = '',
+  onPress,
+  invertColor = false,
+  squared = false,
+  disabled = false,
+  style,
+  textStyle,
+}) => (
   <TouchableOpacity onPress={!disabled ? onPress : null}>
     <View
       style={[
@@ -54,7 +63,7 @@ const CustomButton = ({ text = '', onPress, invertColor = false, squared = false
         disabled && styles.disabled,
         style,
       ]}>
-      <Text style={[styles.textButton, invertColor ? styles.buttonWhite : styles.buttonBlue]}>{text}</Text>
+      <Text style={[styles.textButton, invertColor ? styles.buttonWhite : styles.buttonBlue, textStyle]}>{text}</Text>
     </View>
   </TouchableOpacity>
 );
