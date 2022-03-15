@@ -14,9 +14,9 @@ export const NAVBAR_JOB_SEEKER_TABS = [
     icon: 'home',
   },
   {
-    name: 'Welcome2',
+    name: 'messages',
     component: Welcome2,
-    icon: 'message',
+    icon: 'chat',
   },
 ];
 
@@ -27,7 +27,7 @@ export const NAVBAR_RECRUITER_TABS = [
     icon: 'home',
   },
   {
-    name: 'Welcomer2',
+    name: 'messages',
     component: Welcome2,
     icon: 'message',
   },

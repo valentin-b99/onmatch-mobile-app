@@ -36,7 +36,7 @@ const LoadingScreen = ({ loading, navigation }) => {
 
   useEffect(() => {
     if (loading) {
-      navigation.setOptions({ tabBarStyle: { display: 'none' } });
+      if (navigation) navigation.setOptions({ tabBarStyle: { display: 'none' } });
 
       Animated.timing(
         opacityAnim,
@@ -73,7 +73,7 @@ const LoadingScreen = ({ loading, navigation }) => {
         }
       ).start();
 
-      setTimeout(() => navigation.setOptions({ tabBarStyle: { display: 'flex' } }), ANIMATION_DURATION);
+      if (navigation) setTimeout(() => navigation.setOptions({ tabBarStyle: { display: 'flex' } }), ANIMATION_DURATION);
     }
   }, [loading]);
 
