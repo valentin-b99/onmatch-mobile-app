@@ -1,11 +1,10 @@
 import React from 'react';
 import { BottomSheet } from 'react-native-elements';
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import COLORS from 'constants/colors';
 
 import CustomButton from '../Button/CustomButton';
-
 
 const styles = StyleSheet.create({
   button: {
@@ -15,7 +14,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 5,
     backgroundColor: COLORS.WHITE,
     paddingTop: 15,
-    paddingBottom: 15,
+    paddingBottom: 15 + (Platform.OS === 'ios' ? 50 : 0),
     borderTopLeftRadius: 15,
     borderTopRightRadius: 15,
     alignItems: 'center',
@@ -51,7 +50,11 @@ const CustomBottomModal = ({
   isVisible = false,
   onCancelPress,
 }) => (
-  <BottomSheet modalProps={{ onRequestClose: onCancelPress }} isVisible={isVisible}>
+  <BottomSheet
+    modalProps={{ onRequestClose: onCancelPress }}
+    isVisible={isVisible}
+    containerStyle={{ marginBottom: Platform.OS === 'ios' ? -70 : 0 }}
+  >
     <View style={styles.container}>
       <Text style={{ marginBottom: 20 }}>{title}</Text>
       {buttons.map(value => (

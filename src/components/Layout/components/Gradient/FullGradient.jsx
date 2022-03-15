@@ -7,7 +7,6 @@ import COLORS from 'constants/colors';
 
 const styles = StyleSheet.create({
   shape: {
-    zIndex: -1,
     position: 'absolute',
     height: window.height,
     width: window.width,

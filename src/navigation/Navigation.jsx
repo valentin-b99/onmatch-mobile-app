@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
@@ -35,17 +35,13 @@ export const NAVBAR_RECRUITER_TABS = [
 
 const Stack = createNativeStackNavigator();
 
-const Navigation = () => {
-  const noop = useMemo(() => ({ header: () => null }), []);
-
-  return (
-    <NavigationContainer>
-      <Stack.Navigator>
-        <Stack.Screen name="NavbarJobSeeker" component={Navbar.jobSeeker} options={noop} />
-        <Stack.Screen name="NavbarRecruiter" component={Navbar.recruiter} options={noop} />
-      </Stack.Navigator>
-    </NavigationContainer>
-  );
-};
+const Navigation = () => (
+  <NavigationContainer>
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="NavbarJobSeeker" component={Navbar.jobSeeker} />
+      <Stack.Screen name="NavbarRecruiter" component={Navbar.recruiter} />
+    </Stack.Navigator>
+  </NavigationContainer>
+);
 
 export default Navigation;

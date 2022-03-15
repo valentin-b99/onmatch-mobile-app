@@ -79,6 +79,8 @@ const PADDING_MAPPING = {
   '15-15': styles.padding15_15,
 };
 
+const ANIMATION_DURATION = 500;
+
 /**
  * This is the card component of the projet.
  *
@@ -124,7 +126,7 @@ const CustomCard = ({
         opacityAnim,
         {
           toValue: 1,
-          duration: 500,
+          duration: ANIMATION_DURATION,
           useNativeDriver: false,
         }
       ).start();
@@ -132,7 +134,7 @@ const CustomCard = ({
         leftAnim,
         {
           toValue: -60,
-          duration: 500,
+          duration: ANIMATION_DURATION,
           useNativeDriver: false,
         }
       ).start();
@@ -141,7 +143,7 @@ const CustomCard = ({
         opacityAnim,
         {
           toValue: 0,
-          duration: 500,
+          duration: ANIMATION_DURATION,
           useNativeDriver: false,
         }
       ).start();
@@ -149,7 +151,7 @@ const CustomCard = ({
         leftAnim,
         {
           toValue: 0,
-          duration: 500,
+          duration: ANIMATION_DURATION,
           useNativeDriver: false,
         }
       ).start();

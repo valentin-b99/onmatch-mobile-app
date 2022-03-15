@@ -6,10 +6,12 @@ import COLORS from 'constants/colors';
 
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
-import CenteredOvalGradient from './components/CenteredOvalGradient';
-import TiltedOvalGradient from './components/TiltedOvalGradient';
-import WaveGradient from './components/WaveGradient';
-import FullGradient from './components/FullGradient';
+
+import LoadingScreen from './components/LoadingScreen/LoadingScreen';
+import CenteredOvalGradient from './components/Gradient/CenteredOvalGradient';
+import TiltedOvalGradient from './components/Gradient/TiltedOvalGradient';
+import WaveGradient from './components/Gradient/WaveGradient';
+import FullGradient from './components/Gradient/FullGradient';
 
 const styles = StyleSheet.create({
   containerWrapper: {
@@ -53,6 +55,10 @@ const styles = StyleSheet.create({
  *                                Cannot be use with backButton.
  * @param {object} containerStyle - Define more container style if needed.
  * @param {object} children - Define the content of the page.
+ * @param {boolean} loading - Define if the loading screen should be displayed.
+ *                            Default: false
+ * @param {object} navigation - Define the navigation object with nav method for hide navbar when the
+ *                              loading screen is here. This props is required if the loading screen is display.
  */
 const Layout = ({
   scrollable = false,
@@ -64,11 +70,14 @@ const Layout = ({
   closeButton,
   containerStyle,
   children,
+  loading = false,
+  navigation,
 }) => {
   const ContainerComponent = scrollable ? ScrollView : View;
 
   return (
     <View style={styles.containerWrapper}>
+      <LoadingScreen loading={loading} navigation={navigation} />
       <ContainerComponent>
         {type === 'centeredOval' ? (
           <CenteredOvalGradient large={large} />
