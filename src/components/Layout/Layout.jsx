@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, StyleSheet, StatusBar, ScrollView } from 'react-native';
 import { AntDesign, Entypo } from '@expo/vector-icons';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import COLORS from 'constants/colors';
 
@@ -88,7 +89,7 @@ const Layout = ({
         ) : type === 'full' ? (
           <FullGradient />
         ) : null}
-        <View style={[styles.container, containerStyle]}>
+        <SafeAreaView style={[styles.container, containerStyle]}>
           {(backButton || closeButton || avatar) && (
             <View style={styles.topElements}>
               {(backButton || closeButton) && (
@@ -111,7 +112,7 @@ const Layout = ({
             </View>
           )}
           {children}
-        </View>
+        </SafeAreaView>
       </ContainerComponent>
     </View>
   );
