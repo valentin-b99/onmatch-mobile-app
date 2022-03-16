@@ -1,0 +1,100 @@
+import React, { useEffect, useState } from 'react';
+import { Text, TouchableOpacity, View, StyleSheet } from 'react-native';
+import WINDOW from 'constants/window';
+import COLORS from 'constants/colors';
+import Layout from '../../components/Layout/Layout';
+import Header from '../../components/Header/Header';
+import CustomInput from '../../components/Input/CustomInput';
+
+import CustomButton from '../../components/Button/CustomButton';
+import CustomCheckbox from '../../components/Checkbox/CustomCheckbox';
+import CustomTouchableOpacity from '../../components/TouchableOpacity/CustomTouchableOpacity';
+
+const styles = StyleSheet.create({
+  container: {
+    height: WINDOW.height - 180,
+    justifyContent: 'space-between',
+    // paddingBottom: WINDOW.height * 0.15
+  },
+  inputBox: {
+    marginBottom: WINDOW.height * 0.05,
+    marginTop: WINDOW.height * 0.02,
+  },
+  textBox: {
+    // marginBottom: WINDOW.height * 0.07,
+  },
+  textStyle: {
+    color: COLORS.BLUE,
+    marginTop: 5,
+    alignSelf: 'flex-end',
+  },
+  cguBox: {
+    flexDirection: 'row',
+    alignSelf: 'center',
+    marginBottom: 10,
+  },
+  cguTextStyle: {
+    color: COLORS.DARK_GREY,
+    fontSize: 13,
+  },
+  cguStyle: {
+    color: COLORS.BLUE,
+    textDecorationLine: 'underline',
+    fontSize: 13,
+  },
+  checkboxStyle: {
+    marginTop: 20,
+    color: COLORS.DARK_GREY,
+  },
+});
+
+// TODO: add api for login
+const Signup = ({ navigation }) => {
+  const [recruiter, setRecruiter] = useState(false);
+
+  useEffect(() => {
+    if (navigation) navigation.setOptions({ tabBarStyle: { display: 'none' } });
+
+  }, []);
+
+  return (
+    <Layout scrollable backButton={() => navigation.navigate('Welcome')} type="tiltedOval" navigation={navigation}>
+      <View style={styles.container}>
+        <Header subtitle="Bienvenue" margin/>
+        <View>
+          <View style={styles.inputBox}>
+            <CustomInput
+              placeholder="julien.exemple@hotmail.com"
+              style={{ marginBottom: 30 }}
+              label="Email"/>
+            <CustomInput
+              placeholder="************"
+              type="password"
+              label="Mot de passe"/>
+            <CustomCheckbox
+              title="Vous recrutez ? cochez cette case."
+              checked={recruiter}
+              onPress={() => setRecruiter(!recruiter)}
+              style={styles.checkboxStyle}
+              textStyle={{ color: COLORS.DARK_GREY }}
+            />
+          </View>
+          <View style={styles.textBox}>
+            <View style={styles.cguBox}>
+              <Text style={styles.cguTextStyle}>En cliquant sur “S’enregistrer” vous acceptez les </Text>
+              <CustomTouchableOpacity onPress={() => alert('press')}>
+                <Text style={styles.cguStyle}>cgu</Text>
+              </CustomTouchableOpacity>
+            </View>
+            <CustomButton text="S'enregistrer"/>
+            <CustomTouchableOpacity onPress={() => alert('press')}>
+              <Text style={[styles.textStyle, { alignSelf: 'center', marginTop: 15 }]}>Vous avez déjà un compte ?</Text>
+            </CustomTouchableOpacity>
+          </View>
+        </View>
+      </View>
+    </Layout>
+  );
+};
+
+export default Signup;

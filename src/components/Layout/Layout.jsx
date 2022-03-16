@@ -51,8 +51,8 @@ const styles = StyleSheet.create({
  *                          Only for type centeredOval / tiltedOval / wave
  * @param {string} avatar - Define the avatar link of the user connected if we want to display it.
  * @param {Function} onPressAvatar - Define the action when user click on the avatar. Only used if avatar is display.
- * @param {boolean} backButton - Define if the back button is display & the action on click.
- * @param {boolean} closeButton - Define if the close button is display & the action on click.
+ * @param {Function} backButton - Define if the back button is display & the action on click.
+ * @param {Function} closeButton - Define if the close button is display & the action on click.
  *                                Cannot be use with backButton.
  * @param {object} containerStyle - Define more container style if needed.
  * @param {object} children - Define the content of the page.
