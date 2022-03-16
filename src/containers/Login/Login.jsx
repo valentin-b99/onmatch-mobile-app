@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
     marginBottom: WINDOW.height * 0.05,
   },
   textBox: {
-    marginBottom: WINDOW.height * 0.22,
+    marginBottom: WINDOW.height * 0.25,
   },
   textStyle: {
     color: COLORS.BLUE,
@@ -34,9 +34,9 @@ const Login = ({ navigation }) => {
   }, []);
 
   return (
-    <Layout backButton={() => null} type="tiltedOval" navigation={navigation} >
+    <Layout backButton={() => navigation.navigate('Welcome')} type="tiltedOval" navigation={navigation} >
       <View style={styles.container}>
-        <Header title="dededede" subtitle="Bon retour" margin/>
+        <Header title="OnMatch" subtitle="Bon retour" margin/>
         <View>
           <View style={styles.inputBox}>
             <CustomInput

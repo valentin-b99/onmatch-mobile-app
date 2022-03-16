@@ -6,12 +6,18 @@ import Welcome from 'containers/Welcome/Welcome';
 import Welcome2 from 'containers/Welcome2/Welcome2';
 
 import Navbar from './components/Navbar';
+import Login from '../containers/Login/Login';
 
 export const NAVBAR_JOB_SEEKER_TABS = [
   {
     name: 'Welcome',
     component: Welcome,
     icon: 'home',
+  },
+  {
+    name: 'login',
+    component: Login,
+    icon: 'chat',
   },
   {
     name: 'messages',
@@ -25,6 +31,11 @@ export const NAVBAR_RECRUITER_TABS = [
     name: 'Welcomer',
     component: Welcome,
     icon: 'home',
+  },
+  {
+    name: 'login',
+    component: Login,
+    icon: 'chat',
   },
   {
     name: 'messages',
