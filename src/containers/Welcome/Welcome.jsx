@@ -28,8 +28,8 @@ const styles = StyleSheet.create({
   },
   bottomBox: {
     marginBottom: WINDOW.height * 0.1,
-  }
-})
+  },
+});
 
 const Welcome = ({ navigation }) => {
 
@@ -46,7 +46,12 @@ const Welcome = ({ navigation }) => {
           <Text style={styles.welcome}>Bienvenue</Text>
         </View>
         <View style={styles.bottomBox}>
-          <CustomButton text="Se connecter" invertColor style={{ marginBottom: 25 }} onPress={() => navigation.navigate('login')}/>
+          <CustomButton
+            text="Se connecter"
+            invertColor
+            style={{ marginBottom: 25 }}
+            onPress={() => navigation.navigate('login')}
+          />
           <CustomButton text="S'enregistrer" invertColor/>
         </View>
       </View>
