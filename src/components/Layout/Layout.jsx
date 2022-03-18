@@ -14,6 +14,12 @@ import TiltedOvalGradient from './components/Gradient/TiltedOvalGradient';
 import WaveGradient from './components/Gradient/WaveGradient';
 import FullGradient from './components/Gradient/FullGradient';
 
+export const LATERAL_PADDING = 20;
+export const TOP_ELEMENTS_HEIGHT = 54;
+export const TOP_ELEMENTS_MARGIN_TOP = 10;
+export const TOP_ELEMENTS_MARGIN_BOTTOM = 20;
+export const CONTAINER_MARGIN_BOTTOM = 20;
+
 const styles = StyleSheet.create({
   containerWrapper: {
     paddingTop: StatusBar.currentHeight,
@@ -22,15 +28,15 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   container: {
-    paddingStart: 20,
-    paddingEnd: 20,
+    paddingStart: LATERAL_PADDING,
+    paddingEnd: LATERAL_PADDING,
   },
   topElements: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 54,
-    marginTop: 10,
-    marginBottom: 20,
+    height: TOP_ELEMENTS_HEIGHT,
+    marginTop: TOP_ELEMENTS_MARGIN_TOP,
+    marginBottom: TOP_ELEMENTS_MARGIN_BOTTOM,
   },
   leftButton: {
     marginRight: 'auto',

@@ -4,7 +4,7 @@ import { Entypo, MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
-import DateFromNowText from 'components/DateText/DateFromNowText';
+import DateFromNowText from 'components/Text/DateFromNowText';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import CustomCard from './CustomCard';
 

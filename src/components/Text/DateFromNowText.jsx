@@ -16,7 +16,7 @@ const DATE_FORMAT_MAPPING = {
  * @param {string|Date} date - Define the date to transform in text.
  * @param {string} format - Define the format of the date.
  */
-const DateFromNowText = ({ date, format = '[Le] D MMMM YYYY [à] HH:mm' }) => {
+const DateFromNowText = ({ date, format = 'longDateHour' }) => {
   const momentDate = moment.isMoment(date) && date.isValid() ? date : moment(date);
 
   if (!moment.isMoment(momentDate) || !momentDate.isValid()) {

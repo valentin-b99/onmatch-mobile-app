@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 
-import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
+
+import { useContainerDimensions } from 'hooks/container';
 
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
@@ -13,13 +14,11 @@ import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableO
 
 const styles = StyleSheet.create({
   container: {
-    height: WINDOW.height - (WINDOW.height > 700 ? 180 : 70),
     justifyContent: 'space-between',
-    // paddingBottom: WINDOW.height * 0.15
   },
   inputBox: {
-    marginBottom: WINDOW.height * 0.05,
-    marginTop: WINDOW.height * 0.02,
+    marginBottom: 50,
+    marginTop: 70,
   },
   textBox: {
     marginBottom: 20,
@@ -52,6 +51,8 @@ const styles = StyleSheet.create({
 
 // TODO: add api for login
 const Register = ({ navigation }) => {
+  const container = useContainerDimensions();
+
   const [recruiter, setRecruiter] = useState(false);
 
   return (
@@ -62,7 +63,7 @@ const Register = ({ navigation }) => {
       scrollable
       backButton
     >
-      <View style={styles.container}>
+      <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Header subtitle="Bienvenue" margin />
         <View>
           <View style={styles.inputBox}>

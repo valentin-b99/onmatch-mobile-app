@@ -5,6 +5,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Welcome from 'containers/Welcome/Welcome';
 import Login from 'containers/Login/Login';
 import Register from 'containers/Register/Register';
+import ForgotPassword from 'containers/Login/ForgotPassword';
 
 import Welcome2 from 'containers/Welcome2/Welcome2'; // TODO REMOVE
 
@@ -44,6 +45,7 @@ const Navigation = () => (
       <Stack.Screen name="WelcomePage" component={Welcome} />
       <Stack.Screen name="LoginPage" component={Login} />
       <Stack.Screen name="RegisterPage" component={Register} />
+      <Stack.Screen name="ForgotPasswordPage" component={ForgotPassword} />
 
       <Stack.Screen name="NavbarJobSeeker" component={Navbar.JobSeeker} />
       <Stack.Screen name="NavbarRecruiter" component={Navbar.Recruiter} />

@@ -1,8 +1,9 @@
 import React from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 
-import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
+
+import { useContainerDimensions } from 'hooks/container';
 
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
@@ -12,14 +13,10 @@ import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableO
 
 const styles = StyleSheet.create({
   container: {
-    height: WINDOW.height,
     justifyContent: 'space-between',
   },
   inputBox: {
-    marginBottom: WINDOW.height * 0.05,
-  },
-  textBox: {
-    marginBottom: WINDOW.height * 0.25,
+    marginBottom: 50,
   },
   textStyle: {
     color: COLORS.BLUE,
@@ -30,6 +27,7 @@ const styles = StyleSheet.create({
 
 // TODO: add api for login
 const Login = ({ navigation }) => {
+  const container = useContainerDimensions();
 
   return (
     <Layout
@@ -38,8 +36,8 @@ const Login = ({ navigation }) => {
       navigation={navigation}
       backButton
     >
-      <View style={styles.container}>
-        <Header title="OnMatch" subtitle="Bon retour" margin/>
+      <View style={[styles.container, { height: container.heightWithTopElements }]}>
+        <Header subtitle="Bon retour" margin />
         <View>
           <View style={styles.inputBox}>
             <CustomInput
@@ -51,7 +49,7 @@ const Login = ({ navigation }) => {
               placeholder="************"
               type="password"
               label="Mot de passe"/>
-            <CustomTouchableOpacity>
+            <CustomTouchableOpacity onPress={() => navigation.navigate('ForgotPasswordPage')}>
               <Text style={styles.textStyle}>
                 Mot de passe oublié ?
               </Text>

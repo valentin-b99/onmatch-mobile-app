@@ -4,7 +4,7 @@ import { Entypo, Feather } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
-import DateFromNowText from 'components/DateText/DateFromNowText';
+import DateFromNowText from 'components/Text/DateFromNowText';
 import CustomCard from './CustomCard';
 
 const styles = StyleSheet.create({
