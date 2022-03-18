@@ -60,7 +60,7 @@ const Register = ({ navigation }) => {
       hideNavbar
       navigation={navigation}
       scrollable
-      backButton={() => navigation.navigate('WelcomePage')}
+      backButton
     >
       <View style={styles.container}>
         <Header subtitle="Bienvenue" margin />

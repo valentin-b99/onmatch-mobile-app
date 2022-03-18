@@ -36,7 +36,7 @@ const Login = ({ navigation }) => {
       type="tiltedOval"
       hideNavbar
       navigation={navigation}
-      backButton={() => navigation.navigate('WelcomePage')}
+      backButton
     >
       <View style={styles.container}>
         <Header title="OnMatch" subtitle="Bon retour" margin/>

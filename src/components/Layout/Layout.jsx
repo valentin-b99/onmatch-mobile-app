@@ -52,7 +52,11 @@ const styles = StyleSheet.create({
  *                          Only for type centeredOval / tiltedOval / wave
  * @param {string} avatar - Define the avatar link of the user connected if we want to display it.
  * @param {Function} onPressAvatar - Define the action when user click on the avatar. Only used if avatar is display.
- * @param {Function} backButton - Define if the back button is display & the action on click.
+ * @param {boolean|Function} backButton - Define if the back button is display & the action on click.
+ *                                        If it is a boolean, you need to give navigation object and automatically
+ *                                        this button will go to the previous page.
+ *                                        If it is a function this button will exetute your function and you don't
+ *                                        need to give navigation.
  * @param {Function} closeButton - Define if the close button is display & the action on click.
  *                                Cannot be use with backButton.
  * @param {object} containerStyle - Define more container style if needed.
@@ -64,7 +68,10 @@ const styles = StyleSheet.create({
  *                               Default: false
  * @param {object} navigation - Define the navigation object with nav method for hide navbar when the
  *                              loading screen is here or hide navbar.
- *                              This props is required if the loading screen is display of navbar hidden.
+ *                              This props is required if:
+ *                                - The loading screen is display
+ *                                - Navbar is hidden
+ *                                - backButton props is true
  */
 const Layout = ({
   scrollable = false,
@@ -92,6 +99,12 @@ const Layout = ({
     }
   }, [hideNavbar, navigation]);
 
+  const handleBack = () => {
+    if (!navigation) return;
+
+    navigation.goBack();
+  };
+
   return (
     <View style={styles.containerWrapper}>
       <LoadingScreen loading={loading} navigation={navigation} />
@@ -110,7 +123,12 @@ const Layout = ({
             <View style={styles.topElements}>
               {(backButton || closeButton) && (
                 <CustomTouchableOpacity
-                  onPress={backButton || closeButton}
+                  onPress={backButton
+                    ? typeof backButton === 'function'
+                      ? backButton
+                      : handleBack
+                    : closeButton
+                  }
                   style={styles.leftButton}
                   activeOpacity={0.7}
                 >
