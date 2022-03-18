@@ -3,8 +3,10 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import Welcome from 'containers/Welcome/Welcome';
-import Welcome2 from 'containers/Welcome2/Welcome2';
 import Login from 'containers/Login/Login';
+import Register from 'containers/Register/Register';
+
+import Welcome2 from 'containers/Welcome2/Welcome2'; // TODO REMOVE
 
 import Navbar from './components/Navbar';
 
@@ -13,11 +15,6 @@ export const NAVBAR_JOB_SEEKER_TABS = [
     name: 'Welcome',
     component: Welcome,
     icon: 'home',
-  },
-  {
-    name: 'login',
-    component: Login,
-    icon: 'chat',
   },
   {
     name: 'messages',
@@ -33,11 +30,6 @@ export const NAVBAR_RECRUITER_TABS = [
     icon: 'home',
   },
   {
-    name: 'login',
-    component: Login,
-    icon: 'chat',
-  },
-  {
     name: 'messages',
     component: Welcome2,
     icon: 'message',
@@ -49,6 +41,10 @@ const Stack = createNativeStackNavigator();
 const Navigation = () => (
   <NavigationContainer>
     <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="WelcomePage" component={Welcome} />
+      <Stack.Screen name="LoginPage" component={Login} />
+      <Stack.Screen name="RegisterPage" component={Register} />
+
       <Stack.Screen name="NavbarJobSeeker" component={Navbar.jobSeeker} />
       <Stack.Screen name="NavbarRecruiter" component={Navbar.recruiter} />
     </Stack.Navigator>

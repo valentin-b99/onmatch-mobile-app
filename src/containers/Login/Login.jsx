@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Text, TouchableOpacity, View, StyleSheet } from 'react-native';
 
 import WINDOW from 'constants/window';
@@ -29,13 +29,14 @@ const styles = StyleSheet.create({
 
 // TODO: add api for login
 const Login = ({ navigation }) => {
-  useEffect(() => {
-    if (navigation) navigation.setOptions({ tabBarStyle: { display: 'none' } });
-
-  }, []);
 
   return (
-    <Layout backButton={() => navigation.navigate('Welcome')} type="tiltedOval" navigation={navigation} >
+    <Layout
+      type="tiltedOval"
+      hideNavbar
+      navigation={navigation}
+      backButton={() => navigation.navigate('WelcomePage')}
+    >
       <View style={styles.container}>
         <Header title="OnMatch" subtitle="Bon retour" margin/>
         <View>

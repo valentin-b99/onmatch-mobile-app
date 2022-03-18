@@ -36,7 +36,12 @@ const Welcome = ({ navigation }) => {
   //TODO: savoir si qqun et deja connecté
 
   return (
-    <Layout type="full" hideNavbar navigation={navigation} containerStyle={styles.container}>
+    <Layout
+      type="full"
+      hideNavbar
+      navigation={navigation}
+      containerStyle={styles.container}
+    >
       <View style={{ justifyContent: 'space-between' }}>
         <View style={styles.topBox}>
           <FullLogo/>
@@ -47,9 +52,13 @@ const Welcome = ({ navigation }) => {
             text="Se connecter"
             invertColor
             style={{ marginBottom: 25 }}
-            onPress={() => navigation.navigate('login')}
+            onPress={() => navigation.navigate('LoginPage')}
           />
-          <CustomButton text="S'enregistrer" invertColor/>
+          <CustomButton
+            text="S'enregistrer"
+            invertColor
+            onPress={() => navigation.navigate('RegisterPage')}
+          />
         </View>
       </View>
     </Layout>

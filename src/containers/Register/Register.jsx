@@ -59,7 +59,13 @@ const Register = ({ navigation }) => {
   }, []);
 
   return (
-    <Layout scrollable backButton={() => navigation.navigate('Welcome')} type="tiltedOval" navigation={navigation}>
+    <Layout
+      type="tiltedOval"
+      hideNavbar
+      navigation={navigation}
+      scrollable
+      backButton={() => navigation.navigate('WelcomePage')}
+    >
       <View style={styles.container}>
         <Header subtitle="Bienvenue" margin/>
         <View>
