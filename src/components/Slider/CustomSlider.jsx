@@ -25,12 +25,12 @@ const styles = StyleSheet.create({
     height: 40,
   },
   leftTextStyle: {
-    color: COLORS.WHITE,
+    color: COLORS.BLACK,
     alignSelf: 'center',
     width: 50,
   },
   rightTextStyle: {
-    color: COLORS.WHITE,
+    color: COLORS.BLACK,
     alignSelf: 'center',
     width: 50,
     textAlign: 'right',
