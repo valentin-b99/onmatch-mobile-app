@@ -46,7 +46,7 @@ const Navigation = () => (
       <Stack.Screen name="RegisterPage" component={Register} />
 
       <Stack.Screen name="NavbarJobSeeker" component={Navbar.JobSeeker} />
-      <Stack.Screen name="NavbarRecruiter" component={Navbar.JobSeeker} />
+      <Stack.Screen name="NavbarRecruiter" component={Navbar.Recruiter} />
     </Stack.Navigator>
   </NavigationContainer>
 );
