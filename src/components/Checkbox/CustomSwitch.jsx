@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Switch, Text, View } from 'react-native';
+import { Platform, StyleSheet, Switch, Text, View } from 'react-native';
 
 import COLORS from 'constants/colors';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: 'auto',
     alignSelf: 'flex-start',
-    marginLeft: -20,
+    marginLeft: Platform.OS === 'ios' ? -10 : -20,
     paddingLeft: 15,
     paddingRight: 15,
     backgroundColor: COLORS.TRANSPARENT,
@@ -36,6 +36,7 @@ const styles = StyleSheet.create({
  *                            Default: false
  * @param {Function} onPress - Define the action when the switch value change.
  * @param {object} style - Define more style of the containter of the icon & text.
+ * @param {object} switchStyle - Define more style on switch component.
  * @param {object} textStyle - Define more text style.
  */
 const CustomSwitch = ({
@@ -43,9 +44,10 @@ const CustomSwitch = ({
   checked = false,
   onPress,
   style,
+  switchStyle,
   textStyle,
 }) => (
-  <View style={styles.container}>
+  <View style={[styles.container, style]}>
     <Switch
       value={checked}
       onValueChange={onPress}
@@ -56,7 +58,7 @@ const CustomSwitch = ({
         true: COLORS.BLUE_LIGHT,
       }}
       ios_backgroundColor={COLORS.GREY_MIDDLE}
-      style={[styles.switch, style]}
+      style={[styles.switch, switchStyle]}
     />
     <CustomTouchableOpacity onPress={onPress} style={styles.textWrapper}>
       <Text style={[styles.text, textStyle]}>

@@ -31,8 +31,10 @@ const styles = StyleSheet.create({
   },
   cguBox: {
     flexDirection: 'row',
-    alignSelf: 'center',
-    marginBottom: 10,
+    justifyContent: 'center',
+    marginBottom: 20,
+    maxWidth: '100%',
+    flexWrap: 'wrap',
   },
   cguTextStyle: {
     color: COLORS.DARK_GREY,
@@ -43,9 +45,8 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
     fontSize: 13,
   },
-  checkboxStyle: {
+  switch: {
     marginTop: 20,
-    color: COLORS.DARK_GREY,
   },
 });
 
@@ -78,7 +79,7 @@ const Register = ({ navigation }) => {
               title="Je suis recruteur"
               checked={recruiter}
               onPress={() => setRecruiter(!recruiter)}
-              style={styles.checkboxStyle}
+              style={styles.switch}
               textStyle={{ color: COLORS.DARK_GREY }}
             />
           </View>
