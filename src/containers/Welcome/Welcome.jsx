@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
 
 import Layout from 'components/Layout/Layout';
@@ -34,12 +34,9 @@ const styles = StyleSheet.create({
 const Welcome = ({ navigation }) => {
 
   //TODO: savoir si qqun et deja connecté
-  useEffect(() => {
-    if (navigation) navigation.setOptions({ tabBarStyle: { display: 'none' } });
-  }, []);
 
   return (
-    <Layout type="full" containerStyle={styles.container}>
+    <Layout type="full" hideNavbar navigation={navigation} containerStyle={styles.container}>
       <View style={{ justifyContent: 'space-between' }}>
         <View style={styles.topBox}>
           <FullLogo/>

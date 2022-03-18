@@ -75,7 +75,7 @@ const LoadingScreen = ({ loading, navigation }) => {
 
       if (navigation) setTimeout(() => navigation.setOptions({ tabBarStyle: { display: 'flex' } }), ANIMATION_DURATION);
     }
-  }, [loading]);
+  }, [loading, navigation]);
 
   return (
     <Animated.View style={[styles.containerWrapper, { opacity: opacityAnim, zIndex: zIndexAnim }]}>

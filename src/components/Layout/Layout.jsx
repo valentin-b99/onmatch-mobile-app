@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View, StyleSheet, StatusBar, ScrollView } from 'react-native';
 import { AntDesign, Entypo } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -58,8 +58,12 @@ const styles = StyleSheet.create({
  * @param {object} children - Define the content of the page.
  * @param {boolean} loading - Define if the loading screen should be displayed.
  *                            Default: false
+ * @param {boolean} hideNavbar - Define if the bottom navbar is hide.
+ *                               If true, the navigation object is required.
+ *                               Default: false
  * @param {object} navigation - Define the navigation object with nav method for hide navbar when the
- *                              loading screen is here. This props is required if the loading screen is display.
+ *                              loading screen is here or hide navbar.
+ *                              This props is required if the loading screen is display of navbar hidden.
  */
 const Layout = ({
   scrollable = false,
@@ -72,9 +76,20 @@ const Layout = ({
   containerStyle,
   children,
   loading = false,
+  hideNavbar = false,
   navigation,
 }) => {
   const ContainerComponent = scrollable ? ScrollView : View;
+
+  useEffect(() => {
+    if (!navigation) return;
+
+    if (hideNavbar) {
+      navigation.setOptions({ tabBarStyle: { display: 'none' } });
+    } else {
+      navigation.setOptions({ tabBarStyle: { display: 'flex' } });
+    }
+  }, [hideNavbar, navigation]);
 
   return (
     <View style={styles.containerWrapper}>
