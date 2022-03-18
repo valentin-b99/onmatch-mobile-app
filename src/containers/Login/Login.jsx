@@ -51,13 +51,17 @@ const Login = ({ navigation }) => {
               type="password"
               label="Mot de passe"/>
             <TouchableOpacity>
-              <Text style={styles.textStyle}>Mot de passe oublié ?</Text>
+              <Text style={styles.textStyle}>
+                Mot de passe oublié ?
+              </Text>
             </TouchableOpacity>
           </View>
           <View style={styles.textBox}>
-            <CustomButton text="Se connecter"/>
-            <TouchableOpacity>
-              <Text style={[styles.textStyle, { alignSelf: 'center', marginTop: 15 }]}>Pas encorre enregistré ?</Text>
+            <CustomButton text="Se connecter" />
+            <TouchableOpacity onPress={() => navigation.navigate('RegisterPage')}>
+              <Text style={[styles.textStyle, { alignSelf: 'center', marginTop: 15 }]}>
+                Je n&apos;ai pas de compte
+              </Text>
             </TouchableOpacity>
           </View>
         </View>

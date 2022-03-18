@@ -84,14 +84,21 @@ const Register = ({ navigation }) => {
           </View>
           <View style={styles.textBox}>
             <View style={styles.cguBox}>
-              <Text style={styles.cguTextStyle}>En cliquant sur “S’enregistrer” vous acceptez les </Text>
+              <Text style={styles.cguTextStyle}>
+                En cliquant sur “S’enregistrer” vous acceptez les&nbsp;
+              </Text>
               <CustomTouchableOpacity onPress={() => alert('press')}>
-                <Text style={styles.cguStyle}>cgu</Text>
+                <Text style={styles.cguStyle}>conditions générales d&apos;utilisation</Text>
               </CustomTouchableOpacity>
+              <Text style={styles.cguTextStyle}>
+                &nbsp;d&apos;OnMatch.
+              </Text>
             </View>
             <CustomButton text="S'enregistrer" />
-            <CustomTouchableOpacity onPress={() => alert('press')}>
-              <Text style={[styles.textStyle, { alignSelf: 'center', marginTop: 15 }]}>Vous avez déjà un compte ?</Text>
+            <CustomTouchableOpacity onPress={() => navigation.navigate('LoginPage')}>
+              <Text style={[styles.textStyle, { alignSelf: 'center', marginTop: 15 }]}>
+                J&apos;ai déjà un compte
+              </Text>
             </CustomTouchableOpacity>
           </View>
         </View>
