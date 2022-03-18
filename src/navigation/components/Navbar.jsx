@@ -68,10 +68,10 @@ const Navbar = ({ tabs }) => (
   </Tab.Navigator>
 );
 
-const jobSeeker = () => <Navbar tabs={NAVBAR_JOB_SEEKER_TABS} />;
-const recruiter = () => <Navbar tabs={NAVBAR_RECRUITER_TABS} />;
+const JobSeeker = () => <Navbar tabs={NAVBAR_JOB_SEEKER_TABS} />;
+const Recruiter = () => <Navbar tabs={NAVBAR_RECRUITER_TABS} />;
 
 export default {
-  jobSeeker,
-  recruiter,
+  JobSeeker,
+  Recruiter,
 };
