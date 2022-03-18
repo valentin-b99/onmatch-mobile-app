@@ -57,10 +57,10 @@ const ForgotPassword = ({ navigation }) => {
           </HelperText>
           <CustomInput
             placeholder="julien.exemple@hotmail.com"
-            style={{ marginBottom: 50 }}
+            style={{ marginBottom: 70 }}
             label="Email"
           />
-          <View style={styles.textBox}>
+          <View>
             <CustomButton text="Envoyer la demande" />
             <CustomTouchableOpacity onPress={() => navigation.navigate('LoginPage')}>
               <Text style={[styles.textStyle, { alignSelf: 'center', marginTop: 15 }]}>

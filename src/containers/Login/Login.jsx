@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   inputBox: {
-    marginBottom: 50,
+    marginBottom: 70,
   },
   textStyle: {
     color: COLORS.BLUE,
@@ -48,14 +48,15 @@ const Login = ({ navigation }) => {
             <CustomInput
               placeholder="************"
               type="password"
-              label="Mot de passe"/>
+              label="Mot de passe"
+            />
             <CustomTouchableOpacity onPress={() => navigation.navigate('ForgotPasswordPage')}>
               <Text style={styles.textStyle}>
                 Mot de passe oublié ?
               </Text>
             </CustomTouchableOpacity>
           </View>
-          <View style={styles.textBox}>
+          <View>
             <CustomButton text="Se connecter" />
             <CustomTouchableOpacity onPress={() => navigation.navigate('RegisterPage')}>
               <Text style={[styles.textStyle, { alignSelf: 'center', marginTop: 15 }]}>

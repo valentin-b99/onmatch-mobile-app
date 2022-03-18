@@ -55,6 +55,12 @@ const Register = ({ navigation }) => {
 
   const [recruiter, setRecruiter] = useState(false);
 
+  const handleRegister = () => {
+    // todo register
+
+    navigation.navigate('ConfirmEmailPage');
+  };
+
   return (
     <Layout
       type="tiltedOval"
@@ -75,7 +81,8 @@ const Register = ({ navigation }) => {
             <CustomInput
               placeholder="************"
               type="password"
-              label="Mot de passe"/>
+              label="Mot de passe"
+            />
             <CustomSwitch
               title="Je suis recruteur"
               checked={recruiter}
@@ -89,14 +96,14 @@ const Register = ({ navigation }) => {
               <Text style={styles.cguTextStyle}>
                 En cliquant sur “S’enregistrer” vous acceptez les&nbsp;
               </Text>
-              <CustomTouchableOpacity onPress={() => alert('press')}>
+              <CustomTouchableOpacity onPress={() => navigation.navigate('TermsOfUsePage')}>
                 <Text style={styles.cguStyle}>conditions générales d&apos;utilisation</Text>
               </CustomTouchableOpacity>
               <Text style={styles.cguTextStyle}>
                 &nbsp;d&apos;OnMatch.
               </Text>
             </View>
-            <CustomButton text="S'enregistrer" />
+            <CustomButton text="S'enregistrer" onPress={handleRegister} />
             <CustomTouchableOpacity onPress={() => navigation.navigate('LoginPage')}>
               <Text style={[styles.textStyle, { alignSelf: 'center', marginTop: 15 }]}>
                 J&apos;ai déjà un compte

@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
     marginBottom: WINDOW.height * 0.01,
   },
   containerMargin: {
-    marginTop: WINDOW.height * 0.04,
+    marginTop: WINDOW.height * 0.03,
   },
   textCentered: {
     textAlign: 'center',
