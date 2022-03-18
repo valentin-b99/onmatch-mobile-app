@@ -44,7 +44,8 @@ const Login = ({ navigation }) => {
             <CustomInput
               placeholder="julien.exemple@hotmail.com"
               style={{ marginBottom: 30 }}
-              label="Email"/>
+              label="Email"
+            />
             <CustomInput
               placeholder="************"
               type="password"

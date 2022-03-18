@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 
 import WINDOW from 'constants/window';
@@ -8,7 +8,7 @@ import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
-import CustomCheckbox from 'components/Checkbox/CustomCheckbox';
+import CustomSwitch from 'components/Checkbox/CustomSwitch';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 
 const styles = StyleSheet.create({
@@ -53,11 +53,6 @@ const styles = StyleSheet.create({
 const Register = ({ navigation }) => {
   const [recruiter, setRecruiter] = useState(false);
 
-  useEffect(() => {
-    if (navigation) navigation.setOptions({ tabBarStyle: { display: 'none' } });
-
-  }, []);
-
   return (
     <Layout
       type="tiltedOval"
@@ -73,13 +68,14 @@ const Register = ({ navigation }) => {
             <CustomInput
               placeholder="julien.exemple@hotmail.com"
               style={{ marginBottom: 30 }}
-              label="Email"/>
+              label="Email"
+            />
             <CustomInput
               placeholder="************"
               type="password"
               label="Mot de passe"/>
-            <CustomCheckbox
-              title="Vous recrutez ? cochez cette case."
+            <CustomSwitch
+              title="Je suis recruteur"
               checked={recruiter}
               onPress={() => setRecruiter(!recruiter)}
               style={styles.checkboxStyle}
@@ -93,7 +89,7 @@ const Register = ({ navigation }) => {
                 <Text style={styles.cguStyle}>cgu</Text>
               </CustomTouchableOpacity>
             </View>
-            <CustomButton text="S'enregistrer"/>
+            <CustomButton text="S'enregistrer" />
             <CustomTouchableOpacity onPress={() => alert('press')}>
               <Text style={[styles.textStyle, { alignSelf: 'center', marginTop: 15 }]}>Vous avez déjà un compte ?</Text>
             </CustomTouchableOpacity>
