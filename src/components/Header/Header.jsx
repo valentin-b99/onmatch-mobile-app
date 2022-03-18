@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
 
 import COLORS from 'constants/colors';
-import window from 'constants/window';
+import WINDOW from 'constants/window';
 
 import TextLogo from 'components/Logo/TextLogo';
 
@@ -68,7 +68,7 @@ const Header = ({
 }) => (
   <View style={[styles.container, margin && styles.containerMargin, centered && styles.textCentered, style]}>
     {logoAsTitle ? (
-      <TextLogo width={window.width < 300 ? window.width * 0.7 : 300} />
+      <TextLogo width={WINDOW.width < 300 ? WINDOW.width * 0.7 : 300} />
     ) : title && (
       <Text style={[styles.title, titleStyle]}>
         {title}

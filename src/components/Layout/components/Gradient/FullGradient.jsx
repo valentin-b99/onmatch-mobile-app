@@ -2,14 +2,14 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import window from 'constants/window';
+import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
 
 const styles = StyleSheet.create({
   shape: {
     position: 'absolute',
-    height: window.height,
-    width: window.width,
+    height: WINDOW.height,
+    width: WINDOW.width,
     top: 0,
     left: 0,
   },

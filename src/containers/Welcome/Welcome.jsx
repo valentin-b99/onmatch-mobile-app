@@ -1,11 +1,12 @@
 import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
 
-import Layout from 'components/Layout/Layout';
 import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
-import FullLogo from '../../components/Logo/FullLogo';
-import CustomButton from '../../components/Button/CustomButton';
+
+import Layout from 'components/Layout/Layout';
+import FullLogo from 'components/Logo/FullLogo';
+import CustomButton from 'components/Button/CustomButton';
 
 
 const styles = StyleSheet.create({
@@ -28,6 +29,7 @@ const styles = StyleSheet.create({
   },
   bottomBox: {
     marginBottom: WINDOW.height * 0.1,
+    width: WINDOW.width * 0.8,
   },
 });
 

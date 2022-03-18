@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import Svg, { Path, Defs, LinearGradient, Stop } from 'react-native-svg';
 
-import window from 'constants/window';
+import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
 
 const styles = StyleSheet.create({
@@ -16,8 +16,8 @@ const styles = StyleSheet.create({
 
 const WaveGradient = ({ large }) => (
   <Svg
-    width={window.width}
-    height={large ? window.height / 1.7 : window.height / 3}
+    width={WINDOW.width}
+    height={large ? WINDOW.height / 1.7 : WINDOW.height / 3}
     viewBox={large ? '0 0 380 455' : '0 0 375 241'}
     fill="none"
     xmlns="http://www.w3.org/2000/svg"

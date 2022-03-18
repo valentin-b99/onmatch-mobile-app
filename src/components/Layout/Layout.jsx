@@ -19,6 +19,7 @@ const styles = StyleSheet.create({
     paddingTop: StatusBar.currentHeight,
     flex: 1,
     backgroundColor: COLORS.WHITE,
+    overflow: 'hidden',
   },
   container: {
     paddingStart: 20,
