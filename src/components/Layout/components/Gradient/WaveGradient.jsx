@@ -22,6 +22,7 @@ const WaveGradient = ({ large }) => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     style={styles.shape}
+    preserveAspectRatio="none"
   >
     <Path
       d={large

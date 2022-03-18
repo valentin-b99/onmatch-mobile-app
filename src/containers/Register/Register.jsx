@@ -13,7 +13,7 @@ import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableO
 
 const styles = StyleSheet.create({
   container: {
-    height: WINDOW.height - 180,
+    height: WINDOW.height - (WINDOW.height > 700 ? 180 : 70),
     justifyContent: 'space-between',
     // paddingBottom: WINDOW.height * 0.15
   },
@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
     marginTop: WINDOW.height * 0.02,
   },
   textBox: {
-    // marginBottom: WINDOW.height * 0.07,
+    marginBottom: 20,
   },
   textStyle: {
     color: COLORS.BLUE,
@@ -63,7 +63,7 @@ const Register = ({ navigation }) => {
       backButton={() => navigation.navigate('WelcomePage')}
     >
       <View style={styles.container}>
-        <Header subtitle="Bienvenue" margin/>
+        <Header subtitle="Bienvenue" margin />
         <View>
           <View style={styles.inputBox}>
             <CustomInput

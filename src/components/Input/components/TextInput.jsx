@@ -15,7 +15,7 @@ const NormalInput = ({ value, onChange, placeholder, setSelected, multiline, num
     onBlur={() => setSelected(false)}
     selectionColor={COLORS.BLUE_LIGHT}
     multiline={multiline}
-    numberOfLines={multiline && numberOfLines}
+    numberOfLines={multiline ? numberOfLines : 1}
   />
 );
 

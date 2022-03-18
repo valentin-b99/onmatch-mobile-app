@@ -9,10 +9,10 @@ import TextLogo from 'components/Logo/TextLogo';
 const styles = StyleSheet.create({
   container: {
     marginTop: 15,
-    marginBottom: 30,
+    marginBottom: WINDOW.height * 0.01,
   },
   containerMargin: {
-    marginTop: 80,
+    marginTop: WINDOW.height * 0.05,
   },
   textCentered: {
     textAlign: 'center',

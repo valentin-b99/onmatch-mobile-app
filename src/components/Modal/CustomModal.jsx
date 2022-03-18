@@ -1,10 +1,12 @@
 import React from 'react';
 import { Button, Overlay } from 'react-native-elements';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 
 import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
-import CustomButton from '../Button/CustomButton';
+
+import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
+import CustomButton from 'components/Button/CustomButton';
 
 const styles = StyleSheet.create({
   button: {
@@ -77,9 +79,9 @@ const CustomModal = ({
         />
       ))}
       {onCancelPress && (
-        <TouchableOpacity onPress={onCancelPress}>
+        <CustomTouchableOpacity onPress={onCancelPress}>
           <Text style={styles.textSecondary}>Annuler</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       )}
     </Overlay>
   </View>

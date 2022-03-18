@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, TouchableOpacity, View, StyleSheet } from 'react-native';
+import { Text, View, StyleSheet } from 'react-native';
 
 import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
@@ -8,6 +8,7 @@ import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
+import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 
 const styles = StyleSheet.create({
   container: {
@@ -50,19 +51,19 @@ const Login = ({ navigation }) => {
               placeholder="************"
               type="password"
               label="Mot de passe"/>
-            <TouchableOpacity>
+            <CustomTouchableOpacity>
               <Text style={styles.textStyle}>
                 Mot de passe oublié ?
               </Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
           <View style={styles.textBox}>
             <CustomButton text="Se connecter" />
-            <TouchableOpacity onPress={() => navigation.navigate('RegisterPage')}>
+            <CustomTouchableOpacity onPress={() => navigation.navigate('RegisterPage')}>
               <Text style={[styles.textStyle, { alignSelf: 'center', marginTop: 15 }]}>
                 Je n&apos;ai pas de compte
               </Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </View>
       </View>

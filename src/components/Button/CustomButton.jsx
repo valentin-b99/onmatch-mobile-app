@@ -1,7 +1,9 @@
 import React from 'react';
-import { TouchableOpacity, View, StyleSheet, Text } from 'react-native';
+import { View, StyleSheet, Text } from 'react-native';
 
 import COLORS from 'constants/colors';
+
+import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 
 const styles = StyleSheet.create({
   boxButton: {
@@ -18,10 +20,14 @@ const styles = StyleSheet.create({
   },
   buttonBlue: {
     backgroundColor: COLORS.BLUE,
-    color: COLORS.WHITE,
   },
   buttonWhite: {
     backgroundColor: COLORS.WHITE,
+  },
+  textButtonBlue: {
+    color: COLORS.WHITE,
+  },
+  textButtonWhite: {
     color: COLORS.BLUE,
   },
   squared: {
@@ -54,18 +60,19 @@ const CustomButton = ({
   style,
   textStyle,
 }) => (
-  <TouchableOpacity onPress={!disabled ? onPress : null}>
-    <View
-      style={[
-        styles.boxButton,
-        invertColor ? styles.buttonWhite : styles.buttonBlue,
-        squared && styles.squared,
-        disabled && styles.disabled,
-        style,
-      ]}>
-      <Text style={[styles.textButton, invertColor ? styles.buttonWhite : styles.buttonBlue, textStyle]}>{text}</Text>
+  <CustomTouchableOpacity onPress={!disabled ? onPress : null}>
+    <View style={[
+      styles.boxButton,
+      invertColor ? styles.buttonWhite : styles.buttonBlue,
+      squared && styles.squared,
+      disabled && styles.disabled,
+      style,
+    ]}>
+      <Text style={[styles.textButton, invertColor ? styles.textButtonWhite : styles.textButtonBlue, textStyle]}>
+        {text}
+      </Text>
     </View>
-  </TouchableOpacity>
+  </CustomTouchableOpacity>
 );
 
 export default CustomButton;
