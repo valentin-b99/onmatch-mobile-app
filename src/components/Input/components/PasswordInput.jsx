@@ -24,7 +24,7 @@ const PasswordInput = ({ value, onChange, placeholder, setSelected }) => {
       />
       <CustomTouchableOpacity onPress={() => setObscures(!obscures)}>
         <MaterialCommunityIcons
-          name="eye"
+          name={obscures ? 'eye' : 'eye-off'}
           color={obscures ? COLORS.DARK_GREY : COLORS.BLUE}
           size={20}
         />
