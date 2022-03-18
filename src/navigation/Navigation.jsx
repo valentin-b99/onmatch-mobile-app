@@ -4,9 +4,9 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import Welcome from 'containers/Welcome/Welcome';
 import Welcome2 from 'containers/Welcome2/Welcome2';
+import Login from 'containers/Login/Login';
 
 import Navbar from './components/Navbar';
-import Login from '../containers/Login/Login';
 
 export const NAVBAR_JOB_SEEKER_TABS = [
   {

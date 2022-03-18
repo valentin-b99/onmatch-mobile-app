@@ -1,12 +1,13 @@
 import React, { useEffect } from 'react';
 import { Text, TouchableOpacity, View, StyleSheet } from 'react-native';
+
 import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
-import Layout from '../../components/Layout/Layout';
-import Header from '../../components/Header/Header';
-import CustomInput from '../../components/Input/CustomInput';
 
-import CustomButton from '../../components/Button/CustomButton';
+import Layout from 'components/Layout/Layout';
+import Header from 'components/Header/Header';
+import CustomInput from 'components/Input/CustomInput';
+import CustomButton from 'components/Button/CustomButton';
 
 const styles = StyleSheet.create({
   container: {
