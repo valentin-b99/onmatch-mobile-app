@@ -68,7 +68,7 @@ const Home = ({ navigation }) => {
   };
 
   return (
-    <Layout type="centeredOval">
+    <Layout type="centeredOval" navigation={navigation}>
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
           <CustomAvatar uri={jobSeekerConnected.avatar} onPress={() => alert('coming soon')} />

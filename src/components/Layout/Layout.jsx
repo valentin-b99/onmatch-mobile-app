@@ -54,6 +54,8 @@ const styles = StyleSheet.create({
  * @param {boolean} scrollable - Define if the page is scrollable (with the gradient).
  * @param {string} type - Define the type of the background.
  *                        Choices: centeredOval (default) / tiltedOval / wave / full / none
+ * @param {boolean} medium - Define if the background gradient is medium.
+ *                           Only for type wave
  * @param {boolean} large - Define if the background gradient is large.
  *                          Only for type centeredOval / tiltedOval / wave
  * @param {string} avatar - Define the avatar link of the user connected if we want to display it.
@@ -82,6 +84,7 @@ const styles = StyleSheet.create({
 const Layout = ({
   scrollable = false,
   type = 'centeredOval',
+  medium = false,
   large = false,
   avatar = null,
   onPressAvatar,
@@ -120,7 +123,7 @@ const Layout = ({
         ) : type === 'tiltedOval' ? (
           <TiltedOvalGradient large={large} />
         ) : type === 'wave' ? (
-          <WaveGradient large={large} />
+          <WaveGradient medium={medium} large={large} />
         ) : type === 'full' ? (
           <FullGradient />
         ) : null}

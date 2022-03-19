@@ -10,6 +10,7 @@ import TermsOfUse from 'containers/Register/TermsOfUse';
 import ConfirmEmail from 'containers/Register/ConfirmEmail';
 import MandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/MandatoryInfo';
 import CreateCvChoice from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvChoice';
+import CreateCvMandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvMandatoryInfo';
 import Home from 'containers/Home/Home';
 
 import Welcome2 from 'containers/Welcome2/Welcome2'; // TODO REMOVE
@@ -57,6 +58,7 @@ const Navigation = () => (
       <Stack.Screen name="ConfirmEmailPage" component={ConfirmEmail} />
       <Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />
       <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice} />
+      <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/MandatoryInfo" component={CreateCvMandatoryInfo} />
 
       <Stack.Screen name="HomePage" component={Home} />
 

@@ -59,7 +59,7 @@ const CreateCvChoice = ({ navigation }) => {
                 <Text style={{ fontSize: 11 }}>(pdf)</Text>
               </Text>
             </CustomButton>
-            <CustomButton onPress={() => alert('coming soon')}>
+            <CustomButton onPress={() => navigation.navigate('JobSeeker/AccountInformations/CreateCV/MandatoryInfo')}>
               Créer un CV
             </CustomButton>
           </View>

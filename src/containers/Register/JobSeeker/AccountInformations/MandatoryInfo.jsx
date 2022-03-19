@@ -95,7 +95,7 @@ const MandatoryInfo = ({ navigation }) => {
       navigation={navigation}
       scrollable
     >
-      <Header subtitle="Infos nécessaires" helper="Que recherchez vous ?" margin />
+      <Header subtitle="Informations nécessaires" helper="Que recherchez vous ?" margin />
       <View style={styles.container}>
         <View>
           <Text style={styles.title}>Types d&apos;emploi souhaités</Text>

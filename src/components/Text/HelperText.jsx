@@ -8,6 +8,9 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: COLORS.BLACK,
   },
+  grey: {
+    color: COLORS.DARK_GREY,
+  },
 });
 
 /**
@@ -15,8 +18,8 @@ const styles = StyleSheet.create({
  *
  * @param {string} children - Define the title text.
  */
-const HelperText = ({ children, style, ...rest }) => (
-  <Text style={[styles.text, style]} {...rest}>
+const HelperText = ({ children, style, grey, ...rest }) => (
+  <Text style={[styles.text, grey && styles.grey, style]} {...rest}>
     {children}
   </Text>
 );
