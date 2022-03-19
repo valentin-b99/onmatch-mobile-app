@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Animated, StyleSheet, Text } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
@@ -66,6 +66,42 @@ const styles = StyleSheet.create({
   padding15_15: {
     padding: 15,
   },
+  choiceBox: {
+    position: 'absolute',
+    borderWidth: 8,
+    borderRadius: 15,
+    zIndex: 1,
+    top: 50,
+    left: 50,
+    padding: 2,
+    paddingLeft: 10,
+    paddingRight: 10,
+  },
+  choiceText: {
+    fontSize: 50,
+    fontWeight: 'bold',
+  },
+  choiceBoxLike: {
+    borderColor: COLORS.GREEN,
+    transform: [{ rotateZ: '-25deg' }],
+  },
+  choiceTextLike: {
+    color: COLORS.GREEN,
+  },
+  choiceBoxDislike: {
+    borderColor: COLORS.RED,
+    transform: [{ rotateZ: '25deg' }],
+  },
+  choiceTextDislike: {
+    color: COLORS.RED,
+  },
+  choiceBoxSuperlike: {
+    borderColor: COLORS.BLUE_LIGHT,
+    transform: [{ rotateZ: '300deg' }],
+  },
+  choiceTextSuperlike: {
+    color: COLORS.BLUE_LIGHT,
+  },
 });
 
 const SHADOW_MAPPING = {
@@ -104,6 +140,17 @@ const ANIMATION_DURATION = 500;
  * @param {string} longPressBottomModalIcon - Define the icon display when the modal is open.
  *                                            Icon from FontAwesome lib.
  *                                            Default: "gear"
+ * @param {boolean} isFirst - Define if the current card is in first position or not (for swipe)
+ *
+ * @param {Animated.ValueXY} swipe - Define where the card is going to go (left, top or right)
+ *                                   Don't touch
+ *
+ * @param {Animated.Value} tiltSign - Define if someone hold the card by the top or by the bottom
+ *                                    Don't touch
+ *
+ * @param {object} rest - Honnetement je sais plus a quoi ca sert mdr
+ *                        Don't touch
+ *
  */
 const CustomCard = ({
   shadow = 'light',
@@ -114,11 +161,65 @@ const CustomCard = ({
   style,
   longPressBottomModalProps,
   longPressBottomModalIcon = 'gear',
+  isFirst,
+  swipe,
+  tiltSign,
+  ...rest
 }) => {
   const [bottomModalIsVisible, setBottomModalIsVisible] = useState(false);
 
   const opacityAnim = useRef(new Animated.Value(0)).current;
   const leftAnim = useRef(new Animated.Value(0)).current;
+
+  const rotate = Animated.multiply(swipe.x, tiltSign).interpolate({
+    inputRange: [-100, 0, 100],
+    outputRange: ['8deg', '0deg', '-8deg'],
+  });
+
+  const animatedCardStyle = {
+    transform: [...swipe.getTranslateTransform(), { rotate }],
+  };
+
+  const likeOpacity = swipe.x.interpolate({
+    inputRange: [80, 120],
+    outputRange: [0, 1],
+    extrapolate: 'clamp',
+  });
+
+  const dislikeOpacity = swipe.x.interpolate({
+    inputRange: [-120, -80],
+    outputRange: [1, 0],
+    extrapolate: 'clamp',
+  });
+
+  const superlikeOpacity = swipe.y.interpolate({
+    inputRange: [-200, -100],
+    outputRange: [1, 0],
+    extrapolate: 'clamp',
+  });
+
+  const renderChoice = useCallback(() => {
+    return (
+      <>
+        <Animated.View style={[styles.choiceBox, styles.choiceBoxLike, { opacity: likeOpacity }]}>
+          <Text style={[styles.choiceTextLike, styles.choiceText]}>
+            LIKE
+          </Text>
+        </Animated.View>
+        <Animated.View style={[styles.choiceBox, styles.choiceBoxDislike, { opacity: dislikeOpacity }]}>
+          <Text style={[styles.choiceText, styles.choiceTextDislike]}>
+            NOPE
+          </Text>
+        </Animated.View>
+        <Animated.View style={[styles.choiceBox, styles.choiceBoxSuperlike, { opacity: superlikeOpacity }]}>
+          <Text style={[styles.choiceText, styles.choiceTextSuperlike]}>
+            SUPER LIKE
+          </Text>
+        </Animated.View>
+      </>
+    );
+  }, [likeOpacity, dislikeOpacity, superlikeOpacity]);
+
 
   useEffect(() => {
     if (bottomModalIsVisible) {
@@ -169,8 +270,9 @@ const CustomCard = ({
   const handleClose = () => setBottomModalIsVisible(false);
 
   return (
-    <View style={styles.cardWrapper}>
+    <Animated.View style={[styles.cardWrapper, isFirst && animatedCardStyle]} {...rest}>
       <Animated.View style={{ left: leftAnim }}>
+        {isFirst && renderChoice()}
         <CustomTouchableOpacity
           onPress={onPress}
           onLongPress={handleOnLongPress}
@@ -185,7 +287,7 @@ const CustomCard = ({
             opacity={opacityAnim}
             style={[styles.card, SHADOW_MAPPING[shadow], PADDING_MAPPING[padding], styles.cardIcon]}
           >
-            <FontAwesome name={longPressBottomModalIcon} size={30} color={COLORS.DARK_GREY} />
+            <FontAwesome name={longPressBottomModalIcon} size={30} color={COLORS.DARK_GREY}/>
           </Animated.View>
           <CustomBottomModal
             title={longPressBottomModalProps.title}
@@ -198,7 +300,7 @@ const CustomCard = ({
           />
         </>
       )}
-    </View>
+    </Animated.View>
   );
 };
 
