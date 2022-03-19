@@ -36,7 +36,7 @@ const ConfirmEmail = ({ navigation }) => {
   const handleConfirm = () => {
     // TODO confirm
 
-    navigation.navigate('AccountInformations/MandatoryInfoPage');
+    navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage');
   };
 
   return (

@@ -85,7 +85,7 @@ const MandatoryInfo = ({ navigation }) => {
   const handleSubmit = () => {
     // TODO submit
 
-
+    navigation.navigate('JobSeeker/AccountInformations/CreateCV/ChoicePage');
   };
 
   return (
