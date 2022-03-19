@@ -1,8 +1,9 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, StyleSheet, Text, Animated, PanResponder } from 'react-native';
 import { FontAwesome, Fontisto } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
+import WINDOW from 'constants/window';
 
 import { useContainerDimensions } from 'hooks/container';
 
@@ -13,7 +14,8 @@ import RoundedIconButton from 'components/Button/RoundedIconButton';
 import CustomCard from 'components/Card/CustomCard';
 
 import jobSeekerConnected from 'mockData/jobSeekerConnected';
-import WINDOW from '../../constants/window';
+
+import SwipableCard from './components/SwipableCard';
 
 
 const styles = StyleSheet.create({
@@ -40,24 +42,61 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-around',
-    marginTop: 30,
+    marginTop: 20,
+  },
+  backCardWrapper: {
+    position: 'absolute',
+    left: '4%',
+    height: '100%',
+    width: '100%',
+    transform: [{ scale: 0.94 }],
+    zIndex: -1,
+  },
+  backCard: {
+    borderRadius: 15,
+    height: '100%',
   },
 });
 
 const Home = ({ navigation }) => {
   const container = useContainerDimensions();
-  const [cards, setCards] = useState([{}]);
+
+  // TODO
+  const [cards, setCards] = useState(jobSeekerConnected.offersAvailable.slice(0, 3).reverse());
+  const [cardsId, setCardsId] = useState(3);
+
   const swipe = useRef(new Animated.ValueXY()).current;
   const tiltSign = useRef(new Animated.Value(1)).current;
 
-  const cardHeight = container.heightFull - 10 - 10 - 54 - 45 - 30;
+  const cardHeight = useMemo(() => container.heightFull - 10 - 10 - 54 - 45 - 20, []);
   // topBar.marginTop - topBar.marginBottom - Avatar size - RoundedIconButton size - buttonsBar.marginTop
 
   useEffect(() => {
-    if (!cards.length) {
-      setCards([{}]);
-    }
+    if (cards.length >= 3) return;
+    // TODO
+    setCards([jobSeekerConnected.offersAvailable[cardsId], ...cards]);
+    setCardsId(cardsId >= jobSeekerConnected.offersAvailable.length - 1 ? 0 : cardsId + 1);
   }, [cards.length]);
+
+  const removeTopCard = useCallback(() => {
+    setCards(prevState => prevState.slice(0, -1));
+    swipe.setValue({ x: 0, y: 0 });
+  }, [swipe]);
+
+  const handleLike = direction => () => {
+    // eslint-disable-next-line no-unused-vars
+    let isDislike = direction < 0;
+
+    // todo
+
+    removeTopCard();
+  };
+
+  const handleSuperlike = () => {
+    // todo
+
+    removeTopCard();
+  };
 
   const panResponder = PanResponder.create({
     onMoveShouldSetPanResponder: () => true,
@@ -71,7 +110,7 @@ const Home = ({ navigation }) => {
       const isActionActiveX = Math.abs(dx) > 150;
       const isActionActiveY = Math.abs(dy) > 300;
 
-      if (isActionActiveY === true) {
+      if (isActionActiveY === true && directionY < 0) {
         Animated.timing(swipe, {
           duration: 500,
           toValue: {
@@ -79,7 +118,7 @@ const Home = ({ navigation }) => {
             y: directionY * 900,
           },
           useNativeDriver: true,
-        }).start(removeTopCard);
+        }).start(handleSuperlike);
       } else if (isActionActiveY !== true && isActionActiveX !== false) {
         Animated.timing(swipe, {
           duration: 500,
@@ -88,7 +127,7 @@ const Home = ({ navigation }) => {
             y: dy,
           },
           useNativeDriver: true,
-        }).start(removeTopCard);
+        }).start(handleLike(directionX));
       } else {
         Animated.spring(swipe, {
           toValue: {
@@ -102,24 +141,19 @@ const Home = ({ navigation }) => {
     },
   });
 
-  const removeTopCard = useCallback(() => {
-    setCards(prevState => prevState.slice(1));
-    swipe.setValue({ x: 0, y: 0 });
-  }, [swipe]);
-
-  const handleChoice = useCallback(direction => {
+  const handleButtonLike = useCallback(direction => () => {
     if (direction !== 0) {
       Animated.timing(swipe.x, {
         toValue: direction * 500,
         duration: 400,
         useNativeDriver: true,
-      }).start(removeTopCard);
+      }).start(handleSuperlike);
     } else {
       Animated.timing(swipe.y, {
         toValue: (direction - 1) * 700,
         duration: 400,
         useNativeDriver: true,
-      }).start(removeTopCard);
+      }).start(handleLike(direction));
     }
   }, []);
 
@@ -137,34 +171,37 @@ const Home = ({ navigation }) => {
             </Text>
           </View>
         </View>
-        <View style={{ position: 'relative', height: cardHeight }}>
-          {cards.map((profile, index) => {
-            const isFirst = index === 0;
+        <View style={{ position: 'relative', height: cardHeight, zIndex: 1 }}>
+          {cards.map((data, index) => {
+            const isFirst = index === cards.length - 1;
+            const isThird = index === 0;
             const dragHandlers = isFirst ? panResponder.panHandlers : {};
 
             return (
-              <CustomCard
-                key={index}
-                shadow="strong"
-                style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: cardHeight }}
+              <SwipableCard
+                key={data.id}
                 isFirst={isFirst}
+                isThird={isThird}
                 swipe={swipe}
                 tiltSign={tiltSign}
                 {...dragHandlers}
               >
                 <Text>
-                  LOL
+                  {JSON.stringify(data)}
                 </Text>
-              </CustomCard>
+              </SwipableCard>
             );
           })}
+          <View style={styles.backCardWrapper}>
+            <CustomCard shadow="strong" style={styles.backCard} />
+          </View>
         </View>
         <View style={styles.buttonsBar}>
           <RoundedIconButton
             name="thumbs-down"
             Library={FontAwesome}
             backgroundColor={COLORS.RED}
-            onPress={() => handleChoice(-1)}
+            onPress={handleButtonLike(-1)}
             buttonSize={45}
             iconSize={22}
             style={{ transform: [{ scaleX: -1 }] }}
@@ -174,7 +211,7 @@ const Home = ({ navigation }) => {
             Library={Fontisto}
             backgroundColor={COLORS.WHITE}
             iconColor={COLORS.BLUE_LIGHT}
-            onPress={() => handleChoice(0)}
+            onPress={handleButtonLike(0)}
             buttonSize={30}
             iconSize={16}
           />
@@ -182,7 +219,7 @@ const Home = ({ navigation }) => {
             name="thumbs-up"
             Library={FontAwesome}
             backgroundColor={COLORS.GREEN}
-            onPress={() => handleChoice(1)}
+            onPress={handleButtonLike(1)}
             buttonSize={45}
             iconSize={22}
           />
