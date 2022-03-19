@@ -29,6 +29,12 @@ const styles = StyleSheet.create({
 const Login = ({ navigation }) => {
   const container = useContainerDimensions();
 
+  const handleConnect = () => {
+    // TODO connect
+
+    navigation.navigate('HomePage');
+  };
+
   return (
     <Layout
       type="tiltedOval"
@@ -57,7 +63,7 @@ const Login = ({ navigation }) => {
             </CustomTouchableOpacity>
           </View>
           <View>
-            <CustomButton text="Se connecter" />
+            <CustomButton text="Se connecter" onPress={handleConnect} />
             <CustomTouchableOpacity onPress={() => navigation.navigate('RegisterPage')}>
               <Text style={[styles.textStyle, { alignSelf: 'center', marginTop: 15 }]}>
                 Je n&apos;ai pas de compte
