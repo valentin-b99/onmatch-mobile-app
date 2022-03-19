@@ -1,7 +1,5 @@
 import React from 'react';
-import { Text, View, StyleSheet } from 'react-native';
-
-import COLORS from 'constants/colors';
+import { View, StyleSheet } from 'react-native';
 
 import { useContainerDimensions } from 'hooks/container';
 
@@ -9,9 +7,9 @@ import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
-import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import TitleText from 'components/Text/TitleText';
 import HelperText from 'components/Text/HelperText';
+import TextButton from 'components/Button/TextButton';
 
 const styles = StyleSheet.create({
   container: {
@@ -22,11 +20,6 @@ const styles = StyleSheet.create({
   },
   helper: {
     marginBottom: 20,
-  },
-  textStyle: {
-    color: COLORS.BLUE,
-    marginTop: 5,
-    alignSelf: 'flex-end',
   },
 });
 
@@ -61,12 +54,12 @@ const ForgotPassword = ({ navigation }) => {
             label="Email"
           />
           <View>
-            <CustomButton text="Envoyer la demande" />
-            <CustomTouchableOpacity onPress={() => navigation.navigate('LoginPage')}>
-              <Text style={[styles.textStyle, { alignSelf: 'center', marginTop: 15 }]}>
-                Retourner à la connexion
-              </Text>
-            </CustomTouchableOpacity>
+            <CustomButton>
+              Envoyer la demande
+            </CustomButton>
+            <TextButton onPress={() => navigation.navigate('LoginPage')} style={{ alignSelf: 'center', marginTop: 15 }}>
+              Retourner à la connexion
+            </TextButton>
           </View>
         </View>
       </View>

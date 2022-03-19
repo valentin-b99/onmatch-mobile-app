@@ -61,19 +61,21 @@ const CustomBottomModal = ({
         <CustomButton
           key={value.key}
           invertColor={value.invertColor}
-          text={value.text}
           disabled={value.disabled}
           onPress={value.onPress}
           style={[{ marginBottom: 5 }, value.style]}
-        />
+        >
+          {value.text}
+        </CustomButton>
       ))}
       {onCancelPress && (
         <CustomButton
           invertColor
-          text="Annuler"
           onPress={onCancelPress}
           textStyle={styles.cancelButtonText}
-        />
+        >
+          Annuler
+        </CustomButton>
       )}
     </View>
   </BottomSheet>

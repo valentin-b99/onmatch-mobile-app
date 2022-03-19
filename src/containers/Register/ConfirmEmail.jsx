@@ -1,7 +1,5 @@
 import React from 'react';
-import { Text, View, StyleSheet } from 'react-native';
-
-import COLORS from 'constants/colors';
+import { View, StyleSheet } from 'react-native';
 
 import { useContainerDimensions } from 'hooks/container';
 
@@ -9,9 +7,9 @@ import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
-import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import TitleText from 'components/Text/TitleText';
 import HelperText from 'components/Text/HelperText';
+import TextButton from 'components/Button/TextButton';
 
 const styles = StyleSheet.create({
   container: {
@@ -22,10 +20,6 @@ const styles = StyleSheet.create({
   },
   helper: {
     marginBottom: 20,
-  },
-  textStyle: {
-    color: COLORS.BLUE,
-    marginTop:15,
   },
 });
 
@@ -61,12 +55,12 @@ const ConfirmEmail = ({ navigation }) => {
             type="password"
             label="Code de vérification"
           />
-          <CustomTouchableOpacity onPress={() => alert('Coming soon')} style={{ marginBottom: 70 }}>
-            <Text style={styles.textStyle}>
-              Vous n&apos;avez pas reçu notre code de vérification ?
-            </Text>
-          </CustomTouchableOpacity>
-          <CustomButton text="Continuer" onPress={handleConfirm} />
+          <TextButton onPress={() => alert('Coming soon')} style={{ marginBottom: 70 }}>
+            Vous n&apos;avez pas reçu notre code de vérification ?
+          </TextButton>
+          <CustomButton onPress={handleConfirm}>
+            Continuer
+          </CustomButton>
         </View>
       </View>
     </Layout>

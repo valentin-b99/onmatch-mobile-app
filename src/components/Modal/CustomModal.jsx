@@ -72,11 +72,12 @@ const CustomModal = ({
         <CustomButton
           key={value.key}
           invertColor={value.invertColor}
-          text={value.text}
           disabled={value.disabled}
           onPress={value.onPress}
           style={[styles.button, value.style]}
-        />
+        >
+          {value.text}
+        </CustomButton>
       ))}
       {onCancelPress && (
         <CustomTouchableOpacity onPress={onCancelPress}>

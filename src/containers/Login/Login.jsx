@@ -1,7 +1,5 @@
 import React from 'react';
-import { Text, View, StyleSheet } from 'react-native';
-
-import COLORS from 'constants/colors';
+import { View, StyleSheet } from 'react-native';
 
 import { useContainerDimensions } from 'hooks/container';
 
@@ -9,7 +7,7 @@ import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
-import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
+import TextButton from 'components/Button/TextButton';
 
 const styles = StyleSheet.create({
   container: {
@@ -17,11 +15,6 @@ const styles = StyleSheet.create({
   },
   inputBox: {
     marginBottom: 70,
-  },
-  textStyle: {
-    color: COLORS.BLUE,
-    marginTop: 5,
-    alignSelf: 'flex-end',
   },
 });
 
@@ -56,19 +49,20 @@ const Login = ({ navigation }) => {
               type="password"
               label="Mot de passe"
             />
-            <CustomTouchableOpacity onPress={() => navigation.navigate('ForgotPasswordPage')}>
-              <Text style={styles.textStyle}>
-                Mot de passe oublié ?
-              </Text>
-            </CustomTouchableOpacity>
+            <TextButton onPress={() => navigation.navigate('ForgotPasswordPage')} style={{ alignSelf: 'flex-end' }}>
+              Mot de passe oublié ?
+            </TextButton>
           </View>
           <View>
-            <CustomButton text="Se connecter" onPress={handleConnect} />
-            <CustomTouchableOpacity onPress={() => navigation.navigate('RegisterPage')}>
-              <Text style={[styles.textStyle, { alignSelf: 'center', marginTop: 15 }]}>
-                Je n&apos;ai pas de compte
-              </Text>
-            </CustomTouchableOpacity>
+            <CustomButton onPress={handleConnect}>
+              Se connecter
+            </CustomButton>
+            <TextButton
+              onPress={() => navigation.navigate('RegisterPage')}
+              style={{ alignSelf: 'center', marginTop: 15 }}
+            >
+              Je n&apos;ai pas de compte
+            </TextButton>
           </View>
         </View>
       </View>

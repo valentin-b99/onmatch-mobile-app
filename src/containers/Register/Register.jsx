@@ -11,6 +11,7 @@ import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import CustomSwitch from 'components/Checkbox/CustomSwitch';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
+import TextButton from 'components/Button/TextButton';
 
 const styles = StyleSheet.create({
   container: {
@@ -22,11 +23,6 @@ const styles = StyleSheet.create({
   },
   textBox: {
     marginBottom: 20,
-  },
-  textStyle: {
-    color: COLORS.BLUE,
-    marginTop: 5,
-    alignSelf: 'flex-end',
   },
   cguBox: {
     flexDirection: 'row',
@@ -77,11 +73,13 @@ const Register = ({ navigation }) => {
               placeholder="julien.exemple@hotmail.com"
               style={{ marginBottom: 30 }}
               label="Email"
+              required
             />
             <CustomInput
               placeholder="************"
               type="password"
               label="Mot de passe"
+              required
             />
             <CustomSwitch
               title="Je suis recruteur"
@@ -103,12 +101,12 @@ const Register = ({ navigation }) => {
                 &nbsp;d&apos;OnMatch.
               </Text>
             </View>
-            <CustomButton text="S'enregistrer" onPress={handleRegister} />
-            <CustomTouchableOpacity onPress={() => navigation.navigate('LoginPage')}>
-              <Text style={[styles.textStyle, { alignSelf: 'center', marginTop: 15 }]}>
-                J&apos;ai déjà un compte
-              </Text>
-            </CustomTouchableOpacity>
+            <CustomButton onPress={handleRegister}>
+              S&apos;enregistrer
+            </CustomButton>
+            <TextButton onPress={() => navigation.navigate('LoginPage')} style={{ alignSelf: 'center', marginTop: 15 }}>
+              J&apos;ai déjà un compte
+            </TextButton>
           </View>
         </View>
       </View>

@@ -151,7 +151,9 @@ const MandatoryInfo = ({ navigation }) => {
             displaySuffixValues="€"
           />
         </View>
-        <CustomButton text="Continuer" onPress={handleSubmit} style={{ marginTop: 30 }} />
+        <CustomButton onPress={handleSubmit} style={{ marginTop: 30 }}>
+          Continuer
+        </CustomButton>
       </View>
     </Layout>
   );

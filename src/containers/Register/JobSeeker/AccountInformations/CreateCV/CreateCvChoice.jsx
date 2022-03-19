@@ -1,16 +1,14 @@
 import React from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 
-import COLORS from 'constants/colors';
-
 import { useContainerDimensions } from 'hooks/container';
 
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
 import CustomButton from 'components/Button/CustomButton';
-import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import TitleText from 'components/Text/TitleText';
 import HelperText from 'components/Text/HelperText';
+import TextButton from 'components/Button/TextButton';
 
 const styles = StyleSheet.create({
   container: {
@@ -18,10 +16,9 @@ const styles = StyleSheet.create({
   },
   content: {
     marginTop: 40,
-    marginBottom: 20,
+    marginBottom: 40,
   },
   skip: {
-    color: COLORS.BLUE,
     marginTop: 20,
     alignSelf: 'center',
   },
@@ -56,24 +53,20 @@ const CreateCvChoice = ({ navigation }) => {
             </HelperText>
           </View>
           <View>
-            <CustomButton
-              text={(
-                <Text>
-                  Téléverser un CV&nbsp;
-                  <Text style={{ fontSize: 11 }}>(pdf)</Text>
-                </Text>
-              )}
-              onPress={handleUploadCV}
-              style={{ marginBottom: 40 }}
-            />
-            <CustomButton text="Créer un CV" onPress={() => alert('coming soon')} />
+            <CustomButton onPress={handleUploadCV} style={{ marginBottom: 20 }}>
+              <Text>
+                Téléverser un CV&nbsp;
+                <Text style={{ fontSize: 11 }}>(pdf)</Text>
+              </Text>
+            </CustomButton>
+            <CustomButton onPress={() => alert('coming soon')}>
+              Créer un CV
+            </CustomButton>
           </View>
         </View>
-        <CustomTouchableOpacity onPress={() => alert('coming soon')}>
-          <Text style={styles.skip}>
-            Passer cette étape
-          </Text>
-        </CustomTouchableOpacity>
+        <TextButton onPress={() => alert('coming soon')} style={styles.skip}>
+          Passer cette étape
+        </TextButton>
       </View>
     </Layout>
   );

@@ -51,16 +51,18 @@ const Welcome = ({ navigation }) => {
         </View>
         <View style={styles.bottomBox}>
           <CustomButton
-            text="Se connecter"
             invertColor
             style={{ marginBottom: 25 }}
             onPress={() => navigation.navigate('LoginPage')}
-          />
+          >
+            Se connecter
+          </CustomButton>
           <CustomButton
-            text="S'enregistrer"
             invertColor
             onPress={() => navigation.navigate('RegisterPage')}
-          />
+          >
+            S&apos;enregistrer
+          </CustomButton>
         </View>
       </View>
     </Layout>

@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
 /**
  * This is our button with all style needed. If you should add a button, use this one!
  *
- * @param {string} text - Define the text in the button.
+ * @param {string|object} children - Define the text in the button.
  * @param {Function} onPress - Define the fuction when the button is pressed.
  * @param {boolean} invertColor - Define if the button should be blue with a white text or the inverse.
  *                                By default the button is blue with white text.
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
  * @param {object} textStyle - Define more style on the text if needed.
  */
 const CustomButton = ({
-  text = '',
+  children,
   onPress,
   invertColor = false,
   squared = false,
@@ -69,7 +69,7 @@ const CustomButton = ({
       style,
     ]}>
       <Text style={[styles.textButton, invertColor ? styles.textButtonWhite : styles.textButtonBlue, textStyle]}>
-        {text}
+        {children}
       </Text>
     </View>
   </CustomTouchableOpacity>
