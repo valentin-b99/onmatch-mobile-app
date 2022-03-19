@@ -8,6 +8,7 @@ import ForgotPassword from 'containers/Login/ForgotPassword';
 import Register from 'containers/Register/Register';
 import TermsOfUse from 'containers/Register/TermsOfUse';
 import ConfirmEmail from 'containers/Register/ConfirmEmail';
+import MandatoryInfo from 'containers/Register/AccountInformations/MandatoryInfo';
 
 import Welcome2 from 'containers/Welcome2/Welcome2'; // TODO REMOVE
 
@@ -50,6 +51,7 @@ const Navigation = () => (
       <Stack.Screen name="RegisterPage" component={Register} />
       <Stack.Screen name="TermsOfUsePage" component={TermsOfUse} />
       <Stack.Screen name="ConfirmEmailPage" component={ConfirmEmail} />
+      <Stack.Screen name="AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />
 
       <Stack.Screen name="NavbarJobSeeker" component={Navbar.JobSeeker} />
       <Stack.Screen name="NavbarRecruiter" component={Navbar.Recruiter} />

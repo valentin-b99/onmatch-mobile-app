@@ -33,6 +33,12 @@ const styles = StyleSheet.create({
 const ConfirmEmail = ({ navigation }) => {
   const container = useContainerDimensions();
 
+  const handleConfirm = () => {
+    // TODO confirm
+
+    navigation.navigate('AccountInformations/MandatoryInfoPage');
+  };
+
   return (
     <Layout
       type="tiltedOval"
@@ -60,7 +66,7 @@ const ConfirmEmail = ({ navigation }) => {
               Vous n&apos;avez pas reçu notre code de vérification ?
             </Text>
           </CustomTouchableOpacity>
-          <CustomButton text="Continuer" />
+          <CustomButton text="Continuer" onPress={handleConfirm} />
         </View>
       </View>
     </Layout>

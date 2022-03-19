@@ -42,6 +42,32 @@ const styles = StyleSheet.create({
   },
 });
 
+const SI_SYMBOL = ['', 'k', 'M', 'G', 'T', 'P', 'E'];
+const FORMAT_METHOD = {
+  classic: number => number,
+  numberWithSpaces: number => number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '),
+  abbreviateNumber: number => {
+    // what tier? (determines SI symbol)
+    // eslint-disable-next-line no-bitwise
+    const tier = Math.log10(number) / 3 | 0;
+
+    // if zero, we don't need a suffix
+    if(tier === 0) return number;
+
+    // get suffix and determine scale
+    const suffix = SI_SYMBOL[tier];
+    // eslint-disable-next-line no-restricted-properties
+    const scale = Math.pow(10, tier * 3);
+
+    // scale the number
+    const scaled = number / scale;
+
+    // format number and add suffix
+    return scaled.toFixed(1) + suffix;
+  },
+};
+
+
 /**
  * This our custom slider with all styles needed.
  *
@@ -52,6 +78,9 @@ const styles = StyleSheet.create({
  * @param {number} maxValue - Define the maximum value possible to select.
  * @param {boolean} displayValues - Define if the values selected are displayed or not.
  *                                  By default it is display.
+ * @param {string} displayValuesFormat - Define if the values displayed should be formated.
+ *                                       Choices: classic (default) / numberWithSpaces / abbreviateNumber
+ * @param {string|object} displaySuffixValues - Define if a suffix after values should be displayed.
  */
 const CustomMultiSlider = ({
   values,
@@ -59,6 +88,8 @@ const CustomMultiSlider = ({
   minValue = 0,
   maxValue = 10,
   displayValues = true,
+  displayValuesFormat = 'classic',
+  displaySuffixValues,
 }) => {
   const [minValueSelected, setMinValueSelected] = useState(values?.[0] || 0);
   const [maxValueSelected, setMaxValueSelected] = useState(values?.[1]);
@@ -74,7 +105,8 @@ const CustomMultiSlider = ({
     <View style={styles.boxStyle}>
       {displayValues && (
         <Text style={styles.leftTextStyle}>
-          {minValueSelected}
+          {FORMAT_METHOD[displayValuesFormat] ? FORMAT_METHOD[displayValuesFormat](minValueSelected) : minValueSelected}
+          {displaySuffixValues}
         </Text>
       )}
       <MultiSlider
@@ -99,7 +131,8 @@ const CustomMultiSlider = ({
       />
       {displayValues && maxValueSelected !== null && maxValueSelected !== undefined && (
         <Text style={styles.rightTextStyle}>
-          {maxValueSelected}
+          {FORMAT_METHOD[displayValuesFormat] ? FORMAT_METHOD[displayValuesFormat](maxValueSelected) : maxValueSelected}
+          {displaySuffixValues}
         </Text>
       )}
     </View>
