@@ -63,6 +63,7 @@ const CustomBottomModal = ({
           invertColor={value.invertColor}
           disabled={value.disabled}
           onPress={value.onPress}
+          squared={value.squared}
           style={[{ marginBottom: 5 }, value.style]}
         >
           {value.text}
