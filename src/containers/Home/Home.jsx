@@ -13,9 +13,10 @@ import TextLogo from 'components/Logo/TextLogo';
 import RoundedIconButton from 'components/Button/RoundedIconButton';
 import CustomCard from 'components/Card/CustomCard';
 
-import jobSeekerConnected from 'mockData/jobSeekerConnected';
+import jobSeekerConnected from 'mockData/jobSeekerConnected'; // TODO remove
 
 import SwipableCard from './components/SwipableCard';
+import JobSeekerOfferContent from './components/JobSeekerOfferContent';
 
 
 const styles = StyleSheet.create({
@@ -161,9 +162,9 @@ const Home = ({ navigation }) => {
     <Layout type="centeredOval" navigation={navigation}>
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
-          <CustomAvatar uri={jobSeekerConnected.avatar} onPress={() => alert('coming soon')}/>
+          <CustomAvatar uri={jobSeekerConnected.avatar} onPress={() => alert('coming soon')} />
           <View style={styles.topBarText}>
-            <TextLogo height={20}/>
+            <TextLogo height={20} />
             <Text style={styles.username}>
               {jobSeekerConnected.firstName}
               &nbsp;
@@ -186,9 +187,7 @@ const Home = ({ navigation }) => {
                 tiltSign={tiltSign}
                 {...dragHandlers}
               >
-                <Text>
-                  {JSON.stringify(data)}
-                </Text>
+                <JobSeekerOfferContent data={data} />
               </SwipableCard>
             );
           })}
