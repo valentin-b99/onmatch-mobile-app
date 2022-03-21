@@ -1,8 +1,8 @@
-import React, { useCallback } from 'react';
-import { Animated, StyleSheet, Text } from 'react-native';
+import React from 'react';
+import { Animated, StyleSheet } from 'react-native';
 
-import COLORS from 'constants/colors';
 import CustomCard from 'components/Card/CustomCard';
+import SwipableCardChoice from './SwipableCardChoice';
 
 const styles = StyleSheet.create({
   card: {
@@ -11,42 +11,6 @@ const styles = StyleSheet.create({
     left: 0,
     width: '100%',
     height: '100%',
-  },
-  choiceBox: {
-    position: 'absolute',
-    borderWidth: 8,
-    borderRadius: 15,
-    zIndex: 1,
-    top: 50,
-    left: 50,
-    padding: 2,
-    paddingLeft: 10,
-    paddingRight: 10,
-  },
-  choiceText: {
-    fontSize: 50,
-    fontWeight: 'bold',
-  },
-  choiceBoxLike: {
-    borderColor: COLORS.GREEN,
-    transform: [{ rotateZ: '-25deg' }],
-  },
-  choiceTextLike: {
-    color: COLORS.GREEN,
-  },
-  choiceBoxDislike: {
-    borderColor: COLORS.RED,
-    transform: [{ rotateZ: '25deg' }],
-  },
-  choiceTextDislike: {
-    color: COLORS.RED,
-  },
-  choiceBoxSuperlike: {
-    borderColor: COLORS.BLUE_LIGHT,
-    transform: [{ rotateZ: '300deg' }],
-  },
-  choiceTextSuperlike: {
-    color: COLORS.BLUE_LIGHT,
   },
 });
 
@@ -80,51 +44,11 @@ const SwipableCard = ({
     transform: [...swipe.getTranslateTransform(), { rotate }],
   };
 
-  const likeOpacity = swipe.x.interpolate({
-    inputRange: [80, 120],
-    outputRange: [0, 1],
-    extrapolate: 'clamp',
-  });
-
-  const dislikeOpacity = swipe.x.interpolate({
-    inputRange: [-120, -80],
-    outputRange: [1, 0],
-    extrapolate: 'clamp',
-  });
-
-  const superlikeOpacity = swipe.y.interpolate({
-    inputRange: [-200, -100],
-    outputRange: [1, 0],
-    extrapolate: 'clamp',
-  });
-
   const thirdCardOpacity = Animated.add(swipe.x, swipe.y).interpolate({
     inputRange: [-120, 0, 120],
     outputRange: [1, 0, 1],
     extrapolate: 'clamp',
   });
-
-  const renderChoice = useCallback(() => {
-    return (
-      <>
-        <Animated.View style={[styles.choiceBox, styles.choiceBoxLike, { opacity: likeOpacity }]}>
-          <Text style={[styles.choiceTextLike, styles.choiceText]}>
-            LIKE
-          </Text>
-        </Animated.View>
-        <Animated.View style={[styles.choiceBox, styles.choiceBoxDislike, { opacity: dislikeOpacity }]}>
-          <Text style={[styles.choiceText, styles.choiceTextDislike]}>
-            NOPE
-          </Text>
-        </Animated.View>
-        <Animated.View style={[styles.choiceBox, styles.choiceBoxSuperlike, { opacity: superlikeOpacity }]}>
-          <Text style={[styles.choiceText, styles.choiceTextSuperlike]}>
-            SUPER LIKE
-          </Text>
-        </Animated.View>
-      </>
-    );
-  }, [likeOpacity, dislikeOpacity, superlikeOpacity]);
 
   return (
     <Animated.View
@@ -140,7 +64,7 @@ const SwipableCard = ({
         padding="15-15"
         style={{ height: '100%', borderRadius: 15 }}
       >
-        {isFirst && renderChoice()}
+        {isFirst && <SwipableCardChoice swipe={swipe} />}
         {children}
       </CustomCard>
     </Animated.View>
