@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import { Text, View, StyleSheet, PermissionsAndroid } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useContainerDimensions } from 'hooks/container';
