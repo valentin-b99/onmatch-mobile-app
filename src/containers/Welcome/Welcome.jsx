@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
@@ -37,6 +38,7 @@ const styles = StyleSheet.create({
 });
 
 const Welcome = ({ navigation }) => {
+  const { t } = useTranslation('welcomePage');
 
   //TODO: savoir si qqun et deja connecté
 
@@ -50,7 +52,7 @@ const Welcome = ({ navigation }) => {
       <View style={styles.wrapper}>
         <View style={styles.topBox}>
           <FullLogo/>
-          <Text style={styles.welcome}>Bienvenue</Text>
+          <Text style={styles.welcome}>{t('title')}</Text>
         </View>
         <View style={styles.bottomBox}>
           <CustomButton
@@ -58,13 +60,13 @@ const Welcome = ({ navigation }) => {
             style={{ marginBottom: 25 }}
             onPress={() => navigation.navigate('LoginPage')}
           >
-            Se connecter
+            {t('connect')}
           </CustomButton>
           <CustomButton
             invertColor
             onPress={() => navigation.navigate('RegisterPage')}
           >
-            S&apos;enregistrer
+            {t('register')}
           </CustomButton>
         </View>
       </View>
