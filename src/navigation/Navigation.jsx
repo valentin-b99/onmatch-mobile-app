@@ -13,36 +13,6 @@ import CreateCvChoice from 'containers/Register/JobSeeker/AccountInformations/Cr
 import CreateCvMandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvMandatoryInfo';
 import Home from 'containers/Home/Home';
 
-import Welcome2 from 'containers/Welcome2/Welcome2'; // TODO REMOVE
-
-import Navbar from './components/Navbar';
-
-export const NAVBAR_JOB_SEEKER_TABS = [
-  {
-    name: 'Welcome',
-    component: Welcome,
-    icon: 'home',
-  },
-  {
-    name: 'messages',
-    component: Welcome2,
-    icon: 'chat',
-  },
-];
-
-export const NAVBAR_RECRUITER_TABS = [
-  {
-    name: 'Welcomer',
-    component: Welcome,
-    icon: 'home',
-  },
-  {
-    name: 'messages',
-    component: Welcome2,
-    icon: 'message',
-  },
-];
-
 const Stack = createNativeStackNavigator();
 
 const Navigation = () => (
@@ -61,9 +31,6 @@ const Navigation = () => (
       <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/MandatoryInfo" component={CreateCvMandatoryInfo} />
 
       <Stack.Screen name="HomePage" component={Home} />
-
-      <Stack.Screen name="NavbarJobSeeker" component={Navbar.JobSeeker} />
-      <Stack.Screen name="NavbarRecruiter" component={Navbar.Recruiter} />
     </Stack.Navigator>
   </NavigationContainer>
 );

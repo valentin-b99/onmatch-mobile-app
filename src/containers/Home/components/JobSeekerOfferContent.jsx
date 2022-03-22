@@ -164,12 +164,12 @@ const JobSeekerOfferContent = ({ data }) => {
         <Text style={styles.title}>
           {data.title}
         </Text>
-        <Text numberOfLines={isSmall ? 4 : 6} ellipsizeMode="tail" style={styles.description}>
+        <Text numberOfLines={isSmall ? 4 : 5} ellipsizeMode="tail" style={styles.description}>
           {data.description}
         </Text>
       </View>
       <View style={styles.info}>
-        {Object.entries(data.details).slice(0, isSmall ? 3 : 6).map(([key, value]) => (
+        {Object.entries(data.details).slice(0, isSmall ? 3 : 5).map(([key, value]) => (
           <View key={key} style={styles.detail}>
             <Text style={styles.detailName}>
               {key}
@@ -178,11 +178,11 @@ const JobSeekerOfferContent = ({ data }) => {
             <Label>{value}</Label>
           </View>
         ))}
-        {Object.keys(data.details).length > (isSmall ? 3 : 6) && (
+        {Object.keys(data.details).length > (isSmall ? 3 : 5) && (
           <CustomTouchableOpacity onPress={handleOpenDetails}>
             <Text style={[styles.detailName, { marginTop: 5 }]}>
               Et&nbsp;
-              {Object.keys(data.details).length - (isSmall ? 3 : 6)}
+              {Object.keys(data.details).length - (isSmall ? 3 : 5)}
             &nbsp;autres...
             </Text>
           </CustomTouchableOpacity>
@@ -194,11 +194,21 @@ const JobSeekerOfferContent = ({ data }) => {
         </Text>
         <View style={[styles.skills, data.skills.length > 5 && styles.skillsSpaceBetween]}>
           {data.skills.slice(0, 5).map(skill => (
-            <SkillCard key={skill.id} img={skill.logo} title={skill.name} subtitle={skill.detail} />
+            <SkillCard
+              key={skill.id}
+              img={skill.logo}
+              title={skill.name}
+              subtitle={skill.detail}
+              size={isSmall ? 'small' : 'normal'}
+            />
           ))}
           {data.skills.length > 5 && (
             <CustomTouchableOpacity onPress={handleOpenDetails}>
-              <SkillCard content={`+${data.skills.length - 5}`} />
+              {isSmall ? (
+                <SkillCard title={`+${data.skills.length - 5}`} size="small" />
+              ) : (
+                <SkillCard content={`+${data.skills.length - 5}`} />
+              )}
             </CustomTouchableOpacity>
           )}
         </View>

@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 10,
-    marginBottom: 10,
+    marginBottom: 5,
   },
   topBarText: {
     marginLeft: 15,
@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-around',
-    marginTop: 20,
+    marginTop: 5,
   },
   backCardWrapper: {
     position: 'absolute',
@@ -69,7 +69,7 @@ const Home = ({ navigation }) => {
   const swipe = useRef(new Animated.ValueXY()).current;
   const tiltSign = useRef(new Animated.Value(1)).current;
 
-  const cardHeight = useMemo(() => container.heightFull - 10 - 10 - 54 - 45 - 20, []);
+  const cardHeight = useMemo(() => container.heightFull - 10 - 5 - 54 - 45 - 5, [container.heightFull]);
   // topBar.marginTop - topBar.marginBottom - Avatar size - RoundedIconButton size - buttonsBar.marginTop
 
   useEffect(() => {

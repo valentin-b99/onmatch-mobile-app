@@ -1,9 +1,12 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { View, StyleSheet, StatusBar, ScrollView } from 'react-native';
+import { useDispatch } from 'react-redux';
 import { AntDesign, Entypo } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import COLORS from 'constants/colors';
+
+import { hide as setHideNavbar, show as setShowNavbar } from 'redux/navbar/actions';
 
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
@@ -13,6 +16,7 @@ import CenteredOvalGradient from './components/Gradient/CenteredOvalGradient';
 import TiltedOvalGradient from './components/Gradient/TiltedOvalGradient';
 import WaveGradient from './components/Gradient/WaveGradient';
 import FullGradient from './components/Gradient/FullGradient';
+import Navbar from './components/Navbar';
 
 export const LATERAL_PADDING = 20;
 export const TOP_ELEMENTS_HEIGHT = 54;
@@ -74,12 +78,7 @@ const styles = StyleSheet.create({
  * @param {boolean} hideNavbar - Define if the bottom navbar is hide.
  *                               If true, the navigation object is required.
  *                               Default: false
- * @param {object} navigation - Define the navigation object with nav method for hide navbar when the
- *                              loading screen is here or hide navbar.
- *                              This props is required if:
- *                                - The loading screen is display
- *                                - Navbar is hidden
- *                                - backButton props is true
+ * @param {object} navigation - Define the navigation object with nav method. This props is required!
  */
 const Layout = ({
   scrollable = false,
@@ -96,17 +95,13 @@ const Layout = ({
   hideNavbar = false,
   navigation,
 }) => {
-  const ContainerComponent = scrollable ? ScrollView : View;
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    if (!navigation) return;
-
-    if (hideNavbar) {
-      navigation.setOptions({ tabBarStyle: { display: 'none' } });
-    } else {
-      navigation.setOptions({ tabBarStyle: { display: 'flex' } });
-    }
+    dispatch(hideNavbar || !navigation ? setHideNavbar() : setShowNavbar());
   }, [hideNavbar, navigation]);
+
+  const ContainerComponent = useMemo(() => scrollable ? ScrollView : View, [scrollable]);
 
   const handleBack = () => {
     if (!navigation) return;
@@ -116,7 +111,7 @@ const Layout = ({
 
   return (
     <View style={styles.containerWrapper}>
-      <LoadingScreen loading={loading} navigation={navigation} />
+      <LoadingScreen loading={loading} />
       <ContainerComponent>
         {type === 'centeredOval' ? (
           <CenteredOvalGradient large={large} />
@@ -157,6 +152,7 @@ const Layout = ({
           {children}
         </SafeAreaView>
       </ContainerComponent>
+      <Navbar navigation={navigation} />
     </View>
   );
 };

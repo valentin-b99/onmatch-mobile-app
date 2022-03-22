@@ -1,6 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, View, StyleSheet } from 'react-native';
+import { useDispatch } from 'react-redux';
 import LottieView from 'lottie-react-native';
+
+import { loadingIsHide as setLoadingIsHide, loadingIsShow as setLoadingIsShow } from 'redux/navbar/actions';
 
 import FullLogo from 'components/Logo/FullLogo';
 
@@ -30,13 +33,15 @@ const styles = StyleSheet.create({
 
 const ANIMATION_DURATION = 500;
 
-const LoadingScreen = ({ loading, navigation }) => {
+const LoadingScreen = ({ loading }) => {
+  const dispatch = useDispatch();
+
   const opacityAnim = useRef(new Animated.Value(0)).current;
   const zIndexAnim = useRef(new Animated.Value(-10000)).current;
 
   useEffect(() => {
     if (loading) {
-      if (navigation) navigation.setOptions({ tabBarStyle: { display: 'none' } });
+      dispatch(setLoadingIsHide());
 
       Animated.timing(
         opacityAnim,
@@ -73,9 +78,9 @@ const LoadingScreen = ({ loading, navigation }) => {
         }
       ).start();
 
-      if (navigation) setTimeout(() => navigation.setOptions({ tabBarStyle: { display: 'flex' } }), ANIMATION_DURATION);
+      setTimeout(() => dispatch(setLoadingIsShow()), ANIMATION_DURATION);
     }
-  }, [loading, navigation]);
+  }, [loading]);
 
   return (
     <Animated.View style={[styles.containerWrapper, { opacity: opacityAnim, zIndex: zIndexAnim }]}>

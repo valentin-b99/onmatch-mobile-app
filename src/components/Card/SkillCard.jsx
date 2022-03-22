@@ -24,6 +24,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  iconWrapperSmall: {
+    width: 20,
+    height: 20,
+    borderRadius: 20,
+    padding: 2,
+  },
+  iconWrapperInvisible: {
+    borderColor: COLORS.TRANSPARENT,
+  },
   icon: {
     width: '100%',
     height: '100%',
@@ -57,6 +66,8 @@ const styles = StyleSheet.create({
  * @param {string} title - Define the title of the skill.
  * @param {string} subtitle - Define the subtitle of the skill.
  * @param {string} style - Define more style if needed.
+ * @param {string} size - Define the size of the card.
+ *                        Choices: normal (default) / small
 */
 const SkillCard = ({
   img,
@@ -64,23 +75,28 @@ const SkillCard = ({
   title,
   subtitle,
   style,
+  size = 'normal',
 }) => (
   <View style={[styles.wrapper, style]}>
-    {content ? (
-      <View style={styles.iconWrapper}>
+    <View style={[
+      styles.iconWrapper,
+      size === 'small' && styles.iconWrapperSmall,
+      !img && !content && styles.iconWrapperInvisible,
+    ]}>
+      {content ? (
         <Text style={styles.textContent}>
           {content}
         </Text>
-      </View>
-    ) : (
-      <View style={styles.iconWrapper}>
+      ) : (
         <Image source={{ uri: img }} style={styles.icon} />
+      )}
+    </View>
+    {(title || subtitle) && (
+      <View style={styles.texts}>
+        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.title}>{title}</Text>
+        <Text style={styles.subtitle}>{subtitle}</Text>
       </View>
     )}
-    <View style={styles.texts}>
-      <Text numberOfLines={1} ellipsizeMode="tail" style={styles.title}>{title}</Text>
-      <Text style={styles.subtitle}>{subtitle}</Text>
-    </View>
   </View>
 
 );

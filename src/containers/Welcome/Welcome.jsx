@@ -15,7 +15,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignSelf: 'center',
     height: '100%',
-    justifyContent: 'space-between',
+  },
+  wrapper: {
+    height: '100%',
+    justifyContent: 'space-around',
   },
   topBox: {
     marginTop: 50,
@@ -44,7 +47,7 @@ const Welcome = ({ navigation }) => {
       navigation={navigation}
       containerStyle={styles.container}
     >
-      <View style={{ justifyContent: 'space-between' }}>
+      <View style={styles.wrapper}>
         <View style={styles.topBox}>
           <FullLogo/>
           <Text style={styles.welcome}>Bienvenue</Text>

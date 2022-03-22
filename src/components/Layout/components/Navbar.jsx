@@ -1,0 +1,119 @@
+import React, { useEffect, useMemo } from 'react';
+import { Keyboard, StyleSheet, View, Text } from 'react-native';
+import { useDispatch } from 'react-redux';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useRoute } from '@react-navigation/native';
+
+import COLORS from 'constants/colors';
+import WINDOW from 'constants/window';
+
+import { getNavbarDisplay } from 'redux/navbar/selector';
+import { keyboardIsShow as setKeyboardIsShow, keyboardIsHide as setKeyboardIsHide } from 'redux/navbar/actions';
+
+import { NAVBAR_JOB_SEEKER_TABS, NAVBAR_RECRUITER_TABS } from 'navigation/navbar';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+
+export const NAVBAR_HEIGHT = 50;
+
+const styles = StyleSheet.create({
+  wrapper: {
+    position: 'absolute',
+    width: WINDOW.width,
+    height: NAVBAR_HEIGHT,
+    bottom: 0,
+    left: 0,
+    backgroundColor: COLORS.WHITE,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.GREY_EXTRA_LIGHT,
+
+    shadowColor: COLORS.BLACK,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+  },
+  bar: {
+    height: NAVBAR_HEIGHT,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+  },
+  messagesNumberContainer: {
+    position: 'absolute',
+    top: -3,
+    right: -5,
+    backgroundColor: COLORS.BLUE_LIGHT,
+    borderRadius: 50,
+    paddingTop: 2,
+    paddingBottom: 2,
+    paddingRight: 5,
+    paddingLeft: 5,
+  },
+  messagesNumber: {
+    color: COLORS.WHITE,
+    fontSize: 10,
+    fontWeight: 'bold',
+  },
+});
+
+const Navbar = ({ navigation }) => {
+  const dispatch = useDispatch();
+  const route = useRoute();
+  const insets = useSafeAreaInsets();
+  const navbarDisplay = getNavbarDisplay();
+
+  useEffect(() => {
+    const showSubscription = Keyboard.addListener('keyboardDidShow', () => {
+      dispatch(setKeyboardIsShow());
+    });
+    const hideSubscription = Keyboard.addListener('keyboardDidHide', () => {
+      dispatch(setKeyboardIsHide());
+    });
+
+    return () => {
+      showSubscription.remove();
+      hideSubscription.remove();
+    };
+  }, []);
+
+  const isRecruiter = useMemo(() => false, []); // TODO check redux
+
+  const tabs = useMemo(() => isRecruiter ? NAVBAR_RECRUITER_TABS : NAVBAR_JOB_SEEKER_TABS, [isRecruiter]);
+
+  if (!navbarDisplay || !navigation) return null;
+
+  return (
+    <View style={[styles.wrapper, { height: styles.wrapper.height + insets.bottom }]}>
+      <View style={styles.bar}>
+        {tabs.map(tab => (
+          <TouchableOpacity key={tab.name} onPress={() => navigation.navigate(tab.name)} activeOpacity={1}>
+            {tab.name === 'messages' ? (
+              <View>
+                <MaterialCommunityIcons
+                  name={tab.icon}
+                  color={route.name === tab.name ? COLORS.BLUE : COLORS.DARK_GREY}
+                  size={35}
+                />
+                <View style={styles.messagesNumberContainer}>
+                  <Text style={styles.messagesNumber}>2</Text>
+                </View>
+              </View>
+            ) : (
+              <MaterialCommunityIcons
+                name={tab.icon}
+                color={route.name === tab.name ? COLORS.BLUE : COLORS.DARK_GREY}
+                size={35}
+              />
+            )}
+          </TouchableOpacity>
+        ))}
+      </View>
+    </View>
+  );
+};
+
+export default Navbar;

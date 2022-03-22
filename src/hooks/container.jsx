@@ -3,12 +3,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import WINDOW from 'constants/window';
 
+import { getNavbarDisplay } from 'redux/navbar/selector';
+
 import {
   CONTAINER_MARGIN_BOTTOM,
   TOP_ELEMENTS_HEIGHT,
   TOP_ELEMENTS_MARGIN_TOP,
   TOP_ELEMENTS_MARGIN_BOTTOM,
 } from 'components/Layout/Layout';
+import { NAVBAR_HEIGHT } from 'components/Layout/components/Navbar';
 
 
 /**
@@ -33,10 +36,15 @@ import {
  */
 const useContainerDimensions = () => {
   const insets = useSafeAreaInsets();
+  const navbarDisplay = getNavbarDisplay();
 
   const [viewHeight, setViewHeight] = useState('auto');
 
-  const height = WINDOW.height - insets.top - insets.bottom - CONTAINER_MARGIN_BOTTOM;
+  const height = WINDOW.height
+    - insets.top
+    - insets.bottom
+    - CONTAINER_MARGIN_BOTTOM
+    - (navbarDisplay ? NAVBAR_HEIGHT : 0);
   const heightWithTopElements = height - TOP_ELEMENTS_HEIGHT - TOP_ELEMENTS_MARGIN_TOP - TOP_ELEMENTS_MARGIN_BOTTOM;
 
   return {
