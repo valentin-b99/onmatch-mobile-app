@@ -198,4 +198,42 @@ export default
       ],
     },
   ],
+  applications: [
+    {
+      id: 1,
+      offer_id: 1,
+      applied_at: '2022-03-01 00:00:00',
+      status: 'waiting',
+    },
+    {
+      id: 2,
+      offer_id: 2,
+      applied_at: '2022-03-02 00:21:00',
+      status: 'interviewViewed',
+    },
+    {
+      id: 3,
+      offer_id: 3,
+      applied_at: '2022-03-04 00:42:00',
+      status: 'accepted',
+    },
+    {
+      id: 4,
+      offer_id: 4,
+      applied_at: '2022-03-09 12:00:00',
+      status: 'refused',
+    },
+    {
+      id: 5,
+      offer_id: 1,
+      applied_at: '2022-03-18 00:00:00',
+      status: 'waiting',
+    },
+    {
+      id: 6,
+      offer_id: 3,
+      applied_at: '2022-03-22 00:00:00',
+      status: 'waiting',
+    },
+  ],
 };

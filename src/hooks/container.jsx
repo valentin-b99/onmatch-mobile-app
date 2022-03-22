@@ -52,11 +52,13 @@ const useContainerDimensions = () => {
     heightFull: height,
     heightWithTopElements,
     height: viewHeight,
-    handleOnLayout: e => {
+    handleOnLayout: (e, force = false) => {
+      if (viewHeight !== 'auto' && !force) return;
+
       if (heightWithTopElements > e.nativeEvent.layout.height) {
         setViewHeight(heightWithTopElements);
       } else {
-        setViewHeight(e.nativeEvent.layout.height);
+        setViewHeight(e.nativeEvent.layout.height + (navbarDisplay && !force ? NAVBAR_HEIGHT : 0));
       }
     },
   };

@@ -46,7 +46,6 @@ const Welcome = ({ navigation }) => {
     <Layout
       type="full"
       hideNavbar
-      navigation={navigation}
       containerStyle={styles.container}
     >
       <View style={styles.wrapper}>

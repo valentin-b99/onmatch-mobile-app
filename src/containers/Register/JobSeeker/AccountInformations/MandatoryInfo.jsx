@@ -92,7 +92,6 @@ const MandatoryInfo = ({ navigation }) => {
     <Layout
       type="wave"
       hideNavbar
-      navigation={navigation}
       scrollable
     >
       <Header subtitle="Informations nécessaires" helper="Que recherchez vous ?" margin />

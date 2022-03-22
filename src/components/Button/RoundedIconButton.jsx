@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
-import Icons from '@expo/vector-icons';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
  */
 const RoundedIconButton = ({
   name,
-  Library = Icons.MaterialCommunityIcons,
+  Library = MaterialCommunityIcons,
   backgroundColor = COLORS.BLUE,
   iconColor = COLORS.WHITE,
   onPress,

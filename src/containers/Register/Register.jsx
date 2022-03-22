@@ -61,7 +61,6 @@ const Register = ({ navigation }) => {
     <Layout
       type="tiltedOval"
       hideNavbar
-      navigation={navigation}
       scrollable
       backButton
     >
