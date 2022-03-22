@@ -46,7 +46,6 @@ const styles = StyleSheet.create({
  *                                   If it is not defined, the button is not display.
  */
 const CustomBottomModal = ({
-  t,
   title = '',
   buttons = [],
   isVisible = false,
@@ -77,7 +76,7 @@ const CustomBottomModal = ({
           onPress={onCancelPress}
           textStyle={styles.cancelButtonText}
         >
-          {t('common:cancel')}
+          Annuler
         </CustomButton>
       )}
     </View>

@@ -30,12 +30,6 @@ const CreateCvChoice = ({ navigation }) => {
   const { t } = useTranslation('createCvChoicePage');
   const container = useContainerDimensions();
 
-  const handleUploadCV = () => {
-    // TODO upload
-
-    alert('coming soon');
-  };
-
   return (
     <Layout
       type="tiltedOval"
@@ -54,7 +48,7 @@ const CreateCvChoice = ({ navigation }) => {
             </HelperText>
           </View>
           <View>
-            <CustomButton onPress={handleUploadCV} style={{ marginBottom: 20 }}>
+            <CustomButton style={{ marginBottom: 20 }}>
               <Text>
                 {t('uploadCv')}
                 <Text style={{ fontSize: 11 }}>

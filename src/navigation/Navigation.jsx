@@ -1,3 +1,4 @@
+/* eslint-disable max-len */
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -13,6 +14,12 @@ import ConfirmEmail from 'containers/Register/ConfirmEmail';
 import MandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/MandatoryInfo';
 import CreateCvChoice from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvChoice';
 import CreateCvMandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvMandatoryInfo';
+import CreateCvEducationInfo from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfo';
+import CreateCvExperiencesInfo from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfo';
+import CreateCvSkillsInfo from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfo';
+
+
+
 import Home from 'containers/Home/Home';
 import Profile from 'containers/Profile/Profile';
 import ApplicationList from 'containers/Offers/ApplicationList';

@@ -143,16 +143,59 @@ export default {
     lastName: 'Nom',
     country: 'Pays',
     city: 'Ville',
-    cityHelper: 'Indiquer une position géographique précise permet a OnMatch de vous suggérerun emploi correspondant à votre profil.',
+    cityHelper: 'Indiquer une position géographique précise permet a OnMatch de vous suggérer un emploi correspondant à votre profil.',
     phoneNumber: 'Numéro de téléphone',
     placeholder: {
       firstName: 'Julien',
-      lastName: 'Example',
+      lastName: 'Modaepi',
       country: 'France',
       city: 'Marseille (13)',
       phoneNumber: '+33 6 07 08 09 10',
     },
   },
+
+  createCvEducationPage: {
+    subtitle: 'Créer un CV',
+    helper: 'Informations nécessaires',
+    diploma: 'Diplome',
+    fieldOfStudy: "Domaine d'Etudes",
+    school: 'Ecole',
+    city: 'Ville',
+    actuallySchool: 'Ceci est votre établissement actuel',
+    placeholder: {
+      fieldOfStudy: 'Informatique',
+      school: 'EPITECH',
+      city: 'Marseille (13)',
+    },
+  },
+  createCvExperiencesPage: {
+    subtitle: 'Créer un CV',
+    helper: 'Informations nécessaires',
+    months: 'Mois',
+    years: 'Année',
+    company: 'Entreprise',
+    city: 'Ville',
+    titleOfFormation: 'Intitulé du poste',
+    describe: 'Description',
+    addExperiences: 'Ajouter Formation',
+    placeholder: {
+      company: 'THALES',
+      describe: 'Aa',
+      titleOfFormation: 'Développeur Back-End',
+      city: 'Marseille (13)',
+
+    },
+  },
+  createCvSkillsPage: {
+    subtitle: 'Créer un CV',
+    helper: 'Informations nécessaires',
+    skills: 'Competences',
+    addSkills: 'Ajouter Compétence',
+    placeholder: {
+      skills: 'JAVA',
+    },
+  },
+
   homePage: {
     offerContent: {
       distanceFromLocation: ' ~{{ distance }}',
