@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
   },
   searchBar: {
     marginBottom: 20,
-  }
+  },
 });
 
 const Candidature = () => {

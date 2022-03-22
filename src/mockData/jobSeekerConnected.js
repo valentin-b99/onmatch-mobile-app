@@ -6,6 +6,7 @@ export default
   avatar: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
   firstName: 'Julien',
   lastName: 'Leclerc',
+  age: '1999-09-13',
   city: 'Vitrolles',
   location: '13.6',
   title: 'Développeur web full stack',

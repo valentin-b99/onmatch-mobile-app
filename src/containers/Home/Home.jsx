@@ -162,7 +162,7 @@ const Home = ({ navigation }) => {
     <Layout type="centeredOval" navigation={navigation}>
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
-          <CustomAvatar uri={jobSeekerConnected.avatar} onPress={() => alert('coming soon')} />
+          <CustomAvatar uri={jobSeekerConnected.avatar} onPress={() => navigation.navigate('Profil')} />
           <View style={styles.topBarText}>
             <TextLogo height={20} />
             <Text style={styles.username}>
