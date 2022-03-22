@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo } from 'react';
 import { Keyboard, StyleSheet, View, Text } from 'react-native';
 import { useDispatch } from 'react-redux';
+import { useRoute, useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { useRoute } from '@react-navigation/native';
 
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
@@ -60,9 +60,10 @@ const styles = StyleSheet.create({
   },
 });
 
-const Navbar = ({ navigation }) => {
-  const dispatch = useDispatch();
+const Navbar = () => {
+  const navigation = useNavigation();
   const route = useRoute();
+  const dispatch = useDispatch();
   const insets = useSafeAreaInsets();
   const navbarDisplay = getNavbarDisplay();
 
@@ -84,7 +85,7 @@ const Navbar = ({ navigation }) => {
 
   const tabs = useMemo(() => isRecruiter ? NAVBAR_RECRUITER_TABS : NAVBAR_JOB_SEEKER_TABS, [isRecruiter]);
 
-  if (!navbarDisplay || !navigation) return null;
+  if (!navbarDisplay) return null;
 
   return (
     <View style={[styles.wrapper, { height: styles.wrapper.height + insets.bottom }]}>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Image, View, StyleSheet, Text } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { Divider } from 'react-native-elements';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
@@ -123,6 +124,8 @@ const styles = StyleSheet.create({
 });
 
 const JobSeekerOfferContent = ({ data }) => {
+  const navigation = useNavigation();
+
   const [isSmall, setIsSmall] = useState(false);
 
   const handleOnLayout = e => {
@@ -131,8 +134,8 @@ const JobSeekerOfferContent = ({ data }) => {
     }
   };
 
-  const handleOpenDetails = () => {
-    alert('coming soon');
+  const handleOpenDetails = id => () => {
+    navigation.navigate('OfferPage', { id });
   };
 
   return (
@@ -179,7 +182,7 @@ const JobSeekerOfferContent = ({ data }) => {
           </View>
         ))}
         {Object.keys(data.details).length > (isSmall ? 3 : 5) && (
-          <CustomTouchableOpacity onPress={handleOpenDetails}>
+          <CustomTouchableOpacity onPress={handleOpenDetails(data.id)}>
             <Text style={[styles.detailName, { marginTop: 5 }]}>
               Et&nbsp;
               {Object.keys(data.details).length - (isSmall ? 3 : 5)}
@@ -203,7 +206,7 @@ const JobSeekerOfferContent = ({ data }) => {
             />
           ))}
           {data.skills.length > 5 && (
-            <CustomTouchableOpacity onPress={handleOpenDetails}>
+            <CustomTouchableOpacity onPress={handleOpenDetails(data.id)}>
               {isSmall ? (
                 <SkillCard title={`+${data.skills.length - 5}`} size="small" />
               ) : (
@@ -216,7 +219,7 @@ const JobSeekerOfferContent = ({ data }) => {
           <CustomButton
             style={styles.buttonStyle}
             textStyle={styles.buttonTextStyle}
-            onPress={handleOpenDetails}
+            onPress={handleOpenDetails(data.id)}
           >
             En savoir plus
           </CustomButton>

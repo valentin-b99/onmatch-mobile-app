@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const Home = ({ navigation }) => {
+const Home = () => {
   const container = useContainerDimensions();
 
   // TODO
@@ -159,7 +159,7 @@ const Home = ({ navigation }) => {
   }, []);
 
   return (
-    <Layout type="centeredOval" navigation={navigation}>
+    <Layout type="centeredOval">
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
           <CustomAvatar uri={jobSeekerConnected.avatar} onPress={() => alert('coming soon')} />

@@ -38,7 +38,6 @@ const CreateCvChoice = ({ navigation }) => {
     <Layout
       type="tiltedOval"
       hideNavbar
-      navigation={navigation}
       backButton
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>

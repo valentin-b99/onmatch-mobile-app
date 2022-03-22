@@ -52,7 +52,7 @@ const ApplicationList = ({ navigation }) => {
   };
 
   return (
-    <Layout large avatar={jobSeekerConnected.avatar} backButton scrollable navigation={navigation}>
+    <Layout large avatar={jobSeekerConnected.avatar} backButton scrollable>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>Mes candidatures</Text>
         <CustomRoundInput
@@ -67,20 +67,24 @@ const ApplicationList = ({ navigation }) => {
             title={value.offer.title}
             logo={value.offer.company.logo}
             status={value.status}
-            onPress={() => navigation.navigate('QQ PART', { id: value.offer_id })}
+            onPress={() => navigation.navigate('OfferPage', { id: value.offer_id })}
             longPressBottomModalProps={{
               title: 'Que voulez-vous faire ?',
-              buttons: [{
-                text: 'Seulement supprimer cette candidature',
-                squared: true,
-                onPress: handleDeleteApplication(value.id),
-              }, {
-                text: 'Supprimer et signaler cette candidature',
-                invertColor: true,
-                onPress: handleDeleteAndReportApplication(value.id),
-              }],
-            }
-            }/>
+              buttons: [
+                {
+                  text: 'Seulement supprimer cette candidature',
+                  squared: true,
+                  onPress: handleDeleteApplication(value.id),
+                },
+                {
+                  text: 'Supprimer et signaler cette candidature',
+                  squared: true,
+                  invertColor: true,
+                  onPress: handleDeleteAndReportApplication(value.id),
+                },
+              ],
+            }}
+          />
         ))}
       </View>
     </Layout>

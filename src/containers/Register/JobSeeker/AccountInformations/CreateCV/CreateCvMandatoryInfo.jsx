@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
 });
 
 // TODO: add api for login
-const CreateCvMandatoryInfo = ({ navigation }) => {
+const CreateCvMandatoryInfo = () => {
 
   const [info, setInfo] = useState({
     firstName: '',
@@ -43,7 +43,6 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
       type="wave"
       medium
       hideNavbar
-      navigation={navigation}
       backButton
       scrollable
     >

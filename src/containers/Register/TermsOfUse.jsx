@@ -16,14 +16,13 @@ const styles = StyleSheet.create({
   },
 });
 
-const TermsOfUse = ({ navigation }) => {
+const TermsOfUse = () => {
   const container = useContainerDimensions();
 
   return (
     <Layout
       type="tiltedOval"
       hideNavbar
-      navigation={navigation}
       backButton
       scrollable
     >

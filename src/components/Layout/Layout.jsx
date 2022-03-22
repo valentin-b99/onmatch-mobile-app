@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
 import { View, StyleSheet, StatusBar, ScrollView } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { AntDesign, Entypo } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -76,9 +77,7 @@ const styles = StyleSheet.create({
  * @param {boolean} loading - Define if the loading screen should be displayed.
  *                            Default: false
  * @param {boolean} hideNavbar - Define if the bottom navbar is hide.
- *                               If true, the navigation object is required.
- *                               Default: false
- * @param {object} navigation - Define the navigation object with nav method. This props is required!
+= *                              Default: false
  */
 const Layout = ({
   scrollable = false,
@@ -93,21 +92,17 @@ const Layout = ({
   children,
   loading = false,
   hideNavbar = false,
-  navigation,
 }) => {
+  const navigation = useNavigation();
   const dispatch = useDispatch();
 
   useEffect(() => {
-    dispatch(hideNavbar || !navigation ? setHideNavbar() : setShowNavbar());
-  }, [hideNavbar, navigation]);
+    dispatch(hideNavbar ? setHideNavbar() : setShowNavbar());
+  }, [hideNavbar]);
 
   const ContainerComponent = useMemo(() => scrollable ? ScrollView : View, [scrollable]);
 
-  const handleBack = () => {
-    if (!navigation) return;
-
-    navigation.goBack();
-  };
+  const handleBack = () => navigation.goBack();
 
   return (
     <View style={styles.containerWrapper}>
@@ -152,7 +147,7 @@ const Layout = ({
           {children}
         </SafeAreaView>
       </ContainerComponent>
-      <Navbar navigation={navigation} />
+      <Navbar />
     </View>
   );
 };
