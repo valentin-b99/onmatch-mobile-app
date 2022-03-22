@@ -7,6 +7,14 @@ export const NAVBAR_JOB_SEEKER_TABS = [
     name: 'WelcomePage',
     icon: 'chat',
   },
+  {
+    name: 'ApplicationListPage',
+    icon: 'file-multiple',
+  },
+  {
+    name: 'WelcomePage1',
+    icon: 'account',
+  },
 ];
 
 export const NAVBAR_RECRUITER_TABS = [
@@ -15,7 +23,19 @@ export const NAVBAR_RECRUITER_TABS = [
     icon: 'home',
   },
   {
-    name: 'WelcomePage',
-    icon: 'message',
+    name: 'WelcomePage2',
+    icon: 'chat',
+  },
+  {
+    name: 'WelcomePage3',
+    icon: 'plus-circle-outline',
+  },
+  {
+    name: 'WelcomePage4',
+    icon: 'file-multiple',
+  },
+  {
+    name: 'WelcomePage5',
+    icon: 'account',
   },
 ];

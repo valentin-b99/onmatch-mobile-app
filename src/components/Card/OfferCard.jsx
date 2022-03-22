@@ -83,6 +83,7 @@ const STATUS_MAPPING = {
  * @param {Function} onPress - Define the action of the card when it press.
  * @param {string} status - Define the status of the application of the job seeker.
  *                          Used only if prop "isRecruiter" is false.
+ *                          Choices: waiting, interviewViewed, accepted, refused
  * @param {object} longPressBottomModalProps - Define if long time press display a bottom modal and
  *                                             define also the props of the modal. (Same as Custom Card props)
  *                                             Data structure: {

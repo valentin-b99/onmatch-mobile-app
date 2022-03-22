@@ -12,6 +12,7 @@ import MandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/Man
 import CreateCvChoice from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvChoice';
 import CreateCvMandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvMandatoryInfo';
 import Home from 'containers/Home/Home';
+import ApplicationList from 'containers/Applications/ApplicationList';
 
 const Stack = createNativeStackNavigator();
 
@@ -31,6 +32,7 @@ const Navigation = () => (
       <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/MandatoryInfo" component={CreateCvMandatoryInfo} />
 
       <Stack.Screen name="HomePage" component={Home} />
+      <Stack.Screen name="ApplicationListPage" component={ApplicationList} />
     </Stack.Navigator>
   </NavigationContainer>
 );
