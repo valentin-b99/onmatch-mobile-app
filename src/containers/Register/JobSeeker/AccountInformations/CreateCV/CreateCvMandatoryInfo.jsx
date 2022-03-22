@@ -38,6 +38,7 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
 
   const handleSubmit = () => {
     // TODO upload
+    navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvStudingInfo');
 
     navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfo');
   };
