@@ -33,8 +33,9 @@ const styles = StyleSheet.create({
   logo: {
     maxHeight: 50,
     maxWidth: '50%',
-    width: '50%',
     height: 50,
+    width: undefined,
+    aspectRatio: 1,
     resizeMode: 'contain',
     justifyContent: 'flex-start',
   },
@@ -53,7 +54,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const STATUS_MAPPING = {
+export const STATUS_MAPPING = {
   waiting: {
     style: styles.statusWaiting,
     text: 'En attente',
