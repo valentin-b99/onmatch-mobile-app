@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
   shape: {
     zIndex: -1,
     position: 'absolute',
-    top: WINDOW.height * -0.7,
+    top: WINDOW.height * -0.66,
     left: 0,
   },
   medium: {

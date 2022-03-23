@@ -143,7 +143,7 @@ const MandatoryInfo = ({ navigation }) => {
           <CustomMultiSlider
             onChange={handleChangeSlider('salary')}
             values={info.salary}
-            minValue={15000}
+            minValue={4000}
             maxValue={100000}
             displayValues
             displayValuesFormat="abbreviateNumber"
