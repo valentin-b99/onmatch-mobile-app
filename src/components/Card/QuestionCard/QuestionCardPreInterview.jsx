@@ -35,9 +35,9 @@ const styles = StyleSheet.create({
  * This our component used to display the questions during the pre-interview record.
  *
  * @param {string|number} number - Define the number order of the question.
- * @param {string} question - Define the question text.
+ * @param {string} children - Define the question text.
  */
-const QuestionCardPreInterview = ({ number, question }) => (
+const QuestionCardPreInterview = ({ number, children }) => (
   <CustomCard shadow="none" style={styles.card}>
     <Text style={styles.title}>
       Question&nbsp;
@@ -45,7 +45,7 @@ const QuestionCardPreInterview = ({ number, question }) => (
       :
     </Text>
     <Text style={styles.question}>
-      {question}
+      {children}
     </Text>
     <Text style={styles.helper}>
       Pas de panique ! Vous pouvez recommencer si besoin !

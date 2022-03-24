@@ -6,7 +6,7 @@ import { Text } from 'react-native';
 const DATE_FORMAT_MAPPING = {
   longDateHour: '[Le] D MMMM YYYY [à] HH:mm',
   longDate: '[Le] D MMMM YYYY',
-  shortDateHour: '[Le] DD/MM/YYYY [à] H:m',
+  shortDateHour: '[Le] DD/MM/YYYY [à] HH:mm',
   shortDate: '[Le] DD/MM/YYYY',
 };
 

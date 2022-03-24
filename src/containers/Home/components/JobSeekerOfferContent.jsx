@@ -164,7 +164,7 @@ const JobSeekerOfferContent = ({ data }) => {
         <Divider color={COLORS.GREY_LIGHT_SHADE} style={styles.divider} />
       </View>
       <View>
-        <Text style={styles.title}>
+        <Text numberOfLines={2} ellipsizeMode="tail" style={styles.title}>
           {data.title}
         </Text>
         <Text numberOfLines={isSmall ? 4 : 5} ellipsizeMode="tail" style={styles.description}>

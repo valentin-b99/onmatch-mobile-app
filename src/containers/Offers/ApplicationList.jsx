@@ -67,16 +67,19 @@ const ApplicationList = ({ navigation }) => {
             title={value.offer.title}
             logo={value.offer.company.logo}
             status={value.status}
+            date={value.applied_at}
             onPress={() => navigation.navigate('OfferPage', { id: value.offer_id })}
             longPressBottomModalProps={{
               title: 'Que voulez-vous faire ?',
               buttons: [
                 {
+                  key: 'delete',
                   text: 'Seulement supprimer cette candidature',
                   squared: true,
                   onPress: handleDeleteApplication(value.id),
                 },
                 {
+                  key: 'delete-and-report',
                   text: 'Supprimer et signaler cette candidature',
                   squared: true,
                   invertColor: true,

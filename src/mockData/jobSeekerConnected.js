@@ -81,6 +81,26 @@ export default
           logo: 'https://i.imgur.com/GgfH5Bt.png',
           name: 'Jeuns',
           detail: '(courant)',
+        },
+        {
+          id: 8,
+          logo: 'https://i.imgur.com/GgfH5Bt.png',
+          name: 'Vieux',
+          detail: '(courant)',
+        }
+      ],
+      preInterviewQuestions: [
+        {
+          id: 1,
+          question: 'Présentez-vous brièvement'
+        },
+        {
+          id: 2,
+          question: 'Quelles sont vos compétences ?'
+        },
+        {
+          id: 3,
+          question: 'Quel est votre parcours ?'
         }
       ],
     },
@@ -125,6 +145,12 @@ export default
           detail: '(courant)',
         }
       ],
+      preInterviewQuestions: [
+        {
+          id: 1,
+          question: 'Présentez-vous brièvement'
+        },
+      ],
     },
     {
       id: 3,
@@ -155,6 +181,20 @@ export default
           logo: 'https://i.imgur.com/GgfH5Bt.png',
           name: 'Anglais',
           detail: '(courant)',
+        }
+      ],
+      preInterviewQuestions: [
+        {
+          id: 1,
+          question: 'Présentez-vous brièvement'
+        },
+        {
+          id: 2,
+          question: 'Quelles sont vos compétences ?'
+        },
+        {
+          id: 3,
+          question: 'Quel est votre parcours ?'
         }
       ],
     },
@@ -199,6 +239,20 @@ export default
           detail: '(courant)',
         }
       ],
+      preInterviewQuestions: [
+        {
+          id: 1,
+          question: 'Présentez-vous brièvement'
+        },
+        {
+          id: 2,
+          question: 'Quelles sont vos compétences ?'
+        },
+        {
+          id: 3,
+          question: 'Quel est votre parcours ?'
+        }
+      ],
     },
     {
       id: 5,
@@ -239,6 +293,20 @@ export default
           logo: 'https://i.imgur.com/GgfH5Bt.png',
           name: 'Anglais',
           detail: '(courant)',
+        }
+      ],
+      preInterviewQuestions: [
+        {
+          id: 1,
+          question: 'Présentez-vous brièvement'
+        },
+        {
+          id: 2,
+          question: 'Quelles sont vos compétences ?'
+        },
+        {
+          id: 3,
+          question: 'Quel est votre parcours ?'
         }
       ],
     },

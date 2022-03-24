@@ -32,10 +32,10 @@ const styles = StyleSheet.create({
  * This our component used to display the pre-interview questions answered.
  *
  * @param {string|number} number - Define the number order of the question.
- * @param {string} question - Define the question text.
+ * @param {string} children - Define the question text.
  * @param {Function} onPress - Define the action when the card is press.
  */
-const QuestionCardApplication = ({ number, question, onPress }) => (
+const QuestionCardApplication = ({ number, children, onPress }) => (
   <CustomCard onPress={onPress} style={styles.card}>
     <View style={styles.left}>
       <Text style={styles.title}>
@@ -43,7 +43,7 @@ const QuestionCardApplication = ({ number, question, onPress }) => (
         {number}
       </Text>
       <Text numberOfLines={1} ellipsizeMode="tail" style={styles.question}>
-        {question}
+        {children}
       </Text>
     </View>
     <Entypo name="controller-play" size={50} color={COLORS.BLUE_LIGHT} />

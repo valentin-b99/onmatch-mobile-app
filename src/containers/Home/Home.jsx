@@ -69,8 +69,12 @@ const Home = () => {
   const swipe = useRef(new Animated.ValueXY()).current;
   const tiltSign = useRef(new Animated.Value(1)).current;
 
-  const cardHeight = useMemo(() => container.heightFull - 10 - 5 - 54 - 45 - 5, [container.heightFull]);
-  // topBar.marginTop - topBar.marginBottom - Avatar size - RoundedIconButton size - buttonsBar.marginTop
+  const isSmall = useMemo(() => container.heightFull < 600, [container.heightFull]);
+  const cardHeight = useMemo(
+    () => container.heightFull - 10 - 5 - (isSmall ? 34 : 54) - 45 - 5,
+    // topBar.marginTop - topBar.marginBottom - Avatar size - RoundedIconButton size - buttonsBar.marginTop
+    [container.heightFull]
+  );
 
   useEffect(() => {
     if (cards.length >= 3) return;
@@ -162,9 +166,13 @@ const Home = () => {
     <Layout type="centeredOval">
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
-          <CustomAvatar uri={jobSeekerConnected.avatar} onPress={() => alert('coming soon')} />
+          <CustomAvatar
+            uri={jobSeekerConnected.avatar}
+            onPress={() => alert('coming soon')}
+            size={isSmall ? 'small' : 'normal'}
+          />
           <View style={styles.topBarText}>
-            <TextLogo height={20} />
+            <TextLogo height={isSmall ? 12 : 20} />
             <Text style={styles.username}>
               {jobSeekerConnected.firstName}
               &nbsp;

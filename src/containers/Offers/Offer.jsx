@@ -14,6 +14,9 @@ import { STATUS_MAPPING } from 'components/Card/OfferCard';
 import TitleText from 'components/Text/TitleText';
 import DateFromNowText from 'components/Text/DateFromNowText';
 import HelperText from 'components/Text/HelperText';
+import Label from 'components/Text/Label';
+import SkillCard from 'components/Card/SkillCard';
+import QuestionCardApplication from 'components/Card/QuestionCard/QuestionCardApplication';
 
 const styles = StyleSheet.create({
   container: {
@@ -69,6 +72,28 @@ const styles = StyleSheet.create({
   },
   title: {
     marginTop: 20,
+  },
+  detail: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 5,
+  },
+  detailName: {
+    fontWeight: '500',
+    color: COLORS.BLACK,
+    marginRight: 20,
+  },
+  detailLabel: {
+    fontSize: 12,
+  },
+  skills: {
+    marginTop: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    flexWrap: 'wrap',
+  },
+  skill: {
+    marginBottom: 10,
   },
 });
 
@@ -130,6 +155,34 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
           <TitleText style={styles.title}>Description du poste</TitleText>
           <HelperText>{offer.description}</HelperText>
           <TitleText style={styles.title}>Détails du poste</TitleText>
+          {Object.entries(offer.details).map(([key, value]) => (
+            <View key={key} style={styles.detail}>
+              <Text style={styles.detailName}>
+                {key}
+              &nbsp;:
+              </Text>
+              <Label textStyle={styles.detailLabel}>{value}</Label>
+            </View>
+          ))}
+          <TitleText style={styles.title}>Compétences</TitleText>
+          <View style={styles.skills}>
+            {offer.skills.map(skill => (
+              <SkillCard
+                key={skill.id}
+                img={skill.logo}
+                title={skill.name}
+                subtitle={skill.detail}
+                size="normal"
+                style={styles.skill}
+              />
+            ))}
+          </View>
+          <TitleText style={styles.title}>Pré-entretien</TitleText>
+          {offer.preInterviewQuestions.map((question, i) => (
+            <QuestionCardApplication key={question.id} number={i + 1} onPress={() => alert('coming soon')}>
+              {question.question}
+            </QuestionCardApplication>
+          ))}
         </View>
       </View>
     </Layout>
