@@ -2,7 +2,7 @@
 
 export default
 {
-  id: 0,
+  id: 1,
   avatar: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
   firstName: 'Julien',
   lastName: 'Leclerc',
@@ -11,6 +11,7 @@ export default
   title: 'Développeur web full stack',
   description: 'Je suis développeur web et mobile depuis maintenant 8 ans. De ce fait, j’ai pas mal de compétences technqiues dans ce domaines. Consultez mon CV pour en savoir plus !',
   applied: 'Développeur web full stack',
+  messagesUnreaded: 2,
   skills: [
     {
       name: 'React',
@@ -353,6 +354,98 @@ export default
       applied_at: '2022-03-22 00:00:00',
       recruiter_viewed_at: null,
       status: 'waiting',
+    },
+  ],
+  lastMessages: [
+    {
+      id: 1,
+      content: 'Bonjour, merci pour cette entretien, j\'espère qu\'on se revera tres vite',
+      created_at: '2022-03-22 00:00:00',
+      readed_at: null,
+      author: {
+        id: 1,
+      },
+      recipient: {
+        id: 2,
+        avatar: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
+        firstName: 'Emilie',
+        lastName: 'Rose',
+      },
+    },
+    {
+      id: 2,
+      content: 'Merci quand même, en espéraant blah blah',
+      created_at: '2022-03-22 00:00:00',
+      readed_at: '2022-03-23 09:00:00',
+      author: {
+        id: 1,
+      },
+      recipient: {
+        id: 3,
+        avatar: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
+        firstName: 'Titouan',
+        lastName: 'Bernard',
+      },
+    },
+    {
+      id: 3,
+      content: 'Bonjour, j’aimerai postulé pour votre entreprise car elle est magnifique',
+      created_at: '2022-03-22 00:00:00',
+      readed_at: '2022-03-23 09:00:00',
+      author: {
+        id: 4,
+      },
+      recipient: {
+        id: 4,
+        avatar: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
+        firstName: 'Pauline',
+        lastName: 'Xan',
+      },
+    },
+    {
+      id: 4,
+      content: 'Je vous contact suite à votre annonce sur le blah blah',
+      created_at: '2022-03-22 00:00:00',
+      readed_at: null,
+      author: {
+        id: 1,
+      },
+      recipient: {
+        id: 5,
+        avatar: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
+        firstName: 'Phillip',
+        lastName: 'Lin',
+      },
+    },
+    {
+      id: 5,
+      content: 'Bonjour, merci pour l\'attention que vous portez a l egard de mon profil',
+      created_at: '2022-03-22 00:00:00',
+      readed_at: '2022-03-23 09:00:00',
+      author: {
+        id: 6,
+      },
+      recipient: {
+        id: 6,
+        avatar: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
+        firstName: 'Lola',
+        lastName: 'Rose',
+      },
+    },
+    {
+      id: 6,
+      content: 'Je suis fan!',
+      created_at: '2022-03-22 00:00:00',
+      readed_at: '2022-03-23 09:00:00',
+      author: {
+        id: 1,
+      },
+      recipient: {
+        id: 7,
+        avatar: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
+        firstName: 'Valentin',
+        lastName: 'Esor',
+      },
     },
   ],
 };

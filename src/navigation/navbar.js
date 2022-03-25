@@ -4,7 +4,7 @@ export const NAVBAR_JOB_SEEKER_TABS = [
     icon: 'home',
   },
   {
-    name: 'WelcomePage',
+    name: 'MessageListPage',
     icon: 'chat',
   },
   {
