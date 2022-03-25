@@ -5,15 +5,20 @@ import moment from 'moment';
 import 'moment/locale/fr';
 
 import fr from './components/fr';
-import en from './components/en';
 
 import { debug } from '../../config';
+
+const resources = {
+  fr,
+};
+
+const fallbackLng = 'fr';
 
 const languageDetector = {
   type: 'languageDetector',
   async: true,
   detect: callback => Localization.getLocalizationAsync().then(({ locale }) => {
-    moment.locale(locale);
+    moment.locale(Object.keys(resources).some(l => l === locale) ? locale : fallbackLng);
     callback(locale);
   }),
   init: () => {},
@@ -24,12 +29,8 @@ i18n
   .use(languageDetector)
   .use(initReactI18next)
   .init({
-    fallbackLng: 'fr',
-
-    resources: {
-      fr,
-      en,
-    },
+    fallbackLng,
+    resources,
 
     ns: [
       'common',

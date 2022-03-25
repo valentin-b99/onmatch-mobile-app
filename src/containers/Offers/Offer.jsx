@@ -129,8 +129,8 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
         <View>
           {offerApplication?.recruiter_viewed_at ? (
             <Text style={styles.recruiterStatus}>
-              Le recruteur a visionné votre candidature pour la dernière fois
-              <DateFromNowText date={offerApplication.recruiter_viewed_at} />
+              Le recruteur a visionné votre candidature pour la dernière fois&nbsp;
+              <DateFromNowText date={offerApplication.recruiter_viewed_at} lowerCaseFistLetter />
             </Text>
           ) : offerApplication && (
             <Text style={styles.recruiterStatus}>
