@@ -1,5 +1,6 @@
 import React from 'react';
 import { Text, View, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { useContainerDimensions } from 'hooks/container';
 
@@ -26,6 +27,7 @@ const styles = StyleSheet.create({
 
 // TODO: add api for login
 const CreateCvChoice = ({ navigation }) => {
+  const { t } = useTranslation('createCvChoicePage');
   const container = useContainerDimensions();
 
   const handleUploadCV = () => {
@@ -41,30 +43,32 @@ const CreateCvChoice = ({ navigation }) => {
       backButton
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
-        <Header subtitle="Créer un CV" margin />
+        <Header subtitle={t('subtitle')} margin />
         <View>
           <View style={styles.content}>
             <TitleText>
-              Créer un CV pour postuler
+              {t('createCvForCandidate')}
             </TitleText>
             <HelperText>
-              Pour postuler aux offres d’emploi que vous propose OnMatch, vous devez d’abord creer un CV.
+              {t('explanations')}
             </HelperText>
           </View>
           <View>
             <CustomButton onPress={handleUploadCV} style={{ marginBottom: 20 }}>
               <Text>
-                Téléverser un CV&nbsp;
-                <Text style={{ fontSize: 11 }}>(pdf)</Text>
+                {t('uploadCv')}
+                <Text style={{ fontSize: 11 }}>
+                  {t('pdfMention')}
+                </Text>
               </Text>
             </CustomButton>
             <CustomButton onPress={() => navigation.navigate('JobSeeker/AccountInformations/CreateCV/MandatoryInfo')}>
-              Créer un CV
+              {t('createCv')}
             </CustomButton>
           </View>
         </View>
-        <TextButton onPress={() => alert('coming soon')} style={styles.skip}>
-          Passer cette étape
+        <TextButton onPress={() => navigation.navigate('HomePage')} style={styles.skip}>
+          {t('skipStep')}
         </TextButton>
       </View>
     </Layout>

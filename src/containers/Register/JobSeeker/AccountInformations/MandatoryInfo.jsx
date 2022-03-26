@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
 
@@ -29,43 +30,45 @@ const styles = StyleSheet.create({
 });
 
 const MandatoryInfo = ({ navigation }) => {
-  const typeOfJobsDesired = {
-    fullTime: 'Temps plein',
-    partTime: 'Temps partiel',
-    permanentContract: 'CDI',
-    fixedTermContract: 'CDD',
-    interim: 'Intérim',
-    independant: 'Indépendant / freelance',
-    civicService: 'Service civique',
-    alternant: 'Alternance',
-    internship: 'Stage',
-  };
+  const { t } = useTranslation('accountMandatoryInfoPage');
 
-  const hoursPeriod = {
-    mondayToFriday: 'Du Lundi au Vendredi',
-    weekendAvailable: 'Disponible le weekend',
-    weekendOnly: 'Week-end uniquement',
-  };
+  const contractsDesired = [
+    'fullTime',
+    'partTime',
+    'permanentContract',
+    'fixedTermContract',
+    'interim',
+    'independant',
+    'civicService',
+    'alternant',
+    'internship',
+  ];
 
-  const hoursOther = {
-    holidays: 'Travail les jours fériés',
-    overtime: 'Heures supplémentaires',
-  };
+  const hoursPeriod = [
+    'mondayToFriday',
+    'weekendAvailable',
+    'weekendOnly',
+  ];
 
-  const hoursRolling = {
-    periodEightHours: 'Période de travail de 8 heures',
-    periodeTenHours: 'Période de travail de 10 heures',
-    periodeTwelveHours: 'Période de travail de 12 heures',
-    dayWork: 'Travail en journée',
-    nightWork: 'Travail de nuit',
-    flexibleHours: 'Horaires aménageables',
-  };
+  const hoursOther = [
+    'holidays',
+    'overtime',
+  ];
+
+  const hoursRolling = [
+    'periodEightHours',
+    'periodeTenHours',
+    'periodeTwelveHours',
+    'dayWork',
+    'nightWork',
+    'flexibleHours',
+  ];
 
   const [info, setInfo] = useState({
-    ...Object.keys(typeOfJobsDesired).reduce((acc, k) => ({ ...acc, [k]: false }), {}),
-    ...Object.keys(hoursPeriod).reduce((acc, k) => ({ ...acc, [k]: false }), {}),
-    ...Object.keys(hoursOther).reduce((acc, k) => ({ ...acc, [k]: false }), {}),
-    ...Object.keys(hoursRolling).reduce((acc, k) => ({ ...acc, [k]: false }), {}),
+    ...contractsDesired.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
+    ...hoursPeriod.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
+    ...hoursOther.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
+    ...hoursRolling.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
 
     salary: [15000, 30000],
   });
@@ -94,52 +97,66 @@ const MandatoryInfo = ({ navigation }) => {
       hideNavbar
       scrollable
     >
-      <Header subtitle="Informations nécessaires" helper="Que recherchez vous ?" margin />
+      <Header subtitle={t('subtitle')} helper={t('helper')} margin />
       <View style={styles.container}>
         <View>
-          <Text style={styles.title}>Types d&apos;emploi souhaités</Text>
-          {Object.entries(typeOfJobsDesired).map(([key, title]) => (
+          <Text style={styles.title}>
+            {t('contractsDesired')}
+          </Text>
+          {contractsDesired.map(key => (
             <CustomCheckbox
               key={key}
-              title={title}
+              title={t(`common:contracts.${key}`)}
               checked={info[key]}
               onPress={handleChangeCheckbox(key)}
             />
           ))}
         </View>
         <View>
-          <Text style={styles.title}>Horaires de travail souhaiteés</Text>
-          <Text style={styles.subtitle}>Périodes</Text>
-          {Object.entries(hoursPeriod).map(([key, title]) => (
+          <Text style={styles.title}>
+            {t('workHoursDesired')}
+          </Text>
+          <Text style={styles.subtitle}>
+            {t('hoursPeriod')}
+          </Text>
+          {hoursPeriod.map(key => (
             <CustomCheckbox
               key={key}
-              title={title}
+              title={t(`common:workHours.hoursPeriod.${key}`)}
               checked={info[key]}
               onPress={handleChangeCheckbox(key)}
             />
           ))}
-          <Text style={styles.subtitle}>Autre</Text>
-          {Object.entries(hoursOther).map(([key, title]) => (
+          <Text style={styles.subtitle}>
+            {t('hoursOther')}
+          </Text>
+          {hoursOther.map(key => (
             <CustomCheckbox
               key={key}
-              title={title}
+              title={t(`common:workHours.hoursOther.${key}`)}
               checked={info[key]}
               onPress={handleChangeCheckbox(key)}
             />
           ))}
-          <Text style={styles.subtitle}>Roulements</Text>
-          {Object.entries(hoursRolling).map(([key, title]) => (
+          <Text style={styles.subtitle}>
+            {t('hoursRolling')}
+          </Text>
+          {hoursRolling.map(key => (
             <CustomCheckbox
               key={key}
-              title={title}
+              title={t(`common:workHours.hoursRolling.${key}`)}
               checked={info[key]}
               onPress={handleChangeCheckbox(key)}
             />
           ))}
         </View>
         <View>
-          <Text style={styles.title}>Salaire annuel souhaités</Text>
-          <Text style={styles.subtitle}>Brut en Euro (€)</Text>
+          <Text style={styles.title}>
+            {t('salaryDesired')}
+          </Text>
+          <Text style={styles.subtitle}>
+            {t('salaryDetails')}
+          </Text>
           <CustomMultiSlider
             onChange={handleChangeSlider('salary')}
             values={info.salary}
@@ -147,11 +164,11 @@ const MandatoryInfo = ({ navigation }) => {
             maxValue={100000}
             displayValues
             displayValuesFormat="abbreviateNumber"
-            displaySuffixValues="€"
+            displaySuffixValues={t('common:moneySymbol')}
           />
         </View>
         <CustomButton onPress={handleSubmit} style={{ marginTop: 30 }}>
-          Continuer
+          {t('common:continue')}
         </CustomButton>
       </View>
     </Layout>

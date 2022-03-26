@@ -92,6 +92,7 @@ const ANIMATION_DURATION = 500;
  * @param {Function} onPress - Define the function when the card is pressed.
  * @param {Function} onLongPress - Define the function when the card is pressed long.
  * @param {object} style - Define more style on the card if needed.
+ * @param {Function} t - Define the translate method. Required if there is a longPressBottomModalProps.
  * @param {object} longPressBottomModalProps - Define if long time press display a bottom modal and
  *                                             define also the props of the modal.
  *                                             Data structure: {
@@ -112,6 +113,7 @@ const CustomCard = ({
   onPress,
   onLongPress,
   style,
+  t,
   longPressBottomModalProps,
   longPressBottomModalIcon = 'gear',
 }) => {
@@ -188,6 +190,7 @@ const CustomCard = ({
             <FontAwesome name={longPressBottomModalIcon} size={30} color={COLORS.DARK_GREY} />
           </Animated.View>
           <CustomBottomModal
+            t={t}
             title={longPressBottomModalProps.title}
             buttons={longPressBottomModalProps.buttons.map(b => ({
               ...b,

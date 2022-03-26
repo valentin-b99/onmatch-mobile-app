@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Text, View, StyleSheet, Image } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
@@ -12,7 +13,7 @@ import Layout from 'components/Layout/Layout';
 import jobSeekerConnected from 'mockData/jobSeekerConnected';
 import { STATUS_MAPPING } from 'components/Card/OfferCard';
 import TitleText from 'components/Text/TitleText';
-import DateFromNowText from 'components/Text/DateFromNowText';
+import { dateFromNow, LONG_DATE_HOUR } from 'components/Text/DateFromNowText';
 import HelperText from 'components/Text/HelperText';
 import Label from 'components/Text/Label';
 import SkillCard from 'components/Card/SkillCard';
@@ -98,6 +99,7 @@ const styles = StyleSheet.create({
 });
 
 const Offer = ({ navigation, route: { params: { id } } }) => {
+  const { t } = useTranslation('offerPage');
   const container = useContainerDimensions();
 
   const offer = jobSeekerConnected.offersAvailable.find(oa => oa.id === id);
@@ -106,7 +108,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   useEffect(() => {
     if (id) return;
 
-    alert('Oops, aucun id fourni...');
+    alert(t('errorNoId'));
     navigation.navigate('HomePage');
   }, [id]);
 
@@ -123,18 +125,19 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
           <Text style={styles.headerTitle}>{offer.title}</Text>
           <Text style={styles.headerCompany}>{offer.company.name}</Text>
           <Text style={[styles.headerStatus, STATUS_MAPPING[offerApplication?.status]?.style]}>
-            {STATUS_MAPPING[offerApplication?.status]?.text}
+            {offerApplication?.status && t(`common:applicationStatus.${offerApplication?.status}`)}
           </Text>
         </View>
         <View>
           {offerApplication?.recruiter_viewed_at ? (
             <Text style={styles.recruiterStatus}>
-              Le recruteur a visionné votre candidature pour la dernière fois&nbsp;
-              <DateFromNowText date={offerApplication.recruiter_viewed_at} lowerCaseFistLetter />
+              {t('recruiterStatusViewedAt', {
+                date: dateFromNow(offerApplication.recruiter_viewed_at, t, LONG_DATE_HOUR, true),
+              })}
             </Text>
           ) : offerApplication && (
             <Text style={styles.recruiterStatus}>
-              Le recruteur n&apos;a pas encore visionné votre candidature.
+              {t('recruiterStatusNoViewed')}
             </Text>
           )}
           <View style={styles.companyInfo}>
@@ -179,7 +182,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
           </View>
           <TitleText style={styles.title}>Pré-entretien</TitleText>
           {offer.preInterviewQuestions.map((question, i) => (
-            <QuestionCardApplication key={question.id} number={i + 1} onPress={() => alert('coming soon')}>
+            <QuestionCardApplication key={question.id} t={t} number={i + 1} onPress={() => alert('coming soon')}>
               {question.question}
             </QuestionCardApplication>
           ))}

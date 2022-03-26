@@ -59,13 +59,13 @@ const Welcome = ({ navigation }) => {
             style={{ marginBottom: 25 }}
             onPress={() => navigation.navigate('LoginPage')}
           >
-            {t('connect')}
+            {t('common:connect')}
           </CustomButton>
           <CustomButton
             invertColor
             onPress={() => navigation.navigate('RegisterPage')}
           >
-            {t('register')}
+            {t('common:register')}
           </CustomButton>
         </View>
       </View>

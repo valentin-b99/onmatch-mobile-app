@@ -47,29 +47,29 @@ export default
         {
           id: 1,
           logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1024px-React-icon.svg.png?20220125121207',
-          name: 'React',
+          name: 'react',
         },
         {
           id: 2,
           logo: 'https://humancoders-formations.s3.amazonaws.com/uploads/course/logo/14/thumb_bigger_formation-node-js.png',
-          name: 'Node.js',
+          name: 'nodeJs',
         },
         {
           id: 3,
           logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/1422px-PHP-logo.svg.png',
-          name: 'PHP',
+          name: 'php',
         },
         {
           id: 4,
           logo: 'https://i.imgur.com/GgfH5Bt.png',
-          name: 'Anglais',
-          detail: '(courant)',
+          name: 'english',
+          detail: 'common',
         },
         {
           id: 5,
           logo: 'https://i.imgur.com/GgfH5Bt.png',
-          name: 'Espagnol',
-          detail: '(courant)',
+          name: 'spanish',
+          detail: 'common',
         },
         {
           id: 6,
@@ -132,18 +132,18 @@ export default
         {
           id: 1,
           logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1024px-React-icon.svg.png?20220125121207',
-          name: 'React',
+          name: 'react',
         },
         {
           id: 2,
           logo: 'https://humancoders-formations.s3.amazonaws.com/uploads/course/logo/14/thumb_bigger_formation-node-js.png',
-          name: 'Node.js',
+          name: 'nodeJs',
         },
         {
           id: 4,
           logo: 'https://i.imgur.com/GgfH5Bt.png',
-          name: 'Anglais',
-          detail: '(courant)',
+          name: 'english',
+          detail: 'common',
         }
       ],
       preInterviewQuestions: [
@@ -175,13 +175,13 @@ export default
         {
           id: 2,
           logo: 'https://humancoders-formations.s3.amazonaws.com/uploads/course/logo/14/thumb_bigger_formation-node-js.png',
-          name: 'Node.js',
+          name: 'nodeJs',
         },
         {
           id: 4,
           logo: 'https://i.imgur.com/GgfH5Bt.png',
-          name: 'Anglais',
-          detail: '(courant)',
+          name: 'english',
+          detail: 'common',
         }
       ],
       preInterviewQuestions: [
@@ -221,23 +221,23 @@ export default
         {
           id: 1,
           logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1024px-React-icon.svg.png?20220125121207',
-          name: 'React',
+          name: 'react',
         },
         {
           id: 2,
           logo: 'https://humancoders-formations.s3.amazonaws.com/uploads/course/logo/14/thumb_bigger_formation-node-js.png',
-          name: 'Node.js',
+          name: 'nodeJs',
         },
         {
           id: 3,
           logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/1422px-PHP-logo.svg.png',
-          name: 'PHP',
+          name: 'php',
         },
         {
           id: 4,
           logo: 'https://i.imgur.com/GgfH5Bt.png',
-          name: 'Anglais',
-          detail: '(courant)',
+          name: 'english',
+          detail: 'common',
         }
       ],
       preInterviewQuestions: [
@@ -277,23 +277,23 @@ export default
         {
           id: 1,
           logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1024px-React-icon.svg.png?20220125121207',
-          name: 'React',
+          name: 'react',
         },
         {
           id: 2,
           logo: 'https://humancoders-formations.s3.amazonaws.com/uploads/course/logo/14/thumb_bigger_formation-node-js.png',
-          name: 'Node.js',
+          name: 'nodeJs',
         },
         {
           id: 3,
           logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/1422px-PHP-logo.svg.png',
-          name: 'PHP',
+          name: 'php',
         },
         {
           id: 4,
           logo: 'https://i.imgur.com/GgfH5Bt.png',
-          name: 'Anglais',
-          detail: '(courant)',
+          name: 'english',
+          detail: 'common',
         }
       ],
       preInterviewQuestions: [

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
 
@@ -47,6 +48,7 @@ const styles = StyleSheet.create({
 
 // TODO: add api for login
 const Register = ({ navigation }) => {
+  const { t } = useTranslation('registerPage');
   const container = useContainerDimensions();
 
   const [recruiter, setRecruiter] = useState(false);
@@ -65,23 +67,23 @@ const Register = ({ navigation }) => {
       backButton
     >
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
-        <Header subtitle="Bienvenue" margin />
+        <Header subtitle={t('subtitle')} margin />
         <View>
           <View style={styles.inputBox}>
             <CustomInput
-              placeholder="julien.exemple@hotmail.com"
+              placeholder={t('common:placeholder.email')}
               style={{ marginBottom: 30 }}
-              label="Email"
+              label={t('common:email')}
               required
             />
             <CustomInput
-              placeholder="************"
+              placeholder={t('common:placeholder.password')}
               type="password"
-              label="Mot de passe"
+              label={t('common:placeholder.password')}
               required
             />
             <CustomSwitch
-              title="Je suis recruteur"
+              title={t('iAmRecruiter')}
               checked={recruiter}
               onPress={() => setRecruiter(!recruiter)}
               style={styles.switch}
@@ -91,20 +93,20 @@ const Register = ({ navigation }) => {
           <View style={styles.textBox}>
             <View style={styles.cguBox}>
               <Text style={styles.cguTextStyle}>
-                En cliquant sur “S’enregistrer” vous acceptez les&nbsp;
+                {t('cgu.1')}
               </Text>
               <CustomTouchableOpacity onPress={() => navigation.navigate('TermsOfUsePage')}>
-                <Text style={styles.cguStyle}>conditions générales d&apos;utilisation</Text>
+                <Text style={styles.cguStyle}>{t('cgu.2')}</Text>
               </CustomTouchableOpacity>
               <Text style={styles.cguTextStyle}>
-                &nbsp;d&apos;OnMatch.
+                {t('cgu.3')}
               </Text>
             </View>
             <CustomButton onPress={handleRegister}>
-              S&apos;enregistrer
+              {t('common:register')}
             </CustomButton>
             <TextButton onPress={() => navigation.navigate('LoginPage')} style={{ alignSelf: 'center', marginTop: 15 }}>
-              J&apos;ai déjà un compte
+              {t('haveAccount')}
             </TextButton>
           </View>
         </View>

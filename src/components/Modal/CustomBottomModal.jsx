@@ -29,6 +29,7 @@ const styles = StyleSheet.create({
 /**
  * This is our custom bottom modal.
  *
+ * @param {Function} t - Define the translate method.
  * @param {string} title - Define the title of the modal (explain why the modal is here)
  * @param {Object[]} buttons - Define the list of the buttons available.
  *                             This is the structure of one object button: {
@@ -45,6 +46,7 @@ const styles = StyleSheet.create({
  *                                   If it is not defined, the button is not display.
  */
 const CustomBottomModal = ({
+  t,
   title = '',
   buttons = [],
   isVisible = false,
@@ -75,7 +77,7 @@ const CustomBottomModal = ({
           onPress={onCancelPress}
           textStyle={styles.cancelButtonText}
         >
-          Annuler
+          {t('common:cancel')}
         </CustomButton>
       )}
     </View>

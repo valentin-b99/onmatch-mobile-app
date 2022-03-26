@@ -31,16 +31,16 @@ const styles = StyleSheet.create({
 /**
  * This our component used to display the pre-interview questions answered.
  *
+ * @param {Function} t - Define the translate method.
  * @param {string|number} number - Define the number order of the question.
  * @param {string} children - Define the question text.
  * @param {Function} onPress - Define the action when the card is press.
  */
-const QuestionCardApplication = ({ number, children, onPress }) => (
+const QuestionCardApplication = ({ t, number, children, onPress }) => (
   <CustomCard onPress={onPress} style={styles.card}>
     <View style={styles.left}>
       <Text style={styles.title}>
-        Question&nbsp;
-        {number}
+        {t('common:questionNumber', { number })}
       </Text>
       <Text numberOfLines={1} ellipsizeMode="tail" style={styles.question}>
         {children}

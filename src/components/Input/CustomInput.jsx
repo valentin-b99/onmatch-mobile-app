@@ -34,6 +34,7 @@ const INPUT_COMPONENT_MAPPING = {
  * @param {number} numberOfLines - Define the number of lines of the input.
  *                                 Default: 4
  *                                 Avalable only with the type "text" and multiline "true"
+ * @param {Function} t - Define the translate method.
  */
 const CustomInput = ({
   type = 'text',
@@ -46,6 +47,7 @@ const CustomInput = ({
   error,
   multiline = false,
   numberOfLines,
+  t,
 }) => {
   const [selected, setSelected] = useState(false);
   const [reqError, setReqError] = useState(false);
@@ -55,6 +57,13 @@ const CustomInput = ({
     setReqError(required && !e.nativeEvent.text);
 
     if (onChange) onChange(e);
+  };
+
+  const handleFocus = () => setSelected(true);
+
+  const handleBlur = e => {
+    setSelected(false);
+    setReqError(required && !e.nativeEvent.text);
   };
 
   return (
@@ -76,12 +85,13 @@ const CustomInput = ({
           value={value}
           onChange={handleChange}
           placeholder={placeholder}
-          setSelected={setSelected}
+          handleFocus={handleFocus}
+          handleBlur={handleBlur}
           multiline={type === 'text' && multiline}
           numberOfLines={type === 'text' && numberOfLines}
         />
       </View>
-      {reqError && <Text style={inputStyles.errorInput}>Ce champ est obligatoire</Text>}
+      {reqError && <Text style={inputStyles.errorInput}>{t('common:thisFieldIsRequired')}</Text>}
       {error && <Text style={inputStyles.errorInput}>{error}</Text>}
     </View>
   );

@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { useContainerDimensions } from 'hooks/container';
 
@@ -25,6 +26,7 @@ const styles = StyleSheet.create({
 
 // TODO: add api for login
 const ForgotPassword = ({ navigation }) => {
+  const { t } = useTranslation('forgotPasswordPage');
   const container = useContainerDimensions();
 
   return (
@@ -34,30 +36,28 @@ const ForgotPassword = ({ navigation }) => {
       backButton
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
-        <Header subtitle="Mot de passe oublié" margin />
+        <Header subtitle={t('subtitle')} margin />
         <View>
           <TitleText style={{ marginBottom: 4 }}>
-            Mot de passe oublié ?
+            {t('forgotPassword')}
           </TitleText>
           <TitleText style={styles.title}>
-            Reinitialiser votre mot de passe.
+            {t('resetPassword')}
           </TitleText>
           <HelperText style={styles.helper}>
-            Veuillez indiquer l’adresse e-mail utilisée pour vous connecter.
-            Si nous trouvons un compte associé, nous vous enverrons des instructions pour
-            réinitialiser votre mot de passe.
+            {t('explanations')}
           </HelperText>
           <CustomInput
-            placeholder="julien.exemple@hotmail.com"
+            placeholder={t('common:placeholder.email')}
             style={{ marginBottom: 70 }}
-            label="Email"
+            label={t('common:email')}
           />
           <View>
             <CustomButton>
-              Envoyer la demande
+              {t('submit')}
             </CustomButton>
             <TextButton onPress={() => navigation.navigate('LoginPage')} style={{ alignSelf: 'center', marginTop: 15 }}>
-              Retourner à la connexion
+              {t('backToLogin')}
             </TextButton>
           </View>
         </View>

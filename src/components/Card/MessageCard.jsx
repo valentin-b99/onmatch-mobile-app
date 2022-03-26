@@ -68,6 +68,7 @@ const STATUS_MAPPING = {
 /**
  * This is the card of message used in the messages list for job seeker & recruiter
  *
+ * @param {Function} t - Define the translate method.
  * @param {string} firstName - Define if the name of the contact.
  * @param {string} lastName - Define if the last name of the contact.
  * @param {string} avatar - Define the avatar's uri of the contact.
@@ -91,6 +92,7 @@ const STATUS_MAPPING = {
  *                                             }
  */
 const MessageCard = ({
+  t,
   firstName,
   lastName,
   avatar,
@@ -104,6 +106,7 @@ const MessageCard = ({
   longPressBottomModalProps,
 }) => (
   <CustomCard
+    t={t}
     onPress={onPress}
     longPressBottomModalProps={longPressBottomModalProps}
     style={lastMessageUnread && styles.messageCardUnread}
@@ -120,20 +123,21 @@ const MessageCard = ({
       <CustomAvatar uri={avatar} status={avatarStatus} />
       <View style={styles.details}>
         <Text style={styles.name}>
-          {firstName}
-          &nbsp;
-          {lastName}
+          {t('common:fullName', { firstName, lastName })}
         </Text>
         <Text numberOfLines={1} ellipsizeMode="tail" style={styles.lastMessage}>
-          {lastMessageSentByYou ? 'Vous' : (firstName + ' ' + lastName.charAt(0) + '.')}
-          &nbsp;:&nbsp;
-          {lastMessageContent}
+          {t('common:lastMessageResume', {
+            personTranslation: lastMessageSentByYou ? 'lastMessageResumeYou' : 'lastMessageResumeName',
+            firstName: firstName,
+            lastNameFirstLetter: lastName.charAt(0),
+            content: lastMessageContent,
+          })}
         </Text>
       </View>
     </View>
     <View style={styles.bottomLine}>
       <Text style={styles.smallText}>
-        <DateFromNowText date={lastMessageDate} format="shortDateHour" />
+        <DateFromNowText t={t} date={lastMessageDate} format="shortDateHour" />
       </Text>
       <Entypo name="chevron-right" size={18} color={COLORS.DARK_GREY} style={styles.goToIcon} />
     </View>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { useContainerDimensions } from 'hooks/container';
 
@@ -25,6 +26,7 @@ const styles = StyleSheet.create({
 
 // TODO: add api for login
 const ConfirmEmail = ({ navigation }) => {
+  const { t } = useTranslation('confirmEmailPage');
   const container = useContainerDimensions();
 
   const handleConfirm = () => {
@@ -40,25 +42,24 @@ const ConfirmEmail = ({ navigation }) => {
       backButton
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
-        <Header subtitle="Bienvenue" margin />
+        <Header subtitle={t('subtitle')} margin />
         <View>
           <TitleText style={styles.title}>
-            Confirmez votre email
+            {t('confirmYourEmail')}
           </TitleText>
           <HelperText style={styles.helper}>
-            Nous vous avons envoyé un code de vérification à l&apos;adresse
-            julien.example@gmai.com afin de confirmer votre compte.
+            {t('explanations')}
           </HelperText>
           <CustomInput
-            placeholder="************"
+            placeholder={t('common:placeholder.password')}
             type="password"
-            label="Code de vérification"
+            label={t('verificationCode')}
           />
           <TextButton onPress={() => alert('Coming soon')} style={{ marginBottom: 70 }}>
-            Vous n&apos;avez pas reçu notre code de vérification ?
+            {t('noReceivedCode')}
           </TextButton>
           <CustomButton onPress={handleConfirm}>
-            Continuer
+            {t('common:continue')}
           </CustomButton>
         </View>
       </View>

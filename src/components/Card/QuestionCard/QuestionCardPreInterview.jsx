@@ -34,20 +34,20 @@ const styles = StyleSheet.create({
 /**
  * This our component used to display the questions during the pre-interview record.
  *
+ * @param {Function} t - Define the translate method.
  * @param {string|number} number - Define the number order of the question.
  * @param {string} children - Define the question text.
  */
-const QuestionCardPreInterview = ({ number, children }) => (
+const QuestionCardPreInterview = ({ t, number, children }) => (
   <CustomCard shadow="none" style={styles.card}>
     <Text style={styles.title}>
-      Question&nbsp;
-      {number}
-      :
+      {t('questionNumberColons', { number })}
     </Text>
     <Text style={styles.question}>
       {children}
     </Text>
     <Text style={styles.helper}>
+      {/* TODO translate */}
       Pas de panique ! Vous pouvez recommencer si besoin !
     </Text>
   </CustomCard>

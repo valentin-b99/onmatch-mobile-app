@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import WINDOW from 'constants/window';
 
@@ -21,6 +22,7 @@ const styles = StyleSheet.create({
 
 // TODO: add api for login
 const CreateCvMandatoryInfo = () => {
+  const { t } = useTranslation('createCvMandatoryInfoPage');
 
   const [info, setInfo] = useState({
     firstName: '',
@@ -47,28 +49,28 @@ const CreateCvMandatoryInfo = () => {
       scrollable
     >
       <View>
-        <Header subtitle="Créer un CV" helper="Informations nécessaires" />
+        <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>
-          <RequiredFields />
+          <RequiredFields t={t} />
           <CustomInput
-            placeholder="Julien"
-            label="Prénom"
+            placeholder={t('placeholder.firstName')}
+            label={t('firstName')}
             required
             value={info.firstName}
             onChange={handleOnChange('firstName')}
             style={styles.input}
           />
           <CustomInput
-            placeholder="Example"
-            label="Nom"
+            placeholder={t('placeholder.lastName')}
+            label={t('lastName')}
             required
             value={info.lastName}
             onChange={handleOnChange('lastName')}
             style={styles.input}
           />
           <CustomInput
-            placeholder="France"
-            label="Pays"
+            placeholder={t('placeholder.country')}
+            label={t('country')}
             required
             value={info.country}
             onChange={handleOnChange('country')}
@@ -76,26 +78,25 @@ const CreateCvMandatoryInfo = () => {
           />
           <View style={styles.input}>
             <CustomInput
-              placeholder="Marseille (13)"
-              label="Ville"
+              placeholder={t('placeholder.city')}
+              label={t('city')}
               required
               value={info.city}
               onChange={handleOnChange('city')}
             />
             <HelperText grey style={{ marginTop: 5 }}>
-              Indiquer une position géographique précise permet a OnMatch de vous suggérer
-              un emploi correspondant à votre profil.
+              {t('cityHelper')}
             </HelperText>
           </View>
           <CustomInput
-            placeholder="+33 6 07 08 09 10"
-            label="Numéro de téléphone"
+            placeholder={t('placeholder.phoneNumber')}
+            label={t('phoneNumber')}
             value={info.phoneNumber}
             onChange={handleOnChange('phoneNumber')}
             style={styles.input}
           />
           <CustomButton onPress={handleSubmit} style={{ marginTop: 20 }}>
-            Suivant
+            {t('common:next')}
           </CustomButton>
         </View>
       </View>

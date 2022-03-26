@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
 
@@ -28,6 +29,7 @@ const styles = StyleSheet.create({
 });
 
 const MessageList = () => {
+  const { t } = useTranslation('messageListPage');
   const container = useContainerDimensions();
 
   const [search, setSearch] = useState('');
@@ -52,9 +54,11 @@ const MessageList = () => {
   return (
     <Layout large avatar={jobSeekerConnected.avatar} backButton scrollable>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
-        <Text style={styles.title}>Mes messages</Text>
+        <Text style={styles.title}>
+          {t('title')}
+        </Text>
         <CustomRoundInput
-          placeholder="Rechercher un message"
+          placeholder={t('searchPlaceholder')}
           value={search}
           onChangeText={setSearch}
           style={styles.searchBar}
@@ -62,6 +66,7 @@ const MessageList = () => {
         {messages.map(value => (
           <MessageCard
             key={value.id}
+            t={t}
             firstName={value.recipient.firstName}
             lastName={value.recipient.lastName}
             avatar={value.recipient.avatar}
@@ -71,17 +76,17 @@ const MessageList = () => {
             lastMessageUnread={!value.readed_at}
             onPress={() => alert('coming soon')}
             longPressBottomModalProps={{
-              title: 'Que voulez-vous faire ?',
+              title: t('bottomModalTitle'),
               buttons: [
                 {
                   key: 'delete',
-                  text: 'Seulement supprimer ce message',
+                  text: t('bottomModalDeleteButton'),
                   squared: true,
                   onPress: handleDeleteMessage(value.id),
                 },
                 {
                   key: 'delete-and-report',
-                  text: 'Supprimer et signaler ce message',
+                  text: t('bottomModalDeleteAndReportButton'),
                   squared: true,
                   invertColor: true,
                   onPress: handleDeleteAndReportMessage(value.id),

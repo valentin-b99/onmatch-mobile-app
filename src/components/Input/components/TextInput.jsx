@@ -5,14 +5,14 @@ import COLORS from 'constants/colors';
 
 import inputStyles from '../inputStyles';
 
-const NormalInput = ({ value, onChange, placeholder, setSelected, multiline, numberOfLines = 4 }) => (
+const NormalInput = ({ value, onChange, placeholder, handleFocus, handleBlur, multiline, numberOfLines = 4 }) => (
   <TextInput
     style={inputStyles.inputInput}
     value={value}
     onChange={onChange}
     placeholder={placeholder}
-    onFocus={() => setSelected(true)}
-    onBlur={() => setSelected(false)}
+    onFocus={handleFocus}
+    onBlur={handleBlur}
     selectionColor={COLORS.BLUE_LIGHT}
     multiline={multiline}
     numberOfLines={multiline ? numberOfLines : 1}
