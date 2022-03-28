@@ -93,7 +93,7 @@ const OfferCard = ({ t, isRecruiter = false, title, logo, date, onPress, status,
       {isRecruiter
         ? <Feather name="edit" size={15} color={COLORS.DARK_GREY} />
         : (
-          <Text style={[styles.smallText, STATUS_MAPPING[status]?.style]}>
+          <Text style={[styles.smallText, STATUS_MAPPING[status]]}>
             {t(`common:applicationStatus.${status}`)}
           </Text>
         )}

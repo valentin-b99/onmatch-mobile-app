@@ -12,12 +12,11 @@ import { Entypo, FontAwesome, MaterialCommunityIcons } from '@expo/vector-icons'
 import { useContainerDimensions } from '../../hooks/container';
 import OfferCard from '../../components/Card/OfferCard';
 import MessageCard from '../../components/Card/MessageCard';
+import { useTranslation } from 'react-i18next';
 
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'space-between',
   },
   header: {
     alignItems: 'center',
@@ -67,86 +66,94 @@ const styles = StyleSheet.create({
 
 const Profil = ({ isRecruiter = false }) => {
   const container = useContainerDimensions();
+  const { t } = useTranslation('offerPage');
 
   return (
-    <Layout type="wave" large containerStyle={[styles.container, { height: container.height }]} scrollable>
-      <View style={styles.header}>
-        <Text style={styles.text}>Bienvenue sur ton profil!</Text>
-        <View style={{ alignItems: 'center' }}>
-          <CustomAvatar
-            uri={JobSeekerConnected.avatar}
-            editable
-            size="large"
-            onPress={() => alert('coming soon')}/>
-          <Text style={styles.name}>{JobSeekerConnected.firstName + ' ' + JobSeekerConnected.lastName}</Text>
-          <Text style={styles.sub}>
-            {moment().diff(JobSeekerConnected.age, 'years') + ' ans, ' + JobSeekerConnected.title}
-          </Text>
-        </View>
-        <View style={styles.buttonBox}>
-          <View>
-            <RoundedIconButton
-              name="gear"
-              Library={FontAwesome}
-              backgroundColor={COLORS.TRANSPARENT}
-              buttonSize={75}
-              iconSize={75}
-              style={{ transform: [{ scaleX: -1 }] }}
-              onPress={() => alert('coming soon')}
-            />
-            <Text style={styles.titleButton}>Paramètres</Text>
+    <Layout type="wave" large scrollable>
+      <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
+        <View style={styles.header}>
+          <Text style={styles.text}>Bienvenue sur ton profil!</Text>
+          <View style={{ alignItems: 'center' }}>
+            <CustomAvatar
+              uri={JobSeekerConnected.avatar}
+              editable
+              size="large"
+              onPress={() => alert('coming soon')}/>
+            <Text style={styles.name}>{JobSeekerConnected.firstName + ' ' + JobSeekerConnected.lastName}</Text>
+            <Text style={styles.sub}>
+              {moment().diff(JobSeekerConnected.age, 'years') + ' ans, ' + JobSeekerConnected.title}
+            </Text>
           </View>
-          {!isRecruiter && (<View>
-            <RoundedIconButton
-              name="eye"
-              Library={MaterialCommunityIcons}
-              backgroundColor={COLORS.TRANSPARENT}
-              buttonSize={75}
-              iconSize={75}
-              style={{ transform: [{ scaleX: -1 }] }}
-              onPress={() => alert('coming soon')}
-            />
-            <Text style={styles.titleButton}>CV</Text>
-          </View>)}
-          <View>
-            <RoundedIconButton
-              name="shield"
-              Library={MaterialCommunityIcons}
-              backgroundColor={COLORS.TRANSPARENT}
-              buttonSize={75}
-              iconSize={75}
-              style={{ transform: [{ scaleX: -1 }] }}
-              onPress={() => alert('coming soon')}
-            />
-            <Text style={styles.titleButton}>Abonnement</Text>
+          <View style={styles.buttonBox}>
+            <View>
+              <RoundedIconButton
+                name="gear"
+                Library={FontAwesome}
+                backgroundColor={COLORS.TRANSPARENT}
+                buttonSize={75}
+                iconSize={75}
+                style={{ transform: [{ scaleX: -1 }] }}
+                onPress={() => alert('coming soon')}
+              />
+              <Text style={styles.titleButton}>Paramètres</Text>
+            </View>
+            {!isRecruiter && (<View>
+              <RoundedIconButton
+                name="eye"
+                Library={MaterialCommunityIcons}
+                backgroundColor={COLORS.TRANSPARENT}
+                buttonSize={75}
+                iconSize={75}
+                style={{ transform: [{ scaleX: -1 }] }}
+                onPress={() => alert('coming soon')}
+              />
+              <Text style={styles.titleButton}>CV</Text>
+            </View>)}
+            <View>
+              <RoundedIconButton
+                name="shield"
+                Library={MaterialCommunityIcons}
+                backgroundColor={COLORS.TRANSPARENT}
+                buttonSize={75}
+                iconSize={75}
+                style={{ transform: [{ scaleX: -1 }] }}
+                onPress={() => alert('coming soon')}
+              />
+              <Text style={styles.titleButton}>Abonnement</Text>
+            </View>
           </View>
         </View>
-      </View>
-      <View style={styles.bottomContainer}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <Text style={styles.bottomText}>{isRecruiter ? 'Dernières candaditures' : 'Dernières offres d\'emploi'}</Text>
-          <Entypo name="arrow-long-right" size={16} color={COLORS.BLUE_LIGHT} onPress={() => alert('coming soon')}/>
+        <View style={styles.bottomContainer}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={styles.bottomText}>
+              {isRecruiter ? 'Dernières candaditures' : 'Dernières offres d\'emploi'}
+            </Text>
+            <Entypo name="arrow-long-right" size={16} color={COLORS.BLUE_LIGHT} onPress={() => alert('coming soon')}/>
+          </View>
+          <OfferCard
+            t={t}
+            key={JobSeekerConnected.offersAvailable[0].id}
+            title={JobSeekerConnected.offersAvailable[0].title}
+            logo={JobSeekerConnected.offersAvailable[0].company.logo}
+            isRecruiter={isRecruiter}
+            onPress={() => alert('coming soon')}
+          />
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={styles.bottomText}>Derniers messages</Text>
+            <Entypo name="arrow-long-right" size={16} color={COLORS.BLUE_LIGHT} onPress={() => alert('coming soon')}/>
+          </View>
+          <MessageCard
+            t={t}
+            key={JobSeekerConnected.offersAvailable[0].id}
+            firstName="Louis"
+            lastName="Finel"
+            avatarStatus="idle"
+            avatar={JobSeekerConnected.avatar}
+            lastMessageContent="Merci beaucoup"
+            lastMessageDate="2022-03-17"
+            onPress={() => alert('coming soon')}
+          />
         </View>
-        <OfferCard
-          key={JobSeekerConnected.offersAvailable[0].id}
-          title={JobSeekerConnected.offersAvailable[0].title}
-          logo={JobSeekerConnected.offersAvailable[0].company.logo}
-          isRecruiter={isRecruiter}
-          onPress={() => alert('coming soon')}
-        />
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <Text style={styles.bottomText}>Derniers messages</Text>
-          <Entypo name="arrow-long-right" size={16} color={COLORS.BLUE_LIGHT} onPress={() => alert('coming soon')}/>
-        </View>
-        <MessageCard
-          key={JobSeekerConnected.offersAvailable[0].id}
-          fullName="Louis"
-          avatarStatus="idle"
-          avatar={JobSeekerConnected.avatar}
-          lastMessageContent="Merci beaucoup"
-          lastMessageDate="2022-03-17"
-          onPress={() => alert('coming soon')}
-        />
       </View>
     </Layout>
   );

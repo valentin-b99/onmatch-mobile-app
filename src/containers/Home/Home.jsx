@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const Home = () => {
+const Home = ({ navigation }) => {
   const container = useContainerDimensions();
 
   // TODO
@@ -162,7 +162,7 @@ const Home = () => {
     <Layout type="centeredOval">
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
-          <CustomAvatar uri={jobSeekerConnected.avatar} onPress={() => alert('coming soon')} />
+          <CustomAvatar uri={jobSeekerConnected.avatar} onPress={() => navigation.navigate('Profil')} />
           <View style={styles.topBarText}>
             <TextLogo height={20} />
             <Text style={styles.username}>
