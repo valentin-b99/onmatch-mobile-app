@@ -124,7 +124,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
         <View style={styles.header}>
           <Text style={styles.headerTitle}>{offer.title}</Text>
           <Text style={styles.headerCompany}>{offer.company.name}</Text>
-          <Text style={[styles.headerStatus, STATUS_MAPPING[offerApplication?.status]?.style]}>
+          <Text style={[styles.headerStatus, STATUS_MAPPING[offerApplication?.status]]}>
             {offerApplication?.status && t(`common:applicationStatus.${offerApplication?.status}`)}
           </Text>
         </View>
