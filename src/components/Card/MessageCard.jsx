@@ -44,6 +44,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+  messageCardUnread: {
+    borderWidth: 2,
+    borderColor: COLORS.BLUE_LIGHT,
+  },
 });
 
 const STATUS_MAPPING = {
@@ -64,12 +68,16 @@ const STATUS_MAPPING = {
 /**
  * This is the card of message used in the messages list for job seeker & recruiter
  *
- * @param {string} fullName - Define if the name of the contact.
+ * @param {Function} t - Define the translate method.
+ * @param {string} firstName - Define if the name of the contact.
+ * @param {string} lastName - Define if the last name of the contact.
  * @param {string} avatar - Define the avatar's uri of the contact.
  * @param {string} avatarStatus - Define the contact status.
  *                                Choices avatar's status: connected / disconected / idle
  * @param {string} lastMessageContent - Define the content text of the last message sent.
  * @param {string|Date} lastMessageDate - Define the date of when the last message was sent.
+ * @param {boolean} lastMessageSentByYou - Define if the author of the message is the user connected.
+ * @param {boolean} lastMessageUnread - Define if the last message is unread by the user connected.
  * @param {Function} onPress - Define the action of the card when it press.
  * @param {string} status - Define the status of the application of the job seeker.
  *                          Choices: noPlanned / planned / done
@@ -84,16 +92,25 @@ const STATUS_MAPPING = {
  *                                             }
  */
 const MessageCard = ({
-  fullName,
+  t,
+  firstName,
+  lastName,
   avatar,
   avatarStatus,
   lastMessageContent,
   lastMessageDate,
+  lastMessageSentByYou,
+  lastMessageUnread,
   onPress,
   status,
   longPressBottomModalProps,
 }) => (
-  <CustomCard onPress={onPress} longPressBottomModalProps={longPressBottomModalProps}>
+  <CustomCard
+    t={t}
+    onPress={onPress}
+    longPressBottomModalProps={longPressBottomModalProps}
+    style={lastMessageUnread && styles.messageCardUnread}
+  >
     {status && (
       <MaterialCommunityIcons
         name={STATUS_MAPPING[status]?.icon}
@@ -106,16 +123,21 @@ const MessageCard = ({
       <CustomAvatar uri={avatar} status={avatarStatus} />
       <View style={styles.details}>
         <Text style={styles.name}>
-          {fullName}
+          {t('common:fullName', { firstName, lastName })}
         </Text>
         <Text numberOfLines={1} ellipsizeMode="tail" style={styles.lastMessage}>
-          {lastMessageContent}
+          {t('common:lastMessageResume', {
+            personTranslation: lastMessageSentByYou ? 'lastMessageResumeYou' : 'lastMessageResumeName',
+            firstName: firstName,
+            lastNameFirstLetter: lastName.charAt(0),
+            content: lastMessageContent,
+          })}
         </Text>
       </View>
     </View>
     <View style={styles.bottomLine}>
       <Text style={styles.smallText}>
-        <DateFromNowText date={lastMessageDate} format="shortDateHour" />
+        <DateFromNowText t={t} date={lastMessageDate} format="shortDateHour" />
       </Text>
       <Entypo name="chevron-right" size={18} color={COLORS.DARK_GREY} style={styles.goToIcon} />
     </View>

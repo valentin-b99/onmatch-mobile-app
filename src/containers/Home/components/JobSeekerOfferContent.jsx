@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Image, View, StyleSheet, Text } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import { Divider } from 'react-native-elements';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
@@ -124,6 +125,7 @@ const styles = StyleSheet.create({
 });
 
 const JobSeekerOfferContent = ({ data }) => {
+  const { t } = useTranslation('homePage');
   const navigation = useNavigation();
 
   const [isSmall, setIsSmall] = useState(false);
@@ -155,8 +157,7 @@ const JobSeekerOfferContent = ({ data }) => {
               </Text>
               <Text style={styles.companyCity}>
                 <MaterialCommunityIcons name="map-marker-outline" size={10} color={COLORS.GREY_MIDDLE} />
-                ~
-                {data.company.distanceFromLocation}
+                {t('offerContent.distanceFromLocation', { distance: data.company.distanceFromLocation })}
               </Text>
             </View>
           </View>
@@ -164,7 +165,7 @@ const JobSeekerOfferContent = ({ data }) => {
         <Divider color={COLORS.GREY_LIGHT_SHADE} style={styles.divider} />
       </View>
       <View>
-        <Text style={styles.title}>
+        <Text numberOfLines={2} ellipsizeMode="tail" style={styles.title}>
           {data.title}
         </Text>
         <Text numberOfLines={isSmall ? 4 : 5} ellipsizeMode="tail" style={styles.description}>
@@ -175,33 +176,31 @@ const JobSeekerOfferContent = ({ data }) => {
         {Object.entries(data.details).slice(0, isSmall ? 3 : 5).map(([key, value]) => (
           <View key={key} style={styles.detail}>
             <Text style={styles.detailName}>
-              {key}
-              &nbsp;:
+              {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.${key}`) })}
             </Text>
+            {/* TODO translate */}
             <Label>{value}</Label>
           </View>
         ))}
         {Object.keys(data.details).length > (isSmall ? 3 : 5) && (
           <CustomTouchableOpacity onPress={handleOpenDetails(data.id)}>
             <Text style={[styles.detailName, { marginTop: 5 }]}>
-              Et&nbsp;
-              {Object.keys(data.details).length - (isSmall ? 3 : 5)}
-            &nbsp;autres...
+              {t('offerContent.detailsMore', { number: Object.keys(data.details).length - (isSmall ? 3 : 5) })}
             </Text>
           </CustomTouchableOpacity>
         )}
       </View>
       <View style={styles.footer}>
         <Text style={styles.skillsTitle}>
-          Compétences requises :
+          {t('offerContent.skillsRequired')}
         </Text>
         <View style={[styles.skills, data.skills.length > 5 && styles.skillsSpaceBetween]}>
           {data.skills.slice(0, 5).map(skill => (
             <SkillCard
               key={skill.id}
               img={skill.logo}
-              title={skill.name}
-              subtitle={skill.detail}
+              title={t(`common:skills.${skill.name}`).replace('skills.', '')}
+              subtitle={skill.detail && t(`common:skills.details.${skill.detail}`).replace('skills.details.', '')}
               size={isSmall ? 'small' : 'normal'}
             />
           ))}
@@ -221,7 +220,7 @@ const JobSeekerOfferContent = ({ data }) => {
             textStyle={styles.buttonTextStyle}
             onPress={handleOpenDetails(data.id)}
           >
-            En savoir plus
+            {t('offerContent.knowMore')}
           </CustomButton>
         </View>
       </View>

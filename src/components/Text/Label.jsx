@@ -20,9 +20,15 @@ const styles = StyleSheet.create({
   },
 });
 
-const Label = ({ children }) => (
+/**
+ * This is our custom label component. This one is use for the offers.
+ *
+ * @param {object|string} children - Define the content of the label
+ * @param {object} textStyle - Define more style on the text if needed
+ */
+const Label = ({ children, textStyle }) => (
   <View style={styles.wrapper}>
-    <Text style={styles.text}>
+    <Text style={[styles.text, textStyle]}>
       {children}
     </Text>
   </View>

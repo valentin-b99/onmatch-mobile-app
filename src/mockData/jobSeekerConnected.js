@@ -2,7 +2,7 @@
 
 export default
 {
-  id: 0,
+  id: 1,
   avatar: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
   firstName: 'Julien',
   lastName: 'Leclerc',
@@ -12,6 +12,7 @@ export default
   title: 'Développeur web full stack',
   description: 'Je suis développeur web et mobile depuis maintenant 8 ans. De ce fait, j’ai pas mal de compétences technqiues dans ce domaines. Consultez mon CV pour en savoir plus !',
   applied: 'Développeur web full stack',
+  messagesUnreaded: 2,
   skills: [
     {
       name: 'React',
@@ -47,29 +48,29 @@ export default
         {
           id: 1,
           logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1024px-React-icon.svg.png?20220125121207',
-          name: 'React',
+          name: 'react',
         },
         {
           id: 2,
           logo: 'https://humancoders-formations.s3.amazonaws.com/uploads/course/logo/14/thumb_bigger_formation-node-js.png',
-          name: 'Node.js',
+          name: 'nodeJs',
         },
         {
           id: 3,
           logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/1422px-PHP-logo.svg.png',
-          name: 'PHP',
+          name: 'php',
         },
         {
           id: 4,
           logo: 'https://i.imgur.com/GgfH5Bt.png',
-          name: 'Anglais',
-          detail: '(courant)',
+          name: 'english',
+          detail: 'common',
         },
         {
           id: 5,
           logo: 'https://i.imgur.com/GgfH5Bt.png',
-          name: 'Espagnol',
-          detail: '(courant)',
+          name: 'spanish',
+          detail: 'common',
         },
         {
           id: 6,
@@ -82,6 +83,26 @@ export default
           logo: 'https://i.imgur.com/GgfH5Bt.png',
           name: 'Jeuns',
           detail: '(courant)',
+        },
+        {
+          id: 8,
+          logo: 'https://i.imgur.com/GgfH5Bt.png',
+          name: 'Vieux',
+          detail: '(courant)',
+        }
+      ],
+      preInterviewQuestions: [
+        {
+          id: 1,
+          question: 'Présentez-vous brièvement'
+        },
+        {
+          id: 2,
+          question: 'Quelles sont vos compétences ?'
+        },
+        {
+          id: 3,
+          question: 'Quel est votre parcours ?'
         }
       ],
     },
@@ -112,19 +133,25 @@ export default
         {
           id: 1,
           logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1024px-React-icon.svg.png?20220125121207',
-          name: 'React',
+          name: 'react',
         },
         {
           id: 2,
           logo: 'https://humancoders-formations.s3.amazonaws.com/uploads/course/logo/14/thumb_bigger_formation-node-js.png',
-          name: 'Node.js',
+          name: 'nodeJs',
         },
         {
           id: 4,
           logo: 'https://i.imgur.com/GgfH5Bt.png',
-          name: 'Anglais',
-          detail: '(courant)',
+          name: 'english',
+          detail: 'common',
         }
+      ],
+      preInterviewQuestions: [
+        {
+          id: 1,
+          question: 'Présentez-vous brièvement'
+        },
       ],
     },
     {
@@ -149,13 +176,27 @@ export default
         {
           id: 2,
           logo: 'https://humancoders-formations.s3.amazonaws.com/uploads/course/logo/14/thumb_bigger_formation-node-js.png',
-          name: 'Node.js',
+          name: 'nodeJs',
         },
         {
           id: 4,
           logo: 'https://i.imgur.com/GgfH5Bt.png',
-          name: 'Anglais',
-          detail: '(courant)',
+          name: 'english',
+          detail: 'common',
+        }
+      ],
+      preInterviewQuestions: [
+        {
+          id: 1,
+          question: 'Présentez-vous brièvement'
+        },
+        {
+          id: 2,
+          question: 'Quelles sont vos compétences ?'
+        },
+        {
+          id: 3,
+          question: 'Quel est votre parcours ?'
         }
       ],
     },
@@ -181,23 +222,37 @@ export default
         {
           id: 1,
           logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1024px-React-icon.svg.png?20220125121207',
-          name: 'React',
+          name: 'react',
         },
         {
           id: 2,
           logo: 'https://humancoders-formations.s3.amazonaws.com/uploads/course/logo/14/thumb_bigger_formation-node-js.png',
-          name: 'Node.js',
+          name: 'nodeJs',
         },
         {
           id: 3,
           logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/1422px-PHP-logo.svg.png',
-          name: 'PHP',
+          name: 'php',
         },
         {
           id: 4,
           logo: 'https://i.imgur.com/GgfH5Bt.png',
-          name: 'Anglais',
-          detail: '(courant)',
+          name: 'english',
+          detail: 'common',
+        }
+      ],
+      preInterviewQuestions: [
+        {
+          id: 1,
+          question: 'Présentez-vous brièvement'
+        },
+        {
+          id: 2,
+          question: 'Quelles sont vos compétences ?'
+        },
+        {
+          id: 3,
+          question: 'Quel est votre parcours ?'
         }
       ],
     },
@@ -223,23 +278,37 @@ export default
         {
           id: 1,
           logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1024px-React-icon.svg.png?20220125121207',
-          name: 'React',
+          name: 'react',
         },
         {
           id: 2,
           logo: 'https://humancoders-formations.s3.amazonaws.com/uploads/course/logo/14/thumb_bigger_formation-node-js.png',
-          name: 'Node.js',
+          name: 'nodeJs',
         },
         {
           id: 3,
           logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/1422px-PHP-logo.svg.png',
-          name: 'PHP',
+          name: 'php',
         },
         {
           id: 4,
           logo: 'https://i.imgur.com/GgfH5Bt.png',
-          name: 'Anglais',
-          detail: '(courant)',
+          name: 'english',
+          detail: 'common',
+        }
+      ],
+      preInterviewQuestions: [
+        {
+          id: 1,
+          question: 'Présentez-vous brièvement'
+        },
+        {
+          id: 2,
+          question: 'Quelles sont vos compétences ?'
+        },
+        {
+          id: 3,
+          question: 'Quel est votre parcours ?'
         }
       ],
     },
@@ -286,6 +355,98 @@ export default
       applied_at: '2022-03-22 00:00:00',
       recruiter_viewed_at: null,
       status: 'waiting',
+    },
+  ],
+  lastMessages: [
+    {
+      id: 1,
+      content: 'Bonjour, merci pour cette entretien, j\'espère qu\'on se revera tres vite',
+      created_at: '2022-03-22 00:00:00',
+      readed_at: null,
+      author: {
+        id: 1,
+      },
+      recipient: {
+        id: 2,
+        avatar: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
+        firstName: 'Emilie',
+        lastName: 'Rose',
+      },
+    },
+    {
+      id: 2,
+      content: 'Merci quand même, en espéraant blah blah',
+      created_at: '2022-03-22 00:00:00',
+      readed_at: '2022-03-23 09:00:00',
+      author: {
+        id: 1,
+      },
+      recipient: {
+        id: 3,
+        avatar: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
+        firstName: 'Titouan',
+        lastName: 'Bernard',
+      },
+    },
+    {
+      id: 3,
+      content: 'Bonjour, j’aimerai postulé pour votre entreprise car elle est magnifique',
+      created_at: '2022-03-22 00:00:00',
+      readed_at: '2022-03-23 09:00:00',
+      author: {
+        id: 4,
+      },
+      recipient: {
+        id: 4,
+        avatar: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
+        firstName: 'Pauline',
+        lastName: 'Xan',
+      },
+    },
+    {
+      id: 4,
+      content: 'Je vous contact suite à votre annonce sur le blah blah',
+      created_at: '2022-03-22 00:00:00',
+      readed_at: null,
+      author: {
+        id: 1,
+      },
+      recipient: {
+        id: 5,
+        avatar: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
+        firstName: 'Phillip',
+        lastName: 'Lin',
+      },
+    },
+    {
+      id: 5,
+      content: 'Bonjour, merci pour l\'attention que vous portez a l egard de mon profil',
+      created_at: '2022-03-22 00:00:00',
+      readed_at: '2022-03-23 09:00:00',
+      author: {
+        id: 6,
+      },
+      recipient: {
+        id: 6,
+        avatar: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
+        firstName: 'Lola',
+        lastName: 'Rose',
+      },
+    },
+    {
+      id: 6,
+      content: 'Je suis fan!',
+      created_at: '2022-03-22 00:00:00',
+      readed_at: '2022-03-23 09:00:00',
+      author: {
+        id: 1,
+      },
+      recipient: {
+        id: 7,
+        avatar: 'https://www.jeancoutu.com/globalassets/revamp/photo/conseils-photo/20160302-01-reseaux-sociaux-profil/photo-profil_301783868.jpg',
+        firstName: 'Valentin',
+        lastName: 'Esor',
+      },
     },
   ],
 };

@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import WINDOW from 'constants/window';
 
@@ -17,6 +18,7 @@ const styles = StyleSheet.create({
 });
 
 const TermsOfUse = () => {
+  const { t } = useTranslation('termOfUsePage');
   const container = useContainerDimensions();
 
   return (
@@ -27,7 +29,7 @@ const TermsOfUse = () => {
       scrollable
     >
       <View style={{ height: container.heightWithTopElements }}>
-        <Header helper="Nos conditions générales d'utilisation" margin />
+        <Header helper={t('helper')} margin />
         <View style={styles.text}>
           <TitleText>
             Coming soon

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Text, View, StyleSheet, Image } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
@@ -12,8 +13,11 @@ import Layout from 'components/Layout/Layout';
 import jobSeekerConnected from 'mockData/jobSeekerConnected';
 import { STATUS_MAPPING } from 'components/Card/OfferCard';
 import TitleText from 'components/Text/TitleText';
-import DateFromNowText from 'components/Text/DateFromNowText';
+import { dateFromNow, LONG_DATE_HOUR } from 'components/Text/DateFromNowText';
 import HelperText from 'components/Text/HelperText';
+import Label from 'components/Text/Label';
+import SkillCard from 'components/Card/SkillCard';
+import QuestionCardApplication from 'components/Card/QuestionCard/QuestionCardApplication';
 
 const styles = StyleSheet.create({
   container: {
@@ -70,9 +74,32 @@ const styles = StyleSheet.create({
   title: {
     marginTop: 20,
   },
+  detail: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 5,
+  },
+  detailName: {
+    fontWeight: '500',
+    color: COLORS.BLACK,
+    marginRight: 20,
+  },
+  detailLabel: {
+    fontSize: 12,
+  },
+  skills: {
+    marginTop: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    flexWrap: 'wrap',
+  },
+  skill: {
+    marginBottom: 10,
+  },
 });
 
 const Offer = ({ navigation, route: { params: { id } } }) => {
+  const { t } = useTranslation('offerPage');
   const container = useContainerDimensions();
 
   const offer = jobSeekerConnected.offersAvailable.find(oa => oa.id === id);
@@ -81,7 +108,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   useEffect(() => {
     if (id) return;
 
-    alert('Oops, aucun id fourni...');
+    alert(t('errorNoId'));
     navigation.navigate('HomePage');
   }, [id]);
 
@@ -98,18 +125,19 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
           <Text style={styles.headerTitle}>{offer.title}</Text>
           <Text style={styles.headerCompany}>{offer.company.name}</Text>
           <Text style={[styles.headerStatus, STATUS_MAPPING[offerApplication?.status]?.style]}>
-            {STATUS_MAPPING[offerApplication?.status]?.text}
+            {offerApplication?.status && t(`common:applicationStatus.${offerApplication?.status}`)}
           </Text>
         </View>
         <View>
           {offerApplication?.recruiter_viewed_at ? (
             <Text style={styles.recruiterStatus}>
-              Le recruteur a visionné votre candidature pour la dernière fois
-              <DateFromNowText date={offerApplication.recruiter_viewed_at} />
+              {t('recruiterStatusViewedAt', {
+                date: dateFromNow(offerApplication.recruiter_viewed_at, t, LONG_DATE_HOUR, true),
+              })}
             </Text>
           ) : offerApplication && (
             <Text style={styles.recruiterStatus}>
-              Le recruteur n&apos;a pas encore visionné votre candidature.
+              {t('recruiterStatusNoViewed')}
             </Text>
           )}
           <View style={styles.companyInfo}>
@@ -130,6 +158,34 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
           <TitleText style={styles.title}>Description du poste</TitleText>
           <HelperText>{offer.description}</HelperText>
           <TitleText style={styles.title}>Détails du poste</TitleText>
+          {Object.entries(offer.details).map(([key, value]) => (
+            <View key={key} style={styles.detail}>
+              <Text style={styles.detailName}>
+                {key}
+              &nbsp;:
+              </Text>
+              <Label textStyle={styles.detailLabel}>{value}</Label>
+            </View>
+          ))}
+          <TitleText style={styles.title}>Compétences</TitleText>
+          <View style={styles.skills}>
+            {offer.skills.map(skill => (
+              <SkillCard
+                key={skill.id}
+                img={skill.logo}
+                title={skill.name}
+                subtitle={skill.detail}
+                size="normal"
+                style={styles.skill}
+              />
+            ))}
+          </View>
+          <TitleText style={styles.title}>Pré-entretien</TitleText>
+          {offer.preInterviewQuestions.map((question, i) => (
+            <QuestionCardApplication key={question.id} t={t} number={i + 1} onPress={() => alert('coming soon')}>
+              {question.question}
+            </QuestionCardApplication>
+          ))}
         </View>
       </View>
     </Layout>

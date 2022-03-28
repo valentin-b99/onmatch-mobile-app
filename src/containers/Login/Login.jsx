@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { useContainerDimensions } from 'hooks/container';
 
@@ -20,6 +21,7 @@ const styles = StyleSheet.create({
 
 // TODO: add api for login
 const Login = ({ navigation }) => {
+  const { t } = useTranslation('loginPage');
   const container = useContainerDimensions();
 
   const handleConnect = () => {
@@ -35,32 +37,32 @@ const Login = ({ navigation }) => {
       backButton
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
-        <Header subtitle="Bon retour" margin />
+        <Header subtitle={t('subtitle')} margin />
         <View>
           <View style={styles.inputBox}>
             <CustomInput
-              placeholder="julien.exemple@hotmail.com"
+              placeholder={t('common:placeholder.email')}
               style={{ marginBottom: 30 }}
-              label="Email"
+              label={t('common:email')}
             />
             <CustomInput
-              placeholder="************"
+              placeholder={t('common:placeholder.password')}
               type="password"
-              label="Mot de passe"
+              label={t('common:password')}
             />
             <TextButton onPress={() => navigation.navigate('ForgotPasswordPage')} style={{ alignSelf: 'flex-end' }}>
-              Mot de passe oublié ?
+              {t('forgotPassword')}
             </TextButton>
           </View>
           <View>
             <CustomButton onPress={handleConnect}>
-              Se connecter
+              {t('common:connect')}
             </CustomButton>
             <TextButton
               onPress={() => navigation.navigate('RegisterPage')}
               style={{ alignSelf: 'center', marginTop: 15 }}
             >
-              Je n&apos;ai pas de compte
+              {t('noAccount')}
             </TextButton>
           </View>
         </View>

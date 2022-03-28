@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
 
@@ -28,6 +29,7 @@ const styles = StyleSheet.create({
 });
 
 const ApplicationList = ({ navigation }) => {
+  const { t } = useTranslation('applicationListPage');
   const container = useContainerDimensions();
 
   const [search, setSearch] = useState('');
@@ -54,9 +56,11 @@ const ApplicationList = ({ navigation }) => {
   return (
     <Layout large avatar={jobSeekerConnected.avatar} backButton scrollable>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
-        <Text style={styles.title}>Mes candidatures</Text>
+        <Text style={styles.title}>
+          {t('title')}
+        </Text>
         <CustomRoundInput
-          placeholder="Rechercher une candidature"
+          placeholder={t('title')}
           value={search}
           onChangeText={setSearch}
           style={styles.searchBar}
@@ -64,20 +68,24 @@ const ApplicationList = ({ navigation }) => {
         {offers.map(value => (
           <OfferCard
             key={value.id}
+            t={t}
             title={value.offer.title}
             logo={value.offer.company.logo}
             status={value.status}
+            date={value.applied_at}
             onPress={() => navigation.navigate('OfferPage', { id: value.offer_id })}
             longPressBottomModalProps={{
-              title: 'Que voulez-vous faire ?',
+              title: t('bottomModalTitle'),
               buttons: [
                 {
-                  text: 'Seulement supprimer cette candidature',
+                  key: 'delete',
+                  text: t('bottomModalDeleteButton'),
                   squared: true,
                   onPress: handleDeleteApplication(value.id),
                 },
                 {
-                  text: 'Supprimer et signaler cette candidature',
+                  key: 'delete-and-report',
+                  text: t('bottomModalDeleteAndReportButton'),
                   squared: true,
                   invertColor: true,
                   onPress: handleDeleteAndReportApplication(value.id),

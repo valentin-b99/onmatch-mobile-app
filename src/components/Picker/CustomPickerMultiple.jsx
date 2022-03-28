@@ -59,6 +59,7 @@ const styles = StyleSheet.create({
 /**
  * This is our custom picker (multiple value) with all style needed.
  *
+ * @param {Function} t - Define the translate method.
  * @param {string} label - Define the text above the select.
  * @param {string} inputPlaceholder - Define the text in the input.
  * @param {object[]} options - Define all options list.
@@ -72,6 +73,7 @@ const styles = StyleSheet.create({
  *                                    Default: false
  */
 const CustomPickerMultiple = ({
+  t,
   label,
   inputPlaceholder,
   options = [],
@@ -96,7 +98,7 @@ const CustomPickerMultiple = ({
       onTapClose={handleOnSelect}
       hideInputFilter={hideInputFilter}
       selectIcon={<SimpleLineIcons name="arrow-down" size={12} color={COLORS.DARK_GREY} style={styles.selectIcon} />}
-      listEmptyText="Aucun résultat trouvé..."
+      listEmptyText={t('common:noResultFound')}
       labelStyle={styles.labelStyle}
       containerStyle={styles.containerStyle}
       inputFilterContainerStyle={styles.inputFilterContainerStyle}

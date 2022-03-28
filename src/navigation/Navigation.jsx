@@ -15,6 +15,7 @@ import Home from 'containers/Home/Home';
 import Profil from 'containers/Profil/Profil';
 import ApplicationList from 'containers/Offers/ApplicationList';
 import Offer from 'containers/Offers/Offer';
+import MessageList from 'containers/Messages/MessageList';
 
 const Stack = createNativeStackNavigator();
 
@@ -36,8 +37,11 @@ const Navigation = () => (
       <Stack.Screen name="Profil" component={Profil} />
 
       <Stack.Screen name="HomePage" component={Home} />
+
       <Stack.Screen name="ApplicationListPage" component={ApplicationList} />
       <Stack.Screen name="OfferPage" component={Offer} />
+
+      <Stack.Screen name="MessageListPage" component={MessageList} />
     </Stack.Navigator>
   </NavigationContainer>
 );

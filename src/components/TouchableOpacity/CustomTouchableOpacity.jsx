@@ -9,7 +9,7 @@ import { TouchableOpacity } from 'react-native';
  * @param {*} props - Define all props possible on the TouchableOpacity component from react-native.
  */
 const CustomTouchableOpacity = props => (
-  <TouchableOpacity activeOpacity={props.onPress ? 0.6 : 1} {...props} />
+  <TouchableOpacity activeOpacity={props.onPress ? 0.75 : 1} {...props} />
 );
 
 export default CustomTouchableOpacity;

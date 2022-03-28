@@ -39,6 +39,7 @@ const styles = StyleSheet.create({
 /**
  * This is our custom modal.
  *
+ * @param {Function} t - Define translation method.
  * @param {string} title - Define the title of the modal (explain why the modal is here)
  * @param {Object[]} buttons - Define the list of the buttons available.
  *                             This is the structure of one object button: {
@@ -55,6 +56,7 @@ const styles = StyleSheet.create({
  *                                   If it is not defined, the button is not display.
  */
 const CustomModal = ({
+  t,
   title = '',
   buttons = [],
   isVisible = false,
@@ -62,7 +64,7 @@ const CustomModal = ({
 }) => (
   <View>
     <Button
-      title="Open Overlay"
+      title={title}
       onPress={isVisible}
       buttonStyle={styles.button}
     />
@@ -81,7 +83,9 @@ const CustomModal = ({
       ))}
       {onCancelPress && (
         <CustomTouchableOpacity onPress={onCancelPress}>
-          <Text style={styles.textSecondary}>Annuler</Text>
+          <Text style={styles.textSecondary}>
+            {t('common:cancel')}
+          </Text>
         </CustomTouchableOpacity>
       )}
     </Overlay>

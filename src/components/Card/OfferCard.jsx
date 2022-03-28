@@ -55,27 +55,16 @@ const styles = StyleSheet.create({
 });
 
 export const STATUS_MAPPING = {
-  waiting: {
-    style: styles.statusWaiting,
-    text: 'En attente',
-  },
-  interviewViewed: {
-    style: styles.statusInterviewViewed,
-    text: 'Pré-entretien visionnée',
-  },
-  accepted: {
-    style: styles.statusAccepted,
-    text: 'Acceptée',
-  },
-  refused: {
-    style: styles.statusRefused,
-    text: 'Refusée',
-  },
+  waiting: styles.statusWaiting,
+  interviewViewed: styles.statusInterviewViewed,
+  accepted: styles.statusAccepted,
+  refused: styles.statusRefused,
 };
 
 /**
  * This is the card of offers used in the offers list for job seeker & recruiter
  *
+ * @param {Function} t - Define the translate method.
  * @param {boolean} isRecruiter - Define if the style mode of the card is for the recruiter of not.
  *                                Default: false
  * @param {string} title - Define the title of the offer.
@@ -95,8 +84,8 @@ export const STATUS_MAPPING = {
  *                                              ]
  *                                             }
  */
-const OfferCard = ({ isRecruiter = false, title, logo, date, onPress, status, longPressBottomModalProps }) => (
-  <CustomCard onPress={onPress} longPressBottomModalProps={longPressBottomModalProps}>
+const OfferCard = ({ t, isRecruiter = false, title, logo, date, onPress, status, longPressBottomModalProps }) => (
+  <CustomCard t={t} onPress={onPress} longPressBottomModalProps={longPressBottomModalProps}>
     <View style={styles.topLine}>
       <Text style={styles.smallText}>
         {title}
@@ -105,20 +94,20 @@ const OfferCard = ({ isRecruiter = false, title, logo, date, onPress, status, lo
         ? <Feather name="edit" size={15} color={COLORS.DARK_GREY} />
         : (
           <Text style={[styles.smallText, STATUS_MAPPING[status]?.style]}>
-            {STATUS_MAPPING[status]?.text}
+            {t(`common:applicationStatus.${status}`)}
           </Text>
         )}
     </View>
     <Image source={{ uri: logo }} style={styles.logo} />
     <View style={styles.bottomLine}>
       <Text style={styles.smallText}>
-        <DateFromNowText date={date} format="shortDateHour" />
+        <DateFromNowText t={t} date={date} format="shortDateHour" />
       </Text>
       <View style={styles.goTo}>
         <Text style={styles.smallText}>
           {isRecruiter
-            ? "Voir l'offre"
-            : "Consulter l'offre"
+            ? t('common:viewOffer')
+            : t('common:consultOffer')
           }
         </Text>
         <Entypo name="chevron-right" size={18} color={COLORS.DARK_GREY} style={styles.goToIcon} />
