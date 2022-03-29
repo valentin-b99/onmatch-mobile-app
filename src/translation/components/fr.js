@@ -186,4 +186,11 @@ export default {
     recruiterStatusNoViewed: "Le recruteur n'a pas encore visionné votre candidature.",
     recruiterStatusViewedAt: 'Le recruteur a visionné votre candidature pour la dernière fois {{ date }}.',
   },
+  cvThequePage: {
+    title: 'CVThèque',
+    searchPlaceholder: 'Rechercher un CV',
+    bottomModalTitle: 'Que voulez-vous faire ?',
+    bottomModalDeleteButton: 'Seulement supprimer cette candidature',
+    bottomModalDeleteAndReportButton: 'Supprimer et signaler cette candidature',
+  },
 };
