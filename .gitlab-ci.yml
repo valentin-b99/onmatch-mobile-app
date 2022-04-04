@@ -32,6 +32,10 @@ build:
     - install
   cache:
     key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - node_modules/
+      - .expo/
+      - .npm/
 
 lint:code:
   stage: lints
