@@ -1,18 +1,21 @@
 import React from 'react';
 import { Text, StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Entypo, FontAwesome, MaterialCommunityIcons } from '@expo/vector-icons';
+import moment from 'moment';
+
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
-import Layout from '../../components/Layout/Layout';
-import CustomAvatar from '../../components/Avatar/CustomAvatar';
 
-import JobSeekerConnected from '../../mockData/jobSeekerConnected';
-import moment from 'moment';
-import RoundedIconButton from '../../components/Button/RoundedIconButton';
-import { Entypo, FontAwesome, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useContainerDimensions } from '../../hooks/container';
-import OfferCard from '../../components/Card/OfferCard';
-import MessageCard from '../../components/Card/MessageCard';
-import { useTranslation } from 'react-i18next';
+import { useContainerDimensions } from 'hooks/container';
+
+import Layout from 'components/Layout/Layout';
+import CustomAvatar from 'components/Avatar/CustomAvatar';
+import RoundedIconButton from 'components/Button/RoundedIconButton';
+import OfferCard from 'components/Card/OfferCard';
+import MessageCard from 'components/Card/MessageCard';
+
+import JobSeekerConnected from 'mockData/jobSeekerConnected';
 
 const styles = StyleSheet.create({
   container: {
