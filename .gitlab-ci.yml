@@ -19,9 +19,6 @@ install:
   script:
     - npm i -g npm@8.5.2
     - npm install
-  only:
-    changes:
-      - package.json
 
 build:
   stage: build
