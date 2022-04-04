@@ -21,30 +21,33 @@ install:
     - npm i -g npm@8.5.2
   script:
     - npm install
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
 
 build:
-  image: node:16.14.0-alpine
   stage: build
   script:
     - npm run build
   dependencies:
     - install
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
 
 lint:code:
-  image: node:16.14.0-alpine
   stage: lints
   script:
-    - npm install
     - npm run lint
   dependencies:
     - install
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
 
 test:components:
-  image: node:16.14.0-alpine
   stage: tests
   script:
-    - npm ci
     - npm run test
   dependencies:
     - install
     - build
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
