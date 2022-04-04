@@ -13,6 +13,7 @@ cache:
     - node_modules/
     - .expo/
     - .npm/
+  untracked: true
 
 install:
   image: node:16.14.0-alpine
@@ -21,8 +22,6 @@ install:
     - npm i -g npm@8.5.2
   script:
     - npm install
-  cache:
-    key: ${CI_COMMIT_REF_SLUG}
 
 build:
   stage: build
@@ -30,12 +29,6 @@ build:
     - npm run build
   dependencies:
     - install
-  cache:
-    key: ${CI_COMMIT_REF_SLUG}
-    paths:
-      - node_modules/
-      - .expo/
-      - .npm/
 
 lint:code:
   stage: lints
@@ -43,8 +36,6 @@ lint:code:
     - npm run lint
   dependencies:
     - install
-  cache:
-    key: ${CI_COMMIT_REF_SLUG}
 
 test:components:
   stage: tests
@@ -53,5 +44,3 @@ test:components:
   dependencies:
     - install
     - build
-  cache:
-    key: ${CI_COMMIT_REF_SLUG}
