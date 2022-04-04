@@ -1,3 +1,5 @@
+image: node:16.14.0-alpine
+
 stages:
   - install
   - build
@@ -7,24 +9,29 @@ stages:
 variables:
   npm_config_cache: '$CI_PROJECT_DIR/.npm'
 
-cache:
-  key: ${CI_COMMIT_REF_SLUG}
-  paths:
-    - node_modules/
-    - .expo/
-    - .npm/
-  untracked: true
-
 install:
-  image: node:16.14.0-alpine
   stage: install
-  before_script:
-    - npm i -g npm@8.5.2
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
   script:
+    - npm i -g npm@8.5.2
     - npm install
+  only:
+    changes:
+      - package.json
 
 build:
   stage: build
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
+      - .expo/
+    policy: pull-push
   script:
     - npm run build
   dependencies:
@@ -32,6 +39,13 @@ build:
 
 lint:code:
   stage: lints
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
+      - .expo/
+    policy: pull
   script:
     - npm run lint
   dependencies:
@@ -39,6 +53,13 @@ lint:code:
 
 test:components:
   stage: tests
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
+      - .expo/
+    policy: pull
   script:
     - npm run test
   dependencies:
