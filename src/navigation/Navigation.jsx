@@ -20,6 +20,7 @@ import Offer from 'containers/Offers/Offer';
 import MessageList from 'containers/Messages/MessageList';
 import CvTheque from '../containers/CvTheque/CvTheque';
 import Cv from '../containers/CvTheque/Cv';
+import Record from '../containers/Record/Record';
 
 const Stack = createNativeStackNavigator();
 
@@ -60,6 +61,8 @@ const Navigation = () => {
             <Stack.Screen name="OfferPage" component={Offer} />
 
             <Stack.Screen name="MessageListPage" component={MessageList} />
+
+            <Stack.Screen name="RecordPage" component={Record} initialParams={{ step: null, message: null }} />
           </>
         )}
       </Stack.Navigator>

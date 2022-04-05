@@ -105,6 +105,13 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const offer = jobSeekerConnected.offersAvailable.find(oa => oa.id === id);
   const offerApplication = jobSeekerConnected.applications.find(a => a.offer_id === id);
 
+  const questionPressed = (step, question) => {
+    navigation.navigate('RecordPage', {
+      step: step,
+      question: question,
+    });
+  };
+
   useEffect(() => {
     if (id) return;
 
@@ -182,7 +189,12 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
           </View>
           <TitleText style={styles.title}>Pré-entretien</TitleText>
           {offer.preInterviewQuestions.map((question, i) => (
-            <QuestionCardApplication key={question.id} t={t} number={i + 1} onPress={() => alert('coming soon')}>
+            <QuestionCardApplication
+              key={question.id} 
+              t={t} 
+              number={i + 1} 
+              onPress={() => {questionPressed(i + 1, question.question)}}
+            >
               {question.question}
             </QuestionCardApplication>
           ))}

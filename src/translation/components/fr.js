@@ -205,4 +205,10 @@ export default {
     lastOffers: "Dernières offres d'emploi",
     lastMessages: 'Derniers messages',
   },
+  recordPage: {
+    dontPanicRetry: 'Pas de panique ! Vous pouvez recommencer si besoin !',
+    retakeVideo: 'Reprendre la vidéo',
+    sendVideo: 'Envoyer la vidéo',
+    noCameraAccess: 'Pas d\'accès à la caméra',
+  },
 };
