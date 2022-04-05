@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
 });
 
 // TODO: add api for login
-const CreateCvEducationInfo = ({ navigation }) => {
+const CreateCvEducationsInfo = ({ navigation }) => {
 
   const diplomes = [{
     id: 'BAC',
@@ -113,4 +113,4 @@ const CreateCvEducationInfo = ({ navigation }) => {
   );
 };
 
-export default CreateCvEducationInfo;
+export default CreateCvEducationsInfo;
