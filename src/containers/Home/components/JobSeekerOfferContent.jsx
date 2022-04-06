@@ -151,7 +151,7 @@ const JobSeekerOfferContent = ({ data }) => {
             <Text style={[styles.companyName, isSmall && styles.companyNameSmall]}>
               {data.company.name}
             </Text>
-            <View style={{ flexDirection: isSmall && 'row' }}>
+            <View style={isSmall && { flexDirection: 'row' }}>
               <Text style={[styles.companyCity, isSmall && styles.companyCitySmall]}>
                 {data.company.city}
               </Text>
