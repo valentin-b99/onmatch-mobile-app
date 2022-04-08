@@ -72,6 +72,7 @@ const styles = StyleSheet.create({
  *                                    Default: false
  */
 const CustomPickerMultiple = ({
+  t,
   label,
   inputPlaceholder,
   options = [],
@@ -96,7 +97,7 @@ const CustomPickerMultiple = ({
       onTapClose={handleOnSelect}
       hideInputFilter={hideInputFilter}
       selectIcon={<SimpleLineIcons name="arrow-down" size={12} color={COLORS.DARK_GREY} style={styles.selectIcon} />}
-      listEmptyText="Aucun Résultat trouvé..."
+      listEmptyText={t('common:noResultFound')}
       labelStyle={styles.labelStyle}
       containerStyle={styles.containerStyle}
       inputFilterContainerStyle={styles.inputFilterContainerStyle}

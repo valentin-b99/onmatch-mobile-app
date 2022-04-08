@@ -194,6 +194,10 @@
     "react/jsx-space-before-closing": [
       1,
       "always"
+    ],
+    "react/jsx-boolean-value": [
+      "error",
+      "never"
     ]
   },
   "overrides": [

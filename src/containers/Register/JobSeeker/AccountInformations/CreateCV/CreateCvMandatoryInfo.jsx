@@ -58,8 +58,8 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
           {mandatoryInfo.map(key => (
             <CustomInput
               key={key}
-              placeholder={t(`createCvMandatoryInfoPage:placeholder.${key}`)}
-              label={t(`createCvMandatoryInfoPage:${key}`)}
+              placeholder={t(`placeholder.${key}`)}
+              label={t(key)}
               value={info[key]}
               onChange={handleOnChange(key)}
               style={styles.input}

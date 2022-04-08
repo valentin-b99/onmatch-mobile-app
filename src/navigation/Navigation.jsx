@@ -1,4 +1,3 @@
-/* eslint-disable max-len */
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -13,9 +12,12 @@ import TermsOfUse from 'containers/Register/TermsOfUse';
 import ConfirmEmail from 'containers/Register/ConfirmEmail';
 import MandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/MandatoryInfo';
 import CreateCvChoice from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvChoice';
-import CreateCvMandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvMandatoryInfo';
-import CreateCvEducationsInfo from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvEducationsInfo';
-import CreateCvExperiencesInfo from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfo';
+import CreateCvMandatoryInfo from
+  'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvMandatoryInfo';
+import CreateCvEducationsInfo from
+  'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvEducationsInfo';
+import CreateCvExperiencesInfo from
+  'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfo';
 import CreateCvSkillsInfo from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfo';
 
 
@@ -42,24 +44,21 @@ const Navigation = () => {
           <>
             <Stack.Screen name="WelcomePage" component={Welcome} />
 
-<<<<<<< HEAD
             <Stack.Screen name="LoginPage" component={Login} />
             <Stack.Screen name="ForgotPasswordPage" component={ForgotPassword} />
-=======
-      <Stack.Screen name="RegisterPage" component={Register} />
-      <Stack.Screen name="TermsOfUsePage" component={TermsOfUse} />
-      <Stack.Screen name="ConfirmEmailPage" component={ConfirmEmail} />
-      <Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />
-      <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice} />
-      <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/MandatoryInfo" component={CreateCvMandatoryInfo} />
-      <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfo" component={CreateCvEducationsInfo} />
-      <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfo"component={CreateCvExperiencesInfo} />
-      <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfo"component={CreateCvSkillsInfo} />
->>>>>>> 379d139 (hotfix)
-
             <Stack.Screen name="RegisterPage" component={Register} />
             <Stack.Screen name="TermsOfUsePage" component={TermsOfUse} />
             <Stack.Screen name="ConfirmEmailPage" component={ConfirmEmail} />
+            <Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />
+            <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice} />
+            <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/MandatoryInfo"
+              component={CreateCvMandatoryInfo} />
+            <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfo"
+              component={CreateCvEducationsInfo} />
+            <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfo"
+              component={CreateCvExperiencesInfo} />
+            <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfo"
+              component={CreateCvSkillsInfo} />
           </>
         ) : (
           <>

@@ -79,6 +79,20 @@ export default {
         common: '(courant)',
       },
     },
+    months: {
+      january: 'Janvier',
+      february: 'Février',
+      march: 'Mars',
+      april: 'Avril',
+      may: 'Mai',
+      june: 'Juin',
+      july: 'Juillet',
+      august: 'Août',
+      september: 'September',
+      october: 'Octobre',
+      november: 'Novembre',
+      december: 'Décembre',
+    },
   },
   welcomePage: {
     title: 'Bienvenue',
@@ -153,7 +167,6 @@ export default {
       phoneNumber: '+33 6 07 08 09 10',
     },
   },
-
   createCvEducationPage: {
     subtitle: 'Créer un CV',
     helper: 'Informations nécessaires',
@@ -174,6 +187,8 @@ export default {
     onlyDelete: 'Seulement supprimer cette candidature',
     deleteAndSignal: 'Supprimer et signaler cette candidature',
     helper: 'Informations nécessaires',
+    begin: 'Début',
+    end: 'Fin',
     months: 'Mois',
     years: 'Année',
     company: 'Entreprise',
@@ -186,7 +201,6 @@ export default {
       describe: 'Aa',
       titleOfFormation: 'Développeur Back-End',
       city: 'Marseille (13)',
-
     },
   },
   createCvSkillsPage: {
@@ -201,7 +215,6 @@ export default {
       skills: 'JAVA',
     },
   },
-
   homePage: {
     offerContent: {
       distanceFromLocation: ' ~{{ distance }}',

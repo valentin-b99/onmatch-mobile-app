@@ -7,11 +7,6 @@ import CustomAvatar from 'components/Avatar/CustomAvatar';
 import CustomCard from './CustomCard';
 
 const styles = StyleSheet.create({
-  iconStatus: {
-    position: 'absolute',
-    top: 10,
-    right: 15,
-  },
   topLine: {
     flexDirection: 'row',
     justifyContent: 'flex-start',
@@ -27,18 +22,18 @@ const styles = StyleSheet.create({
     color: COLORS.DARK_GREY,
     marginBottom: 3,
   },
-  message: {
+  titleAndDetails: {
     fontSize: 12,
     color: COLORS.BLACK,
   },
 });
 
 /**
- * This is the card of message used in the messages list for job seeker & recruiter
+ * This is the card of details experiences for job seeker
  *
- * @param {string} enterprise - Define if the name of the contact.
- * @param {string} avatar - Define the avatar's uri of the contact.
- * @param {string} poste - Define the content text of the last message sent.
+ * @param {string} enterprise - Define if the name of the enterprise.
+ * @param {string} avatar - Define the avatar'sof the enterprise.
+ * @param {string} poste - Define the content text of the experience.
  * @param {string} city - Define the date of when the last message was sent.
  * @param {Function} onPress - Define the action of the card when it press.
  * @param {object} longPressBottomModalProps - Define if long time press display a bottom modal and
@@ -52,6 +47,7 @@ const styles = StyleSheet.create({
  *                                             }
  */
 const FormationCard = ({
+  t,
   enterprise,
   avatar,
   poste,
@@ -59,17 +55,17 @@ const FormationCard = ({
   onPress,
   longPressBottomModalProps,
 }) => (
-  <CustomCard onPress={onPress} longPressBottomModalProps={longPressBottomModalProps}>
+  <CustomCard t={t} onPress={onPress} longPressBottomModalProps={longPressBottomModalProps}>
     <View style={styles.topLine}>
       <CustomAvatar uri={avatar} />
       <View style={styles.details}>
         <Text style={styles.name}>
           {enterprise}
         </Text>
-        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.message}>
+        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.titleAndDetails}>
           {poste}
         </Text>
-        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.message}>
+        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.titleAndDetails}>
           {city}
         </Text>
       </View>

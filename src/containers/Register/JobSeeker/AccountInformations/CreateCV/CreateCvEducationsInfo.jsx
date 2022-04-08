@@ -11,7 +11,8 @@ import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import CustomSwitch from 'components/Checkbox/CustomSwitch';
-import CustomPickerMultiple from 'components/Picker/CustomPickerMultiple';
+import CustomPickerMultiple from
+  'components/Picker/CustomPickerMultiple';
 const styles = StyleSheet.create({
   container: {
     marginTop: WINDOW.height * 0.11,
@@ -19,46 +20,45 @@ const styles = StyleSheet.create({
   input: {
     marginBottom: 30,
   },
-  inputs :  {
+  inputs: {
     marginBottom: 30,
     marginTop: 30,
   },
 });
 
+const DIPLOMES = [{
+  id: 'BAC',
+  item: 'BAC + 1',
+},
+{
+  id: 'BTS',
+  item: 'BTS COM',
+}, {
+  id: 'BAC + 5',
+  item: 'BAC + 5',
+}];
+
+const EDUCATION_INFO = [
+  'fieldOfStudy',
+  'school',
+  'city',
+];
+
 // TODO: add api for login
 const CreateCvEducationsInfo = ({ navigation }) => {
+  const { t } = useTranslation('createCvEducationPage');
 
-  const diplomes = [{
-    id: 'BAC',
-    item: 'BAC + 1',
-  },
-  {
-    id: 'BTS',
-    item: 'BTS COM',
-  }, {
-    id: 'BAC + 5',
-    item: 'BAC + 5',
-  }];
-
-  const educationInfo = [
-    'fieldOfStudy',
-    'school',
-    'city',
-  ];
+  const [schoolActually, setSchoolActually] = useState(false);
   const [info, setInfo] = useState({
     diploma: [],
-    ...educationInfo.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
+    ...EDUCATION_INFO.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
   });
+  const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
 
-  const  onChange = selectedValues => {
+  const onChange = selectedValues => {
 
     setInfo({ ...info, diploma: selectedValues });
   };
-  const [schoolActually, setSchoolActually] = useState(false);
-
-  const { t } = useTranslation('createCvEducationPage');
-
-  const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
 
   const handleSubmit = () => {
     // TODO upload
@@ -71,7 +71,6 @@ const CreateCvEducationsInfo = ({ navigation }) => {
       type="wave"
       medium
       hideNavbar
-      navigation={navigation}
       backButton
       scrollable
     >
@@ -80,14 +79,15 @@ const CreateCvEducationsInfo = ({ navigation }) => {
         <View style={styles.container}>
           <RequiredFields />
           <CustomPickerMultiple
+            t={t}
             style={styles.input}
             label={t('diploma')}
-            options={diplomes}
+            options={DIPLOMES}
             selectedValues={info.diploma}
             onValueChange={onChange}
 
           />
-          {educationInfo.map(key => (
+          {EDUCATION_INFO.map(key => (
             <CustomInput
               key={key}
               placeholder={t(`createCvEducationPage:placeholder.${key}`)}

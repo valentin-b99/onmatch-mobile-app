@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, StyleSheet, ActivityIndicator, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import moment from 'moment';
 
 import WINDOW from 'constants/window';
 
@@ -11,9 +12,6 @@ import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import FormationCard from 'components/Card/FormationCard';
 import CustomPicker from 'components/Picker/CustomPicker';
-import Months from 'displayMonthAndYear/months';
-import Years from 'displayMonthAndYear/years';
-
 const styles = StyleSheet.create({
   container: {
     marginTop: WINDOW.height * 0.11,
@@ -33,18 +31,42 @@ const styles = StyleSheet.create({
   },
 });
 
+const EXPERIENCES_INFO = [
+  'titleOfFormation',
+  'company',
+  'city',
+];
+
+const MONTHS = [
+  'january',
+  'february',
+  'march',
+  'april',
+  'may',
+  'june',
+  'july',
+  'august',
+  'september',
+  'october',
+  'november',
+  'december',
+];
+
+const start = moment('2000', 'YYYY');
+const end = moment().format('YYYY');
+const current = start.clone();
+const YEARS = [];
+
+while (current.isSameOrBefore(end)) {
+  YEARS.push(current.format('YYYY'));
+  current.add(1, 'year');
+}
+
 // TODO: add api for login
 const CreateCvExperiencesInfo = ({ navigation }) => {
-  const [shouldShow, setShouldShow] = useState(false);
-  const height = WINDOW.height;
   const { t } = useTranslation('createCvExperiencesPage');
 
-
-  const experiencesInfo = [
-    'titleOfFormation',
-    'company',
-    'city',
-  ];
+  const [shouldShow, setShouldShow] = useState(false);
   const [info, setInfo] = useState({
     monthsBegin: [],
     yearsBegin: [],
@@ -55,44 +77,26 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
     toMonthFinish: '',
     toYearFinish: '',
     description: '',
-    ...experiencesInfo.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
+    ...EXPERIENCES_INFO.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
   });
   const [formationCard] = useState([{}]);
 
 
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
+  const handleOnChangeSelect = key => selectedValues => setInfo({ ...info, [key]: selectedValues });
 
-
-  const  onChangeMonthsBegin = selectedValues => {
-
-    setInfo({ ...info, monthsBegin: selectedValues });
-  };
-
-  const  onChangeYearsBegin = selectedValues => {
-
-    setInfo({ ...info, yearsBegin: selectedValues });
-  };
-  const  onChangeMonthsFinish = selectedValues => {
-
-    setInfo({ ...info, monthsFinish: selectedValues });
-  };
-
-  const  onChangeYearsFinish = selectedValues => {
-
-    setInfo({ ...info, yearsFinish: selectedValues });
-  };
   const handleSubmit = () => {
     // TODO upload
 
     navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfo');
   };
 
+
   return (
     <Layout
       type="wave"
       medium
       hideNavbar
-      navigation={navigation}
       backButton
       scrollable
     >
@@ -100,79 +104,94 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>
           <RequiredFields />
-          { shouldShow ? (
-            formationCard.map(key => {
-              return (
-                <FormationCard
-                  key={key}
-                  avatar="https://www.mecagine.com/wp-content/uploads/2019/04/picto-avisto-600px.jpg"
-                  enterprise="Thales"
-                  poste="Développeur"
-                  city="Marseille"
-                  longPressBottomModalProps={{
-                    title: t('whatDoYouWant'),
-                    buttons: [{
-                      text: t('onlyDelete'),
-                      squared: true,
-                      onPress: () => {setShouldShow(!shouldShow)},
-                    }, {
-                      text: t('deleteAndSignal'),
-                      invertColor: true,
-                    }],
-                  }
-                  }
-                />
-              );
-            })) : (
-            // eslint-disable-next-line react/jsx-indent
-            <ActivityIndicator style={{ top: height * 0.25 }} />
-          )
-          }
-          {experiencesInfo.map(key => (
+          {shouldShow ? formationCard.map(key => {
+            return (
+              <FormationCard
+                t={t}
+                key={key}
+                avatar="https://www.mecagine.com/wp-content/uploads/2019/04/picto-avisto-600px.jpg"
+                enterprise="Thales"
+                poste="Développeur"
+                city="Marseille"
+                longPressBottomModalProps={{
+                  t:{ t },
+                  title: t('whatDoYouWant'),
+                  buttons: [{
+                    text: t('onlyDelete'),
+                    squared: true,
+                    onPress: () => { setShouldShow(!shouldShow) },
+                  }, {
+                    text: t('deleteAndSignal'),
+                    invertColor: true,
+                  }],
+                }
+                }
+              />
+            );
+          }) : (
+            <ActivityIndicator style={{ top: WINDOW.height * 0.25 }} />
+          )}
+          {EXPERIENCES_INFO.map(key => (
             <CustomInput
               key={key}
-              placeholder={t(`createCvExperiencesPage:placeholder.${key}`)}
+              placeholder={t(`placeholder.${key}`)}
               label={t(`createCvExperiencesPage:${key}`)}
               value={info[key]}
               onChange={handleOnChange(key)}
               style={styles.input}
             />
           ))}
-          <Text> Début </Text>
+          <Text>
+            {t('begin')}
+          </Text>
           <View style={styles.row}>
             <CustomPicker
               placeholder={t('months')}
               value={info.fromMonthBegin}
-              options={Months}
+              options={MONTHS.map(month => ({
+                value: month,
+                label: t(`common:months.${month}`),
+              }))}
               selectedValue={info.monthsBegin}
-              onValueChange={onChangeMonthsBegin}
+              onValueChange={handleOnChangeSelect('monthsBegin')}
               style={styles.input}
             />
             <CustomPicker
               placeholder={t('years')}
               value={info.fromYearBegin}
-              options={Years}
+              options={YEARS.map(year => ({
+                value: year,
+                label: year,
+              }))}
               selectedValue={info.yearsBegin}
-              onValueChange={onChangeYearsBegin}
+              onValueChange={handleOnChangeSelect('yearsBegin')}
               style={styles.input}
             />
           </View>
-          <Text> Fin</Text>
+          <Text>
+            {t('end')}
+          </Text>
           <View style={styles.row}>
             <CustomPicker
               placeholder={t('months')}
               value={info.toMonthFinish}
-              options={Months}
+              options={MONTHS.map(month => ({
+                value: month,
+                label: t(`common:months.${month}`),
+              }))}
               selectedValue={info.monthsFinish}
-              onValueChange={onChangeMonthsFinish}
+              onValueChange={handleOnChangeSelect('monthsFinish')}
               style={styles.input}
             />
             <CustomPicker
               placeholder={t('years')}
               value={info.toYearFinish}
-              options={Years}
+              options={YEARS.map(year => ({
+                value: year,
+                label: year,
+              }))}
               selectedValue={info.yearsFinish}
-              onValueChange={onChangeYearsFinish}
+              onValueChange={handleOnChangeSelect('yearsFinish')}
               style={styles.input}
 
             />
@@ -186,7 +205,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
             />
           </View>
           <View >
-            <CustomButton onPress={() => setShouldShow(!shouldShow)} style={styles.button} invertColor={true}>
+            <CustomButton onPress={() => setShouldShow(!shouldShow)} style={styles.button} invertColor>
               {t('addExperiences')}
             </CustomButton>
             <CustomButton onPress={handleSubmit} style={{ marginTop: 20 }}>

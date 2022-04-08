@@ -34,7 +34,7 @@ const CreateCvSkillsInfo = ({ navigation }) => {
 
 
   const [info, setInfo] = useState({
-    competences: '',
+    skills: '',
   });
   const [experienceCard] = useState([{}]);
 
@@ -44,7 +44,7 @@ const CreateCvSkillsInfo = ({ navigation }) => {
   const handleSubmit = () => {
     // TODO upload
 
-    alert('coming soon');
+    navigation.navigate('HomePage');
   };
 
   return (
@@ -52,7 +52,6 @@ const CreateCvSkillsInfo = ({ navigation }) => {
       type="wave"
       medium
       hideNavbar
-      navigation={navigation}
       backButton
       scrollable
     >
@@ -72,7 +71,7 @@ const CreateCvSkillsInfo = ({ navigation }) => {
                     buttons: [{
                       text: t('onlyDelete'),
                       squared: true,
-                      onPress: () => {setShouldShow(!shouldShow)},
+                      onPress: () => setShouldShow(!shouldShow),
                     }, {
                       text: t('deleteAndSignal'),
                       invertColor: true,
@@ -81,8 +80,8 @@ const CreateCvSkillsInfo = ({ navigation }) => {
                   }
                 />
               );
-            })) : (
-            // eslint-disable-next-line react/jsx-indent
+            })
+          ) : (
             <ActivityIndicator style={{ top: height * 0.25 }} />
           )
           }
@@ -90,16 +89,16 @@ const CreateCvSkillsInfo = ({ navigation }) => {
             placeholder={t('placeholder.skills')}
             label={t('skills')}
             required
-            value={info.competences}
+            value={info.skills}
             onChange={handleOnChange('compétences')}
             style={styles.input}
           />
           <View >
-            <CustomButton onPress={() => setShouldShow(!shouldShow)} style={styles.button} invertColor={true}>
+            <CustomButton onPress={() => setShouldShow(!shouldShow)} style={styles.button} invertColor>
               {t('addSkills')}
             </CustomButton>
             <CustomButton onPress={handleSubmit} style={{ marginTop: 20 }}>
-              {t('common:next')}
+              {t('subtitle')}
             </CustomButton>
           </View>
         </View>

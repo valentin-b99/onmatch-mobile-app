@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, View, StyleSheet, PermissionsAndroid } from 'react-native';
+import { Text, View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useContainerDimensions } from 'hooks/container';
@@ -30,6 +30,11 @@ const CreateCvChoice = ({ navigation }) => {
   const { t } = useTranslation('createCvChoicePage');
   const container = useContainerDimensions();
 
+  const handleUploadCV = () => {
+    //TODO upload
+    alert('coming soon');
+  };
+
   return (
     <Layout
       type="tiltedOval"
@@ -48,7 +53,7 @@ const CreateCvChoice = ({ navigation }) => {
             </HelperText>
           </View>
           <View>
-            <CustomButton style={{ marginBottom: 20 }}>
+            <CustomButton onPress={handleUploadCV} style={{ marginBottom: 20 }}>
               <Text>
                 {t('uploadCv')}
                 <Text style={{ fontSize: 11 }}>
