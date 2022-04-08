@@ -21,7 +21,6 @@ const styles = StyleSheet.create({
     paddingRight: 5,
     borderTopLeftRadius: 4,
     borderTopRightRadius: 4,
-
   },
   containerStyle: {
     backgroundColor: COLORS.GREY_EXTRA_LIGHT,
