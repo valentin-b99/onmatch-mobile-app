@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     marginBottom: 30,
   },
   button: {
-    marginTop: 20, 
+    marginTop: 20,
     flexDirection: 'row',
   },
 });
@@ -83,7 +83,7 @@ const CreateCvSkillsInfo = ({ navigation }) => {
               );
             })) : (
             // eslint-disable-next-line react/jsx-indent
-            <ActivityIndicator style={{ top: height * 0.25 }}/>
+            <ActivityIndicator style={{ top: height * 0.25 }} />
           )
           }
           <CustomInput

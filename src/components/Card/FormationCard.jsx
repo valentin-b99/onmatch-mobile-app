@@ -61,7 +61,7 @@ const FormationCard = ({
 }) => (
   <CustomCard onPress={onPress} longPressBottomModalProps={longPressBottomModalProps}>
     <View style={styles.topLine}>
-      <CustomAvatar uri={avatar}/>
+      <CustomAvatar uri={avatar} />
       <View style={styles.details}>
         <Text style={styles.name}>
           {enterprise}

@@ -80,11 +80,11 @@ const CreateCvEducationsInfo = ({ navigation }) => {
         <View style={styles.container}>
           <RequiredFields />
           <CustomPickerMultiple
-            style = {styles.input}
+            style={styles.input}
             label={t('diploma')}
-            options = {diplomes}
-            selectedValues = {info.diploma}
-            onValueChange = {onChange}
+            options={diplomes}
+            selectedValues={info.diploma}
+            onValueChange={onChange}
 
           />
           {educationInfo.map(key => (

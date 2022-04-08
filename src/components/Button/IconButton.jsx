@@ -58,6 +58,7 @@ const IconButton = ({
   label,
 }) => (
   <CustomTouchableOpacity onPress={onPress}>
+<<<<<<< HEAD
     <View style={styles.container}>
       <Library style={styles.boxIcon} name={name} size={SIZE_MAPPING[size]} color={color} />
       {label && (
@@ -66,6 +67,9 @@ const IconButton = ({
         </Text>
       )}
     </View>
+=======
+    <Library style={styles.boxIcon} name={name} size={SIZE_MAPPING[size]} color={color} />
+>>>>>>> 8db66e9 (hotfix: lint)
   </CustomTouchableOpacity>
 );
 

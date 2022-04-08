@@ -87,11 +87,16 @@ const Profil = ({ isRecruiter = false }) => {
               uri={JobSeekerConnected.avatar}
               editable
               size="large"
+<<<<<<< HEAD
               onPress={() => alert('coming soon')}
             />
             <Text style={styles.name}>
               {t('common:fullName', { firstName: JobSeekerConnected.firstName, lastName: JobSeekerConnected.lastName })}
             </Text>
+=======
+              onPress={() => alert('coming soon')} />
+            <Text style={styles.name}>{JobSeekerConnected.firstName + ' ' + JobSeekerConnected.lastName}</Text>
+>>>>>>> 8db66e9 (hotfix: lint)
             <Text style={styles.sub}>
               {t('ageAndTitle', {
                 count: moment().diff(JobSeekerConnected.age, 'years'),
@@ -112,12 +117,16 @@ const Profil = ({ isRecruiter = false }) => {
             <Text style={styles.bottomText}>
               {t(isRecruiter ? 'lastApplications' : 'lastOffers')}
             </Text>
+<<<<<<< HEAD
             <Entypo
               name="arrow-long-right"
               size={16}
               color={COLORS.BLUE_LIGHT}
               onPress={() => navigation.navigate(isRecruiter ? 'OfferListPage' : 'ApplicationListPage')}
             />
+=======
+            <Entypo name="arrow-long-right" size={16} color={COLORS.BLUE_LIGHT} onPress={() => alert('coming soon')} />
+>>>>>>> 8db66e9 (hotfix: lint)
           </View>
           <OfferCard
             t={t}
@@ -126,6 +135,7 @@ const Profil = ({ isRecruiter = false }) => {
             isRecruiter={isRecruiter}
             onPress={() => alert('coming soon')}
           />
+<<<<<<< HEAD
           <View style={styles.bottomTextWrapper}>
             <Text style={styles.bottomText}>
               {t('lastMessages')}
@@ -136,6 +146,11 @@ const Profil = ({ isRecruiter = false }) => {
               color={COLORS.BLUE_LIGHT}
               onPress={() => navigation.navigate('MessageListPage')}
             />
+=======
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={styles.bottomText}>Derniers messages</Text>
+            <Entypo name="arrow-long-right" size={16} color={COLORS.BLUE_LIGHT} onPress={() => alert('coming soon')} />
+>>>>>>> 8db66e9 (hotfix: lint)
           </View>
           <MessageCard
             t={t}

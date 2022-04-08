@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
   },
   button: {
-    marginTop: 20, 
+    marginTop: 20,
     flexDirection: 'row',
   },
 });
@@ -62,7 +62,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
 
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
 
-  
+
   const  onChangeMonthsBegin = selectedValues => {
 
     setInfo({ ...info, monthsBegin: selectedValues });
@@ -71,7 +71,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
   const  onChangeYearsBegin = selectedValues => {
 
     setInfo({ ...info, yearsBegin: selectedValues });
-  };  
+  };
   const  onChangeMonthsFinish = selectedValues => {
 
     setInfo({ ...info, monthsFinish: selectedValues });
@@ -108,7 +108,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
                   avatar="https://www.mecagine.com/wp-content/uploads/2019/04/picto-avisto-600px.jpg"
                   enterprise="Thales"
                   poste="Développeur"
-                  city= "Marseille"
+                  city="Marseille"
                   longPressBottomModalProps={{
                     title: t('whatDoYouWant'),
                     buttons: [{
@@ -125,7 +125,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
               );
             })) : (
             // eslint-disable-next-line react/jsx-indent
-            <ActivityIndicator style={{ top: height * 0.25 }}/>
+            <ActivityIndicator style={{ top: height * 0.25 }} />
           )
           }
           {experiencesInfo.map(key => (
@@ -143,18 +143,18 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
             <CustomPicker
               placeholder={t('months')}
               value={info.fromMonthBegin}
-              options = {Months}
-              selectedValue = {info.monthsBegin}
-              onValueChange = {onChangeMonthsBegin}
-              style = {styles.input}
+              options={Months}
+              selectedValue={info.monthsBegin}
+              onValueChange={onChangeMonthsBegin}
+              style={styles.input}
             />
             <CustomPicker
               placeholder={t('years')}
               value={info.fromYearBegin}
-              options = {Years}
-              selectedValue = {info.yearsBegin}
-              onValueChange = {onChangeYearsBegin}
-              style = {styles.input}
+              options={Years}
+              selectedValue={info.yearsBegin}
+              onValueChange={onChangeYearsBegin}
+              style={styles.input}
             />
           </View>
           <Text> Fin</Text>
@@ -162,18 +162,18 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
             <CustomPicker
               placeholder={t('months')}
               value={info.toMonthFinish}
-              options = {Months}
-              selectedValue = {info.monthsFinish}
-              onValueChange = {onChangeMonthsFinish}
-              style = {styles.input}
+              options={Months}
+              selectedValue={info.monthsFinish}
+              onValueChange={onChangeMonthsFinish}
+              style={styles.input}
             />
             <CustomPicker
               placeholder={t('years')}
               value={info.toYearFinish}
-              options = {Years}
-              selectedValue = {info.yearsFinish}
-              onValueChange = {onChangeYearsFinish}
-              style = {styles.input}
+              options={Years}
+              selectedValue={info.yearsFinish}
+              onValueChange={onChangeYearsFinish}
+              style={styles.input}
 
             />
           </View>

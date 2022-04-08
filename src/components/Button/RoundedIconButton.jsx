@@ -54,7 +54,7 @@ const RoundedIconButton = ({
 }) => (
   <CustomTouchableOpacity onPress={onPress}>
     <View style={[styles.boxButton, { backgroundColor, height: buttonSize, width: buttonSize }, style]}>
-      <Library name={name} size={iconSize} color={iconColor}/>
+      <Library name={name} size={iconSize} color={iconColor} />
     </View>
   </CustomTouchableOpacity>
 );
