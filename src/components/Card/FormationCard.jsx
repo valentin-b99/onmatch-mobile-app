@@ -1,6 +1,5 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
@@ -28,50 +27,20 @@ const styles = StyleSheet.create({
     color: COLORS.DARK_GREY,
     marginBottom: 3,
   },
-  lastMessage: {
+  message: {
     fontSize: 12,
     color: COLORS.BLACK,
   },
-  smallText: {
-    fontSize: 10,
-    fontWeight: 'bold',
-    color: COLORS.DARK_GREY,
-  },
-  bottomLine: {
-    marginTop: 5,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
 });
-
-const STATUS_MAPPING = {
-  noPlanned: {
-    icon: 'video-off',
-    color: COLORS.RED,
-  },
-  planned: {
-    icon: 'video',
-    color: COLORS.ORANGE,
-  },
-  done: {
-    icon: 'video-check',
-    color: COLORS.GREEN,
-  },
-};
 
 /**
  * This is the card of message used in the messages list for job seeker & recruiter
  *
- * @param {string} fullName - Define if the name of the contact.
+ * @param {string} enterprise - Define if the name of the contact.
  * @param {string} avatar - Define the avatar's uri of the contact.
- * @param {string} avatarStatus - Define the contact status.
- *                                Choices avatar's status: connected / disconected / idle
- * @param {string} lastMessageContent - Define the content text of the last message sent.
- * @param {string|Date} lastMessageDate - Define the date of when the last message was sent.
+ * @param {string} poste - Define the content text of the last message sent.
+ * @param {string} city - Define the date of when the last message was sent.
  * @param {Function} onPress - Define the action of the card when it press.
- * @param {string} status - Define the status of the application of the job seeker.
- *                          Choices: noPlanned / planned / done
  * @param {object} longPressBottomModalProps - Define if long time press display a bottom modal and
  *                                             define also the props of the modal. (Same as Custom Card props)
  *                                             Data structure: {
@@ -83,34 +52,24 @@ const STATUS_MAPPING = {
  *                                             }
  */
 const FormationCard = ({
-  entreprise,
+  enterprise,
   avatar,
-  avatarStatus,
   poste,
   city,
   onPress,
-  status,
   longPressBottomModalProps,
 }) => (
   <CustomCard onPress={onPress} longPressBottomModalProps={longPressBottomModalProps}>
-    {status && (
-      <MaterialCommunityIcons
-        name={STATUS_MAPPING[status]?.icon}
-        size={20}
-        color={STATUS_MAPPING[status]?.color}
-        style={styles.iconStatus}
-      />
-    )}
     <View style={styles.topLine}>
-      <CustomAvatar uri={avatar} status={avatarStatus} />
+      <CustomAvatar uri={avatar}/>
       <View style={styles.details}>
         <Text style={styles.name}>
-          {entreprise}
+          {enterprise}
         </Text>
-        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.lastMessage}>
+        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.message}>
           {poste}
         </Text>
-        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.lastMessage}>
+        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.message}>
           {city}
         </Text>
       </View>

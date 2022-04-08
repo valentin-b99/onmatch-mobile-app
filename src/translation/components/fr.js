@@ -170,6 +170,9 @@ export default {
   },
   createCvExperiencesPage: {
     subtitle: 'Créer un CV',
+    whatDoYouWant: 'Que voulez-vous faire?',
+    onlyDelete: 'Seulement supprimer cette candidature',
+    deleteAndSignal: 'Supprimer et signaler cette candidature',
     helper: 'Informations nécessaires',
     months: 'Mois',
     years: 'Année',
@@ -191,6 +194,9 @@ export default {
     helper: 'Informations nécessaires',
     skills: 'Competences',
     addSkills: 'Ajouter Compétence',
+    whatDoYouWant: 'Que voulez-vous faire?',
+    onlyDelete: 'Seulement supprimer cette candidature',
+    deleteAndSignal: 'Supprimer et signaler cette candidature',
     placeholder: {
       skills: 'JAVA',
     },

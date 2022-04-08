@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, ActivityIndicator, Dimensions } from 'react-native';
+import { View, StyleSheet, ActivityIndicator } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import WINDOW from 'constants/window';
@@ -9,7 +9,7 @@ import Header from 'components/Header/Header';
 import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
-import FormationCard from 'components/Card/FormationCard';
+import SkillCard from 'components/Card/SkillCard';
 
 
 const styles = StyleSheet.create({
@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
 // TODO: add api for login
 const CreateCvSkillsInfo = ({ navigation }) => {
   const [shouldShow, setShouldShow] = useState(false);
-  const height = Dimensions.get('window').height;
+  const height = WINDOW.height;
 
   const { t } = useTranslation('createCvSkillsPage');
 
@@ -36,7 +36,7 @@ const CreateCvSkillsInfo = ({ navigation }) => {
   const [info, setInfo] = useState({
     competences: '',
   });
-  const [formationCard] = useState([{}]);
+  const [experienceCard] = useState([{}]);
 
 
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
@@ -61,20 +61,20 @@ const CreateCvSkillsInfo = ({ navigation }) => {
         <View style={styles.container}>
           <RequiredFields />
           { shouldShow ? (
-            formationCard.map(key => {
+            experienceCard.map(key => {
               return (
-                <FormationCard
+                <SkillCard
                   key={key}
-                  avatar="https://www.mecagine.com/wp-content/uploads/2019/04/picto-avisto-600px.jpg"
-                  entreprise="JavaScript"
+                  img="https://www.mecagine.com/wp-content/uploads/2019/04/picto-avisto-600px.jpg"
+                  title="JavaScript"
                   longPressBottomModalProps={{
-                    title: 'Que voulez-vous faire ?',
+                    title: t('whatDoYouWant'),
                     buttons: [{
-                      text: 'Seulement supprimer cette candidature',
+                      text: t('onlyDelete'),
                       squared: true,
                       onPress: () => {setShouldShow(!shouldShow)},
                     }, {
-                      text: 'Supprimer et signaler cette candidature',
+                      text: t('deleteAndSignal'),
                       invertColor: true,
                     }],
                   }

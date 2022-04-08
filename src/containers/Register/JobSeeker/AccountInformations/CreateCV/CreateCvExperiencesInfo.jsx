@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, ActivityIndicator, Dimensions, Text } from 'react-native';
+import { View, StyleSheet, ActivityIndicator, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import WINDOW from 'constants/window';
@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
 // TODO: add api for login
 const CreateCvExperiencesInfo = ({ navigation }) => {
   const [shouldShow, setShouldShow] = useState(false);
-  const height = Dimensions.get('window').height;
+  const height = WINDOW.height;
   const { t } = useTranslation('createCvExperiencesPage');
 
 
@@ -106,17 +106,17 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
                 <FormationCard
                   key={key}
                   avatar="https://www.mecagine.com/wp-content/uploads/2019/04/picto-avisto-600px.jpg"
-                  entreprise="Thales"
+                  enterprise="Thales"
                   poste="Développeur"
                   city= "Marseille"
                   longPressBottomModalProps={{
-                    title: 'Que voulez-vous faire ?',
+                    title: t('whatDoYouWant'),
                     buttons: [{
-                      text: 'Seulement supprimer cette candidature',
+                      text: t('onlyDelete'),
                       squared: true,
                       onPress: () => {setShouldShow(!shouldShow)},
                     }, {
-                      text: 'Supprimer et signaler cette candidature',
+                      text: t('deleteAndSignal'),
                       invertColor: true,
                     }],
                   }
