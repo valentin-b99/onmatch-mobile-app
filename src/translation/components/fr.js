@@ -20,6 +20,8 @@ export default {
       shortDate: '[Le] DD/MM/YYYY',
     },
     fullName: '{{ firstName }} {{ lastName }}',
+    year: '{{ count }} an',
+    year_plural: '{{ count }} ans',
     questionNumber: 'Question {{ number }}',
     questionNumberColons: '$t(questionNumber) :',
     applicationStatus: {
@@ -185,5 +187,15 @@ export default {
     errorNoId: 'Oops, aucun id fourni...',
     recruiterStatusNoViewed: "Le recruteur n'a pas encore visionné votre candidature.",
     recruiterStatusViewedAt: 'Le recruteur a visionné votre candidature pour la dernière fois {{ date }}.',
+  },
+  profilePage: {
+    welcomeOnYourProfile: 'Bienvenue sur ton profil !',
+    ageAndTitle: '$t(common:year), {{ title }}',
+    settings: 'Paramètres',
+    cv: 'CV',
+    subscription: 'Abonnement',
+    lastApplications: 'Dernières candaditures',
+    lastOffers: "Dernières offres d'emploi",
+    lastMessages: 'Derniers messages',
   },
 };
