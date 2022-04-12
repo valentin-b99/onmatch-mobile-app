@@ -1,5 +1,10 @@
 image: node:16.14.0-alpine
 
+only:
+  - merge_requests
+  - master
+  - dev
+
 stages:
   - install
   - build
