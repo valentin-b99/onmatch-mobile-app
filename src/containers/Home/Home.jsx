@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, StyleSheet, Text, Animated, PanResponder } from 'react-native';
 import { FontAwesome, Fontisto } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
@@ -60,6 +61,7 @@ const styles = StyleSheet.create({
 });
 
 const Home = ({ navigation }) => {
+  const { t } = useTranslation('homePage');
   const container = useContainerDimensions();
 
   // TODO
@@ -162,13 +164,11 @@ const Home = ({ navigation }) => {
     <Layout type="centeredOval">
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
-          <CustomAvatar uri={jobSeekerConnected.avatar} onPress={() => navigation.navigate('Profil')} />
+          <CustomAvatar uri={jobSeekerConnected.avatar} onPress={() => navigation.navigate('ProfilePage')} />
           <View style={styles.topBarText}>
             <TextLogo height={20} />
             <Text style={styles.username}>
-              {jobSeekerConnected.firstName}
-              &nbsp;
-              {jobSeekerConnected.lastName}
+              {t('common:fullName', { firstName: jobSeekerConnected.firstName, lastName: jobSeekerConnected.lastName })}
             </Text>
           </View>
         </View>

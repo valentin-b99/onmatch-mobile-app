@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { Keyboard, StyleSheet, View, Text } from 'react-native';
+import { Keyboard, StyleSheet, View, Text, TouchableOpacity } from 'react-native';
 import { useDispatch } from 'react-redux';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,7 +12,6 @@ import { getNavbarDisplay } from 'redux/navbar/selector';
 import { keyboardIsShow as setKeyboardIsShow, keyboardIsHide as setKeyboardIsHide } from 'redux/navbar/actions';
 
 import { NAVBAR_JOB_SEEKER_TABS, NAVBAR_RECRUITER_TABS } from 'navigation/navbar';
-import { TouchableOpacity } from 'react-native-gesture-handler';
 
 export const NAVBAR_HEIGHT = 50;
 

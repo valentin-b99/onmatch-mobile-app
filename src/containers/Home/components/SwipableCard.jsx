@@ -54,6 +54,7 @@ const SwipableCard = ({
     <Animated.View
       style={[
         styles.card,
+        !isFirst && { zIndex: 0 },
         isFirst && animatedFirstCardStyle,
         isThird && { opacity: thirdCardOpacity },
       ]}

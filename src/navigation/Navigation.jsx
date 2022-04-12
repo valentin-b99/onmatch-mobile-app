@@ -12,7 +12,7 @@ import MandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/Man
 import CreateCvChoice from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvChoice';
 import CreateCvMandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvMandatoryInfo';
 import Home from 'containers/Home/Home';
-import Profil from 'containers/Profil/Profil';
+import Profile from 'containers/Profile/Profile';
 import ApplicationList from 'containers/Offers/ApplicationList';
 import Offer from 'containers/Offers/Offer';
 import MessageList from 'containers/Messages/MessageList';
@@ -35,7 +35,7 @@ const Navigation = () => (
       <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice} />
       <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/MandatoryInfo" component={CreateCvMandatoryInfo} />
 
-      <Stack.Screen name="Profil" component={Profil} />
+      <Stack.Screen name="ProfilPage" component={Profil} />
       <Stack.Screen name="CvTheque" component={CvTheque} />
 
       <Stack.Screen name="HomePage" component={Home} />
