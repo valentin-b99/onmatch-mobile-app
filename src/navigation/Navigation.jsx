@@ -35,7 +35,7 @@ const Navigation = () => (
       <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice} />
       <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/MandatoryInfo" component={CreateCvMandatoryInfo} />
 
-      <Stack.Screen name="ProfilPage" component={Profil} />
+      <Stack.Screen name="ProfilPage" component={Profile} />
       <Stack.Screen name="CvTheque" component={CvTheque} />
 
       <Stack.Screen name="HomePage" component={Home} />

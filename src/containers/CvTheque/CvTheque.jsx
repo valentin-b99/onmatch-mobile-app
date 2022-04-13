@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import Layout from '../../components/Layout/Layout';
-import OfferCard  from '../../components/Card/OfferCard';
 import { useContainerDimensions } from '../../hooks/container';
 import jobSeekerConnected from '../../mockData/jobSeekerConnected';
 import CustomRoundInput from '../../components/Input/CustomRoundInput';
 import COLORS from '../../constants/colors';
-import MessageCard from '../../components/Card/MessageCard';
+import CVCard from './components/CVCard';
+import recruiterConnected from '../../mockData/recruiterConnected';
 
 const styles = StyleSheet.create({
   container: {
@@ -32,7 +32,7 @@ const CvTheque = () => {
   const [search, setSearch] = useState('');
   //TODO
   // eslint-disable-next-line no-unused-vars
-  const [messages, setMessages] = useState(jobSeekerConnected.lastMessages);
+  const [cv, setCv] = useState(recruiterConnected.cvtheque);
 
   // eslint-disable-next-line no-unused-vars
   const handleDeleteMessage = id => () => {
@@ -60,17 +60,15 @@ const CvTheque = () => {
           onChangeText={setSearch}
           style={styles.searchBar}
         />
-        {messages.map(value => (
-          <MessageCard
+        {cv.map(value => (
+          <CVCard
             key={value.id}
             t={t}
-            firstName={value.recipient.firstName}
-            lastName={value.recipient.lastName}
-            avatar={value.recipient.avatar}
-            // lastMessageContent={value.content}
-            lastMessageDate={value.created_at}
-            // lastMessageSentByYou={value.author.id === jobSeekerConnected.id}
-            // lastMessageUnread={!value.readed_at}
+            firstName={value.firstName}
+            lastName={value.lastName}
+            avatar={value.avatar}
+            profession={value.title}
+            skills={value.skills}
             onPress={() => alert('coming soon')}
             longPressBottomModalProps={{
               title: t('bottomModalTitle'),
