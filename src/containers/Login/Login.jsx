@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useContainerDimensions } from 'hooks/container';
+import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
@@ -23,11 +24,21 @@ const styles = StyleSheet.create({
 const Login = ({ navigation }) => {
   const { t } = useTranslation('loginPage');
   const container = useContainerDimensions();
+  const { login } = useStrapi();
 
-  const handleConnect = () => {
-    // TODO connect
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
-    navigation.navigate('HomePage');
+  const handleChange = method => ({ nativeEvent: { text } }) => method(text);
+
+  const handleConnect = async () => {
+    try {
+      await login({ identifier: email, password });
+      navigation.navigate('HomePage');
+    } catch(e) {
+      console.error(e); // TODO sentry
+      alert('An error occured!'); // TODO translate
+    }
   };
 
   return (
@@ -44,11 +55,13 @@ const Login = ({ navigation }) => {
               placeholder={t('common:placeholder.email')}
               style={{ marginBottom: 30 }}
               label={t('common:email')}
+              onChange={handleChange(setEmail)}
             />
             <CustomInput
               placeholder={t('common:placeholder.password')}
               type="password"
               label={t('common:password')}
+              onChange={handleChange(setPassword)}
             />
             <TextButton onPress={() => navigation.navigate('ForgotPasswordPage')} style={{ alignSelf: 'flex-end' }}>
               {t('forgotPassword')}
