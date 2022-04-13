@@ -20,6 +20,8 @@ export default {
       shortDate: '[Le] DD/MM/YYYY',
     },
     fullName: '{{ firstName }} {{ lastName }}',
+    year: '{{ count }} an',
+    year_plural: '{{ count }} ans',
     questionNumber: 'Question {{ number }}',
     questionNumberColons: '$t(questionNumber) :',
     applicationStatus: {
@@ -192,5 +194,15 @@ export default {
     bottomModalTitle: 'Que voulez-vous faire ?',
     bottomModalDeleteButton: 'Seulement supprimer cette candidature',
     bottomModalDeleteAndReportButton: 'Supprimer et signaler cette candidature',
+  },
+  profilePage: {
+    welcomeOnYourProfile: 'Bienvenue sur ton profil !',
+    ageAndTitle: '$t(common:year), {{ title }}',
+    settings: 'Paramètres',
+    cv: 'CV',
+    subscription: 'Abonnement',
+    lastApplications: 'Dernières candaditures',
+    lastOffers: "Dernières offres d'emploi",
+    lastMessages: 'Derniers messages',
   },
 };

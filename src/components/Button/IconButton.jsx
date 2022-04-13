@@ -1,6 +1,6 @@
 import React from 'react';
-import { StyleSheet } from 'react-native';
-import Icons from '@expo/vector-icons';
+import { StyleSheet, Text, View } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
@@ -13,6 +13,15 @@ const SIZE_MAPPING = {
 };
 
 const styles = StyleSheet.create({
+  container: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  label: {
+    textAlign: 'center',
+    color: COLORS.WHITE,
+    fontWeight: '500',
+  },
   boxIcon: {
     shadowColor: COLORS.BLACK,
     shadowOffset: {
@@ -38,16 +47,25 @@ const styles = StyleSheet.create({
  * @param {Function} onPress - Define the fuction when the button is pressed.
  * @param {string} size - Define if the button size.
  *                        Choices: normal (default) / small / large
+ * @param {string} label - Define an optional label to the button
  */
 const IconButton = ({
   name,
-  Library = Icons.MaterialCommunityIcons,
+  Library = MaterialCommunityIcons,
   color = COLORS.WHITE_08,
   onPress,
   size = 'normal',
+  label,
 }) => (
   <CustomTouchableOpacity onPress={onPress}>
-    <Library style={styles.boxIcon} name={name} size={SIZE_MAPPING[size]} color={color}/>
+    <View style={styles.container}>
+      <Library style={styles.boxIcon} name={name} size={SIZE_MAPPING[size]} color={color} />
+      {label && (
+        <Text style={styles.label}>
+          {label}
+        </Text>
+      )}
+    </View>
   </CustomTouchableOpacity>
 );
 
