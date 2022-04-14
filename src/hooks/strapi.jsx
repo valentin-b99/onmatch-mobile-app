@@ -3,7 +3,7 @@ import axios from 'axios';
 import join from 'url-join';
 import { useDispatch } from 'react-redux';
 
-import { getUser as useCurrentUser, getUserToken as useCurrentUserToken } from 'redux/user/selector';
+import { getUserData as useCurrentUserData, getUserToken as useCurrentUserToken } from 'redux/user/selector';
 import {
   setData as setUserData,
   updateData as updateUserData,
@@ -29,7 +29,7 @@ const axiosInstance = axios.create({
 export const useStrapi = () => {
   const dispatch = useDispatch();
 
-  const currentUser = useCurrentUser();
+  const currentUserData = useCurrentUserData();
   const currentUserToken = useCurrentUserToken();
 
   useEffect(() => {
@@ -137,7 +137,7 @@ export const useStrapi = () => {
 
   const setToken = async token => dispatch(setUserToken(token));
 
-  const getUser = () => currentUser;
+  const getUser = () => currentUserData;
 
   const setUser = async user => dispatch(setUserData(user));
 
