@@ -34,7 +34,7 @@ import { NAVBAR_HEIGHT } from 'components/Layout/components/Navbar';
  *                    handleOnLayout: Give it to you first View! This one allow us to calculate automatically the height
  *                   }
  */
-const useContainerDimensions = () => {
+export const useContainerDimensions = () => {
   const insets = useSafeAreaInsets();
   const navbarDisplay = getNavbarDisplay();
 
@@ -63,5 +63,3 @@ const useContainerDimensions = () => {
     },
   };
 };
-
-export { useContainerDimensions };

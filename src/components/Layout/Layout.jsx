@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import COLORS from 'constants/colors';
 
 import { hide as setHideNavbar, show as setShowNavbar } from 'redux/navbar/actions';
+import DataFetcher from 'redux/DataFetcher';
 
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
@@ -77,7 +78,7 @@ const styles = StyleSheet.create({
  * @param {boolean} loading - Define if the loading screen should be displayed.
  *                            Default: false
  * @param {boolean} hideNavbar - Define if the bottom navbar is hide.
-= *                              Default: false
+ *                               Default: false
  */
 const Layout = ({
   scrollable = false,
@@ -105,50 +106,52 @@ const Layout = ({
   const handleBack = () => navigation.goBack();
 
   return (
-    <View style={styles.containerWrapper}>
-      <LoadingScreen loading={loading} />
-      <ContainerComponent>
-        {type === 'centeredOval' ? (
-          <CenteredOvalGradient large={large} />
-        ) : type === 'tiltedOval' ? (
-          <TiltedOvalGradient large={large} />
-        ) : type === 'wave' ? (
-          <WaveGradient medium={medium} large={large} />
-        ) : type === 'full' ? (
-          <FullGradient />
-        ) : null}
-        <SafeAreaView style={[styles.container, containerStyle]}>
-          {(backButton || closeButton || avatar) && (
-            <View style={styles.topElements}>
-              {(backButton || closeButton) && (
-                <CustomTouchableOpacity
-                  onPress={backButton
-                    ? typeof backButton === 'function'
-                      ? backButton
-                      : handleBack
-                    : closeButton
-                  }
-                  style={styles.leftButton}
-                  activeOpacity={0.7}
-                >
-                  {backButton && (
-                    <Entypo name="chevron-thin-left" size={32} color={COLORS.WHITE} />
-                  )}
-                  {closeButton && (
-                    <AntDesign name="close" size={32} color={COLORS.WHITE} />
-                  )}
-                </CustomTouchableOpacity>
-              )}
-              {avatar && (
-                <CustomAvatar uri={avatar} onPress={onPressAvatar} style={styles.avatar} />
-              )}
-            </View>
-          )}
-          {children}
-        </SafeAreaView>
-      </ContainerComponent>
-      <Navbar />
-    </View>
+    <DataFetcher>
+      <View style={styles.containerWrapper}>
+        <LoadingScreen loading={loading} />
+        <ContainerComponent>
+          {type === 'centeredOval' ? (
+            <CenteredOvalGradient large={large} />
+          ) : type === 'tiltedOval' ? (
+            <TiltedOvalGradient large={large} />
+          ) : type === 'wave' ? (
+            <WaveGradient medium={medium} large={large} />
+          ) : type === 'full' ? (
+            <FullGradient />
+          ) : null}
+          <SafeAreaView style={[styles.container, containerStyle]}>
+            {(backButton || closeButton || avatar) && (
+              <View style={styles.topElements}>
+                {(backButton || closeButton) && (
+                  <CustomTouchableOpacity
+                    onPress={backButton
+                      ? typeof backButton === 'function'
+                        ? backButton
+                        : handleBack
+                      : closeButton
+                    }
+                    style={styles.leftButton}
+                    activeOpacity={0.7}
+                  >
+                    {backButton && (
+                      <Entypo name="chevron-thin-left" size={32} color={COLORS.WHITE} />
+                    )}
+                    {closeButton && (
+                      <AntDesign name="close" size={32} color={COLORS.WHITE} />
+                    )}
+                  </CustomTouchableOpacity>
+                )}
+                {avatar && (
+                  <CustomAvatar uri={avatar} onPress={onPressAvatar} style={styles.avatar} />
+                )}
+              </View>
+            )}
+            {children}
+          </SafeAreaView>
+        </ContainerComponent>
+        <Navbar />
+      </View>
+    </DataFetcher>
   );
 };
 

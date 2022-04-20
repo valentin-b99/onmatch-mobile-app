@@ -1,30 +1,51 @@
-/* eslint-disable no-unused-vars */
+import { useEffect } from 'react';
 import axios from 'axios';
 import join from 'url-join';
+import { useDispatch } from 'react-redux';
+
+import { getUserData as useCurrentUserData, getUserToken as useCurrentUserToken } from 'redux/user/selector';
+import {
+  setData as setUserData,
+  updateData as updateUserData,
+  setToken as setUserToken,
+  resetToken as resetUserToken,
+} from 'redux/user/actions';
 
 import Config from '../../config';
 
 const axiosDefaultOptions = {
   url: 'http://localhost:1337/',
-  prefix: '/api',
+  prefix: '',
   responseType: 'json',
   ...Config.api,
 };
 
-const useStrapi = () => {
-  const axiosInstance = axios.create({
-    baseURL: join(axiosDefaultOptions.url, axiosDefaultOptions.prefix),
-    ...axiosDefaultOptions,
-  });
+const axiosInstance = axios.create({
+  baseURL: join(axiosDefaultOptions.url,
+    axiosDefaultOptions.prefix),
+  ...axiosDefaultOptions,
+});
+
+export const useStrapi = () => {
+  const dispatch = useDispatch();
+
+  const currentUserData = useCurrentUserData();
+  const currentUserToken = useCurrentUserToken();
+
+  useEffect(() => {
+    if (!currentUserToken) return;
+
+    fetchUser();
+  }, [currentUserToken]);
 
   axiosInstance.interceptors.request.use(config => {
-    /*const token = this.getToken();
+    const token = getToken();
     if (token) {
       config.headers = {
         ...config.headers,
         Authorization: `Bearer ${token}`,
       };
-    }*/
+    }
 
     return config;
   });
@@ -54,107 +75,75 @@ const useStrapi = () => {
     }
   };
 
-  const login = async data => {
-    //this.removeToken();
-    const { user, jwt } = await request('post', '/auth/local', { data });
-    //this.setToken(jwt);
-    //this.user = user;
+  const login = async ({ identifier, password }) => {
+    await removeToken();
+    const { user, jwt } = await request('post', '/auth/local', { data: { identifier, password } });
+    await setToken(jwt);
+    await setUser(user);
     return { user, jwt };
   };
 
-  const register = async data => {
-    //this.removeToken();
+  const register = async data => { // TODO
+    await removeToken();
     const { user, jwt } = await request('post', '/auth/local/register', { data });
-    //this.setToken(jwt);
-    //this.user = user;
+    await setToken(jwt);
+    await setUser(user);
     return { user, jwt };
   };
 
-  const forgotPassword = async data => {
-    //this.removeToken();
+  const forgotPassword = async data => { // TODO
+    await removeToken();
     return request('post', '/auth/forgot-password', { data });
   };
 
-  const resetPassword = async data => {
-    //this.removeToken();
+  const resetPassword = async data => { // TODO
+    await removeToken();
     const { user, jwt } = await request('post', '/auth/reset-password', { data });
-    //this.setToken(jwt);
-    //this.user = user;
+    await setToken(jwt);
+    await setUser(user);
     return { user, jwt };
   };
 
-  const sendEmailConfirmation = async data => {
-    return request('post', '/auth/send-email-confirmation', { data });
+  const sendEmailConfirmation = data => request('post', '/auth/send-email-confirmation', { data }); // TODO
+
+  const logout = async () => {
+    await setUser(null);
+    await removeToken();
   };
 
-  const logout = () => {
-    //this.user = null;
-    //this.removeToken();
-  };
+  const find = (contentType, params) => request('get', `/${contentType}`, { params });
 
-  const find = (contentType, params) => {
-    return request('get', `/${contentType}`, { params });
-  };
+  const findOne = (contentType, id, params) => request('get', `/${contentType}/${id}`, { params });
 
-  const findOne = (contentType, id, params) => {
-    return request('get', `/${contentType}/${id}`, { params });
-  };
+  const create = (contentType, data, params) => request('post', `/${contentType}`, { data: { data }, params });
 
-  const create = (contentType, data, params) => {
-    return request('post', `/${contentType}`, { data: { data }, params });
-  };
+  const update = (contentType, id, data, params) => request('put', `/${contentType}/${id}`, { data: { data }, params });
 
-  const update = (contentType, id, data, params) => {
-    return request('put', `/${contentType}/${id}`, { data: { data }, params });
-  };
-
-  const _delete = (contentType, id, params) => {
-    return request('delete', `/${contentType}/${id}`, { params });
-  };
+  const _delete = (contentType, id, params) => request('delete', `/${contentType}/${id}`, { params });
 
   const fetchUser = async () => {
     try {
       const user = await request('get', '/users/me');
-      //this.user = user;
+      await setUser(user);
+      return user;
     } catch (e) {
-      logout();
+      await logout();
     }
-
-    return this.user;
-  };
-
-  const getToken = () => {
-    /*const { useLocalStorage, key } = this.options.store;
-    if (isBrowser()) {
-      const token = useLocalStorage
-        ? window.localStorage.getItem(key)
-        : (Cookies.get(key) as string);
-
-      if (typeof token === "undefined") return null;
-
-      return token;
-    }*/
 
     return null;
   };
 
-  const setToken = token => {
-    /*const { useLocalStorage, key, cookieOptions } = this.options.store;
-    if (isBrowser()) {
-      useLocalStorage
-        ? window.localStorage.setItem(key, token)
-        : Cookies.set(key, token, cookieOptions);
-    }*/
-  };
+  const getToken = () => currentUserToken;
 
-  const removeToken = () => {
-    /*const { useLocalStorage, key } = this.options.store;
-    if (isBrowser()) {
-      useLocalStorage
-        ? window.localStorage.removeItem(key)
-        : Cookies.remove(key);
-    }*/
-  };
+  const setToken = async token => dispatch(setUserToken(token));
+
+  const getUser = () => currentUserData;
+
+  const setUser = async user => dispatch(setUserData(user));
+
+  const updateUser = async user => dispatch(updateUserData(user));
+
+  const removeToken = async () => dispatch(resetUserToken());
 
   return {
     request,
@@ -172,8 +161,9 @@ const useStrapi = () => {
     fetchUser,
     getToken,
     setToken,
+    getUser,
+    setUser,
+    updateUser,
     removeToken,
   };
 };
-
-export default { useStrapi };
