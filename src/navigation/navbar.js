@@ -12,7 +12,7 @@ export const NAVBAR_JOB_SEEKER_TABS = [
     icon: 'file-multiple',
   },
   {
-    name: 'ProfilePage',
+    name: 'ProfilPage',
     icon: 'account',
   },
 ];

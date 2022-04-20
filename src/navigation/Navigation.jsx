@@ -16,6 +16,8 @@ import Profile from 'containers/Profile/Profile';
 import ApplicationList from 'containers/Offers/ApplicationList';
 import Offer from 'containers/Offers/Offer';
 import MessageList from 'containers/Messages/MessageList';
+import CvTheque from '../containers/CvTheque/CvTheque';
+import Cv from '../containers/CvTheque/Cv';
 
 const Stack = createNativeStackNavigator();
 
@@ -34,7 +36,9 @@ const Navigation = () => (
       <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice} />
       <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/MandatoryInfo" component={CreateCvMandatoryInfo} />
 
-      <Stack.Screen name="ProfilePage" component={Profile} />
+      <Stack.Screen name="ProfilPage" component={Profile} />
+      <Stack.Screen name="CvTheque" component={CvTheque} />
+      <Stack.Screen name="Cv" component={Cv} />
 
       <Stack.Screen name="HomePage" component={Home} />
 
