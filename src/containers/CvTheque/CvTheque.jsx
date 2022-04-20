@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const CvTheque = () => {
+const CvTheque = ({ navigation }) => {
   const { t } = useTranslation('cvThequePage');
   const container = useContainerDimensions();
 
@@ -69,7 +69,7 @@ const CvTheque = () => {
             avatar={value.avatar}
             profession={value.title}
             skills={value.skills}
-            onPress={() => alert('coming soon')}
+            onPress={() => navigation.navigate('Cv', { id: value.id })}
             longPressBottomModalProps={{
               title: t('bottomModalTitle'),
               buttons: [
