@@ -34,7 +34,6 @@ const Login = ({ navigation }) => {
   const handleConnect = async () => {
     try {
       await login({ identifier: email, password });
-      navigation.navigate('HomePage');
     } catch(e) {
       console.error(e); // TODO sentry
       alert('An error occured!'); // TODO translate

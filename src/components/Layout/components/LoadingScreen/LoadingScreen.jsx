@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const ANIMATION_DURATION = 500;
+const ANIMATION_DURATION = 0;
 
 const LoadingScreen = ({ loading }) => {
   const dispatch = useDispatch();

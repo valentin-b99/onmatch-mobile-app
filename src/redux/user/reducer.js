@@ -10,20 +10,7 @@ export const persistConfig = {
 
 const initialState = {
   token: undefined,
-  data: {
-    id: undefined,
-    email: undefined,
-    created_at: undefined,
-    updated_at: undefined,
-    confirmed: false,
-    blocked: false,
-    role: {
-      id: undefined,
-      name: undefined,
-      description: undefined,
-      type: undefined,
-    },
-  },
+  data: undefined,
 };
 
 const reducer = (state = initialState, action) => {

@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
+
+import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import FullLogo from 'components/Logo/FullLogo';
@@ -39,6 +41,16 @@ const styles = StyleSheet.create({
 
 const Welcome = ({ navigation }) => {
   const { t } = useTranslation('welcomePage');
+  const { getUser } = useStrapi();
+  const currentUser = getUser();
+
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    if (currentUser !== undefined) {
+      setIsLoading(false);
+    }
+  }, [currentUser]);
 
   //TODO: savoir si qqun et deja connecté
 
@@ -47,6 +59,7 @@ const Welcome = ({ navigation }) => {
       type="full"
       hideNavbar
       containerStyle={styles.container}
+      loading={isLoading}
     >
       <View style={styles.wrapper}>
         <View style={styles.topBox}>
