@@ -36,19 +36,18 @@ const styles = StyleSheet.create({
  *
  * @param {Function} t - Define the translate method.
  * @param {string|number} number - Define the number order of the question.
- * @param {string} children - Define the question text.
+ * @param {string} question - Define the question text.
  */
-const QuestionCardPreInterview = ({ t, number, children }) => (
+const QuestionCardPreInterview = ({ t, number, question }) => (
   <CustomCard shadow="none" style={styles.card}>
     <Text style={styles.title}>
       {t('questionNumberColons', { number })}
     </Text>
     <Text style={styles.question}>
-      {children}
+      {question}
     </Text>
     <Text style={styles.helper}>
-      {/* TODO translate */}
-      Pas de panique ! Vous pouvez recommencer si besoin !
+      {t('dontPanicRetry')}
     </Text>
   </CustomCard>
 );
