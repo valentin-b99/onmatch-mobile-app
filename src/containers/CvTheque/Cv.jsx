@@ -115,7 +115,7 @@ const Cv = ({ navigation, route: { params: { id } } }) => {
     >
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <View style={styles.header}>
-          <CustomAvatar uri={jobSeekerConnected.avatar} size="large" editable onPress={() => alert('coming soon')}/>
+          <CustomAvatar uri={jobSeekerConnected.avatar} size="large" editable onPress={() => alert('coming soon')} />
           <Text style={styles.headerTitle}>{`${jobSeekerConnected.firstName} ${jobSeekerConnected.lastName}`}</Text>
           <Text style={styles.headerCompany}>{`${jobSeekerConnected.title}, ${jobSeekerConnected.city}`}</Text>
         </View>

@@ -183,7 +183,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
             <CustomPicker
               placeholder={t('years')}
               value={info.toYearFinish}
-              options={YEARS.map(year => ({
+              options={yearsChoices.map(year => ({
                 value: year,
                 label: year,
               }))}
