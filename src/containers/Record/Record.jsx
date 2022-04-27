@@ -137,7 +137,7 @@ const Record = ({ route, navigation }) => {
           isLooping
         />
         <View style={{ alignItems: 'center' }}>
-          <CustomButton 
+          <CustomButton
             onPress={() => sendVideo()}
           >
             {t('sendVideo')}
@@ -172,7 +172,7 @@ const Record = ({ route, navigation }) => {
         <View style={styles.icons}>
           {recording ? (
             <TouchableOpacity style={styles.iconBtn} onPress={() => stopVideo()}>
-              <View style={styles.liveIcon}/>
+              <View style={styles.liveIcon} />
             </TouchableOpacity>
           ) : (
             <TouchableOpacity style={styles.iconBtn} onPress={() => takeVideo()}>

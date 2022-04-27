@@ -185,7 +185,20 @@
     "react/jsx-no-useless-fragment": "off",
     "react-hooks/exhaustive-deps": "off",
     "react-hooks/rules-of-hooks": "off",
-    "react/no-array-index-key": "error"
+    "react/no-array-index-key": "error",
+    "no-trailing-spaces": "error",
+    "react/jsx-equals-spacing": [
+      2,
+      "never"
+    ],
+    "react/jsx-space-before-closing": [
+      1,
+      "always"
+    ],
+    "react/jsx-boolean-value": [
+      "error",
+      "never"
+    ]
   },
   "overrides": [
     {

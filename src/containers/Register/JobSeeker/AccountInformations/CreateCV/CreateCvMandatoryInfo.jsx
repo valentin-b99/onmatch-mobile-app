@@ -11,6 +11,13 @@ import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 
+const MANDATORY_INFO = [
+  'firstName',
+  'lastName',
+  'country',
+  'city',
+];
+
 const styles = StyleSheet.create({
   container: {
     marginTop: WINDOW.height * 0.11,
@@ -21,23 +28,20 @@ const styles = StyleSheet.create({
 });
 
 // TODO: add api for login
-const CreateCvMandatoryInfo = () => {
+const CreateCvMandatoryInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvMandatoryInfoPage');
 
   const [info, setInfo] = useState({
-    firstName: '',
-    lastName: '',
-    country: '',
-    city: '',
-    phoneNumber: '',
+    ...MANDATORY_INFO.reduce((acc, k) => ({ ...acc, [k]: '' }), {}),
   });
 
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
 
   const handleSubmit = () => {
     // TODO upload
+    navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvStudingInfo');
 
-    alert('coming soon');
+    navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage');
   };
 
   return (
@@ -52,42 +56,19 @@ const CreateCvMandatoryInfo = () => {
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>
           <RequiredFields t={t} />
-          <CustomInput
-            placeholder={t('placeholder.firstName')}
-            label={t('firstName')}
-            required
-            value={info.firstName}
-            onChange={handleOnChange('firstName')}
-            style={styles.input}
-          />
-          <CustomInput
-            placeholder={t('placeholder.lastName')}
-            label={t('lastName')}
-            required
-            value={info.lastName}
-            onChange={handleOnChange('lastName')}
-            style={styles.input}
-          />
-          <CustomInput
-            placeholder={t('placeholder.country')}
-            label={t('country')}
-            required
-            value={info.country}
-            onChange={handleOnChange('country')}
-            style={styles.input}
-          />
-          <View style={styles.input}>
+          {MANDATORY_INFO.map(key => (
             <CustomInput
-              placeholder={t('placeholder.city')}
-              label={t('city')}
-              required
-              value={info.city}
-              onChange={handleOnChange('city')}
+              key={key}
+              placeholder={t(`placeholder.${key}`)}
+              label={t(key)}
+              value={info[key]}
+              onChange={handleOnChange(key)}
+              style={styles.input}
             />
-            <HelperText grey style={{ marginTop: 5 }}>
-              {t('cityHelper')}
-            </HelperText>
-          </View>
+          ))}
+          <HelperText grey style={{ marginTop: 5, marginBottom: 35 }}>
+            {t('cityHelper')}
+          </HelperText>
           <CustomInput
             placeholder={t('placeholder.phoneNumber')}
             label={t('phoneNumber')}

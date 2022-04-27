@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const Profil = ({ isRecruiter = false }) => {
+const Profile = ({ isRecruiter = false }) => {
   const navigation = useNavigation();
   const container = useContainerDimensions();
   const { t } = useTranslation('profilePage');
@@ -124,6 +124,7 @@ const Profil = ({ isRecruiter = false }) => {
             title={JobSeekerConnected.offersAvailable[0].title}
             logo={JobSeekerConnected.offersAvailable[0].company.logo}
             isRecruiter={isRecruiter}
+            status={JobSeekerConnected.applications[0].status}
             onPress={() => alert('coming soon')}
           />
           <View style={styles.bottomTextWrapper}>
@@ -153,4 +154,4 @@ const Profil = ({ isRecruiter = false }) => {
   );
 };
 
-export default Profil;
+export default Profile;

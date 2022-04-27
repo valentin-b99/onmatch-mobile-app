@@ -190,9 +190,9 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
           <TitleText style={styles.title}>Pré-entretien</TitleText>
           {offer.preInterviewQuestions.map((question, i) => (
             <QuestionCardApplication
-              key={question.id} 
-              t={t} 
-              number={i + 1} 
+              key={question.id}
+              t={t}
+              number={i + 1}
               onPress={() => {questionPressed(i + 1, question.question)}}
             >
               {question.question}

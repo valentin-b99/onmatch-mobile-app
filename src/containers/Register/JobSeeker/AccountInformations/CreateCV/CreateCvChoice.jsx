@@ -31,8 +31,7 @@ const CreateCvChoice = ({ navigation }) => {
   const container = useContainerDimensions();
 
   const handleUploadCV = () => {
-    // TODO upload
-
+    //TODO upload
     alert('coming soon');
   };
 
@@ -62,7 +61,9 @@ const CreateCvChoice = ({ navigation }) => {
                 </Text>
               </Text>
             </CustomButton>
-            <CustomButton onPress={() => navigation.navigate('JobSeeker/AccountInformations/CreateCV/MandatoryInfo')}>
+            <CustomButton
+              onPress={() => navigation.navigate('JobSeeker/AccountInformations/CreateCV/MandatoryInfoPage')}
+            >
               {t('createCv')}
             </CustomButton>
           </View>
