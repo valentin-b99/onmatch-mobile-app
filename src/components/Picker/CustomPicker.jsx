@@ -6,7 +6,7 @@ import COLORS from 'constants/colors';
 
 const styles = StyleSheet.create({
   picker: {
-    backgroundColor: COLORS.WHITE,
+    backgroundColor: COLORS.GREY_EXTRA_LIGHT,
     borderRadius: 4,
     shadowColor: COLORS.BLACK,
     shadowOffset: {

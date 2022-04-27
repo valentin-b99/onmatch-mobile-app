@@ -79,7 +79,7 @@ const Register = ({ navigation }) => {
             <CustomInput
               placeholder={t('common:placeholder.password')}
               type="password"
-              label={t('common:placeholder.password')}
+              label={t('common:password')}
               required
             />
             <CustomSwitch

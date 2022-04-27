@@ -63,7 +63,7 @@ const Welcome = ({ navigation }) => {
     >
       <View style={styles.wrapper}>
         <View style={styles.topBox}>
-          <FullLogo/>
+          <FullLogo />
           <Text style={styles.welcome}>{t('title')}</Text>
         </View>
         <View style={styles.bottomBox}>

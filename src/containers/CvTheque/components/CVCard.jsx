@@ -97,7 +97,7 @@ const CVCard = ({
     longPressBottomModalProps={longPressBottomModalProps}
   >
     <View style={styles.topLine}>
-      <CustomAvatar uri={avatar}/>
+      <CustomAvatar uri={avatar} />
       <View style={styles.details}>
         <Text style={styles.name}>
           {t('common:fullName', { firstName, lastName })}
@@ -124,7 +124,7 @@ const CVCard = ({
       </View>
     </View>
     <View style={styles.bottomLine}>
-      <Entypo name="chevron-right" size={18} color={COLORS.DARK_GREY} style={styles.goToIcon}/>
+      <Entypo name="chevron-right" size={18} color={COLORS.DARK_GREY} style={styles.goToIcon} />
     </View>
   </CustomCard>
 );
