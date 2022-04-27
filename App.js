@@ -18,7 +18,7 @@ const App = () => {
 
   return (
     <SafeAreaProvider>
-      <LoadScreen/>
+      <LoadScreen />
       <StatusBar style="light" translucent backgroundColor={COLORS.BLACK} />
     </SafeAreaProvider>
   );
