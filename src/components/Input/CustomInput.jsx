@@ -1,0 +1,100 @@
+import React, { useState } from 'react';
+import { Text, View } from 'react-native';
+
+import COLORS from 'constants/colors';
+
+import EmailInput from './components/EmailInput';
+import PasswordInput from './components/PasswordInput';
+import TextInput from './components/TextInput';
+import NumericInput from './components/NumericInput';
+
+import inputStyles from './inputStyles';
+
+const INPUT_COMPONENT_MAPPING = {
+  text: TextInput,
+  email: EmailInput,
+  password: PasswordInput,
+  numeric: NumericInput,
+};
+
+/**
+ * This is our input with all style needed. If you should add an input, use this one!
+ *
+ * @param {string} type - Define the type of the input.
+ *                        Choices: text (default) / email / password
+ * @param {string} label - Define the label above the input.
+ * @param {string} placeholder - Define the placeholder of the input.
+ * @param {string} value - Define the value in the input.
+ * @param {Function} onChange - Define the fuction when the input value is changed.
+ * @param {boolean} required - Define if the input is required and if we should display the star after the label.
+ * @param {object} style - Define more style on the input if needed.
+ * @param {string} error - Define if the input is in error mode & the error text.
+ * @param {boolean} multiline - Define if the text input can accept multiple lines.
+ *                              Available only with the type "text".
+ * @param {number} numberOfLines - Define the number of lines of the input.
+ *                                 Default: 4
+ *                                 Avalable only with the type "text" and multiline "true"
+ * @param {Function} t - Define the translate method.
+ */
+const CustomInput = ({
+  type = 'text',
+  label = '',
+  placeholder = '',
+  value,
+  onChange,
+  required = false,
+  style,
+  error,
+  multiline = false,
+  numberOfLines,
+  t,
+}) => {
+  const [selected, setSelected] = useState(false);
+  const [reqError, setReqError] = useState(false);
+  const InputComponent = INPUT_COMPONENT_MAPPING[type] || TextInput;
+
+  const handleChange = e => {
+    setReqError(required && !e.nativeEvent.text);
+
+    if (onChange) onChange(e);
+  };
+
+  const handleFocus = () => setSelected(true);
+
+  const handleBlur = e => {
+    setSelected(false);
+    setReqError(required && !e.nativeEvent.text);
+  };
+
+  return (
+    <View>
+      <View
+        style={[
+          inputStyles.boxInput,
+          selected && inputStyles.boxSelectedInput,
+          (error || reqError) && inputStyles.boxErrorInput,
+          style,
+        ]}>
+        <View style={{ flexDirection: 'row' }}>
+          <Text style={[inputStyles.textInput, selected && inputStyles.textSelectedInput]}>
+            {label}
+          </Text>
+          {required && <Text style={{ color: COLORS.RED }}> *</Text>}
+        </View>
+        <InputComponent
+          value={value}
+          onChange={handleChange}
+          placeholder={placeholder}
+          handleFocus={handleFocus}
+          handleBlur={handleBlur}
+          multiline={type === 'text' && multiline}
+          numberOfLines={type === 'text' && numberOfLines}
+        />
+      </View>
+      {reqError && <Text style={inputStyles.errorInput}>{t('common:thisFieldIsRequired')}</Text>}
+      {error && <Text style={inputStyles.errorInput}>{error}</Text>}
+    </View>
+  );
+};
+
+export default CustomInput;

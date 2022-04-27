@@ -6,7 +6,7 @@ module.exports = api => {
       [
         'module-resolver',
         {
-          root: ['./src/app'],
+          root: ['./src'],
         },
       ],
     ],

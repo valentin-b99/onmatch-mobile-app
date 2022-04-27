@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "onmatch-project",
-    "slug": "onmatch-project",
-    "version": "1.0.0",
+    "name": "OnMatch",
+    "slug": "onmatch",
+    "version": "beta-1.0.0",
     "orientation": "portrait",
-    "icon": "./src/app/assets/icon.png",
+    "icon": "./src/assets/icon.png",
     "splash": {
-      "image": "./src/app/assets/splash.png",
+      "image": "./src/assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -17,19 +17,20 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "fr.onmatch",
+      "buildNumber": "1.0.0"
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./src/app/assets/adaptive-icon.png",
+        "foregroundImage": "./src/assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
-      }
+      },
+      "package": "fr.onmatch",
+      "versionCode": 1
     },
     "web": {
-      "favicon": "./src/app/assets/favicon.png"
-    },
-    "plugins": [
-      "sentry-expo"
-    ]
+      "favicon": "./src/assets/favicon.png"
+    }
   }
 }

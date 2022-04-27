@@ -1,0 +1,118 @@
+import React, { useState } from 'react';
+import { Text, View, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import COLORS from 'constants/colors';
+
+import { useContainerDimensions } from 'hooks/container';
+
+import Layout from 'components/Layout/Layout';
+import Header from 'components/Header/Header';
+import CustomInput from 'components/Input/CustomInput';
+import CustomButton from 'components/Button/CustomButton';
+import CustomSwitch from 'components/Checkbox/CustomSwitch';
+import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
+import TextButton from 'components/Button/TextButton';
+
+const styles = StyleSheet.create({
+  container: {
+    justifyContent: 'space-between',
+  },
+  inputBox: {
+    marginBottom: 50,
+    marginTop: 70,
+  },
+  textBox: {
+    marginBottom: 20,
+  },
+  cguBox: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginBottom: 20,
+    maxWidth: '100%',
+    flexWrap: 'wrap',
+  },
+  cguTextStyle: {
+    color: COLORS.DARK_GREY,
+    fontSize: 13,
+  },
+  cguStyle: {
+    color: COLORS.BLUE,
+    textDecorationLine: 'underline',
+    fontSize: 13,
+  },
+  switch: {
+    marginTop: 20,
+  },
+});
+
+// TODO: add api for login
+const Register = ({ navigation }) => {
+  const { t } = useTranslation('registerPage');
+  const container = useContainerDimensions();
+
+  const [recruiter, setRecruiter] = useState(false);
+
+  const handleRegister = () => {
+    // todo register
+
+    navigation.navigate('ConfirmEmailPage');
+  };
+
+  return (
+    <Layout
+      type="tiltedOval"
+      hideNavbar
+      scrollable
+      backButton
+    >
+      <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
+        <Header subtitle={t('subtitle')} margin />
+        <View>
+          <View style={styles.inputBox}>
+            <CustomInput
+              placeholder={t('common:placeholder.email')}
+              style={{ marginBottom: 30 }}
+              label={t('common:email')}
+              required
+            />
+            <CustomInput
+              placeholder={t('common:placeholder.password')}
+              type="password"
+              label={t('common:placeholder.password')}
+              required
+            />
+            <CustomSwitch
+              title={t('iAmRecruiter')}
+              checked={recruiter}
+              onPress={() => setRecruiter(!recruiter)}
+              style={styles.switch}
+              textStyle={{ color: COLORS.DARK_GREY }}
+            />
+          </View>
+          <View style={styles.textBox}>
+            <View style={styles.cguBox}>
+              <Text style={styles.cguTextStyle}>
+                {t('cgu.1')}
+              </Text>
+              <CustomTouchableOpacity onPress={() => navigation.navigate('TermsOfUsePage')}>
+                <Text style={styles.cguStyle}>{t('cgu.2')}</Text>
+              </CustomTouchableOpacity>
+              <Text style={styles.cguTextStyle}>
+                {t('cgu.3')}
+              </Text>
+            </View>
+            <CustomButton onPress={handleRegister}>
+              {t('common:register')}
+            </CustomButton>
+            <TextButton onPress={() => navigation.navigate('LoginPage')} style={{ alignSelf: 'center', marginTop: 15 }}>
+              {t('haveAccount')}
+            </TextButton>
+          </View>
+        </View>
+      </View>
+    </Layout>
+  );
+};
+
+export default Register;
