@@ -11,8 +11,29 @@ import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import CustomSwitch from 'components/Checkbox/CustomSwitch';
-import CustomPickerMultiple from
-  'components/Picker/CustomPickerMultiple';
+import CustomPickerMultiple from 'components/Picker/CustomPickerMultiple';
+
+const DIPLOMAS = [
+  {
+    id: 'BAC',
+    item: 'BAC + 1',
+  },
+  {
+    id: 'BTS',
+    item: 'BTS COM',
+  },
+  {
+    id: 'BAC + 5',
+    item: 'BAC + 5',
+  },
+];
+
+const EDUCATION_INFO = [
+  'fieldOfStudy',
+  'school',
+  'city',
+];
+
 const styles = StyleSheet.create({
   container: {
     marginTop: WINDOW.height * 0.11,
@@ -26,24 +47,6 @@ const styles = StyleSheet.create({
   },
 });
 
-const DIPLOMES = [{
-  id: 'BAC',
-  item: 'BAC + 1',
-},
-{
-  id: 'BTS',
-  item: 'BTS COM',
-}, {
-  id: 'BAC + 5',
-  item: 'BAC + 5',
-}];
-
-const EDUCATION_INFO = [
-  'fieldOfStudy',
-  'school',
-  'city',
-];
-
 // TODO: add api for login
 const CreateCvEducationsInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvEducationPage');
@@ -53,17 +56,15 @@ const CreateCvEducationsInfo = ({ navigation }) => {
     diploma: [],
     ...EDUCATION_INFO.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
   });
+
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
 
-  const onChange = selectedValues => {
-
-    setInfo({ ...info, diploma: selectedValues });
-  };
+  const onChange = selectedValues => setInfo({ ...info, diploma: selectedValues });
 
   const handleSubmit = () => {
     // TODO upload
 
-    navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfo');
+    navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfoPage');
   };
 
   return (
@@ -77,12 +78,12 @@ const CreateCvEducationsInfo = ({ navigation }) => {
       <View>
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>
-          <RequiredFields />
+          <RequiredFields t={t} />
           <CustomPickerMultiple
             t={t}
             style={styles.input}
             label={t('diploma')}
-            options={DIPLOMES}
+            options={DIPLOMAS}
             selectedValues={info.diploma}
             onValueChange={onChange}
 
@@ -90,8 +91,8 @@ const CreateCvEducationsInfo = ({ navigation }) => {
           {EDUCATION_INFO.map(key => (
             <CustomInput
               key={key}
-              placeholder={t(`createCvEducationPage:placeholder.${key}`)}
-              label={t(`createCvEducationPage:${key}`)}
+              placeholder={t(`placeholder.${key}`)}
+              label={t(key)}
               value={info[key]}
               onChange={handleOnChange(key)}
               style={styles.input}

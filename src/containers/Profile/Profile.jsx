@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const Profil = ({ isRecruiter = false }) => {
+const Profile = ({ isRecruiter = false }) => {
   const navigation = useNavigation();
   const container = useContainerDimensions();
   const { t } = useTranslation('profilePage');
@@ -154,4 +154,4 @@ const Profil = ({ isRecruiter = false }) => {
   );
 };
 
-export default Profil;
+export default Profile;

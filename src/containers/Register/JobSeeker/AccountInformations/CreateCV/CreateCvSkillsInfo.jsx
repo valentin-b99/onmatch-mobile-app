@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import WINDOW from 'constants/window';
@@ -11,6 +11,7 @@ import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import SkillCard from 'components/Card/SkillCard';
 
+import jobSeekerConnected from 'mockData/jobSeekerConnected';
 
 const styles = StyleSheet.create({
   container: {
@@ -27,19 +28,14 @@ const styles = StyleSheet.create({
 
 // TODO: add api for login
 const CreateCvSkillsInfo = ({ navigation }) => {
-  const [shouldShow, setShouldShow] = useState(false);
-  const height = WINDOW.height;
-
   const { t } = useTranslation('createCvSkillsPage');
 
+  const [skills, setSkills] = useState('');
+  // TODO
+  // eslint-disable-next-line no-unused-vars
+  const [skillsCard, setSkillsCards] = useState(jobSeekerConnected.skillsV2);
 
-  const [info, setInfo] = useState({
-    skills: '',
-  });
-  const [experienceCard] = useState([{}]);
-
-
-  const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
+  const handleOnChange = e => setSkills(e.nativeEvent.text);
 
   const handleSubmit = () => {
     // TODO upload
@@ -58,43 +54,40 @@ const CreateCvSkillsInfo = ({ navigation }) => {
       <View>
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>
-          <RequiredFields />
-          { shouldShow ? (
-            experienceCard.map(key => {
-              return (
-                <SkillCard
-                  key={key}
-                  img="https://www.mecagine.com/wp-content/uploads/2019/04/picto-avisto-600px.jpg"
-                  title="JavaScript"
-                  longPressBottomModalProps={{
-                    title: t('whatDoYouWant'),
-                    buttons: [{
-                      text: t('onlyDelete'),
-                      squared: true,
-                      onPress: () => setShouldShow(!shouldShow),
-                    }, {
-                      text: t('deleteAndSignal'),
-                      invertColor: true,
-                    }],
-                  }
-                  }
-                />
-              );
-            })
-          ) : (
-            <ActivityIndicator style={{ top: height * 0.25 }} />
-          )
-          }
+          <RequiredFields t={t} />
+          {skillsCard.map(skill => (
+            <SkillCard
+              key={skill.id}
+              img={skill.logo}
+              title={t(`common:skills.${skill.name}`).replace('skills.', '')}
+              subtitle={skill.detail && t(`common:skills.details.${skill.detail}`).replace('skills.details.', '')}
+              longPressBottomModalProps={{
+                title: t('whatDoYouWant'),
+                buttons: [
+                  {
+                    text: t('onlyDelete'),
+                    squared: true,
+                    onPress: () => alert('coming soon'),
+                  },
+                  {
+                    text: t('deleteAndSignal'),
+                    invertColor: true,
+                    onPress: () => alert('coming soon'),
+                  },
+                ],
+              }}
+            />
+          ))}
           <CustomInput
             placeholder={t('placeholder.skills')}
             label={t('skills')}
             required
-            value={info.skills}
-            onChange={handleOnChange('compétences')}
+            value={skills}
+            onChange={handleOnChange}
             style={styles.input}
           />
           <View >
-            <CustomButton onPress={() => setShouldShow(!shouldShow)} style={styles.button} invertColor>
+            <CustomButton onPress={() => alert('coming soon')} style={styles.button} invertColor>
               {t('addSkills')}
             </CustomButton>
             <CustomButton onPress={handleSubmit} style={{ marginTop: 20 }}>

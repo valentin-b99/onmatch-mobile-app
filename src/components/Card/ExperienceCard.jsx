@@ -31,9 +31,10 @@ const styles = StyleSheet.create({
 /**
  * This is the card of details experiences for job seeker
  *
- * @param {string} enterprise - Define if the name of the enterprise.
+ * @param {Function} t - Define the translate method.
+ * @param {string} company - Define if the name of the enterprise.
  * @param {string} avatar - Define the avatar'sof the enterprise.
- * @param {string} poste - Define the content text of the experience.
+ * @param {string} title - Define the content text of the experience.
  * @param {string} city - Define the date of when the last message was sent.
  * @param {Function} onPress - Define the action of the card when it press.
  * @param {object} longPressBottomModalProps - Define if long time press display a bottom modal and
@@ -46,11 +47,11 @@ const styles = StyleSheet.create({
  *                                              ]
  *                                             }
  */
-const FormationCard = ({
+const ExperienceCard = ({
   t,
-  enterprise,
+  company,
   avatar,
-  poste,
+  title,
   city,
   onPress,
   longPressBottomModalProps,
@@ -60,10 +61,10 @@ const FormationCard = ({
       <CustomAvatar uri={avatar} />
       <View style={styles.details}>
         <Text style={styles.name}>
-          {enterprise}
+          {company}
         </Text>
         <Text numberOfLines={1} ellipsizeMode="tail" style={styles.titleAndDetails}>
-          {poste}
+          {title}
         </Text>
         <Text numberOfLines={1} ellipsizeMode="tail" style={styles.titleAndDetails}>
           {city}
@@ -73,4 +74,4 @@ const FormationCard = ({
   </CustomCard>
 );
 
-export default FormationCard;
+export default ExperienceCard;

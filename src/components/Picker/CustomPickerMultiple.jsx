@@ -59,6 +59,7 @@ const styles = StyleSheet.create({
 /**
  * This is our custom picker (multiple value) with all style needed.
  *
+ * @param {Function} t - Define the translate method.
  * @param {string} label - Define the text above the select.
  * @param {string} inputPlaceholder - Define the text in the input.
  * @param {object[]} options - Define all options list.

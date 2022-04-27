@@ -11,6 +11,13 @@ import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 
+const MANDATORY_INFO = [
+  'firstName',
+  'lastName',
+  'country',
+  'city',
+];
+
 const styles = StyleSheet.create({
   container: {
     marginTop: WINDOW.height * 0.11,
@@ -24,14 +31,8 @@ const styles = StyleSheet.create({
 const CreateCvMandatoryInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvMandatoryInfoPage');
 
-  const mandatoryInfo = [
-    'firstName',
-    'lastName',
-    'country',
-    'city',
-  ];
   const [info, setInfo] = useState({
-    ...mandatoryInfo.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
+    ...MANDATORY_INFO.reduce((acc, k) => ({ ...acc, [k]: '' }), {}),
   });
 
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
@@ -40,7 +41,7 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
     // TODO upload
     navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvStudingInfo');
 
-    navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfo');
+    navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage');
   };
 
   return (
@@ -55,7 +56,7 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>
           <RequiredFields t={t} />
-          {mandatoryInfo.map(key => (
+          {MANDATORY_INFO.map(key => (
             <CustomInput
               key={key}
               placeholder={t(`placeholder.${key}`)}

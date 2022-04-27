@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { View, StyleSheet, ActivityIndicator, Text } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { View, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import moment from 'moment';
 
@@ -10,26 +10,10 @@ import Header from 'components/Header/Header';
 import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
-import FormationCard from 'components/Card/FormationCard';
+import ExperienceCard from 'components/Card/ExperienceCard';
 import CustomPicker from 'components/Picker/CustomPicker';
-const styles = StyleSheet.create({
-  container: {
-    marginTop: WINDOW.height * 0.11,
-  },
-  input: {
-    marginBottom: 30,
-  },
-  row: {
-    flexDirection: 'column',
-    width: '100%',
-    marginBottom: 30,
-    justifyContent: 'space-around',
-  },
-  button: {
-    marginTop: 20,
-    flexDirection: 'row',
-  },
-});
+
+import jobSeekerConnected from 'mockData/jobSeekerConnected';
 
 const EXPERIENCES_INFO = [
   'titleOfFormation',
@@ -52,21 +36,31 @@ const MONTHS = [
   'december',
 ];
 
-const start = moment('2000', 'YYYY');
-const end = moment().format('YYYY');
-const current = start.clone();
-const YEARS = [];
+const MAX_YEAR_BEFORE_CHOICE = 80;
 
-while (current.isSameOrBefore(end)) {
-  YEARS.push(current.format('YYYY'));
-  current.add(1, 'year');
-}
+const styles = StyleSheet.create({
+  container: {
+    marginTop: WINDOW.height * 0.11,
+  },
+  input: {
+    marginBottom: 30,
+  },
+  row: {
+    flexDirection: 'column',
+    width: '100%',
+    marginBottom: 30,
+    justifyContent: 'space-around',
+  },
+  button: {
+    marginTop: 20,
+    flexDirection: 'row',
+  },
+});
 
 // TODO: add api for login
 const CreateCvExperiencesInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvExperiencesPage');
 
-  const [shouldShow, setShouldShow] = useState(false);
   const [info, setInfo] = useState({
     monthsBegin: [],
     yearsBegin: [],
@@ -77,10 +71,11 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
     toMonthFinish: '',
     toYearFinish: '',
     description: '',
-    ...EXPERIENCES_INFO.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
+    ...EXPERIENCES_INFO.reduce((acc, k) => ({ ...acc, [k]: '' }), {}),
   });
-  const [formationCard] = useState([{}]);
-
+  // TODO
+  // eslint-disable-next-line no-unused-vars
+  const [experiencesCard, setExperiencesCard] = useState(jobSeekerConnected.experiences);
 
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
   const handleOnChangeSelect = key => selectedValues => setInfo({ ...info, [key]: selectedValues });
@@ -88,9 +83,13 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
   const handleSubmit = () => {
     // TODO upload
 
-    navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfo');
+    navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfoPage');
   };
 
+  const yearsChoices = useMemo(() => {
+    const currentYearMin = moment().year() - MAX_YEAR_BEFORE_CHOICE;
+    return Array.from(Array(MAX_YEAR_BEFORE_CHOICE), (_, i) => currentYearMin + i);
+  }, []);
 
   return (
     <Layout
@@ -103,39 +102,37 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
       <View>
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>
-          <RequiredFields />
-          {shouldShow ? formationCard.map(key => {
-            return (
-              <FormationCard
-                t={t}
-                key={key}
-                avatar="https://www.mecagine.com/wp-content/uploads/2019/04/picto-avisto-600px.jpg"
-                enterprise="Thales"
-                poste="Développeur"
-                city="Marseille"
-                longPressBottomModalProps={{
-                  t:{ t },
-                  title: t('whatDoYouWant'),
-                  buttons: [{
+          <RequiredFields t={t} />
+          {experiencesCard.map(experience => (
+            <ExperienceCard
+              t={t}
+              key={experience.id}
+              avatar={experience.avatar}
+              company={experience.company}
+              title={experience.title}
+              city={experience.city}
+              longPressBottomModalProps={{
+                title: t('whatDoYouWant'),
+                buttons: [
+                  {
                     text: t('onlyDelete'),
                     squared: true,
-                    onPress: () => { setShouldShow(!shouldShow) },
-                  }, {
+                    onPress: () => alert('coming soon'),
+                  },
+                  {
                     text: t('deleteAndSignal'),
                     invertColor: true,
-                  }],
-                }
-                }
-              />
-            );
-          }) : (
-            <ActivityIndicator style={{ top: WINDOW.height * 0.25 }} />
-          )}
+                    onPress: () => alert('coming soon'),
+                  },
+                ],
+              }}
+            />
+          ))}
           {EXPERIENCES_INFO.map(key => (
             <CustomInput
               key={key}
               placeholder={t(`placeholder.${key}`)}
-              label={t(`createCvExperiencesPage:${key}`)}
+              label={t(key)}
               value={info[key]}
               onChange={handleOnChange(key)}
               style={styles.input}
@@ -159,7 +156,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
             <CustomPicker
               placeholder={t('years')}
               value={info.fromYearBegin}
-              options={YEARS.map(year => ({
+              options={yearsChoices.map(year => ({
                 value: year,
                 label: year,
               }))}
@@ -205,7 +202,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
             />
           </View>
           <View >
-            <CustomButton onPress={() => setShouldShow(!shouldShow)} style={styles.button} invertColor>
+            <CustomButton onPress={() => alert('coming soon')} style={styles.button} invertColor>
               {t('addExperiences')}
             </CustomButton>
             <CustomButton onPress={handleSubmit} style={{ marginTop: 20 }}>

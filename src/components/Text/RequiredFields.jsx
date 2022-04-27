@@ -2,7 +2,6 @@ import React from 'react';
 import { StyleSheet, Text } from 'react-native';
 
 import COLORS from 'constants/colors';
-import { t } from 'i18next';
 
 const styles = StyleSheet.create({
   text: {
@@ -21,7 +20,7 @@ const styles = StyleSheet.create({
  * @param {Function} t - Define the translate method.
  * @param {object} style - Define more style if needed.
  */
-const RequiredFields = ({ style }) => (
+const RequiredFields = ({ t, style }) => (
   <Text style={[styles.text, style]}>
     <Text style={styles.star}>*&nbsp;</Text>
     {t('common:requiredFields')}

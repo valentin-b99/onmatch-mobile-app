@@ -25,6 +25,53 @@ export default
       common: false,
     },
   ],
+  skillsV2: [
+    {
+      id: 1,
+      logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1024px-React-icon.svg.png?20220125121207',
+      name: 'react',
+    },
+    {
+      id: 2,
+      logo: 'https://humancoders-formations.s3.amazonaws.com/uploads/course/logo/14/thumb_bigger_formation-node-js.png',
+      name: 'nodeJs',
+    },
+    {
+      id: 3,
+      logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/PHP-logo.svg/1422px-PHP-logo.svg.png',
+      name: 'php',
+    },
+    {
+      id: 4,
+      logo: 'https://i.imgur.com/GgfH5Bt.png',
+      name: 'english',
+      detail: 'common',
+    },
+    {
+      id: 5,
+      logo: 'https://i.imgur.com/GgfH5Bt.png',
+      name: 'spanish',
+      detail: 'common',
+    },
+    {
+      id: 6,
+      logo: 'https://i.imgur.com/GgfH5Bt.png',
+      name: 'Chinois',
+      detail: '(courant)',
+    },
+    {
+      id: 7,
+      logo: 'https://i.imgur.com/GgfH5Bt.png',
+      name: 'Jeuns',
+      detail: '(courant)',
+    },
+    {
+      id: 8,
+      logo: 'https://i.imgur.com/GgfH5Bt.png',
+      name: 'Vieux',
+      detail: '(courant)',
+    }
+  ],
   offersAvailable: [
     {
       id: 1,
@@ -498,5 +545,14 @@ export default
         common: false,
       },
     ],
-  }
+  },
+  experiences: [
+    {
+      id: 1,
+      avatar: "https://www.mecagine.com/wp-content/uploads/2019/04/picto-avisto-600px.jpg",
+      company: "Thales",
+      title: "Développeur",
+      city: "Marseille",
+    }
+  ],
 };
