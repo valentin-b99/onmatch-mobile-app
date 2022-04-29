@@ -75,12 +75,14 @@ const Register = ({ navigation }) => {
               style={{ marginBottom: 30 }}
               label={t('common:email')}
               required
+              t={t}
             />
             <CustomInput
               placeholder={t('common:placeholder.password')}
               type="password"
               label={t('common:password')}
               required
+              t={t}
             />
             <CustomSwitch
               title={t('iAmRecruiter')}
