@@ -20,7 +20,6 @@ const styles = StyleSheet.create({
   },
 });
 
-// TODO: add api for login
 const Login = ({ navigation }) => {
   const { t } = useTranslation('loginPage');
   const container = useContainerDimensions();

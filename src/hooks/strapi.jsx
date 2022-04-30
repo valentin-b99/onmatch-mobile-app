@@ -103,14 +103,13 @@ export const useStrapi = () => {
   /**
    * Register a new user & retrieve JWT
    *
-   * @param  {string} username - Username of the new user
    * @param  {string} email - Email of the new user
    * @param  {string} password - Password of the new user
    * @returns Promise
    */
-  const register = async ({ username, email, password }) => {
+  const register = async ({ email, password }) => {
     await removeToken();
-    const { user, jwt } = await request('post', '/auth/local/register', { data: { username, email, password } });
+    const { user, jwt } = await request('post', '/auth/local/register', { data: { email, password } });
     await setToken(jwt);
     await setUser(user);
     return { user, jwt };

@@ -7,6 +7,7 @@ import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
 
 import { useContainerDimensions } from 'hooks/container';
+import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
@@ -63,9 +64,10 @@ const styles = StyleSheet.create({
 const Home = ({ navigation }) => {
   const { t } = useTranslation('homePage');
   const container = useContainerDimensions();
+  const { getUser, request } = useStrapi();
+  const currentUser = getUser();
 
-  // TODO
-  const [cards, setCards] = useState(jobSeekerConnected.offersAvailable.slice(0, 3).reverse());
+  const [cards, setCards] = useState([]);
   const [cardsId, setCardsId] = useState(3);
 
   const swipe = useRef(new Animated.ValueXY()).current;
@@ -74,11 +76,33 @@ const Home = ({ navigation }) => {
   const cardHeight = useMemo(() => container.heightFull - 10 - 5 - 54 - 45 - 5, [container.heightFull]);
   // topBar.marginTop - topBar.marginBottom - Avatar size - RoundedIconButton size - buttonsBar.marginTop
 
+  const getOffers = async limit => {
+    if (currentUser.type === 'job_seeker') {
+      try {
+        const offersResult = await request('GET', `/job-seeker/job-offers?limit=${limit}`);
+        setCards(offersResult/*.slice(0, 3)*/.reverse());
+      } catch (e) {
+        console.error(e); // TODO sentry
+        alert('An error occured!'); // TODO translate
+      }
+    } else {
+      try {
+        const offersResult = await request('GET', `/recruiter/job-offers?limit=${limit}`);
+        setCards(offersResult/*.slice(0, 3)*/.reverse());
+      } catch (e) {
+        console.error(e); // TODO sentry
+        alert('An error occured!'); // TODO translate
+      }
+    }
+  };
+
   useEffect(() => {
-    if (cards.length >= 3) return;
-    // TODO
-    setCards([jobSeekerConnected.offersAvailable[cardsId], ...cards]);
-    setCardsId(cardsId >= jobSeekerConnected.offersAvailable.length - 1 ? 0 : cardsId + 1);
+    getOffers(3);
+  }, []);
+
+  useEffect(async () => {
+    const offersResult = await getOffers(1);
+    setCards([...offersResult, ...cards]);
   }, [cards.length]);
 
   const removeTopCard = useCallback(() => {
@@ -187,7 +211,11 @@ const Home = ({ navigation }) => {
                 tiltSign={tiltSign}
                 {...dragHandlers}
               >
-                <JobSeekerOfferContent data={data} />
+                {currentUser.type === 'job_offer' ? (
+                  <JobSeekerOfferContent data={data} />
+                ) : (
+                  <JobSeekerOfferContent data={data} /* TODO RecruiterOfferContent */ />
+                )}
               </SwipableCard>
             );
           })}

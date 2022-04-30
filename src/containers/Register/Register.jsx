@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import COLORS from 'constants/colors';
 
 import { useContainerDimensions } from 'hooks/container';
+import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
@@ -46,17 +47,25 @@ const styles = StyleSheet.create({
   },
 });
 
-// TODO: add api for login
 const Register = ({ navigation }) => {
   const { t } = useTranslation('registerPage');
   const container = useContainerDimensions();
+  const { register, sendEmailConfirmation } = useStrapi();
 
-  const [recruiter, setRecruiter] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [isRecruiter, setIsRecruiter] = useState(false);
 
-  const handleRegister = () => {
-    // todo register
+  const handleChange = method => ({ nativeEvent: { text } }) => method(text);
 
-    navigation.navigate('ConfirmEmailPage');
+  const handleRegister = async () => {
+    try {
+      await register({ email, password });
+      await sendEmailConfirmation({ email });
+    } catch(e) {
+      console.error(e); // TODO sentry
+      alert('An error occured!'); // TODO translate
+    }
   };
 
   return (
@@ -74,6 +83,7 @@ const Register = ({ navigation }) => {
               placeholder={t('common:placeholder.email')}
               style={{ marginBottom: 30 }}
               label={t('common:email')}
+              onChange={handleChange(setEmail)}
               required
               t={t}
             />
@@ -81,13 +91,14 @@ const Register = ({ navigation }) => {
               placeholder={t('common:placeholder.password')}
               type="password"
               label={t('common:password')}
+              onChange={handleChange(setPassword)}
               required
               t={t}
             />
             <CustomSwitch
               title={t('iAmRecruiter')}
-              checked={recruiter}
-              onPress={() => setRecruiter(!recruiter)}
+              checked={isRecruiter}
+              onPress={() => setIsRecruiter(!isRecruiter)}
               style={styles.switch}
               textStyle={{ color: COLORS.DARK_GREY }}
             />

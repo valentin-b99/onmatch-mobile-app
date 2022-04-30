@@ -3,6 +3,7 @@ import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useContainerDimensions } from 'hooks/container';
+import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
@@ -24,16 +25,19 @@ const styles = StyleSheet.create({
   },
 });
 
-// TODO: add api for login
 const ConfirmEmail = ({ navigation }) => {
   const { t } = useTranslation('confirmEmailPage');
   const container = useContainerDimensions();
+  const { getUser, sendEmailConfirmation } = useStrapi();
+  const currentUser = getUser();
 
   const handleConfirm = () => {
     // TODO confirm
 
     navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage');
   };
+
+  const handleEmailNotReceived = () => sendEmailConfirmation({ email: currentUser.email });
 
   return (
     <Layout
@@ -48,14 +52,14 @@ const ConfirmEmail = ({ navigation }) => {
             {t('confirmYourEmail')}
           </TitleText>
           <HelperText style={styles.helper}>
-            {t('explanations')}
+            {t('explanations', { email: currentUser.email })}
           </HelperText>
           <CustomInput
             placeholder={t('common:placeholder.password')}
             type="password"
             label={t('verificationCode')}
           />
-          <TextButton onPress={() => alert('Coming soon')} style={{ marginBottom: 70 }}>
+          <TextButton onPress={handleEmailNotReceived} style={{ marginBottom: 70 }}>
             {t('noReceivedCode')}
           </TextButton>
           <CustomButton onPress={handleConfirm}>
