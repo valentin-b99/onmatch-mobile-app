@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const MessageList = () => {
+const MessageList = ({ navigation }) => {
   const { t } = useTranslation('messageListPage');
   const container = useContainerDimensions();
   const { getUser, find } = useStrapi();
@@ -102,7 +102,8 @@ const MessageList = () => {
   const handleOpenMessage = id => () => {
     // TODO
     console.log(id);
-    alert('coming soon');
+    navigation.navigate('MydiscussionPage', { messageRoomId: id });
+    //alert('coming soon');
   };
 
 
