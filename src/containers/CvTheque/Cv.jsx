@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -9,12 +9,12 @@ import { useContainerDimensions } from 'hooks/container';
 
 import Layout from 'components/Layout/Layout';
 
-import jobSeekerConnected from 'mockData/jobSeekerConnected';
 import TitleText from 'components/Text/TitleText';
 import Label from 'components/Text/Label';
 import SkillCard from 'components/Card/SkillCard';
 import CustomAvatar from '../../components/Avatar/CustomAvatar';
 import CustomCard from '../../components/Card/CustomCard';
+import { useStrapi } from '../../hooks/strapi';
 
 const styles = StyleSheet.create({
   container: {
@@ -97,7 +97,9 @@ const styles = StyleSheet.create({
 
 const Cv = ({ navigation, route: { params: { id } } }) => {
   const { t } = useTranslation('offerPage');
+  const [cv, setCv] = useState(null);
   const container = useContainerDimensions();
+  const { request } = useStrapi();
 
   useEffect(() => {
     if (id) return;
@@ -106,6 +108,19 @@ const Cv = ({ navigation, route: { params: { id } } }) => {
     navigation.navigate('HomePage');
   }, [id]);
 
+  const getInfo = async () => {
+    try {
+      const result = await request('GET', '/job-seeker/me');
+      setCv(result);
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  useEffect(() => {
+    getInfo();
+  }, []);
+
   return (
     <Layout
       type="wave"
@@ -113,15 +128,15 @@ const Cv = ({ navigation, route: { params: { id } } }) => {
       backButton
       scrollable
     >
-      <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
+      <View style={[styles.container]} onLayout={container.handleOnLayout}>
         <View style={styles.header}>
-          <CustomAvatar uri={jobSeekerConnected.avatar} size="large" editable onPress={() => alert('coming soon')} />
-          <Text style={styles.headerTitle}>{`${jobSeekerConnected.firstName} ${jobSeekerConnected.lastName}`}</Text>
-          <Text style={styles.headerCompany}>{`${jobSeekerConnected.title}, ${jobSeekerConnected.city}`}</Text>
+          <CustomAvatar uri={cv && cv.avatar} size="large" editable onPress={() => alert('coming soon')} />
+          <Text style={styles.headerTitle}>{`${cv && cv.firstName} ${cv && cv.lastName}`}</Text>
+          <Text style={styles.headerCompany}>{`${cv && cv.title}, ${cv && cv.city}`}</Text>
         </View>
         <View>
           <TitleText style={styles.title}>Etudes</TitleText>
-          {jobSeekerConnected.cv.educations.map(education => (
+          {cv && cv.cv.educations.map(education => (
             <CustomCard key={education.id}>
               {Object.entries(education).map(([key, value]) => (
                 <View key={key} style={styles.detail}>
@@ -140,13 +155,13 @@ const Cv = ({ navigation, route: { params: { id } } }) => {
             </CustomCard>
           ))}
           <TitleText style={styles.title}>Formations</TitleText>
-          {jobSeekerConnected.cv.experiences.map(experience => (
+          {cv && cv.cv.experiences.map(experience => (
             <CustomCard key={experience.id}>
               {Object.entries(experience).map(([key, value]) => (
                 <View key={key} style={styles.detail}>
                   {(typeof value === 'string') && (
                     <>
-                      {(value.length < 100) ? (
+                      {(value.length < 25) ? (
                         <>
                           <Text style={styles.detailName}>
                             {key}
@@ -170,7 +185,7 @@ const Cv = ({ navigation, route: { params: { id } } }) => {
           ))}
           <TitleText style={styles.title}>Compétences</TitleText>
           <View style={styles.skills}>
-            {jobSeekerConnected.cv.skills.map(skill => (
+            {cv && cv.cv.skills.map(skill => (
               <SkillCard
                 key={skill.id}
                 img={skill.logo}

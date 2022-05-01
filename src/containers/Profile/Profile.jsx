@@ -102,7 +102,7 @@ const Profile = ({ isRecruiter = false }) => {
           <View style={styles.buttonBox}>
             <ProfileIconButton icon="gear" Library={FontAwesome} label={t('settings')} navigateTo="TODO" />
             {!isRecruiter && (
-              <ProfileIconButton icon="eye" label={t('cv')} navigateTo="TODO" />
+              <ProfileIconButton icon="eye" label={t('cv')} navigateTo="CvPage" navigationParams={{ id: 1 }} />
             )}
             <ProfileIconButton icon="shield" label={t('subscription')} navigateTo="TODO" />
           </View>

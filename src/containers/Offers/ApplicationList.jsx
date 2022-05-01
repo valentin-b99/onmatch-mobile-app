@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -11,6 +11,7 @@ import OfferCard from 'components/Card/OfferCard';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
 
 import jobSeekerConnected from 'mockData/jobSeekerConnected';
+import { useStrapi } from '../../hooks/strapi';
 
 const styles = StyleSheet.create({
   container: {
@@ -31,13 +32,27 @@ const styles = StyleSheet.create({
 const ApplicationList = ({ navigation }) => {
   const { t } = useTranslation('applicationListPage');
   const container = useContainerDimensions();
+  const { request } = useStrapi();
 
   const [search, setSearch] = useState('');
   //TODO
   // eslint-disable-next-line no-unused-vars
-  const [offers, setOffers] = useState(jobSeekerConnected.applications
-    .map(a => ({ ...a, offer: jobSeekerConnected.offersAvailable.find(oa => oa.id === a.offer_id) }))
-  );
+  const [offers, setOffers] = useState(null);
+
+  const getApplications = async () => {
+    try {
+      const result = await request('GET', '/job-seeker/applications');
+      setOffers(result);
+    } catch (e) {
+      console.error(e);
+      alert('An error occured');
+    }
+  };
+
+  useEffect(() => {
+    getApplications();
+  }, []);
+
 
   // eslint-disable-next-line no-unused-vars
   const handleDeleteApplication = id => () => {
@@ -65,15 +80,15 @@ const ApplicationList = ({ navigation }) => {
           onChangeText={setSearch}
           style={styles.searchBar}
         />
-        {offers.map(value => (
+        {offers && offers.map(value => (
           <OfferCard
             key={value.id}
             t={t}
-            title={value.offer.title}
-            logo={value.offer.company.logo}
+            title={value.name}
+            logo={value.logo.url}
             status={value.status}
-            date={value.applied_at}
-            onPress={() => navigation.navigate('OfferPage', { id: value.offer_id })}
+            date={value.created_at}
+            onPress={() => navigation.navigate('OfferPage', { id: value.id })}
             longPressBottomModalProps={{
               title: t('bottomModalTitle'),
               buttons: [
