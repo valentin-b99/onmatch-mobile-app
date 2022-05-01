@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Text, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Entypo, FontAwesome } from '@expo/vector-icons';
@@ -75,11 +75,28 @@ const Profile = ({ isRecruiter = false }) => {
   const navigation = useNavigation();
   const container = useContainerDimensions();
   const { t } = useTranslation('profilePage');
-  const { getUser, getBaseUrl } = useStrapi();
-  const currentUser = getUser();
+  const { getBaseUrl, request } = useStrapi();
+  const [info, setInfo] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  const getInfoProfile = () => {
+    try {
+      setLoading(true);
+      return request('GET', '/job-seeker/me');
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  useEffect(async () => {
+    const res = await getInfoProfile();
+    setInfo(res);
+    setLoading(false);
+  }, []);
+
 
   return (
-    <Layout type="wave" large scrollable>
+    <Layout type="wave" large scrollable loading={loading}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <View style={styles.header}>
           <Text style={styles.text}>
@@ -87,18 +104,18 @@ const Profile = ({ isRecruiter = false }) => {
           </Text>
           <View style={{ alignItems: 'center' }}>
             <CustomAvatar
-              uri={getBaseUrl() + currentUser.avatar[0].url}
+              uri={info && getBaseUrl() + info.avatar}
               editable
               size="large"
               onPress={() => alert('coming soon')}
             />
             <Text style={styles.name}>
-              {t('common:fullName', { firstName: currentUser.first_name, lastName: currentUser.last_name })}
+              {t('common:fullName', { firstName: info && info.firstName, lastName: info && info.lastName })}
             </Text>
             <Text style={styles.sub}>
               {t('ageAndTitle', {
-                count: moment().diff(currentUser.birth_date, 'years'),
-                title: currentUser.title,
+                count: moment().diff(info && info.age, 'years'),
+                title: info && info.title,
               })}
             </Text>
           </View>
@@ -122,14 +139,18 @@ const Profile = ({ isRecruiter = false }) => {
               onPress={() => navigation.navigate(isRecruiter ? 'OfferListPage' : 'ApplicationListPage')}
             />
           </View>
-          <OfferCard
-            t={t}
-            title={JobSeekerConnected.offersAvailable[0].title}
-            logo={JobSeekerConnected.offersAvailable[0].company.logo}
-            isRecruiter={isRecruiter}
-            status={JobSeekerConnected.applications[0].status}
-            onPress={() => alert('coming soon')}
-          />
+          {
+            info
+            && <OfferCard
+              t={t}
+              title={info.lastOffer.title}
+              logo={getBaseUrl() + info.lastOffer.logo}
+              date={info.lastOffer.updated_at}
+              isRecruiter={isRecruiter}
+              status={info.lastOffer.status}
+              onPress={() => alert('coming soon')}
+            />
+          }
           <View style={styles.bottomTextWrapper}>
             <Text style={styles.bottomText}>
               {t('lastMessages')}

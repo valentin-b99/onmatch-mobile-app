@@ -188,11 +188,14 @@ const Home = ({ navigation }) => {
     <Layout type="centeredOval">
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
-          <CustomAvatar uri={getBaseUrl() + currentUser.avatar[0].url} onPress={() => navigation.navigate('ProfilePage')} />
+          <CustomAvatar
+            uri={currentUser && getBaseUrl() + currentUser.avatar[0].url}
+            onPress={() => navigation.navigate('ProfilePage')}
+          />
           <View style={styles.topBarText}>
-            <TextLogo height={20} />
+            <TextLogo height={20}/>
             <Text style={styles.username}>
-              {t('common:fullName', { firstName: currentUser.first_name, lastName: currentUser.last_name })}
+              {t('common:fullName', { firstName: currentUser && currentUser.first_name, lastName: currentUser && currentUser.last_name })}
             </Text>
           </View>
         </View>
@@ -212,7 +215,7 @@ const Home = ({ navigation }) => {
                 {...dragHandlers}
               >
                 {currentUser.type === 'job_offer' ? (
-                  <JobSeekerOfferContent data={data} />
+                  <JobSeekerOfferContent data={data}/>
                 ) : (
                   <JobSeekerOfferContent data={data} /* TODO RecruiterOfferContent */ />
                 )}
@@ -220,7 +223,7 @@ const Home = ({ navigation }) => {
             );
           })}
           <View style={styles.backCardWrapper}>
-            <CustomCard shadow="strong" style={styles.backCard} />
+            <CustomCard shadow="strong" style={styles.backCard}/>
           </View>
         </View>
         <View style={styles.buttonsBar}>

@@ -34,32 +34,43 @@ const ApplicationList = ({ navigation }) => {
   const container = useContainerDimensions();
   const { request, getBaseUrl, getUser } = useStrapi();
 
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   //TODO
   // eslint-disable-next-line no-unused-vars
   const [offers, setOffers] = useState(null);
   const currentUser = getUser();
 
-  const getApplications = async () => {
+  const getApplications = () => {
     try {
-      const result = await request('GET', '/job-seeker/applications');
-      setOffers(result);
+      return request('GET', '/job-seeker/applications');
     } catch (e) {
       console.error(e);
       alert('An error occured');
     }
   };
 
-  useEffect(() => {
-    getApplications();
+  const deleteApplication = async id => {
+    try {
+      return await request('DELETE', '/job-seeker/applications/' + id);
+    } catch (e) {
+      console.error(e);
+      alert('An error occured');
+    }
+  };
+
+  useEffect(async () => {
+    setLoading(true);
+    const result = await getApplications();
+    result.reverse((a, b) => new Date(a.updated_at) - new Date(b.updated_at));
+    setOffers(result);
+    setLoading(false);
   }, []);
 
-
   // eslint-disable-next-line no-unused-vars
-  const handleDeleteApplication = id => () => {
-    // TODO
-
-    alert('coming soon');
+  const handleDeleteApplication = id => async () => {
+    await deleteApplication(id);
+    await getApplications();
   };
 
   // eslint-disable-next-line no-unused-vars
@@ -70,7 +81,7 @@ const ApplicationList = ({ navigation }) => {
   };
 
   return (
-    <Layout large avatar={getBaseUrl() + currentUser.avatar[0].url} backButton scrollable>
+    <Layout large avatar={getBaseUrl() + currentUser.avatar[0].url} backButton scrollable loading={loading}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t('title')}
@@ -85,11 +96,11 @@ const ApplicationList = ({ navigation }) => {
           <OfferCard
             key={value.id}
             t={t}
-            title={value.name}
-            logo={getBaseUrl() + value.logo.url}
+            title={value.job_offer.title}
+            logo={getBaseUrl() + value.company.logo.url}
             status={value.status}
-            date={value.created_at}
-            onPress={() => navigation.navigate('OfferPage', { id: value.id })}
+            date={value.updated_at}
+            onPress={() => navigation.navigate('OfferPage', { id: value.job_offer.id })}
             longPressBottomModalProps={{
               title: t('bottomModalTitle'),
               buttons: [
@@ -97,14 +108,14 @@ const ApplicationList = ({ navigation }) => {
                   key: 'delete',
                   text: t('bottomModalDeleteButton'),
                   squared: true,
-                  onPress: handleDeleteApplication(value.id),
+                  onPress: handleDeleteApplication(value.job_offer.id),
                 },
                 {
                   key: 'delete-and-report',
                   text: t('bottomModalDeleteAndReportButton'),
                   squared: true,
                   invertColor: true,
-                  onPress: handleDeleteAndReportApplication(value.id),
+                  onPress: handleDeleteAndReportApplication(value.job_offer.id),
                 },
               ],
             }}
