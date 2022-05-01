@@ -95,11 +95,12 @@ const styles = StyleSheet.create({
   },
 });
 
-const Cv = ({ navigation, route: { params: { id } } }) => {
+const Cv = ({ navigation, route: { params: { id, me } } }) => {
   const { t } = useTranslation('offerPage');
   const [cv, setCv] = useState(null);
+  const [loading, setLoading] = useState(false);
   const container = useContainerDimensions();
-  const { request } = useStrapi();
+  const { request, getBaseUrl } = useStrapi();
 
   useEffect(() => {
     if (id) return;
@@ -108,17 +109,20 @@ const Cv = ({ navigation, route: { params: { id } } }) => {
     navigation.navigate('HomePage');
   }, [id]);
 
-  const getInfo = async () => {
+  const getInfoCv = async endpoint => {
     try {
-      const result = await request('GET', '/job-seeker/me');
+      setLoading(true);
+      const result = await request('GET', endpoint);
       setCv(result);
+      setLoading(false);
     } catch (e) {
       console.error(e);
     }
   };
 
   useEffect(() => {
-    getInfo();
+    if (me) getInfoCv('job-seeker/me');
+    else getInfoCv('job-seeker/me');
   }, []);
 
   return (
@@ -127,10 +131,11 @@ const Cv = ({ navigation, route: { params: { id } } }) => {
       medium
       backButton
       scrollable
+      loading={loading}
     >
       <View style={[styles.container]} onLayout={container.handleOnLayout}>
         <View style={styles.header}>
-          <CustomAvatar uri={cv && cv.avatar} size="large" editable onPress={() => alert('coming soon')} />
+          <CustomAvatar uri={cv && getBaseUrl() + cv.avatar} size="large" editable onPress={() => alert('coming soon')} />
           <Text style={styles.headerTitle}>{`${cv && cv.firstName} ${cv && cv.lastName}`}</Text>
           <Text style={styles.headerCompany}>{`${cv && cv.title}, ${cv && cv.city}`}</Text>
         </View>

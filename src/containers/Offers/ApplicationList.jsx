@@ -32,12 +32,13 @@ const styles = StyleSheet.create({
 const ApplicationList = ({ navigation }) => {
   const { t } = useTranslation('applicationListPage');
   const container = useContainerDimensions();
-  const { request } = useStrapi();
+  const { request, getBaseUrl, getUser } = useStrapi();
 
   const [search, setSearch] = useState('');
   //TODO
   // eslint-disable-next-line no-unused-vars
   const [offers, setOffers] = useState(null);
+  const currentUser = getUser();
 
   const getApplications = async () => {
     try {
@@ -69,7 +70,7 @@ const ApplicationList = ({ navigation }) => {
   };
 
   return (
-    <Layout large avatar={jobSeekerConnected.avatar} backButton scrollable>
+    <Layout large avatar={getBaseUrl() + currentUser.avatar[0].url} backButton scrollable>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t('title')}
@@ -85,7 +86,7 @@ const ApplicationList = ({ navigation }) => {
             key={value.id}
             t={t}
             title={value.name}
-            logo={value.logo.url}
+            logo={getBaseUrl() + value.logo.url}
             status={value.status}
             date={value.created_at}
             onPress={() => navigation.navigate('OfferPage', { id: value.id })}

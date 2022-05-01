@@ -69,7 +69,7 @@ const CvTheque = ({ navigation }) => {
             avatar={value.avatar}
             profession={value.title}
             skills={value.skills}
-            onPress={() => navigation.navigate('Cv', { id: value.id })}
+            onPress={() => navigation.navigate('CvPage', { id: value.id, me: false })}
             longPressBottomModalProps={{
               title: t('bottomModalTitle'),
               buttons: [

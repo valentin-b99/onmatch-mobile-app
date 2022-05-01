@@ -18,6 +18,7 @@ import MessageCard from 'components/Card/MessageCard';
 import JobSeekerConnected from 'mockData/jobSeekerConnected';
 
 import ProfileIconButton from './components/ProfileIconButton';
+import { useStrapi } from '../../hooks/strapi';
 
 const styles = StyleSheet.create({
   container: {
@@ -74,6 +75,8 @@ const Profile = ({ isRecruiter = false }) => {
   const navigation = useNavigation();
   const container = useContainerDimensions();
   const { t } = useTranslation('profilePage');
+  const { getUser, getBaseUrl } = useStrapi();
+  const currentUser = getUser();
 
   return (
     <Layout type="wave" large scrollable>
@@ -84,25 +87,25 @@ const Profile = ({ isRecruiter = false }) => {
           </Text>
           <View style={{ alignItems: 'center' }}>
             <CustomAvatar
-              uri={JobSeekerConnected.avatar}
+              uri={getBaseUrl() + currentUser.avatar[0].url}
               editable
               size="large"
               onPress={() => alert('coming soon')}
             />
             <Text style={styles.name}>
-              {t('common:fullName', { firstName: JobSeekerConnected.firstName, lastName: JobSeekerConnected.lastName })}
+              {t('common:fullName', { firstName: currentUser.first_name, lastName: currentUser.last_name })}
             </Text>
             <Text style={styles.sub}>
               {t('ageAndTitle', {
-                count: moment().diff(JobSeekerConnected.age, 'years'),
-                title: JobSeekerConnected.title,
+                count: moment().diff(currentUser.birth_date, 'years'),
+                title: currentUser.title,
               })}
             </Text>
           </View>
           <View style={styles.buttonBox}>
             <ProfileIconButton icon="gear" Library={FontAwesome} label={t('settings')} navigateTo="TODO" />
             {!isRecruiter && (
-              <ProfileIconButton icon="eye" label={t('cv')} navigateTo="CvPage" navigationParams={{ id: 1 }} />
+              <ProfileIconButton icon="eye" label={t('cv')} navigateTo="CvPage" navigationParams={{ id: 1, me: true }} />
             )}
             <ProfileIconButton icon="shield" label={t('subscription')} navigateTo="TODO" />
           </View>

@@ -13,8 +13,10 @@ import {
 
 import Config from '../../config';
 
+const url = 'http://localhost:1337/';
+
 const axiosDefaultOptions = {
-  url: 'http://localhost:1337/',
+  url: url,
   prefix: '',
   responseType: 'json',
   ...Config.api,
@@ -51,6 +53,8 @@ export const useStrapi = () => {
 
     return config;
   });
+
+  const getBaseUrl = () => url.slice(0, url.length - 1);
 
   /**
    * Basic axios request
@@ -292,5 +296,6 @@ export const useStrapi = () => {
     setUser,
     updateUser,
     removeToken,
+    getBaseUrl,
   };
 };

@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
 const Home = ({ navigation }) => {
   const { t } = useTranslation('homePage');
   const container = useContainerDimensions();
-  const { getUser, request } = useStrapi();
+  const { getUser, request, getBaseUrl } = useStrapi();
   const currentUser = getUser();
 
   const [cards, setCards] = useState([]);
@@ -188,11 +188,11 @@ const Home = ({ navigation }) => {
     <Layout type="centeredOval">
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
-          <CustomAvatar uri={jobSeekerConnected.avatar} onPress={() => navigation.navigate('ProfilePage')} />
+          <CustomAvatar uri={getBaseUrl() + currentUser.avatar[0].url} onPress={() => navigation.navigate('ProfilePage')} />
           <View style={styles.topBarText}>
             <TextLogo height={20} />
             <Text style={styles.username}>
-              {t('common:fullName', { firstName: jobSeekerConnected.firstName, lastName: jobSeekerConnected.lastName })}
+              {t('common:fullName', { firstName: currentUser.first_name, lastName: currentUser.last_name })}
             </Text>
           </View>
         </View>
