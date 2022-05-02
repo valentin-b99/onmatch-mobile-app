@@ -100,10 +100,7 @@ const MessageList = ({ navigation }) => {
   };
 
   const handleOpenMessage = id => () => {
-    // TODO
-    console.log(id);
-    navigation.navigate('MydiscussionPage', { messageRoomId: id });
-    //alert('coming soon');
+    navigation.navigate('MydiscussionPage', { messageRoomId: id, userId: getUser().id });
   };
 
 

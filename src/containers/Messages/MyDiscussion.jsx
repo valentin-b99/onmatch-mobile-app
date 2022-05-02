@@ -1,19 +1,30 @@
-import React, { useEffect, useState } from 'react';
-import { Text, View, StyleSheet, StatusBar, TouchableOpacity, TextInput, Platform, KeyboardAvoidingView, TouchableWithoutFeedback, Keyboard } from 'react-native';
+import React, { useEffect, useState, useRef } from 'react';
+import { Text,
+  View,
+  StyleSheet,
+  StatusBar,
+  TouchableOpacity,
+  TextInput,
+  ScrollView,
+  KeyboardAvoidingView,
+  TouchableWithoutFeedback,
+  Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { AntDesign, Entypo } from '@expo/vector-icons';
+import { Entypo } from '@expo/vector-icons';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import COLORS from 'constants/colors';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-//import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-//import io from 'socket.io-client';
+import io from 'socket.io-client';
+import { useStrapi } from 'hooks/strapi';
+import MessageBubble from 'components/MessageBubble/MessageBubble';
+import Config from '../../../config';
 
 const styles = StyleSheet.create({
   container: {
     marginTop: StatusBar.currentHeight * 0.01,
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: COLORS.WHITE,
     overflow: 'hidden',
   },
   leftButton: {
@@ -22,7 +33,7 @@ const styles = StyleSheet.create({
   topbar: {
     width: '100%',
     height: 84,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: COLORS.WHITE,
     flexDirection: 'row',
     paddingLeft: 10,
   },
@@ -36,17 +47,17 @@ const styles = StyleSheet.create({
   },
   title: {
     fontStyle: 'normal',
-    fontWeight: '500',
+    fontWeight: 'bold',
     fontSize: 18,
     lineHeight: 27,
-    color: '#444444',
+    color: COLORS.DARK_GREY,
   },
   activeTime: {
     fontStyle: 'normal',
     fontWeight: '300',
     fontSize: 14,
     lineHeight: 21,
-    color: '#444444',
+    color: COLORS.DARK_GREY,
   },
   bandeau: {
     backgroundColor: '#E5E5E5',
@@ -55,9 +66,9 @@ const styles = StyleSheet.create({
   },
   content: {
     height: StatusBar.currentHeight * 11,
+    padding: 10,
   },
   BottomBar: {
-    // width: '100%',
     flexDirection: 'row',
     marginTop: StatusBar.currentHeight * 0.9,
     marginLeft: 13,
@@ -84,27 +95,63 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'space-around',
   },
+  messages: {
+  },
 });
 
-const Mydiscussion = ({ navigation, route: { params: { messageRoomId } } }) => {
+const socket = io(Config.api.url);
+
+const Mydiscussion = ({ navigation, route: { params: { messageRoomId, userId } } }) => {
 
   const handleBack = () => navigation.goBack();
-  const [firstName, setFirstName] = useState('Julien');
-  const [lastName, setLastName] = useState('Leclerc');
-  const [activeTime, setActiveTime] = useState('Actif il y a 2 heures');
+  const [firstName, setFirstName] = useState('Julien'); // TODO
+  const [lastName, setLastName] = useState('Leclerc'); // TODP
+  const [activeTime, setActiveTime] = useState('Actif il y a 2 heures'); // TODO
   const [text, setText] = useState('');
+  const [messages, setMessages] = React.useState([]);
+  const { findOne } = useStrapi();
+  const [lock, setLock] = useState(false);
+  const scrollViewRef = useRef();
 
   const sendMessage = () => {
-    // this.socket.emit('testRoom', {
-    //   userId: 2,
-    //   message: text,
-    //   roomId: 3,
-    // });
+    socket.emit('sendMessage', {
+      userId: userId,
+      message: text,
+      roomId: messageRoomId,
+    });
     setText('');
   };
 
+  const getMessageRoom = () => {
+    findOne('message-rooms', messageRoomId).then(res => {
+      const newMessages = res.messages.map(message => {
+        console.log('messages', message);
+        return {
+          id: message.id,
+          msg: message.content,
+          userId: message.user,
+          updated_at: message.updated_at,
+        };
+      });
+      setMessages(newMessages);
+    }).catch(err => alert('an error occured'));
+  };
+
+
   useEffect(() => {
-    console.log('messageRoomId', messageRoomId);
+    getMessageRoom();
+    socket.emit('join', {
+      roomId: messageRoomId,
+    });
+    socket.on('newMessage', message => {
+      const newMessage = {
+        id: message.id,
+        msg: message.message,
+        userId: message.user,
+        updated_at: message.updated_at,
+      };
+      setMessages(messages => [...messages, newMessage]);
+    });
   }, []);
 
   return (
@@ -123,7 +170,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId } } }) => {
               <CustomAvatar
                 style={styles.avatar}
                 size="medium"
-                uri="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=634&q=80"
+                uri="https://i.imgur.com/fttbGKi.png" // TODO
               />
               <View style={styles.titleDate}>
                 <Text style={styles.title}>
@@ -136,7 +183,20 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId } } }) => {
             </View>
             <View style={styles.bandeau} />
             <View style={styles.content}>
-              <Text>Mydiscussion</Text>
+              <ScrollView
+                ref={scrollViewRef}
+                onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: true })}
+              >
+                {messages.map(message => (
+                  <MessageBubble
+                    key={message.id}
+                    message={message.msg}
+                    isMe={message.userId === userId}
+                    status="connected" // TODO
+                    uri="https://i.imgur.com/fttbGKi.png" // TODO
+                  />
+                ))}
+              </ScrollView>
             </View>
             <View style={styles.BottomBar}>
               <TouchableOpacity style={{ transform: [{ rotate: '45deg' }] }}>
