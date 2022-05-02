@@ -1,8 +1,10 @@
 import React from 'react';
 import { Text, View, StyleSheet, Dimensions } from 'react-native';
+
+import { useContainerDimensions } from 'hooks/container';
+
 import Layout from 'components/Layout/Layout';
 import CustomButton from 'components/Button/CustomButton';
-import { useContainerDimensions } from 'hooks/container';
 
 
 
