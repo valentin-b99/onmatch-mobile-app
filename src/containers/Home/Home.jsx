@@ -64,12 +64,10 @@ const styles = StyleSheet.create({
 const Home = ({ navigation }) => {
   const { t } = useTranslation('homePage');
   const container = useContainerDimensions();
-  const { getUser, request, getBaseUrl, getToken } = useStrapi();
+  const { getUser, request, getUrl } = useStrapi();
   const currentUser = getUser();
-  const { avatar } = getUser();
 
   const [cards, setCards] = useState([]);
-  const [cardsId, setCardsId] = useState(3);
 
   const swipe = useRef(new Animated.ValueXY()).current;
   const tiltSign = useRef(new Animated.Value(1)).current;
@@ -81,7 +79,7 @@ const Home = ({ navigation }) => {
     if (currentUser.type === 'job_seeker') {
       try {
         const offersResult = await request('GET', `/job-seeker/job-offers?limit=${limit}`);
-        setCards(offersResult/*.slice(0, 3)*/.reverse());
+        setCards([...offersResult.reverse(), ...cards]);
       } catch (e) {
         console.error(e); // TODO sentry
         alert('An error occured!'); // TODO translate
@@ -89,7 +87,7 @@ const Home = ({ navigation }) => {
     } else {
       try {
         const offersResult = await request('GET', `/recruiter/job-offers?limit=${limit}`);
-        setCards(offersResult/*.slice(0, 3)*/.reverse());
+        setCards([...offersResult.reverse(), ...cards]);
       } catch (e) {
         console.error(e); // TODO sentry
         alert('An error occured!'); // TODO translate
@@ -102,8 +100,8 @@ const Home = ({ navigation }) => {
   }, []);
 
   useEffect(async () => {
-    const offersResult = await getOffers(1);
-    setCards([...offersResult, ...cards]);
+    if (cards.length >= 3) return;
+    getOffers(1);
   }, [cards.length]);
 
   const removeTopCard = useCallback(() => {
@@ -190,13 +188,13 @@ const Home = ({ navigation }) => {
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
           <CustomAvatar
-            uri={avatar && getBaseUrl() + avatar[0].url}
+            uri={getUrl(currentUser.avatar[0].url)}
             onPress={() => navigation.navigate('ProfilePage')}
           />
           <View style={styles.topBarText}>
             <TextLogo height={20}/>
             <Text style={styles.username}>
-              {t('common:fullName', { firstName: currentUser && currentUser.first_name, lastName: currentUser && currentUser.last_name })}
+              {t('common:fullName', { firstName: currentUser?.first_name, lastName: currentUser?.last_name })}
             </Text>
           </View>
         </View>

@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
 
 const CvTheque = ({ navigation }) => {
   const { t } = useTranslation('cvThequePage');
-  const { request, getBaseUrl, getUser } = useStrapi();
+  const { request, getUrl, getUser } = useStrapi();
   const currentUser = getUser();
   const container = useContainerDimensions();
 
@@ -69,7 +69,7 @@ const CvTheque = ({ navigation }) => {
   };
 
   return (
-    <Layout large avatar={getBaseUrl() + currentUser.avatar[0].url } backButton scrollable loading={loading}>
+    <Layout large avatar={getUrl(currentUser.avatar[0].url) } backButton scrollable loading={loading}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t('title')}

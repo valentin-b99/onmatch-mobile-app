@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
 const ApplicationList = ({ navigation }) => {
   const { t } = useTranslation('applicationListPage');
   const container = useContainerDimensions();
-  const { request, getBaseUrl, getUser } = useStrapi();
+  const { request, getUrl, getUser } = useStrapi();
 
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -95,7 +95,7 @@ const ApplicationList = ({ navigation }) => {
   };
 
   return (
-    <Layout large avatar={getBaseUrl() + currentUser.avatar[0].url} backButton scrollable loading={loading}>
+    <Layout large avatar={getUrl(currentUser.avatar[0].url)} backButton scrollable loading={loading}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t('title')}
@@ -111,7 +111,7 @@ const ApplicationList = ({ navigation }) => {
             key={value.id}
             t={t}
             title={value.job_offer.title}
-            logo={getBaseUrl() + value.company.logo.url}
+            logo={getUrl(value.company.logo.url)}
             status={value.status}
             date={value.updated_at}
             onPress={() => navigation.navigate('OfferPage', { id: value.job_offer.id })}

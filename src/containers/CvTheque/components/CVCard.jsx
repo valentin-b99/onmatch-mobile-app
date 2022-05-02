@@ -92,7 +92,7 @@ const CVCard = ({
   skills,
   longPressBottomModalProps,
 }) => {
-  const { getBaseUrl } = useStrapi();
+  const { getUrl } = useStrapi();
 
   return (
     <CustomCard
@@ -101,7 +101,7 @@ const CVCard = ({
       longPressBottomModalProps={longPressBottomModalProps}
     >
       <View style={styles.topLine}>
-        <CustomAvatar uri={getBaseUrl() + avatar}/>
+        <CustomAvatar uri={getUrl(avatar)} />
         <View style={styles.details}>
           <Text style={styles.name}>
             {t('common:fullName', { firstName, lastName })}
@@ -113,7 +113,7 @@ const CVCard = ({
             {skills.slice(0, 5).map(skill => (
               <SkillCard
                 key={skill.id}
-                img={getBaseUrl() + skill.logo}
+                img={getUrl(skill.logo)}
                 size={'small'}
               />
             ))}
