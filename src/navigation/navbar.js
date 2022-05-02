@@ -23,7 +23,7 @@ export const NAVBAR_RECRUITER_TABS = [
     icon: 'home',
   },
   {
-    name: 'WelcomePage2',
+    name: 'MessageListPage',
     icon: 'chat',
   },
   {
@@ -31,11 +31,11 @@ export const NAVBAR_RECRUITER_TABS = [
     icon: 'plus-circle-outline',
   },
   {
-    name: 'WelcomePage4',
+    name: 'ApplicationListPage',
     icon: 'file-multiple',
   },
   {
-    name: 'WelcomePage5',
-    icon: 'account',
+    name: 'CvThequePage',
+    icon: 'bookshelf',
   },
 ];

@@ -27,6 +27,7 @@ import MessageList from 'containers/Messages/MessageList';
 import CvTheque from '../containers/CvTheque/CvTheque';
 import Cv from '../containers/CvTheque/Cv';
 import Record from '../containers/Record/Record';
+import Settings from '../containers/Settings/Settings';
 
 const Stack = createNativeStackNavigator();
 
@@ -77,6 +78,7 @@ const Navigation = () => {
 
               <Stack.Screen name="ApplicationListPage" component={ApplicationList} />
               <Stack.Screen name="OfferPage" component={Offer} />
+              <Stack.Screen name="Settings" component={Settings} />
 
               <Stack.Screen name="MessageListPage" component={MessageList} />
 
