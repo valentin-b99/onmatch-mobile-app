@@ -50,6 +50,16 @@ const ApplicationList = ({ navigation }) => {
     }
   };
 
+  const getJobOffers = () => {
+    try {
+      // return request('GET', '/recruiter/job-offers');
+      return request('GET', '/job-seeker/applications');
+    } catch (e) {
+      console.error(e);
+      alert('An error occured');
+    }
+  };
+
   const deleteApplication = async id => {
     try {
       return await request('DELETE', '/job-seeker/applications/' + id);
@@ -61,7 +71,11 @@ const ApplicationList = ({ navigation }) => {
 
   useEffect(async () => {
     setLoading(true);
-    const result = await getApplications();
+    let result;
+    if (currentUser.type === 'job_seeker')
+      result = await getApplications();
+    else
+      result = await getJobOffers();
     result.reverse((a, b) => new Date(a.updated_at) - new Date(b.updated_at));
     setOffers(result);
     setLoading(false);

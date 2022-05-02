@@ -122,7 +122,7 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
 
   useEffect(() => {
     if (me) getInfoCv('job-seeker/me');
-    else getInfoCv('job-seeker/me');
+    else getInfoCv('recruiter/cvs/' + id);
   }, []);
 
   return (
@@ -135,7 +135,7 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
     >
       <View style={[styles.container]} onLayout={container.handleOnLayout}>
         <View style={styles.header}>
-          <CustomAvatar uri={cv && getBaseUrl() + cv.avatar} size="large" editable onPress={() => alert('coming soon')} />
+          <CustomAvatar uri={cv && getBaseUrl() + cv.avatar} size="large" editable={me} onPress={() => alert('coming soon')} />
           <Text style={styles.headerTitle}>{`${cv && cv.firstName} ${cv && cv.lastName}`}</Text>
           <Text style={styles.headerCompany}>{`${cv && cv.title}, ${cv && cv.city}`}</Text>
         </View>

@@ -64,8 +64,9 @@ const styles = StyleSheet.create({
 const Home = ({ navigation }) => {
   const { t } = useTranslation('homePage');
   const container = useContainerDimensions();
-  const { getUser, request, getBaseUrl } = useStrapi();
+  const { getUser, request, getBaseUrl, getToken } = useStrapi();
   const currentUser = getUser();
+  const { avatar } = getUser();
 
   const [cards, setCards] = useState([]);
   const [cardsId, setCardsId] = useState(3);
@@ -189,7 +190,7 @@ const Home = ({ navigation }) => {
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
           <CustomAvatar
-            uri={currentUser && getBaseUrl() + currentUser.avatar[0].url}
+            uri={avatar && getBaseUrl() + avatar[0].url}
             onPress={() => navigation.navigate('ProfilePage')}
           />
           <View style={styles.topBarText}>
