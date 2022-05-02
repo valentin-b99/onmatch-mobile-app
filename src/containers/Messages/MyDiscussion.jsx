@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Text,
+import {
+  Text,
   View,
   StyleSheet,
   StatusBar,
@@ -8,14 +9,16 @@ import { Text,
   ScrollView,
   KeyboardAvoidingView,
   TouchableWithoutFeedback,
-  Keyboard } from 'react-native';
+  Keyboard,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Entypo, MaterialCommunityIcons } from '@expo/vector-icons';
+import io from 'socket.io-client';
+import { useStrapi } from 'hooks/strapi';
+import { useTranslation } from 'react-i18next';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import COLORS from 'constants/colors';
-import io from 'socket.io-client';
-import { useStrapi } from 'hooks/strapi';
 import MessageBubble from 'components/MessageBubble/MessageBubble';
 import Config from '../../../config';
 
@@ -59,7 +62,7 @@ const styles = StyleSheet.create({
     color: COLORS.DARK_GREY,
   },
   bandeau: {
-    backgroundColor: '#E5E5E5',
+    backgroundColor: COLORS.GREY_LIGHT,
     width: '100%',
     height: StatusBar.currentHeight * 0.05,
   },
@@ -78,7 +81,7 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     borderRadius: 13,
-    backgroundColor: '#EEEEEE',
+    backgroundColor: COLORS.GREY,
     marginLeft: 10,
   },
   inputText: {
@@ -100,20 +103,24 @@ const styles = StyleSheet.create({
 
 const socket = io(Config.api.url);
 
-const Mydiscussion = ({ navigation, route: { params: { messageRoomId, userId } } }) => {
+const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
+
+  const [text, setText] = useState('');
+  const [messages, setMessages] = useState([]);
+  const { findOne, getUser, getUrl } = useStrapi();
+  const { t } = useTranslation();
+  const scrollViewRef = useRef();
+  const currentUser = getUser();
+  const firstName = recipient.firstName;
+  const lastName = recipient.lastName;
+  const activeTime = 'Actif il y a 2 heures'; // TODO
+  // TODO : translate
 
   const handleBack = () => navigation.goBack();
-  const [firstName, setFirstName] = useState('Julien'); // TODO
-  const [lastName, setLastName] = useState('Leclerc'); // TODP
-  const [activeTime, setActiveTime] = useState('Actif il y a 2 heures'); // TODO
-  const [text, setText] = useState('');
-  const [messages, setMessages] = React.useState([]);
-  const { findOne } = useStrapi();
-  const scrollViewRef = useRef();
 
   const sendMessage = () => {
     socket.emit('sendMessage', {
-      userId: userId,
+      userId: currentUser.user.id,
       message: text,
       roomId: messageRoomId,
     });
@@ -167,13 +174,11 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, userId } }
               <CustomAvatar
                 style={styles.avatar}
                 size="medium"
-                uri="https://i.imgur.com/fttbGKi.png" // TODO
+                uri={recipient.avatar}
               />
               <View style={styles.titleDate}>
                 <Text style={styles.title}>
-                  {firstName}
-                  {' '}
-                  {lastName}
+                  {t('common:fullName', { firstName, lastName })}
                 </Text>
                 <Text style={styles.activeTime}>{activeTime}</Text>
               </View>
@@ -188,16 +193,16 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, userId } }
                   <MessageBubble
                     key={message.id}
                     message={message.msg}
-                    isMe={message.userId === userId}
-                    status="connected" // TODO
-                    uri="https://i.imgur.com/fttbGKi.png" // TODO
+                    isMe={message.userId === currentUser.user.id}
+                    status="disconnected" // TODO
+                    uri={message.userId === currentUser.user.id ? getUrl(currentUser.avatar[0].url) : recipient.avatar}
                   />
                 ))}
               </ScrollView>
             </View>
             <View style={styles.BottomBar}>
               <TouchableOpacity style={{ transform: [{ rotate: '45deg' }] }}>
-                <MaterialCommunityIcons name="paperclip" size={30} color="#17C7FF" />
+                <MaterialCommunityIcons name="paperclip" size={30} color={COLORS.BLUE_LIGHT} />
               </TouchableOpacity>
               <View style={styles.input}>
                 <TextInput
@@ -213,7 +218,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, userId } }
                 <TouchableOpacity
                   onPress={sendMessage}
                 >
-                  <MaterialCommunityIcons name="send" size={30} color="#17C7FF" />
+                  <MaterialCommunityIcons name="send" size={30} color={COLORS.BLUE_LIGHT} />
                 </TouchableOpacity>
               </View>
             </View>

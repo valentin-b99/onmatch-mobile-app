@@ -5,25 +5,25 @@ import Avatar from '../Avatar/CustomAvatar';
 
 const MessageBubble = ({ message, isMe, status, uri }) => {
   return (
-    <View style={css.messageBubble}>
-      <View style={[!isMe ? css.messageBubbleAvatarOther : css.DisplayNone]}>
+    <View style={styles.messageBubble}>
+      <View style={[!isMe ? styles.messageBubbleAvatarOther : styles.DisplayNone]}>
         <Avatar uri={uri} status={status} size="small" />
       </View>
-      <View style={[isMe ? css.messageBubbleMe : css.messageBubbleOther]}>
+      <View style={[isMe ? styles.messageBubbleMe : styles.messageBubbleOther]}>
         <View>
-          <Text style={[isMe ? css.messageBubbleMessageContentMe : css.messageBubbleMessageContent]}>
+          <Text style={[isMe ? styles.messageBubbleMessageContentMe : styles.messageBubbleMessageContent]}>
             {message}
           </Text>
         </View>
       </View>
-      <View style={[isMe ? css.messageBubbleAvatarMe : css.DisplayNone]}>
+      <View style={[isMe ? styles.messageBubbleAvatarMe : styles.DisplayNone]}>
         <Avatar uri={uri} size="small" />
       </View>
     </View>
   );
 };
 
-const css = StyleSheet.create({
+const styles = StyleSheet.create({
   messageBubble: {
     display: 'flex',
     flexDirection: 'row',
