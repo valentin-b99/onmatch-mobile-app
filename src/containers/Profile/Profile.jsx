@@ -75,7 +75,7 @@ const Profile = ( ) => {
   const navigation = useNavigation();
   const container = useContainerDimensions();
   const { t } = useTranslation('profilePage');
-  const { getBaseUrl, request, getUser } = useStrapi();
+  const { getUrl, request, getUser } = useStrapi();
   const { type } = getUser();
   const [info, setInfo] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -115,25 +115,25 @@ const Profile = ( ) => {
           </Text>
           <View style={{ alignItems: 'center' }}>
             <CustomAvatar
-              uri={info && getBaseUrl() + info.avatar}
+              uri={getUrl(info.avatar)}
               editable
               size="large"
               onPress={() => alert('coming soon')}
             />
             <Text style={styles.name}>
-              {t('common:fullName', { firstName: info && info.firstName, lastName: info && info.lastName })}
+              {t('common:fullName', { firstName: info.firstName, lastName: info.lastName })}
             </Text>
             <Text style={styles.sub}>
               {t('ageAndTitle', {
-                count: moment().diff(info && info.age, 'years'),
-                title: info && info.title,
+                count: moment().diff(info.age, 'years'),
+                title: info.title,
               })}
             </Text>
           </View>
           <View style={styles.buttonBox}>
-            <ProfileIconButton icon="gear" Library={FontAwesome} label={t('settings')} navigateTo="Settings"/>
-            {type && type === 'job_seeker' && (
-              <ProfileIconButton icon="eye" label={t('cv')} navigateTo="CvPage" navigationParams={{ id: 1, me: true }}/>
+            <ProfileIconButton icon="gear" Library={FontAwesome} label={t('settings')} navigateTo="Settings" />
+            {type === 'job_seeker' && (
+              <ProfileIconButton icon="eye" label={t('cv')} navigateTo="CvPage" navigationParams={{ id: 1, me: true }} />
             )}
             <ProfileIconButton icon="shield" label={t('subscription')} navigateTo="TODO"/>
           </View>
@@ -141,7 +141,7 @@ const Profile = ( ) => {
         <View style={styles.bottomContainer}>
           <View style={styles.bottomTextWrapper}>
             <Text style={styles.bottomText}>
-              {t(type && type !== 'job_seeker'  ? 'lastApplications' : 'lastOffers')}
+              {t(type !== 'job_seeker'  ? 'lastApplications' : 'lastOffers')}
             </Text>
             <Entypo
               name="arrow-long-right"
@@ -150,15 +150,19 @@ const Profile = ( ) => {
               onPress={() => navigation.navigate('ApplicationListPage')}
             />
           </View>
-          {info && Object.keys(info.lastOffer).length !== 0 ? <OfferCard
-            t={t}
-            title={info.lastOffer && info.lastOffer.title}
-            logo={info.lastOffer && getBaseUrl() + info.lastOffer.logo}
-            date={info.lastOffer && info.lastOffer.updated_at}
-            isRecruiter={type && type !== 'job_seeker'}
-            status={info.lastOffer && info.lastOffer.status}
-            onPress={() => alert('coming soon')}
-          /> : <Text style={{ marginTop: 8 }}>Vous n'avez pas de dernieres offres d'emploi</Text>}
+          {info && Object.keys(info.lastOffer).length !== 0 ? (
+            <OfferCard
+              t={t}
+              title={info.lastOffer.title}
+              logo={getUrl(info.lastOffer.logo)}
+              date={info.lastOffer.updated_at}
+              isRecruiter={type !== 'job_seeker'}
+              status={info.lastOffer.status}
+              onPress={() => alert('coming soon')}
+            />
+          ) : (
+            <Text style={{ marginTop: 8 }}>Vous n'avez pas de dernieres offres d'emploi</Text>
+          )}
           <View style={styles.bottomTextWrapper}>
             <Text style={styles.bottomText}>
               {t('lastMessages')}

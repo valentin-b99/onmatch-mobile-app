@@ -100,7 +100,7 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
   const [cv, setCv] = useState(null);
   const [loading, setLoading] = useState(false);
   const container = useContainerDimensions();
-  const { request, getBaseUrl } = useStrapi();
+  const { request, getUrl } = useStrapi();
 
   useEffect(() => {
     if (id) return;
@@ -135,13 +135,13 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
     >
       <View style={[styles.container]} onLayout={container.handleOnLayout}>
         <View style={styles.header}>
-          <CustomAvatar uri={cv && getBaseUrl() + cv.avatar} size="large" editable={me} onPress={() => alert('coming soon')} />
+          <CustomAvatar uri={getUrl(cv.avatar)} size="large" editable={me} onPress={() => alert('coming soon')} />
           <Text style={styles.headerTitle}>{`${cv && cv.firstName} ${cv && cv.lastName}`}</Text>
           <Text style={styles.headerCompany}>{`${cv && cv.title}, ${cv && cv.city}`}</Text>
         </View>
         <View>
           <TitleText style={styles.title}>Etudes</TitleText>
-          {cv && cv.cv.educations.map(education => (
+          {cv?.cv.educations.map(education => (
             <CustomCard key={education.id}>
               {Object.entries(education).map(([key, value]) => (
                 <View key={key} style={styles.detail}>
@@ -160,7 +160,7 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
             </CustomCard>
           ))}
           <TitleText style={styles.title}>Formations</TitleText>
-          {cv && cv.cv.experiences.map(experience => (
+          {cv?.cv.experiences.map(experience => (
             <CustomCard key={experience.id}>
               {Object.entries(experience).map(([key, value]) => (
                 <View key={key} style={styles.detail}>
@@ -190,7 +190,7 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
           ))}
           <TitleText style={styles.title}>Compétences</TitleText>
           <View style={styles.skills}>
-            {cv && cv.cv.skills.map(skill => (
+            {cv?.cv.skills.map(skill => (
               <SkillCard
                 key={skill.id}
                 img={skill.logo}
