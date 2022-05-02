@@ -5,8 +5,9 @@ import { useContainerDimensions } from 'hooks/container';
 
 import Layout from 'components/Layout/Layout';
 import CustomButton from 'components/Button/CustomButton';
+import COLORS from 'constants/colors';
 
-
+// TODO: translate
 
 const PreEntretien = () => {
   const windowWidth = Dimensions.get('window').width;
@@ -30,20 +31,20 @@ const PreEntretien = () => {
       fontWeight: 'bold',
       fontSize: 24,
       lineHeight: 36,
-      color: '#444444',
+      color: COLORS.DARK_GREY,
     },
     content: {
       fontWeight: '600',
       fontSize: 14,
       lineHeight: 21,
-      color: '#444444',
+      color: COLORS.DARK_GREY,
     },
     skip : {
       fontStyle: 'normal',
       fontWeight: '500',
       fontSize: 14,
       lineHeight: 21,
-      color: '#004E92',
+      color: COLORS.BLUE,
       marginTop: 20,
     },
     button : {
@@ -59,7 +60,7 @@ const PreEntretien = () => {
           style={{
             fontSize: 50,
             fontWeight: 'bold',
-            color: '#fff',
+            color: COLORS.WHITE,
           }}
         >
           OnMatch.
@@ -68,7 +69,7 @@ const PreEntretien = () => {
           style={{
             fontSize: 36,
             fontWeight: 'bold',
-            color: '#ffffffAF',
+            color: COLORS.WHITE_07,
           }}
         >
           Pré-entretien

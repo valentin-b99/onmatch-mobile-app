@@ -14,7 +14,7 @@ import {
 import Config from '../../config';
 
 const axiosDefaultOptions = {
-  url: 'http://10.0.2.2:1337/',
+  url: 'http://localhost:1337/',
   prefix: '',
   responseType: 'json',
   ...Config.api,
