@@ -27,7 +27,7 @@ export const NAVBAR_RECRUITER_TABS = [
     icon: 'chat',
   },
   {
-    name: 'WelcomePage3',
+    name: 'NewOfferPage',
     icon: 'plus-circle-outline',
   },
   {

@@ -1,0 +1,171 @@
+import React, { useState } from 'react';
+import { Text, View, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import Layout from '../../components/Layout/Layout';
+import Header from '../../components/Header/Header';
+import { useStrapi } from '../../hooks/strapi';
+import { useContainerDimensions } from '../../hooks/container';
+import CustomInput from '../../components/Input/CustomInput';
+import CustomCheckbox from '../../components/Checkbox/CustomCheckbox';
+import CustomMultiSlider from '../../components/Slider/CustomSlider';
+import CustomButton from '../../components/Button/CustomButton';
+
+const styles = StyleSheet.create({
+  container: {
+    marginTop: 100,
+  },
+  mandatoryFields: {
+    flexDirection: 'row',
+    marginBottom: 25,
+  },
+  title: {
+    fontWeight: 'bold',
+    marginTop: 25,
+  },
+});
+
+const NewOffer = ({ navigation }) => {
+  const { t } = useTranslation();
+  const { getUser, getBaseUrl } = useStrapi();
+  const container = useContainerDimensions();
+  const currentUser = getUser();
+
+  const contractsDesired = [
+    'fullTime',
+    'partTime',
+    'permanentContract',
+    'fixedTermContract',
+    'interim',
+    'independant',
+    'civicService',
+    'alternant',
+    'internship',
+  ];
+
+  const [info, setInfo] = useState({
+    ...contractsDesired.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
+    title: '',
+    skills: '',
+    description: '',
+    questions1: '',
+    questions2: '',
+    questions3: '',
+    salary: [15000, 30000],
+  });
+
+  const handleChangeCheckbox = key => () =>
+    setInfo({
+      ...info,
+      [key]: !info[key],
+    });
+
+
+  const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
+
+  const handleChangeSlider = key => values =>
+    setInfo({
+      ...info,
+      [key]: values,
+    });
+
+  const handleSubmit = () => {
+    // TODO submit
+
+    navigation.navigate('HomePage');
+  };
+
+  return (
+    <Layout type="wave" medium backButton avatar={getBaseUrl() + currentUser?.avatar[0].url} scrollable>
+      <Header subtitle="Offre d'emploi" helper="Poster une offre d'emploi"/>
+      <View style={[styles.container, { height: 1200 }]} onLayout={container.handleOnLayout}>
+        <View style={styles.mandatoryFields}>
+          <Text style={{ color: 'red' }}>* </Text>
+          <Text>Champs obligatoires</Text>
+        </View>
+        <CustomInput
+          type="text"
+          label="Nom de l'annonce"
+          placeholder="Nom de l'annonce"
+          value={info.title}
+          onChange={handleOnChange('title')}
+          required
+          t={t}
+        />
+        <View style={[styles.mandatoryFields, styles.title]}>
+          <Text>Types d'emploi voulu </Text>
+          <Text style={{ color: 'red' }}>*</Text>
+        </View>
+        {contractsDesired.map(key => (
+          <CustomCheckbox
+            key={key}
+            title={t(`common:contracts.${key}`)}
+            checked={info[key]}
+            onPress={handleChangeCheckbox(key)}
+          />
+        ))}
+        <View style={[styles.mandatoryFields, styles.title]}>
+          <Text>Salaire </Text>
+          <Text style={{ color: 'red' }}>*</Text>
+        </View>
+        <CustomMultiSlider values={info.salary} onChange={handleChangeSlider} minValue={15000} maxValue={30000}/>
+        <CustomInput
+          type="text"
+          label="Compétences"
+          placeholder="Excel, javascript..."
+          required
+          t={t}
+        />
+        <CustomInput
+          type="text"
+          style={{ marginTop: 25 }}
+          label="Description"
+          placeholder={t('salaryDesired')}
+          t={t}
+          value={info.description}
+          onChange={handleOnChange('description')}
+          required
+        />
+        <View style={[styles.mandatoryFields, styles.title]}>
+          <Text>Pré-entretien </Text>
+          <Text style={{ color: 'red' }}>*</Text>
+        </View>
+        <CustomInput
+          type="text"
+          label="Question 1"
+          placeholder="Présentez-vous."
+          value={info.questions1}
+          onChange={handleOnChange('questions1')}
+          required
+          t={t}
+        />
+        <CustomInput
+          type="text"
+          label="Question 2"
+          style={{ marginTop: 25 }}
+          placeholder="Présentez-vous."
+          value={info.questions2}
+          onChange={handleOnChange('questions2')}
+          required
+          t={t}
+        />
+        <CustomInput
+          type="text"
+          label="Question 3"
+          placeholder="Présentez-vous."
+          style={{ marginTop: 25 }}
+          value={info.questions3}
+          onChange={handleOnChange('questions3')}
+          required
+          t={t}
+        />
+        <CustomButton
+          style={{ marginTop: 35 }}
+          onPress={handleSubmit}>
+          Valider
+        </CustomButton>
+      </View>
+    </Layout>
+  );
+};
+
+export default NewOffer;
