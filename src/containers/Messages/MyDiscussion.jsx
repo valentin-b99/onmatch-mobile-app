@@ -108,13 +108,12 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
   const [text, setText] = useState('');
   const [messages, setMessages] = useState([]);
   const { findOne, getUser, getUrl } = useStrapi();
-  const { t } = useTranslation();
+  const { t } = useTranslation();   // TODO : translate
   const scrollViewRef = useRef();
   const currentUser = getUser();
   const firstName = recipient.firstName;
   const lastName = recipient.lastName;
   const activeTime = 'Actif il y a 2 heures'; // TODO
-  // TODO : translate
 
   const handleBack = () => navigation.goBack();
 
