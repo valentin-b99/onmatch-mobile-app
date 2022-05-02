@@ -10,11 +10,10 @@ import { Text,
   TouchableWithoutFeedback,
   Keyboard } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Entypo } from '@expo/vector-icons';
+import { Entypo, MaterialCommunityIcons } from '@expo/vector-icons';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import COLORS from 'constants/colors';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import io from 'socket.io-client';
 import { useStrapi } from 'hooks/strapi';
 import MessageBubble from 'components/MessageBubble/MessageBubble';
@@ -110,7 +109,6 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, userId } }
   const [text, setText] = useState('');
   const [messages, setMessages] = React.useState([]);
   const { findOne } = useStrapi();
-  const [lock, setLock] = useState(false);
   const scrollViewRef = useRef();
 
   const sendMessage = () => {
@@ -125,7 +123,6 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, userId } }
   const getMessageRoom = () => {
     findOne('message-rooms', messageRoomId).then(res => {
       const newMessages = res.messages.map(message => {
-        console.log('messages', message);
         return {
           id: message.id,
           msg: message.content,
