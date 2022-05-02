@@ -15,6 +15,7 @@ import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableO
 import Label from 'components/Text/Label';
 
 import Config from '../../../../config';
+import { useStrapi } from '../../../hooks/strapi';
 
 const styles = StyleSheet.create({
   container: {
@@ -131,6 +132,7 @@ const styles = StyleSheet.create({
 const JobSeekerOfferContent = ({ data }) => {
   const { t } = useTranslation('homePage');
   const navigation = useNavigation();
+  const { getUrl } = useStrapi();
 
   const [isSmall, setIsSmall] = useState(false);
 
@@ -149,7 +151,7 @@ const JobSeekerOfferContent = ({ data }) => {
       <View style={styles.headerWrapper}>
         <View style={styles.header}>
           <View style={[styles.companyLogoWrapper, isSmall && styles.companyLogoWrapperSmall]}>
-            <Image source={{ uri: data.company.logo }} style={styles.companyLogo} />
+            <Image source={{ uri: getUrl() + data.company.logo }} style={styles.companyLogo} />
           </View>
           <View>
             <Text style={[styles.companyName, isSmall && styles.companyNameSmall]}>
@@ -216,7 +218,7 @@ const JobSeekerOfferContent = ({ data }) => {
         <Text style={styles.skillsTitle}>
           {t('offerContent.skillsRequired')}
         </Text>
-        <View style={[styles.skills, data.skills.length > 5 && styles.skillsSpaceBetween]}>
+        <View style={[styles.skills, data.job_skills.length > 5 && styles.skillsSpaceBetween]}>
           {data.job_skills.slice(0, 5).map(skill => (
             <SkillCard
               key={skill.id}
@@ -226,12 +228,12 @@ const JobSeekerOfferContent = ({ data }) => {
               size={isSmall ? 'small' : 'normal'}
             />
           ))}
-          {data.skills.length > 5 && (
+          {data.job_skills.length > 5 && (
             <CustomTouchableOpacity onPress={handleOpenDetails(data.id)}>
               {isSmall ? (
-                <SkillCard title={`+${data.skills.length - 5}`} size="small" />
+                <SkillCard title={`+${data.job_skills.length - 5}`} size="small" />
               ) : (
-                <SkillCard content={`+${data.skills.length - 5}`} />
+                <SkillCard content={`+${data.job_skills.length - 5}`} />
               )}
             </CustomTouchableOpacity>
           )}

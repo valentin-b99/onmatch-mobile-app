@@ -3,11 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import Layout from '../../components/Layout/Layout';
 import { useContainerDimensions } from '../../hooks/container';
-import jobSeekerConnected from '../../mockData/jobSeekerConnected';
 import CustomRoundInput from '../../components/Input/CustomRoundInput';
 import COLORS from '../../constants/colors';
 import CVCard from './components/CVCard';
-import recruiterConnected from '../../mockData/recruiterConnected';
 import { useStrapi } from '../../hooks/strapi';
 
 const styles = StyleSheet.create({
@@ -51,7 +49,7 @@ const CvTheque = ({ navigation }) => {
   };
 
   useEffect(() => {
-    getCvs()
+    getCvs();
   }, []);
 
   // eslint-disable-next-line no-unused-vars
