@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const Profile = ( ) => {
+const Profile = () => {
   const navigation = useNavigation();
   const container = useContainerDimensions();
   const { t } = useTranslation('profilePage');
@@ -115,18 +115,18 @@ const Profile = ( ) => {
           </Text>
           <View style={{ alignItems: 'center' }}>
             <CustomAvatar
-              uri={getUrl(info.avatar)}
+              uri={getUrl(info?.avatar)}
               editable
               size="large"
               onPress={() => alert('coming soon')}
             />
             <Text style={styles.name}>
-              {t('common:fullName', { firstName: info.firstName, lastName: info.lastName })}
+              {t('common:fullName', { firstName: info?.firstName, lastName: info?.lastName })}
             </Text>
             <Text style={styles.sub}>
               {t('ageAndTitle', {
-                count: moment().diff(info.age, 'years'),
-                title: info.title,
+                count: moment().diff(info?.age, 'years'),
+                title: info?.title,
               })}
             </Text>
           </View>
@@ -150,14 +150,14 @@ const Profile = ( ) => {
               onPress={() => navigation.navigate('ApplicationListPage')}
             />
           </View>
-          {info && Object.keys(info.lastOffer).length !== 0 ? (
+          {info && Object.keys(info?.lastOffer).length !== 0 ? (
             <OfferCard
               t={t}
-              title={info.lastOffer.title}
-              logo={getUrl(info.lastOffer.logo)}
-              date={info.lastOffer.updated_at}
+              title={info?.lastOffer.title}
+              logo={getUrl(info?.lastOffer.logo)}
+              date={info?.lastOffer.updated_at}
               isRecruiter={type !== 'job_seeker'}
-              status={info.lastOffer.status}
+              status={info?.lastOffer.status}
               onPress={() => alert('coming soon')}
             />
           ) : (
