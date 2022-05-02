@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
 const JobSeekerOfferContent = ({ data }) => {
   const { t } = useTranslation('homePage');
   const navigation = useNavigation();
-  const { getBaseUrl } = useStrapi();
+  const { getUrl } = useStrapi();
 
   const [isSmall, setIsSmall] = useState(false);
 
@@ -151,7 +151,7 @@ const JobSeekerOfferContent = ({ data }) => {
       <View style={styles.headerWrapper}>
         <View style={styles.header}>
           <View style={[styles.companyLogoWrapper, isSmall && styles.companyLogoWrapperSmall]}>
-            <Image source={{ uri: getBaseUrl() + data.company.logo }} style={styles.companyLogo} />
+            <Image source={{ uri: getUrl() + data.company.logo }} style={styles.companyLogo} />
           </View>
           <View>
             <Text style={[styles.companyName, isSmall && styles.companyNameSmall]}>
