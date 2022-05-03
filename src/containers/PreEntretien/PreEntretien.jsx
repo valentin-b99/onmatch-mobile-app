@@ -13,6 +13,8 @@ const PreEntretien = ({ navigation, route: { params: { cardId } } }) => {
   const windowWidth = Dimensions.get('window').width;
   const windowHeight = Dimensions.get('window').height;
   const container = useContainerDimensions();
+  const companyName = 'AVISTO';
+  const offerDescription = 'Developpeur web full stack';
 
   const handleBack = () => navigation.goBack();
 
@@ -88,9 +90,15 @@ const PreEntretien = ({ navigation, route: { params: { cardId } } }) => {
         </View>
         <View style={{ marginTop: 42 }}>
           <Text style={styles.content}>
-            Vous avez likez la candidature d’AVISTO:  Developpeur web full stack.
+            Vous avez likez la candidature d’
+            {companyName}
+            :
+            {' '}
+            {offerDescription}
+            .
             Vous allez maintenant effectuer un pré-entretien vidéo afin de mettre toutes les chances de votre cotés.
-            Répondez aux questions données par la recruteur d’AVISTO
+            Répondez aux questions données par la recruteur d’
+            {companyName}
             Vous pouvez recommencer à tout moment
           </Text>
         </View>
