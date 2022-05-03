@@ -11,6 +11,7 @@ import COLORS from 'constants/colors';
 import QuestionCardPreInterview from 'components/Card/QuestionCard/QuestionCardPreInterview';
 import CustomButton from 'components/Button/CustomButton';
 import TextButton from 'components/Button/TextButton';
+import { useStrapi } from 'hooks/strapi';
 
 const styles = StyleSheet.create({
   fixedRatio:{
@@ -72,8 +73,9 @@ const styles = StyleSheet.create({
 });
 
 const Record = ({ route, navigation }) => {
-  const { step, question } = route.params;
+  const { step, question, applicationId } = route.params;
   const { t } = useTranslation('recordPage');
+  const { request } = useStrapi();
 
   const [hasAudioPermission, setHasAudioPermission] = useState(null);
   const [hasCameraPermission, setHasCameraPermission] = useState(null);
@@ -107,9 +109,18 @@ const Record = ({ route, navigation }) => {
     camera.stopRecording();
   };
 
-  const sendVideo = () => {
-    alert('Api is coming later');
-    navigation.goBack();
+  const sendVideo = async () => {
+    try {
+      await request('post', `/job-seeker/job-offer-answers`, {
+        job_offer_question: question.id,
+        job_seeker_application: applicationId,
+        video: record,
+      });
+      navigation.goBack();
+    } catch (e) {
+      console.error(e);
+      alert('An error occured');
+    }
   };
 
   const backPressed = () => {
@@ -166,7 +177,7 @@ const Record = ({ route, navigation }) => {
         </View>
         <View style={styles.messagePosition}>
           <View style={styles.message}>
-            <QuestionCardPreInterview t={t} number={step} question={question} />
+            <QuestionCardPreInterview t={t} number={step} question={question.question} />
           </View>
         </View>
         <View style={styles.icons}>
