@@ -30,6 +30,7 @@ export default {
       interviewViewed: 'Pré-entretien visionnée',
       accepted: 'Acceptée',
       refused: 'Refusée',
+      none: '',
     },
     viewOffer: "Voir l'offre",
     consultOffer: "Consulter l'offre",
@@ -240,7 +241,8 @@ export default {
     bottomModalDeleteAndReportButton: 'Supprimer et signaler ce message',
   },
   applicationListPage: {
-    title: 'Mes candidatures',
+    titleJobSeeker: 'Mes candidatures',
+    titleRecruiter: 'Mes offres d\'emploi',
     searchPlaceholder: 'Rechercher une candidature',
     bottomModalTitle: 'Que voulez-vous faire ?',
     bottomModalDeleteButton: 'Seulement supprimer cette candidature',

@@ -105,7 +105,8 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const container = useContainerDimensions();
   const [offer, setOffer] = useState(null);
   const [loading, setLoading] = useState(false);
-  const { request, getUrl } = useStrapi();
+  const { request, getUrl, getUser } = useStrapi();
+  const currentType = getUser();
 
 
   // const offer = jobSeekerConnected.offersAvailable.find(oa => oa.id === id);
@@ -138,8 +139,23 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
     }
   };
 
+  const getOneOffer = async () => {
+    try {
+      setLoading(true);
+      const result = await request('GET', `/recruiter/job-offers/${id}`);
+      setOffer(result);
+      setLoading(false);
+    } catch (e) {
+      console.error(e);
+      alert('An error occured');
+    }
+  };
+
   useEffect(() => {
-    getOneApplication();
+    if (currentType?.type === 'job_seeker')
+      getOneApplication();
+    else
+      getOneOffer();
   }, []);
 
   return (

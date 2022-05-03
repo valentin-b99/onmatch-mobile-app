@@ -62,6 +62,7 @@ const Navigation = () => {
               name="JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfoPage"
               component={CreateCvSkillsInfo}
             />
+            <Stack.Screen name="HomePage" component={Home} />
           </>
         )
         /*: !currentUser.confirmed ? (

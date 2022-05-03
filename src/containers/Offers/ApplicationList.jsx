@@ -53,7 +53,7 @@ const ApplicationList = ({ navigation }) => {
   const getJobOffers = () => {
     try {
       // return request('GET', '/recruiter/job-offers');
-      return request('GET', '/job-seeker/applications');
+      return request('GET', '/recruiter/job-offers');
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -76,6 +76,7 @@ const ApplicationList = ({ navigation }) => {
       result = await getApplications();
     else
       result = await getJobOffers();
+    console.log(result);
     result.reverse((a, b) => new Date(a.updated_at) - new Date(b.updated_at));
     setOffers(result);
     setLoading(false);
@@ -98,10 +99,10 @@ const ApplicationList = ({ navigation }) => {
     <Layout large avatar={getUrl(currentUser?.avatar[0]?.url)} backButton scrollable loading={loading}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
-          {t('title')}
+          {t(currentUser?.type === 'job_seeker' ? 'titleJobSeeker' : 'titleRecruiter')}
         </Text>
         <CustomRoundInput
-          placeholder={t('title')}
+          placeholder={t(currentUser?.type === 'job_seeker' ? 'titleJobSeeker' : 'titleRecruiter')}
           value={search}
           onChangeText={setSearch}
           style={styles.searchBar}
@@ -110,11 +111,11 @@ const ApplicationList = ({ navigation }) => {
           <OfferCard
             key={value.id}
             t={t}
-            title={value.job_offer.title}
+            title={currentUser?.type === 'job_seeker' ? value.job_offer.title : value.title}
             logo={getUrl(value.company.logo.url)}
-            status={value.status}
+            status={currentUser?.type === 'job_seeker' ? value.status : 'none'}
             date={value.updated_at}
-            onPress={() => navigation.navigate('OfferPage', { id: value.job_offer.id })}
+            onPress={() => navigation.navigate('OfferPage', { id: currentUser?.type === 'job_seeker' ? value.job_offer.id :  value.id })}
             longPressBottomModalProps={{
               title: t('bottomModalTitle'),
               buttons: [
@@ -122,14 +123,14 @@ const ApplicationList = ({ navigation }) => {
                   key: 'delete',
                   text: t('bottomModalDeleteButton'),
                   squared: true,
-                  onPress: handleDeleteApplication(value.job_offer.id),
+                  onPress: handleDeleteApplication(currentUser?.type === 'job_seeker' ? value.job_offer.id : value.id),
                 },
                 {
                   key: 'delete-and-report',
                   text: t('bottomModalDeleteAndReportButton'),
                   squared: true,
                   invertColor: true,
-                  onPress: handleDeleteAndReportApplication(value.job_offer.id),
+                  onPress: handleDeleteAndReportApplication(currentUser?.type === 'job_seeker' ? value.job_offer.id : value.id),
                 },
               ],
             }}
