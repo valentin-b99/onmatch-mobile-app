@@ -9,6 +9,7 @@ export default {
 
   GREY_EXTRA_LIGHT: '#f5f5f5',
   GREY_LIGHT: '#e5e5e5',
+  GREY: '#EEEEEE',
   GREY_08: 'rgba(68, 68, 68, 0.8)',
   GREY_MIDDLE: '#9d9d9d',
   GREY_LIGHT_SHADE: '#ccc',
