@@ -40,17 +40,7 @@ export const useStrapi = () => {
     }
   }, [currentUserToken]);
 
-  axiosInstance.interceptors.request.use(config => {
-    const token = getToken();
-    if (token) {
-      config.headers = {
-        ...config.headers,
-        Authorization: `Bearer ${token}`,
-      };
-    }
-
-    return config;
-  });
+  const getUrl = (path = undefined) => join(axiosDefaultOptions.url, axiosDefaultOptions.prefix, path ?? '');
 
   /**
    * Basic axios request
@@ -61,11 +51,17 @@ export const useStrapi = () => {
    * @returns Promise
    */
   const request = async (method, url, axiosConfig) => {
+    const token = getToken();
+
     try {
       const response = await axiosInstance.request({
         method,
         url,
         ...axiosConfig,
+        headers: {
+          ...(axiosConfig?.headers ?? {}),
+          ...(token && { Authorization: `Bearer ${token}` }),
+        },
       });
       return response.data;
     } catch (e) {
@@ -103,14 +99,13 @@ export const useStrapi = () => {
   /**
    * Register a new user & retrieve JWT
    *
-   * @param  {string} username - Username of the new user
    * @param  {string} email - Email of the new user
    * @param  {string} password - Password of the new user
    * @returns Promise
    */
-  const register = async ({ username, email, password }) => {
+  const register = async ({ email, password }) => {
     await removeToken();
-    const { user, jwt } = await request('post', '/auth/local/register', { data: { username, email, password } });
+    const { user, jwt } = await request('post', '/auth/local/register', { data: { email, password } });
     await setToken(jwt);
     await setUser(user);
     return { user, jwt };
@@ -293,5 +288,6 @@ export const useStrapi = () => {
     setUser,
     updateUser,
     removeToken,
+    getUrl,
   };
 };

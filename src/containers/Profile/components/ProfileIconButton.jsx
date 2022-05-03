@@ -6,11 +6,11 @@ import COLORS from 'constants/colors';
 import IconButton from 'components/Button/IconButton';
 
 
-const ProfileIconButton = ({ Library, icon, label, navigateTo }) => {
+const ProfileIconButton = ({ Library, icon, label, navigateTo, navigationParams }) => {
   const navigation = useNavigation();
 
   const handleNavigate = () => {
-    navigation.navigate(navigateTo);
+    navigation.navigate(navigateTo, navigationParams);
   };
 
   return (

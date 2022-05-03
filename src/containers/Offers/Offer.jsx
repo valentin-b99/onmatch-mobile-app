@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Text, View, StyleSheet, Image } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -18,6 +18,7 @@ import HelperText from 'components/Text/HelperText';
 import Label from 'components/Text/Label';
 import SkillCard from 'components/Card/SkillCard';
 import QuestionCardApplication from 'components/Card/QuestionCard/QuestionCardApplication';
+import { useStrapi } from '../../hooks/strapi';
 
 const styles = StyleSheet.create({
   container: {
@@ -101,8 +102,10 @@ const styles = StyleSheet.create({
 const Offer = ({ navigation, route: { params: { id } } }) => {
   const { t } = useTranslation('offerPage');
   const container = useContainerDimensions();
+  const [offer, setOffer] = useState(null);
+  const { request } = useStrapi();
 
-  const offer = jobSeekerConnected.offersAvailable.find(oa => oa.id === id);
+  // const offer = jobSeekerConnected.offersAvailable.find(oa => oa.id === id);
   const offerApplication = jobSeekerConnected.applications.find(a => a.offer_id === id);
 
   const questionPressed = (step, question) => {
@@ -119,6 +122,21 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
     navigation.navigate('HomePage');
   }, [id]);
 
+  const getOneApplication = async () => {
+    try {
+      const result = await request('GET', `/job-seeker/applications/${id}`);
+      console.error(result);
+      setOffer(result);
+    } catch (e) {
+      console.error(e);
+      alert('An error occured');
+    }
+  };
+
+  useEffect(() => {
+    getOneApplication();
+  }, []);
+
   return (
     <Layout
       type="wave"
@@ -129,8 +147,8 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
     >
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <View style={styles.header}>
-          <Text style={styles.headerTitle}>{offer.title}</Text>
-          <Text style={styles.headerCompany}>{offer.company.name}</Text>
+          <Text style={styles.headerTitle}>{offer && offer.job_offer.title}</Text>
+          <Text style={styles.headerCompany}>{offer && offer.name}</Text>
           <Text style={[styles.headerStatus, STATUS_MAPPING[offerApplication?.status]]}>
             {offerApplication?.status && t(`common:applicationStatus.${offerApplication?.status}`)}
           </Text>
@@ -149,55 +167,57 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
           )}
           <View style={styles.companyInfo}>
             <View style={styles.companyLogoWrapper}>
-              <Image source={{ uri: offer.company.logo }} style={styles.companyLogo} />
+              <Image source={{ uri: offer && offer.logo.url }} style={styles.companyLogo}/>
             </View>
             <View style={{ flex: 1, justifyContent: 'center' }}>
               <Text style={styles.companyCity}>
-                {offer.company.address}
+                {/*{offer && offer.company.address}*/}
               </Text>
               <Text style={styles.companyCity}>
-                <MaterialCommunityIcons name="map-marker-outline" size={12} color={COLORS.DARK_GREY} />
+                <MaterialCommunityIcons name="map-marker-outline" size={12} color={COLORS.DARK_GREY}/>
                 ~
-                {offer.company.distanceFromLocation}
+                {/*{offer && offer.company.distanceFromLocation}*/}
               </Text>
             </View>
           </View>
           <TitleText style={styles.title}>Description du poste</TitleText>
-          <HelperText>{offer.description}</HelperText>
+          {/*<HelperText>{offer && offer.job_offer.description}</HelperText>*/}
           <TitleText style={styles.title}>Détails du poste</TitleText>
-          {Object.entries(offer.details).map(([key, value]) => (
-            <View key={key} style={styles.detail}>
-              <Text style={styles.detailName}>
-                {key}
-              &nbsp;:
-              </Text>
-              <Label textStyle={styles.detailLabel}>{value}</Label>
-            </View>
-          ))}
+          {/*{Object.entries(offer.details).map(([key, value]) => (*/}
+          {/*  <View key={key} style={styles.detail}>*/}
+          {/*    <Text style={styles.detailName}>*/}
+          {/*      {key}*/}
+          {/*      &nbsp;:*/}
+          {/*    </Text>*/}
+          {/*    <Label textStyle={styles.detailLabel}>{value}</Label>*/}
+          {/*  </View>*/}
+          {/*))}*/}
           <TitleText style={styles.title}>Compétences</TitleText>
           <View style={styles.skills}>
-            {offer.skills.map(skill => (
-              <SkillCard
-                key={skill.id}
-                img={skill.logo}
-                title={skill.name}
-                subtitle={skill.detail}
-                size="normal"
-                style={styles.skill}
-              />
-            ))}
+            {/*{offer.skills.map(skill => (*/}
+            {/*  <SkillCard*/}
+            {/*    key={skill.id}*/}
+            {/*    img={skill.logo}*/}
+            {/*    title={skill.name}*/}
+            {/*    subtitle={skill.detail}*/}
+            {/*    size="normal"*/}
+            {/*    style={styles.skill}*/}
+            {/*  />*/}
+            {/*))}*/}
           </View>
           <TitleText style={styles.title}>Pré-entretien</TitleText>
-          {offer.preInterviewQuestions.map((question, i) => (
-            <QuestionCardApplication
-              key={question.id}
-              t={t}
-              number={i + 1}
-              onPress={() => {questionPressed(i + 1, question.question)}}
-            >
-              {question.question}
-            </QuestionCardApplication>
-          ))}
+          {/*{offer.preInterviewQuestions.map((question, i) => (*/}
+          {/*  <QuestionCardApplication*/}
+          {/*    key={question.id}*/}
+          {/*    t={t}*/}
+          {/*    number={i + 1}*/}
+          {/*    onPress={() => {*/}
+          {/*      questionPressed(i + 1, question.question)*/}
+          {/*    }}*/}
+          {/*  >*/}
+          {/*    {question.question}*/}
+          {/*  </QuestionCardApplication>*/}
+          {/*))}*/}
         </View>
       </View>
     </Layout>

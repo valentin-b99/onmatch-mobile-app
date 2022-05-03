@@ -7,6 +7,7 @@ import COLORS from '../../../constants/colors';
 import SkillCard from '../../../components/Card/SkillCard';
 
 import jobSeekerConnected from '../../../mockData/jobSeekerConnected';
+import { useStrapi } from '../../../hooks/strapi';
 
 const styles = StyleSheet.create({
   iconStatus: {
@@ -90,43 +91,47 @@ const CVCard = ({
   profession,
   skills,
   longPressBottomModalProps,
-}) => (
-  <CustomCard
-    t={t}
-    onPress={onPress}
-    longPressBottomModalProps={longPressBottomModalProps}
-  >
-    <View style={styles.topLine}>
-      <CustomAvatar uri={avatar} />
-      <View style={styles.details}>
-        <Text style={styles.name}>
-          {t('common:fullName', { firstName, lastName })}
-        </Text>
-        <Text style={styles.prof}>
-          {profession}
-        </Text>
-        <View style={[styles.skills]}>
-          {skills.slice(0, 5).map(skill => (
-            <SkillCard
-              key={skill.id}
-              img={skill.logo}
-              size={'small'}
-            />
-          ))}
-          {skills.length > 5 && (
-            <SkillCard
-              iconStyle={{ borderColor: 'transparent' }}
-              content={`+${jobSeekerConnected.skills.length - 5}`}
-              size="small"
-            />
-          )}
+}) => {
+  const { getUrl } = useStrapi();
+
+  return (
+    <CustomCard
+      t={t}
+      onPress={onPress}
+      longPressBottomModalProps={longPressBottomModalProps}
+    >
+      <View style={styles.topLine}>
+        <CustomAvatar uri={getUrl(avatar)} />
+        <View style={styles.details}>
+          <Text style={styles.name}>
+            {t('common:fullName', { firstName, lastName })}
+          </Text>
+          <Text style={styles.prof}>
+            {profession}
+          </Text>
+          <View style={[styles.skills]}>
+            {skills.slice(0, 5).map(skill => (
+              <SkillCard
+                key={skill.id}
+                img={getUrl(skill.logo)}
+                size={'small'}
+              />
+            ))}
+            {skills.length > 5 && (
+              <SkillCard
+                iconStyle={{ borderColor: 'transparent' }}
+                content={`+${jobSeekerConnected.skills.length - 5}`}
+                size="small"
+              />
+            )}
+          </View>
         </View>
       </View>
-    </View>
-    <View style={styles.bottomLine}>
-      <Entypo name="chevron-right" size={18} color={COLORS.DARK_GREY} style={styles.goToIcon} />
-    </View>
-  </CustomCard>
-);
+      <View style={styles.bottomLine}>
+        <Entypo name="chevron-right" size={18} color={COLORS.DARK_GREY} style={styles.goToIcon}/>
+      </View>
+    </CustomCard>
+  );
+};
 
 export default CVCard;

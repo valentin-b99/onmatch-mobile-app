@@ -7,6 +7,7 @@ import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
 
 import { useContainerDimensions } from 'hooks/container';
+import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
@@ -63,10 +64,10 @@ const styles = StyleSheet.create({
 const Home = ({ navigation }) => {
   const { t } = useTranslation('homePage');
   const container = useContainerDimensions();
+  const { getUser, request, getUrl } = useStrapi();
+  const currentUser = getUser();
 
-  // TODO
-  const [cards, setCards] = useState(jobSeekerConnected.offersAvailable.slice(0, 3).reverse());
-  const [cardsId, setCardsId] = useState(3);
+  const [cards, setCards] = useState([]);
 
   const swipe = useRef(new Animated.ValueXY()).current;
   const tiltSign = useRef(new Animated.Value(1)).current;
@@ -74,11 +75,33 @@ const Home = ({ navigation }) => {
   const cardHeight = useMemo(() => container.heightFull - 10 - 5 - 54 - 45 - 5, [container.heightFull]);
   // topBar.marginTop - topBar.marginBottom - Avatar size - RoundedIconButton size - buttonsBar.marginTop
 
+  const getOffers = async limit => {
+    if (currentUser.type === 'job_seeker') {
+      try {
+        const offersResult = await request('GET', `/job-seeker/job-offers?limit=${limit}`);
+        setCards([...offersResult.reverse(), ...cards]);
+      } catch (e) {
+        console.error(e); // TODO sentry
+        alert('An error occured!'); // TODO translate
+      }
+    } else {
+      try {
+        const offersResult = await request('GET', `/recruiter/job-offers?limit=${limit}`);
+        setCards([...offersResult.reverse(), ...cards]);
+      } catch (e) {
+        console.error(e); // TODO sentry
+        alert('An error occured!'); // TODO translate
+      }
+    }
+  };
+
   useEffect(() => {
+    getOffers(3);
+  }, []);
+
+  useEffect(async () => {
     if (cards.length >= 3) return;
-    // TODO
-    setCards([jobSeekerConnected.offersAvailable[cardsId], ...cards]);
-    setCardsId(cardsId >= jobSeekerConnected.offersAvailable.length - 1 ? 0 : cardsId + 1);
+    getOffers(1);
   }, [cards.length]);
 
   const removeTopCard = useCallback(() => {
@@ -164,11 +187,14 @@ const Home = ({ navigation }) => {
     <Layout type="centeredOval">
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
-          <CustomAvatar uri={jobSeekerConnected.avatar} onPress={() => navigation.navigate('ProfilePage')} />
+          <CustomAvatar
+            uri={getUrl(currentUser.avatar[0].url)}
+            onPress={() => navigation.navigate('ProfilePage')}
+          />
           <View style={styles.topBarText}>
-            <TextLogo height={20} />
+            <TextLogo height={20}/>
             <Text style={styles.username}>
-              {t('common:fullName', { firstName: jobSeekerConnected.firstName, lastName: jobSeekerConnected.lastName })}
+              {t('common:fullName', { firstName: currentUser?.first_name, lastName: currentUser?.last_name })}
             </Text>
           </View>
         </View>
@@ -187,12 +213,16 @@ const Home = ({ navigation }) => {
                 tiltSign={tiltSign}
                 {...dragHandlers}
               >
-                <JobSeekerOfferContent data={data} />
+                {currentUser.type === 'job_offer' ? (
+                  <JobSeekerOfferContent data={data}/>
+                ) : (
+                  <JobSeekerOfferContent data={data} /* TODO RecruiterOfferContent */ />
+                )}
               </SwipableCard>
             );
           })}
           <View style={styles.backCardWrapper}>
-            <CustomCard shadow="strong" style={styles.backCard} />
+            <CustomCard shadow="strong" style={styles.backCard}/>
           </View>
         </View>
         <View style={styles.buttonsBar}>

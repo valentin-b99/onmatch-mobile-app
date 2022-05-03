@@ -12,6 +12,7 @@ export default {
     continue: 'Continuer',
     next: 'Suivant',
     cancel: 'Annuler',
+    salary: '{{ min }} / {{ max }} $t(moneySymbol) annuel',
     moneySymbol: '€',
     dateFormat: {
       longDateHour: '[Le] D MMMM YYYY [à] HH:mm',
@@ -220,11 +221,11 @@ export default {
       distanceFromLocation: ' ~{{ distance }}',
       detailName: '{{ name }} :',
       detailsNameList: {
-        contracts: 'Type de contract',
-        positionTaking: 'Prise de poste',
+        job_contracts: 'Type de contract',
+        job_position_takings: 'Prise de poste',
         educations: 'Formation',
         experiences: 'Expérience',
-        salary: 'Salaire (en euros)',
+        job_salaries: 'Salaire (en euros)',
       },
       detailsMore: 'Et {{ number }} autres...',
       skillsRequired: 'Compétences requises :',

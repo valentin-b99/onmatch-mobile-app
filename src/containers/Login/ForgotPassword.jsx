@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useContainerDimensions } from 'hooks/container';
+import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
@@ -28,6 +29,20 @@ const styles = StyleSheet.create({
 const ForgotPassword = ({ navigation }) => {
   const { t } = useTranslation('forgotPasswordPage');
   const container = useContainerDimensions();
+  const { forgotPassword } = useStrapi();
+
+  const [email, setEmail] = useState('');
+
+  const handleChange = method => ({ nativeEvent: { text } }) => method(text);
+
+  const handleSubmit = async () => {
+    try {
+      await forgotPassword({ email });
+    } catch(e) {
+      console.error(e); // TODO sentry
+      alert('An error occured!'); // TODO translate
+    }
+  };
 
   return (
     <Layout
@@ -51,9 +66,10 @@ const ForgotPassword = ({ navigation }) => {
             placeholder={t('common:placeholder.email')}
             style={{ marginBottom: 70 }}
             label={t('common:email')}
+            onChange={handleChange(setEmail)}
           />
           <View>
-            <CustomButton>
+            <CustomButton onPress={handleSubmit}>
               {t('submit')}
             </CustomButton>
             <TextButton onPress={() => navigation.navigate('LoginPage')} style={{ alignSelf: 'center', marginTop: 15 }}>

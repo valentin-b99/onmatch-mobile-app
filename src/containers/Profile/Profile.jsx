@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Text, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Entypo, FontAwesome } from '@expo/vector-icons';
@@ -18,6 +18,7 @@ import MessageCard from 'components/Card/MessageCard';
 import JobSeekerConnected from 'mockData/jobSeekerConnected';
 
 import ProfileIconButton from './components/ProfileIconButton';
+import { useStrapi } from '../../hooks/strapi';
 
 const styles = StyleSheet.create({
   container: {
@@ -70,13 +71,43 @@ const styles = StyleSheet.create({
   },
 });
 
-const Profile = ({ isRecruiter = false }) => {
+const Profile = () => {
   const navigation = useNavigation();
   const container = useContainerDimensions();
   const { t } = useTranslation('profilePage');
+  const { getUrl, request, getUser } = useStrapi();
+  const { type } = getUser();
+  const [info, setInfo] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  const getInfoProfile = () => {
+    if (type && type === 'job_seeker') {
+      try {
+        setLoading(true);
+        return request('GET', '/job-seeker/me');
+      } catch (e) {
+        console.error(e);
+      }
+    } else {
+      //TODO: changer par /recruiter/me quand ça sera créé
+      try {
+        setLoading(true);
+        return request('GET', '/job-seeker/me');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  };
+
+  useEffect(async () => {
+    const res = await getInfoProfile();
+    setInfo(res);
+    setLoading(false);
+  }, []);
+
 
   return (
-    <Layout type="wave" large scrollable>
+    <Layout type="wave" large scrollable loading={loading}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <View style={styles.header}>
           <Text style={styles.text}>
@@ -84,49 +115,54 @@ const Profile = ({ isRecruiter = false }) => {
           </Text>
           <View style={{ alignItems: 'center' }}>
             <CustomAvatar
-              uri={JobSeekerConnected.avatar}
+              uri={getUrl(info?.avatar)}
               editable
               size="large"
               onPress={() => alert('coming soon')}
             />
             <Text style={styles.name}>
-              {t('common:fullName', { firstName: JobSeekerConnected.firstName, lastName: JobSeekerConnected.lastName })}
+              {t('common:fullName', { firstName: info?.firstName, lastName: info?.lastName })}
             </Text>
             <Text style={styles.sub}>
               {t('ageAndTitle', {
-                count: moment().diff(JobSeekerConnected.age, 'years'),
-                title: JobSeekerConnected.title,
+                count: moment().diff(info?.age, 'years'),
+                title: info?.title,
               })}
             </Text>
           </View>
           <View style={styles.buttonBox}>
-            <ProfileIconButton icon="gear" Library={FontAwesome} label={t('settings')} navigateTo="TODO" />
-            {!isRecruiter && (
-              <ProfileIconButton icon="eye" label={t('cv')} navigateTo="TODO" />
+            <ProfileIconButton icon="gear" Library={FontAwesome} label={t('settings')} navigateTo="Settings" />
+            {type === 'job_seeker' && (
+              <ProfileIconButton icon="eye" label={t('cv')} navigateTo="CvPage" navigationParams={{ id: 1, me: true }} />
             )}
-            <ProfileIconButton icon="shield" label={t('subscription')} navigateTo="TODO" />
+            <ProfileIconButton icon="shield" label={t('subscription')} navigateTo="TODO"/>
           </View>
         </View>
         <View style={styles.bottomContainer}>
           <View style={styles.bottomTextWrapper}>
             <Text style={styles.bottomText}>
-              {t(isRecruiter ? 'lastApplications' : 'lastOffers')}
+              {t(type !== 'job_seeker'  ? 'lastApplications' : 'lastOffers')}
             </Text>
             <Entypo
               name="arrow-long-right"
               size={16}
               color={COLORS.BLUE_LIGHT}
-              onPress={() => navigation.navigate(isRecruiter ? 'OfferListPage' : 'ApplicationListPage')}
+              onPress={() => navigation.navigate('ApplicationListPage')}
             />
           </View>
-          <OfferCard
-            t={t}
-            title={JobSeekerConnected.offersAvailable[0].title}
-            logo={JobSeekerConnected.offersAvailable[0].company.logo}
-            isRecruiter={isRecruiter}
-            status={JobSeekerConnected.applications[0].status}
-            onPress={() => alert('coming soon')}
-          />
+          {info && Object.keys(info?.lastOffer).length !== 0 ? (
+            <OfferCard
+              t={t}
+              title={info?.lastOffer.title}
+              logo={getUrl(info?.lastOffer.logo)}
+              date={info?.lastOffer.updated_at}
+              isRecruiter={type !== 'job_seeker'}
+              status={info?.lastOffer.status}
+              onPress={() => alert('coming soon')}
+            />
+          ) : (
+            <Text style={{ marginTop: 8 }}>Vous n'avez pas de dernieres offres d'emploi</Text>
+          )}
           <View style={styles.bottomTextWrapper}>
             <Text style={styles.bottomText}>
               {t('lastMessages')}

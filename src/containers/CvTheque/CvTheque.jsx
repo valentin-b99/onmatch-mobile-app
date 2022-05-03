@@ -1,13 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import Layout from '../../components/Layout/Layout';
 import { useContainerDimensions } from '../../hooks/container';
-import jobSeekerConnected from '../../mockData/jobSeekerConnected';
 import CustomRoundInput from '../../components/Input/CustomRoundInput';
 import COLORS from '../../constants/colors';
 import CVCard from './components/CVCard';
-import recruiterConnected from '../../mockData/recruiterConnected';
+import { useStrapi } from '../../hooks/strapi';
 
 const styles = StyleSheet.create({
   container: {
@@ -27,12 +26,31 @@ const styles = StyleSheet.create({
 
 const CvTheque = ({ navigation }) => {
   const { t } = useTranslation('cvThequePage');
+  const { request, getUrl, getUser } = useStrapi();
+  const currentUser = getUser();
   const container = useContainerDimensions();
 
   const [search, setSearch] = useState('');
+  const [loading, setLoading] = useState(true);
   //TODO
   // eslint-disable-next-line no-unused-vars
-  const [cv, setCv] = useState(recruiterConnected.cvtheque);
+  const [cv, setCv] = useState([]);
+
+  const getCvs = async () => {
+    try {
+      setLoading(true);
+      const result = await request('GET', '/recruiter/cvs');
+      setCv(result);
+      setLoading(false);
+    } catch (e) {
+      console.error(e);
+      alert('An error occured');
+    }
+  };
+
+  useEffect(() => {
+    getCvs();
+  }, []);
 
   // eslint-disable-next-line no-unused-vars
   const handleDeleteMessage = id => () => {
@@ -49,7 +67,7 @@ const CvTheque = ({ navigation }) => {
   };
 
   return (
-    <Layout large avatar={jobSeekerConnected.avatar} backButton scrollable>
+    <Layout large avatar={getUrl(currentUser.avatar[0].url) } backButton scrollable loading={loading}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t('title')}
@@ -69,7 +87,7 @@ const CvTheque = ({ navigation }) => {
             avatar={value.avatar}
             profession={value.title}
             skills={value.skills}
-            onPress={() => navigation.navigate('Cv', { id: value.id })}
+            onPress={() => navigation.navigate('CvPage', { id: value.id, me: false })}
             longPressBottomModalProps={{
               title: t('bottomModalTitle'),
               buttons: [

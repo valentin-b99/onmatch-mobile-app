@@ -12,6 +12,7 @@ import { getNavbarDisplay } from 'redux/navbar/selector';
 import { keyboardIsShow as setKeyboardIsShow, keyboardIsHide as setKeyboardIsHide } from 'redux/navbar/actions';
 
 import { NAVBAR_JOB_SEEKER_TABS, NAVBAR_RECRUITER_TABS } from 'navigation/navbar';
+import { useStrapi } from '../../../hooks/strapi';
 
 export const NAVBAR_HEIGHT = 50;
 
@@ -65,6 +66,8 @@ const Navbar = () => {
   const dispatch = useDispatch();
   const insets = useSafeAreaInsets();
   const navbarDisplay = getNavbarDisplay();
+  const { getUser } = useStrapi();
+  const currentUser = getUser();
 
   useEffect(() => {
     const showSubscription = Keyboard.addListener('keyboardDidShow', () => {
@@ -82,7 +85,8 @@ const Navbar = () => {
 
   const isRecruiter = useMemo(() => false, []); // TODO check redux
 
-  const tabs = useMemo(() => isRecruiter ? NAVBAR_RECRUITER_TABS : NAVBAR_JOB_SEEKER_TABS, [isRecruiter]);
+  const tabs = useMemo(() => currentUser?.type === 'recruiter'
+    ? NAVBAR_RECRUITER_TABS : NAVBAR_JOB_SEEKER_TABS, [isRecruiter]);
 
   if (!navbarDisplay) return null;
 
