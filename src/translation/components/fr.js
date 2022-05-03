@@ -12,8 +12,8 @@ export default {
     continue: 'Continuer',
     next: 'Suivant',
     cancel: 'Annuler',
-    salary: '{{ min }} / {{ max }} $t(moneySymbol) annuel',
     moneySymbol: '€',
+    salary: '{{ min }} / {{ max }} $t(common:moneySymbol) annuel',
     dateFormat: {
       longDateHour: '[Le] D MMMM YYYY [à] HH:mm',
       longDate: '[Le] D MMMM YYYY',
@@ -230,7 +230,9 @@ export default {
       },
       detailsMore: 'Et {{ number }} autres...',
       skillsRequired: 'Compétences requises :',
+      skillsOfUser: 'Les compétences de $t(common:fullName)',
       knowMore: 'En savoir plus',
+      viewCv: 'Voir le CV',
     },
   },
   messageListPage: {

@@ -4,18 +4,15 @@ import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { Divider } from 'react-native-elements';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import join from 'url-join';
 
 import COLORS from 'constants/colors';
 import { abbreviateNumber } from 'utils/formatTools';
+import { useStrapi } from 'hooks/strapi';
 
 import CustomButton from 'components/Button/CustomButton';
 import SkillCard from 'components/Card/SkillCard';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import Label from 'components/Text/Label';
-
-import Config from '../../../../config';
-import { useStrapi } from '../../../hooks/strapi';
 
 const styles = StyleSheet.create({
   container: {
@@ -96,7 +93,7 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: '700',
     color: COLORS.BLACK,
-    marginRight: 20,
+    marginRight: 10,
   },
   footer: {
     marginTop: 10,
@@ -151,7 +148,7 @@ const JobSeekerOfferContent = ({ data }) => {
       <View style={styles.headerWrapper}>
         <View style={styles.header}>
           <View style={[styles.companyLogoWrapper, isSmall && styles.companyLogoWrapperSmall]}>
-            <Image source={{ uri: getUrl() + data.company.logo }} style={styles.companyLogo} />
+            <Image source={{ uri: getUrl(data.company.logo?.url) }} style={styles.companyLogo} />
           </View>
           <View>
             <Text style={[styles.companyName, isSmall && styles.companyNameSmall]}>
@@ -197,13 +194,19 @@ const JobSeekerOfferContent = ({ data }) => {
               {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.${key}`) })}
             </Text>
             {/* TODO translate */}
-            {values.map(value => value.name ? (
+            {values.slice(0, isSmall ? 1 : 2).map(value => value.name ? (
               <Label key={value}>{value.name}</Label>
             ) : (
               <Label key={value}>
                 {t('common:salary', { min: abbreviateNumber(value.min), max: abbreviateNumber(value.max) })}
               </Label>
             ))}
+            {values.length > (isSmall ? 1 : 2) && (
+              <Label>
+                +
+                {values.length - (isSmall ? 1 : 2)}
+              </Label>
+            )}
           </View>
         ))}
         {Object.keys(data.details).length > (isSmall ? 1 : 3) && (
@@ -222,7 +225,7 @@ const JobSeekerOfferContent = ({ data }) => {
           {data.job_skills.slice(0, 5).map(skill => (
             <SkillCard
               key={skill.id}
-              img={join(Config.api.url, skill.icon.url)}
+              img={getUrl(skill.icon.url)}
               title={t(`common:skills.${skill.name}`).replace('skills.', '')}
               subtitle={skill.detail && t(`common:skills.details.${skill.detail}`).replace('skills.details.', '')}
               size={isSmall ? 'small' : 'normal'}
