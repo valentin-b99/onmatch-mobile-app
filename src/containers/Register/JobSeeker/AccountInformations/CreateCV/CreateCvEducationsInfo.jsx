@@ -54,7 +54,7 @@ const CreateCvEducationsInfo = ({ navigation }) => {
   const [schoolActually, setSchoolActually] = useState(false);
   const [info, setInfo] = useState({
     diploma: [],
-    ...EDUCATION_INFO.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
+    ...EDUCATION_INFO.reduce((acc, k) => ({ ...acc, [k]: '' }), {}),
   });
 
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });

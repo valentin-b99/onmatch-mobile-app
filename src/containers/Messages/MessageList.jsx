@@ -71,7 +71,7 @@ const MessageList = ({ navigation }) => {
     return Myrooms;
   };
 
-  const getUsersInformations = id => {
+  const getUsersInformations = async id => {
     try {
       return findOne('user-informations', id);
     } catch (error) {

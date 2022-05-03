@@ -188,7 +188,7 @@ const Home = ({ navigation }) => {
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
           <CustomAvatar
-            uri={getUrl(currentUser?.avatar[0]?.url)}
+            uri={getUrl(currentUser?.avatar?.[0]?.url)}
             onPress={() => navigation.navigate('ProfilePage')}
           />
           <View style={styles.topBarText}>
@@ -214,9 +214,11 @@ const Home = ({ navigation }) => {
                 {...dragHandlers}
               >
                 {currentUser.type === 'job_offer' ? (
-                  <JobSeekerOfferContent data={data}/>
+                  <></>
+                  // <JobSeekerOfferContent data={data}/>
                 ) : (
-                  <JobSeekerOfferContent data={data} /* TODO RecruiterOfferContent */ />
+                  <></>
+                  // <JobSeekerOfferContent data={data} /* TODO RecruiterOfferContent */ />
                 )}
               </SwipableCard>
             );

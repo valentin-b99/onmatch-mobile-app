@@ -67,7 +67,7 @@ const CvTheque = ({ navigation }) => {
   };
 
   return (
-    <Layout large avatar={getUrl(currentUser.avatar[0].url) } backButton scrollable loading={loading}>
+    <Layout large avatar={getUrl(currentUser?.avatar[0]?.url)} backButton scrollable loading={loading}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t('title')}

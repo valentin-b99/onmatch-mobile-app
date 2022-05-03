@@ -88,7 +88,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
 
   const yearsChoices = useMemo(() => {
     const currentYearMin = moment().year() - MAX_YEAR_BEFORE_CHOICE;
-    return Array.from(Array(MAX_YEAR_BEFORE_CHOICE), (_, i) => currentYearMin + i);
+    return Array.from(Array(MAX_YEAR_BEFORE_CHOICE), (_, i) => (currentYearMin + i).toString()).reverse();
   }, []);
 
   return (

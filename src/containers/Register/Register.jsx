@@ -60,8 +60,8 @@ const Register = ({ navigation }) => {
 
   const handleRegister = async () => {
     try {
-      await register({ email, password });
-      await sendEmailConfirmation({ email });
+      await register({ email, password, recruiter: isRecruiter });
+      // await sendEmailConfirmation({ email });
     } catch(e) {
       console.error(e); // TODO sentry
       alert('An error occured!'); // TODO translate
@@ -116,6 +116,7 @@ const Register = ({ navigation }) => {
               </Text>
             </View>
             <CustomButton onPress={handleRegister}>
+            {/*<CustomButton onPress={() => navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage')}>*/}
               {t('common:register')}
             </CustomButton>
             <TextButton onPress={() => navigation.navigate('LoginPage')} style={{ alignSelf: 'center', marginTop: 15 }}>

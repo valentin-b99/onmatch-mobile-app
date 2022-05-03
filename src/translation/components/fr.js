@@ -247,6 +247,20 @@ export default {
     bottomModalDeleteAndReportButton: 'Supprimer et signaler cette candidature',
   },
   offerPage: {
+    offerContent: {
+      distanceFromLocation: ' ~{{ distance }}',
+      detailName: '{{ name }} :',
+      detailsNameList: {
+        job_contracts: 'Type de contract',
+        job_position_takings: 'Prise de poste',
+        educations: 'Formation',
+        experiences: 'Expérience',
+        job_salaries: 'Salaire (en euros)',
+      },
+      detailsMore: 'Et {{ number }} autres...',
+      skillsRequired: 'Compétences requises :',
+      knowMore: 'En savoir plus',
+    },
     errorNoId: 'Oops, aucun id fourni...',
     recruiterStatusNoViewed: "Le recruteur n'a pas encore visionné votre candidature.",
     recruiterStatusViewedAt: 'Le recruteur a visionné votre candidature pour la dernière fois {{ date }}.',
