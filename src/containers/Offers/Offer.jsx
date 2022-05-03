@@ -106,7 +106,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const [offer, setOffer] = useState(null);
   const [loading, setLoading] = useState(false);
   const { request, getUrl, getUser } = useStrapi();
-  const currentType = getUser();
+  const currentUser = getUser();
 
 
   // const offer = jobSeekerConnected.offersAvailable.find(oa => oa.id === id);
@@ -152,7 +152,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   };
 
   useEffect(() => {
-    if (currentType?.type === 'job_seeker')
+    if (currentUser?.type === 'job_seeker')
       getOneApplication();
     else
       getOneOffer();
@@ -161,7 +161,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   return (
     <Layout
       type="wave"
-      avatar={jobSeekerConnected.avatar}
+      avatar={getUrl(currentUser?.avatar?.[0]?.url)}
       onPressAvatar={() => alert('coming soon')}
       backButton
       scrollable

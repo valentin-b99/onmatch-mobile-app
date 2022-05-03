@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
 
 const NewOffer = ({ navigation }) => {
   const { t } = useTranslation();
-  const { getUser, getUrl } = useStrapi();
+  const { getUser, getUrl, request } = useStrapi();
   const container = useContainerDimensions();
   const currentUser = getUser();
 
@@ -68,10 +68,46 @@ const NewOffer = ({ navigation }) => {
       [key]: values,
     });
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     // TODO submit
 
-    navigation.navigate('HomePage');
+    const req = {
+      job_offer: {
+        title: info.title,
+        description: info.description,
+        educations_required: '',
+        experiences_required: '',
+      },
+      job_contracts: [
+        {
+          job_contract: 1,
+        },
+      ],
+      position_takings: [
+        // {
+        //   job_position_taking: 1,
+        // },
+      ],
+      job_salaries: [
+        // {
+        //   job_salary: 1,
+        // },
+      ],
+      skills: [
+        // {
+        //   skill: 1,
+        // },
+      ],
+    };
+
+
+    try {
+      await request('POST', '/recruiter/job-offers', { data: req });
+      navigation.navigate('HomePage');
+    } catch (e) {
+      console.error(e);
+      alert('An error occured.');
+    }
   };
 
   return (
