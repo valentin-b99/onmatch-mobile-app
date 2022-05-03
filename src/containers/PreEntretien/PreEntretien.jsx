@@ -53,6 +53,14 @@ const PreEntretien = () => {
   });
 
 
+  const handleStartInterview = () => {
+    console.log('start interview');
+  };
+
+  const handleSkipInterview = () => {
+    console.log('skip interview');
+  };
+
   return (
     <Layout backButton type="wave" medium hideNavbar>
       <View style={textPos}>
@@ -90,10 +98,10 @@ const PreEntretien = () => {
           </Text>
         </View>
         <View style={{ marginTop: 32, alignItems: 'center' }}>
-          <CustomButton onPress={() => { }} style={styles.button}  >
+          <CustomButton onPress={handleStartInterview} style={styles.button} >
             Commencer
           </CustomButton>
-          <Text style={styles.skip}>
+          <Text style={styles.skip} onPress={handleSkipInterview}>
             Passer le pré-entretien
           </Text>
         </View>
