@@ -12,6 +12,7 @@ import CustomButton from 'components/Button/CustomButton';
 import SkillCard from 'components/Card/SkillCard';
 
 import jobSeekerConnected from 'mockData/jobSeekerConnected';
+import { useStrapi } from '../../../../../hooks/strapi';
 
 const styles = StyleSheet.create({
   container: {
@@ -29,6 +30,7 @@ const styles = StyleSheet.create({
 // TODO: add api for login
 const CreateCvSkillsInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvSkillsPage');
+  const { login } = useStrapi();
 
   const [skills, setSkills] = useState('');
   // TODO
@@ -37,9 +39,9 @@ const CreateCvSkillsInfo = ({ navigation }) => {
 
   const handleOnChange = e => setSkills(e.nativeEvent.text);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     // TODO upload
-
+    await login({ identifier: 'julien.l@gmail.com', password: '123456789' });
     navigation.navigate('HomePage');
   };
 
@@ -52,10 +54,10 @@ const CreateCvSkillsInfo = ({ navigation }) => {
       scrollable
     >
       <View>
-        <Header subtitle={t('subtitle')} helper={t('helper')} />
+        <Header subtitle={t('subtitle')} helper={t('helper')}/>
         <View style={styles.container}>
-          <RequiredFields t={t} />
-          {skillsCard.map(skill => (
+          <RequiredFields t={t}/>
+          {/*skillsCard.map(skill => (
             <SkillCard
               key={skill.id}
               img={skill.logo}
@@ -77,7 +79,7 @@ const CreateCvSkillsInfo = ({ navigation }) => {
                 ],
               }}
             />
-          ))}
+          ))*/}
           <CustomInput
             placeholder={t('placeholder.skills')}
             label={t('skills')}
@@ -86,10 +88,10 @@ const CreateCvSkillsInfo = ({ navigation }) => {
             onChange={handleOnChange}
             style={styles.input}
           />
-          <View >
-            <CustomButton onPress={() => alert('coming soon')} style={styles.button} invertColor>
-              {t('addSkills')}
-            </CustomButton>
+          <View>
+            {/*<CustomButton onPress={() => alert('coming soon')} style={styles.button} invertColor>*/}
+            {/*  {t('addSkills')}*/}
+            {/*</CustomButton>*/}
             <CustomButton onPress={handleSubmit} style={{ marginTop: 20 }}>
               {t('subtitle')}
             </CustomButton>

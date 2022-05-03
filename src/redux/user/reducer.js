@@ -22,8 +22,9 @@ const reducer = (state = initialState, action) => {
     case UPDATE_DATA:
       return { ...state, data: { ...state.data, ...payload } };
     case SET_TOKEN:
-    case RESET_TOKEN:
       return { ...state, token: payload };
+    case RESET_TOKEN:
+      return { ...state, token: null };
     default:
       return state;
   }

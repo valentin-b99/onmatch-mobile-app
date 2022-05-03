@@ -8,4 +8,4 @@ export const SET_TOKEN = 'USER/SET_TOKEN';
 export const setToken = token => ({ type: SET_TOKEN, payload: token });
 
 export const RESET_TOKEN = 'USER/RESET_TOKEN';
-export const resetToken = () => ({ type: SET_TOKEN, payload: null });
+export const resetToken = () => ({ type: RESET_TOKEN, payload: null });

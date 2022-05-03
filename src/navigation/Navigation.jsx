@@ -63,6 +63,7 @@ const Navigation = () => {
               name="JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfoPage"
               component={CreateCvSkillsInfo}
             />
+            <Stack.Screen name="HomePage" component={Home} />
           </>
         )
         /*: !currentUser.confirmed ? (
@@ -78,11 +79,16 @@ const Navigation = () => {
               <Stack.Screen name="ProfilePage" component={Profile} />
               <Stack.Screen name="CvThequePage" component={CvTheque} />
               <Stack.Screen name="CvPage" component={Cv} />
-
               <Stack.Screen name="ApplicationListPage" component={ApplicationList} />
               <Stack.Screen name="OfferPage" component={Offer} />
+              {/* todo translate the headerTitle */}
+              <Stack.Screen
+                name="SettingsPage"
+                component={Settings}
+                options={{ headerShown: true, headerTitle: 'Paramètres', headerBackTitle: '' }}
+              />
+
               <Stack.Screen name="NewOfferPage" component={NewOffer} />
-              <Stack.Screen name="Settings" component={Settings} />
 
               <Stack.Screen name="MessageListPage" component={MessageList} />
 

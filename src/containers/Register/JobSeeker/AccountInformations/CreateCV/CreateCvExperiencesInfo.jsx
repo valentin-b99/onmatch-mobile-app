@@ -88,7 +88,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
 
   const yearsChoices = useMemo(() => {
     const currentYearMin = moment().year() - MAX_YEAR_BEFORE_CHOICE;
-    return Array.from(Array(MAX_YEAR_BEFORE_CHOICE), (_, i) => currentYearMin + i);
+    return Array.from(Array(MAX_YEAR_BEFORE_CHOICE), (_, i) => (currentYearMin + i).toString()).reverse();
   }, []);
 
   return (
@@ -103,7 +103,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>
           <RequiredFields t={t} />
-          {experiencesCard.map(experience => (
+          {/*experiencesCard.map(experience => (
             <ExperienceCard
               t={t}
               key={experience.id}
@@ -127,7 +127,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
                 ],
               }}
             />
-          ))}
+          ))*/}
           {EXPERIENCES_INFO.map(key => (
             <CustomInput
               key={key}
@@ -202,9 +202,9 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
             />
           </View>
           <View >
-            <CustomButton onPress={() => alert('coming soon')} style={styles.button} invertColor>
-              {t('addExperiences')}
-            </CustomButton>
+            {/*<CustomButton onPress={() => alert('coming soon')} style={styles.button} invertColor>*/}
+            {/*  {t('addExperiences')}*/}
+            {/*</CustomButton>*/}
             <CustomButton onPress={handleSubmit} style={{ marginTop: 20 }}>
               {t('common:next')}
             </CustomButton>

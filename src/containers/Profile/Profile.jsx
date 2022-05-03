@@ -131,7 +131,7 @@ const Profile = () => {
             </Text>
           </View>
           <View style={styles.buttonBox}>
-            <ProfileIconButton icon="gear" Library={FontAwesome} label={t('settings')} navigateTo="Settings" />
+            <ProfileIconButton icon="gear" Library={FontAwesome} label={t('settings')} navigateTo="SettingsPage" />
             {type === 'job_seeker' && (
               <ProfileIconButton icon="eye" label={t('cv')} navigateTo="CvPage" navigationParams={{ id: 1, me: true }} />
             )}

@@ -103,9 +103,9 @@ export const useStrapi = () => {
    * @param  {string} password - Password of the new user
    * @returns Promise
    */
-  const register = async ({ email, password }) => {
+  const register = async ({ email, password, type }) => {
     await removeToken();
-    const { user, jwt } = await request('post', '/auth/local/register', { data: { email, password } });
+    const { user, jwt } = await request('post', '/auth/local/register', { data: { email, password, type } });
     await setToken(jwt);
     await setUser(user);
     return { user, jwt };
@@ -156,8 +156,8 @@ export const useStrapi = () => {
    * @returns void
    */
   const logout = async () => {
-    await setUser(null);
     await removeToken();
+    await setUser(null);
   };
 
   /**

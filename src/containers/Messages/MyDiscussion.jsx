@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     height: StatusBar.currentHeight * 0.05,
   },
   content: {
-    height: StatusBar.currentHeight * 11,
+    height: '80%',
     padding: 10,
   },
   BottomBar: {
@@ -97,8 +97,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'space-around',
   },
-  messages: {
-  },
+  messages: {},
 });
 
 const socket = io(Config.api.url);
@@ -168,7 +167,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
                 style={styles.leftButton}
                 activeOpacity={0.7}
               >
-                <Entypo name="chevron-thin-left" size={32} color={COLORS.BLACK} />
+                <Entypo name="chevron-thin-left" size={32} color={COLORS.BLACK}/>
               </CustomTouchableOpacity>
               <CustomAvatar
                 style={styles.avatar}
@@ -182,7 +181,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
                 <Text style={styles.activeTime}>{activeTime}</Text>
               </View>
             </View>
-            <View style={styles.bandeau} />
+            <View style={styles.bandeau}/>
             <View style={styles.content}>
               <ScrollView
                 ref={scrollViewRef}
@@ -201,7 +200,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
             </View>
             <View style={styles.BottomBar}>
               <TouchableOpacity style={{ transform: [{ rotate: '45deg' }] }}>
-                <MaterialCommunityIcons name="paperclip" size={30} color={COLORS.BLUE_LIGHT} />
+                <MaterialCommunityIcons name="paperclip" size={30} color={COLORS.BLUE_LIGHT}/>
               </TouchableOpacity>
               <View style={styles.input}>
                 <TextInput
@@ -217,7 +216,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
                 <TouchableOpacity
                   onPress={sendMessage}
                 >
-                  <MaterialCommunityIcons name="send" size={30} color={COLORS.BLUE_LIGHT} />
+                  <MaterialCommunityIcons name="send" size={30} color={COLORS.BLUE_LIGHT}/>
                 </TouchableOpacity>
               </View>
             </View>
