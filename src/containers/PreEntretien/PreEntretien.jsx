@@ -9,11 +9,12 @@ import COLORS from 'constants/colors';
 
 // TODO: translate
 
-const PreEntretien = () => {
+const PreEntretien = ({ navigation, route: { params: { cardId } } }) => {
   const windowWidth = Dimensions.get('window').width;
   const windowHeight = Dimensions.get('window').height;
   const container = useContainerDimensions();
 
+  const handleBack = () => navigation.goBack();
 
   const textPos = {
     position: 'absolute',
@@ -54,11 +55,7 @@ const PreEntretien = () => {
 
 
   const handleStartInterview = () => {
-    console.log('start interview');
-  };
-
-  const handleSkipInterview = () => {
-    console.log('skip interview');
+    navigation.navigate('OfferPage', { id: cardId });
   };
 
   return (
@@ -101,7 +98,7 @@ const PreEntretien = () => {
           <CustomButton onPress={handleStartInterview} style={styles.button} >
             Commencer
           </CustomButton>
-          <Text style={styles.skip} onPress={handleSkipInterview}>
+          <Text style={styles.skip} onPress={handleBack}>
             Passer le pré-entretien
           </Text>
         </View>
