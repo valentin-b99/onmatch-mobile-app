@@ -111,10 +111,10 @@ const Home = ({ navigation }) => {
 
   const handleLike = direction => () => {
     // eslint-disable-next-line no-unused-vars
+    // todo
     let isDislike = direction < 0;
 
-    // todo
-
+    navigation.navigate('PreEntretienPage', { cardId: cardsId });
     removeTopCard();
   };
 
