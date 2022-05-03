@@ -25,6 +25,7 @@ import ApplicationList from 'containers/Offers/ApplicationList';
 import Offer from 'containers/Offers/Offer';
 import MessageList from 'containers/Messages/MessageList';
 import Mydiscussion from 'containers/Messages/MyDiscussion';
+import PreEntretien from 'containers/PreEntretien/PreEntretien';
 import CvTheque from '../containers/CvTheque/CvTheque';
 import Cv from '../containers/CvTheque/Cv';
 import Record from '../containers/Record/Record';
@@ -94,6 +95,7 @@ const Navigation = () => {
               <Stack.Screen name="RecordPage" component={Record} initialParams={{ step: null, message: null }} />
 
               <Stack.Screen name="MydiscussionPage" component={Mydiscussion} />
+              <Stack.Screen name="PreEntretienPage" component={PreEntretien} />
 
             </>
           )}
