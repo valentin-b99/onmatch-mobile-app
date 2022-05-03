@@ -112,10 +112,11 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   // const offer = jobSeekerConnected.offersAvailable.find(oa => oa.id === id);
   const offerApplication = jobSeekerConnected.applications.find(a => a.offer_id === id);
 
-  const questionPressed = (step, question) => {
+  const questionPressed = (step, question, applicationId) => {
     navigation.navigate('RecordPage', {
       step: step,
       question: question,
+      applicationId: applicationId,
     });
   };
 
@@ -240,7 +241,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
               t={t}
               number={i + 1}
               onPress={() => {
-                questionPressed(i + 1, question.question)
+                questionPressed(i + 1, question, offer.id);
               }}
             >
               {question.question}

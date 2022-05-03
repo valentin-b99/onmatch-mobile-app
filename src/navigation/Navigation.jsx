@@ -92,7 +92,7 @@ const Navigation = () => {
 
               <Stack.Screen name="MessageListPage" component={MessageList} />
 
-              <Stack.Screen name="RecordPage" component={Record} initialParams={{ step: null, message: null }} />
+              <Stack.Screen name="RecordPage" component={Record} initialParams={{ step: null, question: null, applicationId: null }} />
 
               <Stack.Screen name="MydiscussionPage" component={Mydiscussion} />
               <Stack.Screen name="PreEntretienPage" component={PreEntretien} />
