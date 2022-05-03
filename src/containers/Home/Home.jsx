@@ -15,10 +15,9 @@ import TextLogo from 'components/Logo/TextLogo';
 import RoundedIconButton from 'components/Button/RoundedIconButton';
 import CustomCard from 'components/Card/CustomCard';
 
-import jobSeekerConnected from 'mockData/jobSeekerConnected'; // TODO remove
-
 import SwipableCard from './components/SwipableCard';
 import JobSeekerOfferContent from './components/JobSeekerOfferContent';
+import RecruiterOfferContent from './components/RecruiterOfferContent';
 
 
 const styles = StyleSheet.create({
@@ -86,7 +85,8 @@ const Home = ({ navigation }) => {
       }
     } else {
       try {
-        const offersResult = await request('GET', `/recruiter/job-offers?limit=${limit}`);
+        const offersResult = await request('GET', `/recruiter/job-seekers?limit=${limit}`);
+        console.error({ offersResult });
         setCards([...offersResult.reverse(), ...cards]);
       } catch (e) {
         console.error(e); // TODO sentry
@@ -213,12 +213,10 @@ const Home = ({ navigation }) => {
                 tiltSign={tiltSign}
                 {...dragHandlers}
               >
-                {currentUser.type === 'job_offer' ? (
-                  <></>
-                  // <JobSeekerOfferContent data={data}/>
+                {currentUser.type === 'job_seeker' ? (
+                  <JobSeekerOfferContent data={data} />
                 ) : (
-                  <></>
-                  // <JobSeekerOfferContent data={data} /* TODO RecruiterOfferContent */ />
+                  <RecruiterOfferContent data={data} />
                 )}
               </SwipableCard>
             );
