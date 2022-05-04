@@ -75,6 +75,8 @@ const Home = ({ navigation }) => {
   // topBar.marginTop - topBar.marginBottom - Avatar size - RoundedIconButton size - buttonsBar.marginTop
 
   const getOffers = async limit => {
+    if (!currentUser) return;
+
     if (currentUser.type === 'job_seeker') {
       try {
         const offersResult = await request('GET', `/job-seeker/job-offers?limit=${limit}`);
@@ -86,7 +88,6 @@ const Home = ({ navigation }) => {
     } else {
       try {
         const offersResult = await request('GET', `/recruiter/job-seekers?limit=${limit}`);
-        console.error({ offersResult });
         setCards([...offersResult.reverse(), ...cards]);
       } catch (e) {
         console.error(e); // TODO sentry
@@ -95,13 +96,8 @@ const Home = ({ navigation }) => {
     }
   };
 
-  useEffect(() => {
-    getOffers(3);
-  }, []);
-
   useEffect(async () => {
-    if (cards.length >= 3) return;
-    getOffers(1);
+    getOffers(3 - cards.length);
   }, [cards.length]);
 
   const removeTopCard = useCallback(() => {
@@ -182,6 +178,8 @@ const Home = ({ navigation }) => {
       }).start(handleLike(direction));
     }
   }, []);
+
+  if (!currentUser) return null;
 
   return (
     <Layout type="centeredOval">
