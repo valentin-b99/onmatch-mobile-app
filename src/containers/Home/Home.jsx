@@ -114,7 +114,7 @@ const Home = ({ navigation }) => {
     // todo
     let isDislike = direction < 0;
 
-    navigation.navigate('PreEntretienPage', { cardId: cardsId });
+    //navigation.navigate('PreEntretienPage', { cardId: cardsId });
     removeTopCard();
   };
 
