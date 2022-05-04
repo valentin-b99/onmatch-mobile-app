@@ -20,6 +20,8 @@ const INPUT_COMPONENT_MAPPING = {
 /**
  * This is our input with all style needed. If you should add an input, use this one!
  *
+ * See documentation here https://reactnative.dev/docs/textinput
+ *
  * @param {string} type - Define the type of the input.
  *                        Choices: text (default) / email / password
  * @param {string} label - Define the label above the input.
@@ -35,6 +37,10 @@ const INPUT_COMPONENT_MAPPING = {
  *                                 Default: 4
  *                                 Avalable only with the type "text" and multiline "true"
  * @param {Function} t - Define the translate method.
+ * @param {string} autoCapitalize - Define if you want auto capitalize on the text input
+ * @param {string} autoCompleteType - Define if you want auto completeType on the text input
+ * @param {string} textContentType - Define the text content type of the text input
+ * @param {string} keyboardType - Define the keyboard type of the text input
  */
 const CustomInput = ({
   type = 'text',
@@ -48,6 +54,11 @@ const CustomInput = ({
   multiline = false,
   numberOfLines,
   t,
+  autoCapitalize = 'sentences',
+  autoCompleteType = 'off',
+  textContentType = 'none',
+  keyboardType = 'default',
+
 }) => {
   const [selected, setSelected] = useState(false);
   const [reqError, setReqError] = useState(false);
@@ -89,6 +100,10 @@ const CustomInput = ({
           handleBlur={handleBlur}
           multiline={type === 'text' && multiline}
           numberOfLines={type === 'text' && numberOfLines}
+          autoCapitalize={autoCapitalize}
+          autoCompleteType={autoCompleteType}
+          textContentType={textContentType}
+          keyboardType={keyboardType}
         />
       </View>
       {reqError && <Text style={inputStyles.errorInput}>{t('common:thisFieldIsRequired')}</Text>}

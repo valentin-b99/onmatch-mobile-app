@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useContainerDimensions } from 'hooks/container';
@@ -47,19 +47,29 @@ const Login = ({ navigation }) => {
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
         <Header subtitle={t('subtitle')} margin />
-        <View>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        >
           <View style={styles.inputBox}>
             <CustomInput
               placeholder={t('common:placeholder.email')}
               style={{ marginBottom: 30 }}
               label={t('common:email')}
               onChange={handleChange(setEmail)}
+              autoCapitalize="none"
+              autoCompleteType="email"
+              textContentType="emailAddress"
+              keyboardType="email-address"
             />
             <CustomInput
               placeholder={t('common:placeholder.password')}
               type="password"
               label={t('common:password')}
               onChange={handleChange(setPassword)}
+              autoCapitalize="none"
+              autoCompleteType="password"
+              textContentType="password"
+              keyboardType="default"
             />
             <TextButton onPress={() => navigation.navigate('ForgotPasswordPage')} style={{ alignSelf: 'flex-end' }}>
               {t('forgotPassword')}
@@ -76,7 +86,7 @@ const Login = ({ navigation }) => {
               {t('noAccount')}
             </TextButton>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </View>
     </Layout>
   );

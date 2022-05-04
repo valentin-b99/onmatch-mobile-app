@@ -5,7 +5,19 @@ import COLORS from 'constants/colors';
 
 import inputStyles from '../inputStyles';
 
-const NormalInput = ({ value, onChange, placeholder, handleFocus, handleBlur, multiline, numberOfLines = 4 }) => (
+const NormalInput = ({
+  value,
+  onChange,
+  placeholder,
+  handleFocus,
+  handleBlur,
+  multiline,
+  numberOfLines = 4,
+  autoCapitalize = 'sentences',
+  autoCompleteType = 'off',
+  textContentType = 'none',
+  keyboardType = 'default',
+}) => (
   <TextInput
     style={inputStyles.inputInput}
     value={value}
@@ -16,6 +28,10 @@ const NormalInput = ({ value, onChange, placeholder, handleFocus, handleBlur, mu
     selectionColor={COLORS.BLUE_LIGHT}
     multiline={multiline}
     numberOfLines={multiline ? numberOfLines : 1}
+    autoCapitalize={autoCapitalize}
+    autoCompleteType={autoCompleteType}
+    textContentType={textContentType}
+    keyboardType={keyboardType}
   />
 );
 

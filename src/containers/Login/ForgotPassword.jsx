@@ -67,6 +67,10 @@ const ForgotPassword = ({ navigation }) => {
             style={{ marginBottom: 70 }}
             label={t('common:email')}
             onChange={handleChange(setEmail)}
+            autoCapitalize="none"
+            autoCompleteType="password"
+            textContentType="password"
+            keyboardType="default"
           />
           <View>
             <CustomButton onPress={handleSubmit}>
