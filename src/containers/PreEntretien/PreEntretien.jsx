@@ -9,12 +9,10 @@ import COLORS from 'constants/colors';
 
 // TODO: translate
 
-const PreEntretien = ({ navigation, route: { params: { cardId } } }) => {
+const PreEntretien = ({ navigation, route: { params: { offerId, companyName, title } } }) => {
   const windowWidth = Dimensions.get('window').width;
   const windowHeight = Dimensions.get('window').height;
   const container = useContainerDimensions();
-  const companyName = 'AVISTO';
-  const offerDescription = 'Developpeur web full stack';
 
   const handleBack = () => navigation.goBack();
 
@@ -57,7 +55,7 @@ const PreEntretien = ({ navigation, route: { params: { cardId } } }) => {
 
 
   const handleStartInterview = () => {
-    navigation.navigate('OfferPage', { id: cardId });
+    navigation.navigate('OfferPage', { id: offerId });
   };
 
   return (
@@ -94,11 +92,13 @@ const PreEntretien = ({ navigation, route: { params: { cardId } } }) => {
             {companyName}
             :
             {' '}
-            {offerDescription}
+            {title}
             .
             Vous allez maintenant effectuer un pré-entretien vidéo afin de mettre toutes les chances de votre cotés.
             Répondez aux questions données par la recruteur d’
             {companyName}
+            .
+            {' '}
             Vous pouvez recommencer à tout moment
           </Text>
         </View>

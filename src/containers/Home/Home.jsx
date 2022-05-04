@@ -110,7 +110,8 @@ const Home = ({ navigation }) => {
     // todo
     let isDislike = direction < 0;
 
-    //navigation.navigate('PreEntretienPage', { cardId: cardsId });
+    const card = cards[0];
+    navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
     removeTopCard();
   };
 
@@ -190,7 +191,7 @@ const Home = ({ navigation }) => {
             onPress={() => navigation.navigate('ProfilePage')}
           />
           <View style={styles.topBarText}>
-            <TextLogo height={20}/>
+            <TextLogo height={20} />
             <Text style={styles.username}>
               {t('common:fullName', { firstName: currentUser?.first_name, lastName: currentUser?.last_name })}
             </Text>
@@ -220,7 +221,7 @@ const Home = ({ navigation }) => {
             );
           })}
           <View style={styles.backCardWrapper}>
-            <CustomCard shadow="strong" style={styles.backCard}/>
+            <CustomCard shadow="strong" style={styles.backCard} />
           </View>
         </View>
         <View style={styles.buttonsBar}>
