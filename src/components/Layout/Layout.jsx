@@ -27,7 +27,7 @@ export const CONTAINER_MARGIN_BOTTOM = 20;
 
 const styles = StyleSheet.create({
   containerWrapper: {
-    paddingTop: StatusBar.currentHeight,
+    // paddingTop: StatusBar.currentHeight,
     flex: 1,
     backgroundColor: COLORS.WHITE,
     overflow: 'hidden',

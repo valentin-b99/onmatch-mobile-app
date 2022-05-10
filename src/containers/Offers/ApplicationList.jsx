@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Text, View, StyleSheet, RefreshControl } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
@@ -10,8 +10,8 @@ import Layout from 'components/Layout/Layout';
 import OfferCard from 'components/Card/OfferCard';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
 
-import jobSeekerConnected from 'mockData/jobSeekerConnected';
 import { useStrapi } from '../../hooks/strapi';
+import CustomScrollView from '../../components/ScrollView/CustomScrollView';
 
 const styles = StyleSheet.create({
   container: {
@@ -36,6 +36,7 @@ const ApplicationList = ({ navigation }) => {
 
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [refreshing, setRefreshing] = React.useState(false);
   //TODO
   // eslint-disable-next-line no-unused-vars
   const [offers, setOffers] = useState(null);
@@ -90,14 +91,29 @@ const ApplicationList = ({ navigation }) => {
     setLoading(false);
   }, []);
 
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    let result;
+    if (currentUser.type === 'job_seeker')
+      result = await getApplications();
+    else
+      result = await getJobOffers();
+    result.reverse((a, b) => new Date(a.updated_at) - new Date(b.updated_at));
+    setOffers(result);
+    setRefreshing(false);
+  }, []);
+
+
   // eslint-disable-next-line no-unused-vars
   const handleDeleteApplication = id => async () => {
     if (currentUser?.type === 'job_seeker') {
       await deleteApplication(id);
       await getApplications();
+      await onRefresh();
     } else {
       await deleteOffer(id);
       await getJobOffers();
+      await onRefresh();
     }
   };
 
@@ -109,7 +125,11 @@ const ApplicationList = ({ navigation }) => {
   };
 
   return (
-    <Layout large avatar={getUrl(currentUser?.avatar[0]?.url)} backButton scrollable loading={loading}>
+    <Layout
+      large
+      avatar={getUrl(currentUser?.avatar?.[0]?.url)}
+      loading={loading}
+      onPressAvatar={() => navigation.navigate('ProfilePage')}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t(currentUser?.type === 'job_seeker' ? 'titleJobSeeker' : 'titleRecruiter')}
@@ -120,35 +140,45 @@ const ApplicationList = ({ navigation }) => {
           onChangeText={setSearch}
           style={styles.searchBar}
         />
-        {offers && offers.map(value => (
-          <OfferCard
-            key={value.id}
-            t={t}
-            title={currentUser?.type === 'job_seeker' ? value.job_offer.title : value.title}
-            logo={getUrl(value.company.logo.url)}
-            status={currentUser?.type === 'job_seeker' ? value.status : 'none'}
-            date={value.updated_at}
-            onPress={() => navigation.navigate('OfferPage', { id: currentUser?.type === 'job_seeker' ? value.job_offer.id :  value.id })}
-            longPressBottomModalProps={{
-              title: t('bottomModalTitle'),
-              buttons: [
-                {
-                  key: 'delete',
-                  text: t('bottomModalDeleteButton'),
-                  squared: true,
-                  onPress: handleDeleteApplication(currentUser?.type === 'job_seeker' ? value.job_offer.id : value.id),
-                },
-                {
-                  key: 'delete-and-report',
-                  text: t('bottomModalDeleteAndReportButton'),
-                  squared: true,
-                  invertColor: true,
-                  onPress: handleDeleteAndReportApplication(currentUser?.type === 'job_seeker' ? value.job_offer.id : value.id),
-                },
-              ],
-            }}
+        <CustomScrollView  refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
           />
-        ))}
+        }>
+          {offers && offers.map(value => (
+            <OfferCard
+              key={value.id}
+              t={t}
+              title={currentUser?.type === 'job_seeker' ? value.job_offer.title : value.title}
+              logo={getUrl(value.company.logo.url)}
+              status={currentUser?.type === 'job_seeker' ? value.status : 'none'}
+              date={value.updated_at}
+              onPress={() => navigation.navigate('OfferPage',
+                { id: currentUser?.type === 'job_seeker' ? value.job_offer.id : value.id })}
+              longPressBottomModalProps={{
+                title: t('bottomModalTitle'),
+                buttons: [
+                  {
+                    key: 'delete',
+                    text: t('bottomModalDeleteButton'),
+                    squared: true,
+                    onPress: handleDeleteApplication(
+                      currentUser?.type === 'job_seeker' ? value.job_offer.id : value.id),
+                  },
+                  {
+                    key: 'delete-and-report',
+                    text: t('bottomModalDeleteAndReportButton'),
+                    squared: true,
+                    invertColor: true,
+                    onPress: handleDeleteAndReportApplication(
+                      currentUser?.type === 'job_seeker' ? value.job_offer.id : value.id),
+                  },
+                ],
+              }}
+            />
+          ))}
+        </CustomScrollView>
       </View>
     </Layout>
   );
