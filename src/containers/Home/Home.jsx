@@ -248,7 +248,7 @@ const Home = ({ navigation }) => {
             name="thumbs-up"
             Library={FontAwesome}
             backgroundColor={COLORS.GREEN}
-            onPress={handleButtonLike(1)}
+            onPress={handleLike(1)}
             buttonSize={45}
             iconSize={22}
           />

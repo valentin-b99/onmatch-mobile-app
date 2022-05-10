@@ -69,6 +69,15 @@ const ApplicationList = ({ navigation }) => {
     }
   };
 
+  const deleteOffer = async id => {
+    try {
+      return await request('DELETE', '/recruiter/job-offers/' + id);
+    } catch (e) {
+      console.error(e);
+      alert('An error occured');
+    }
+  };
+
   useEffect(async () => {
     setLoading(true);
     let result;
@@ -83,8 +92,13 @@ const ApplicationList = ({ navigation }) => {
 
   // eslint-disable-next-line no-unused-vars
   const handleDeleteApplication = id => async () => {
-    await deleteApplication(id);
-    await getApplications();
+    if (currentUser?.type === 'job_seeker') {
+      await deleteApplication(id);
+      await getApplications();
+    } else {
+      await deleteOffer(id);
+      await getJobOffers();
+    }
   };
 
   // eslint-disable-next-line no-unused-vars

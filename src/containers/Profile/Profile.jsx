@@ -131,9 +131,9 @@ const Profile = () => {
             </Text>
           </View>
           <View style={styles.buttonBox}>
-            <ProfileIconButton icon="gear" Library={FontAwesome} label={t('settings')} navigateTo="SettingsPage" />
+            <ProfileIconButton icon="gear" Library={FontAwesome} label={t('settings')} navigateTo="SettingsPage"/>
             {type === 'job_seeker' && (
-              <ProfileIconButton icon="eye" label={t('cv')} navigateTo="CvPage" navigationParams={{ id: 1, me: true }} />
+              <ProfileIconButton icon="eye" label={t('cv')} navigateTo="CvPage" navigationParams={{ id: 1, me: true }}/>
             )}
             <ProfileIconButton icon="shield" label={t('subscription')} navigateTo="TODO"/>
           </View>
@@ -141,7 +141,7 @@ const Profile = () => {
         <View style={styles.bottomContainer}>
           <View style={styles.bottomTextWrapper}>
             <Text style={styles.bottomText}>
-              {t(type !== 'job_seeker'  ? 'lastApplications' : 'lastOffers')}
+              {t(type !== 'job_seeker' ? 'lastApplications' : 'lastOffers')}
             </Text>
             <Entypo
               name="arrow-long-right"
@@ -161,7 +161,8 @@ const Profile = () => {
               onPress={() => alert('coming soon')}
             />
           ) : (
-            <Text style={{ marginTop: 8 }}>Vous n'avez pas de dernieres offres d'emploi</Text>
+            type === 'job_seeker' ? <Text style={{ marginTop: 8 }}>Vous n'avez pas de dernieres offres d'emploi</Text>
+              : <Text style={{ marginTop: 8 }}>Vous n'avez pas de dernieres candidatures</Text>
           )}
           <View style={styles.bottomTextWrapper}>
             <Text style={styles.bottomText}>
@@ -174,16 +175,20 @@ const Profile = () => {
               onPress={() => navigation.navigate('MessageListPage')}
             />
           </View>
-          <MessageCard
-            t={t}
-            firstName="Louis"
-            lastName="Finel"
-            avatarStatus="idle"
-            avatar={JobSeekerConnected.avatar}
-            lastMessageContent="Merci beaucoup"
-            lastMessageDate="2022-03-17"
-            onPress={() => alert('coming soon')}
-          />
+          {info && Object.keys(info?.lastMessage).length !== 0 ? (
+            <MessageCard
+              t={t}
+              firstName="Louis"
+              lastName="Finel"
+              avatarStatus="idle"
+              avatar={JobSeekerConnected.avatar}
+              lastMessageContent="Merci beaucoup"
+              lastMessageDate="2022-03-17"
+              onPress={() => alert('coming soon')}
+            />
+          ) : (
+            <Text style={{ marginTop: 8 }}>Vous n'avez pas de derniers messages</Text>
+          )}
         </View>
       </View>
     </Layout>
