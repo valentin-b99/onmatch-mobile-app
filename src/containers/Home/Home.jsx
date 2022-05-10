@@ -111,7 +111,7 @@ const Home = ({ navigation }) => {
     let isDislike = direction < 0;
 
     const card = cards[0];
-    navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
+    // navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
     removeTopCard();
   };
 
@@ -247,7 +247,7 @@ const Home = ({ navigation }) => {
             name="thumbs-up"
             Library={FontAwesome}
             backgroundColor={COLORS.GREEN}
-            onPress={handleButtonLike(1)}
+            onPress={handleLike(1)}
             buttonSize={45}
             iconSize={22}
           />

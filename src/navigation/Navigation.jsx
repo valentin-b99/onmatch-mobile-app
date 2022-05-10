@@ -37,6 +37,7 @@ const Stack = createNativeStackNavigator();
 const Navigation = () => {
   const { getUser } = useStrapi();
   const currentUser = getUser();
+  console.log(currentUser)
 
   return (
     <NavigationContainer>
@@ -63,7 +64,6 @@ const Navigation = () => {
               name="JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfoPage"
               component={CreateCvSkillsInfo}
             />
-            <Stack.Screen name="HomePage" component={Home} />
           </>
         )
         /*: !currentUser.confirmed ? (
@@ -73,8 +73,8 @@ const Navigation = () => {
             <>
               <Stack.Screen name="HomePage" component={Home} />
 
-              <Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />
-              <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice} />
+              {/*<Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />*/}
+              {/*<Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice} />*/}
 
               <Stack.Screen name="ProfilePage" component={Profile} />
               <Stack.Screen name="CvThequePage" component={CvTheque} />

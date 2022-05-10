@@ -1,31 +1,25 @@
 import React from 'react';
-import { Text, View, StyleSheet, Dimensions } from 'react-native';
+import { Text, View, StyleSheet, Dimensions, ScrollView } from 'react-native';
 
 import { useContainerDimensions } from 'hooks/container';
 
 import Layout from 'components/Layout/Layout';
 import CustomButton from 'components/Button/CustomButton';
 import COLORS from 'constants/colors';
+import WINDOW from 'constants/window';
+import Header from '../../components/Header/Header';
+
 
 // TODO: translate
 
 const PreEntretien = ({ navigation, route: { params: { offerId, companyName, title } } }) => {
-  const windowWidth = Dimensions.get('window').width;
-  const windowHeight = Dimensions.get('window').height;
   const container = useContainerDimensions();
 
   const handleBack = () => navigation.goBack();
 
-  const textPos = {
-    position: 'absolute',
-    justifyContent: 'center',
-    top: windowHeight * 0.15,
-    left: windowWidth * 0.08,
-  };
-
   const styles = StyleSheet.create({
     container: {
-      marginTop: windowHeight * 0.2,
+      marginTop: WINDOW.height * 0.15,
     },
     title: {
       fontStyle: 'normal',
@@ -60,27 +54,10 @@ const PreEntretien = ({ navigation, route: { params: { offerId, companyName, tit
 
   return (
     <Layout backButton type="wave" medium hideNavbar>
-      <View style={textPos}>
-        <Text
-          style={{
-            fontSize: 50,
-            fontWeight: 'bold',
-            color: COLORS.WHITE,
-          }}
-        >
-          OnMatch.
-        </Text>
-        <Text
-          style={{
-            fontSize: 36,
-            fontWeight: 'bold',
-            color: COLORS.WHITE_07,
-          }}
-        >
-          Pré-entretien
-        </Text>
-      </View>
-      <View style={[styles.container, { height: container.heightFull }]}>
+      <Header
+        subtitle="Pré-entretien"
+      />
+      <ScrollView style={[styles.container, { height: container.heightFull }]} onLayout={container.handleOnLayout}>
         <View>
           <Text style={styles.title}>
             Pré-entretien vidéo
@@ -110,7 +87,7 @@ const PreEntretien = ({ navigation, route: { params: { offerId, companyName, tit
             Passer le pré-entretien
           </Text>
         </View>
-      </View>
+      </ScrollView>
     </Layout>
   );
 };
