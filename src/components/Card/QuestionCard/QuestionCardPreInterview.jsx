@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
 const QuestionCardPreInterview = ({ t, number, question }) => (
   <CustomCard shadow="none" style={styles.card}>
     <Text style={styles.title}>
-      {t('questionNumberColons', { number })}
+      {t('common:questionNumber', { number })}
     </Text>
     <Text style={styles.question}>
       {question}

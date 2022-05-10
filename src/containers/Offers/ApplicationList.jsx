@@ -76,7 +76,6 @@ const ApplicationList = ({ navigation }) => {
       result = await getApplications();
     else
       result = await getJobOffers();
-    console.log(result);
     result.reverse((a, b) => new Date(a.updated_at) - new Date(b.updated_at));
     setOffers(result);
     setLoading(false);

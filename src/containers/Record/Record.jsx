@@ -177,7 +177,7 @@ const Record = ({ route, navigation }) => {
         </View>
         <View style={styles.messagePosition}>
           <View style={styles.message}>
-            <QuestionCardPreInterview t={t} number={step} question={question.question} />
+            <QuestionCardPreInterview t={t} number={step} question={question} />
           </View>
         </View>
         <View style={styles.icons}>

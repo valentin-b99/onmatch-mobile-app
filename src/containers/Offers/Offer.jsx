@@ -20,10 +20,12 @@ import SkillCard from 'components/Card/SkillCard';
 import QuestionCardApplication from 'components/Card/QuestionCard/QuestionCardApplication';
 import { useStrapi } from '../../hooks/strapi';
 import { abbreviateNumber } from '../../utils/formatTools';
+import Header from '../../components/Header/Header';
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'column',
+    marginTop: WINDOW.height * 0.15,
+    marginBottom: WINDOW.height * 0.07,
   },
   header: {
     flexDirection: 'column',
@@ -131,7 +133,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
     try {
       setLoading(true);
       const result = await request('GET', `/job-seeker/job-offers/${id}`);
-      const { status } = await request('GET', `/job-seeker/applications/${id}`);
+      const { status } = await request('GET', `/job-seeker/job-offers/${id}`);
       setOffer({ ...result, status: status });
       setLoading(false);
     } catch (e) {
@@ -165,17 +167,22 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
       avatar={getUrl(currentUser?.avatar?.[0]?.url)}
       onPressAvatar={() => alert('coming soon')}
       backButton
+      medium
       scrollable
       loading={loading}
     >
-      <View style={[styles.container, { height: '100%' }]} onLayout={container.handleOnLayout}>
-        <View style={styles.header}>
-          <Text style={styles.headerTitle}>{offer?.title}</Text>
-          <Text style={styles.headerCompany}>{offer?.company?.name}</Text>
-          <Text style={[styles.headerStatus, STATUS_MAPPING[offer?.status]]}>
-            {offer?.status && t(`common:applicationStatus.${offer?.status}`)}
-          </Text>
-        </View>
+      <Header
+        subtitle={offer?.title}
+        logoAsTitle={false}
+        helper={offer?.company?.name}
+        title={false}
+        style={{ alignItems: 'center' }}
+        subtitleStyle={{ textAlign: 'center' }}
+      />
+      <Text style={[styles.headerStatus, STATUS_MAPPING[offer?.status]]}>
+        {offer?.status && t(`common:applicationStatus.${offer?.status}`)}
+      </Text>
+      <View style={styles.container}>
         <View>
           {offer?.updated_at ? (
             <Text style={styles.recruiterStatus}>
@@ -244,7 +251,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
                 questionPressed(i + 1, question, offer.id);
               }}
             >
-              {question.question}
+              {question}
             </QuestionCardApplication>
           ))}
         </View>

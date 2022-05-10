@@ -110,7 +110,8 @@ const Home = ({ navigation }) => {
     // todo
     let isDislike = direction < 0;
 
-    const card = cards[0];
+    const card = cards[cards.length - 1];
+    console.log(card.id);
     navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
     removeTopCard();
   };
