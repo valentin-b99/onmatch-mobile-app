@@ -10,6 +10,7 @@ import {
   KeyboardAvoidingView,
   TouchableWithoutFeedback,
   Keyboard,
+  Dimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Entypo, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -22,28 +23,30 @@ import COLORS from 'constants/colors';
 import MessageBubble from 'components/MessageBubble/MessageBubble';
 import Config from '../../../config';
 
+const windowWidth = Dimensions.get('window').width;
+const windowHeight = Dimensions.get('window').height;
+
 const styles = StyleSheet.create({
   container: {
-    marginTop: StatusBar.currentHeight * 0.01,
     flex: 1,
     backgroundColor: COLORS.WHITE,
     overflow: 'hidden',
   },
   leftButton: {
-    marginTop: StatusBar.currentHeight * 0.5,
+    marginTop: windowHeight * 0.01,
   },
   topbar: {
     width: '100%',
-    height: 84,
+    height: windowHeight * 0.08,
     backgroundColor: COLORS.WHITE,
     flexDirection: 'row',
     paddingLeft: 10,
   },
   avatar: {
-    marginTop: StatusBar.currentHeight * 0.3,
+    marginTop: windowHeight * 0.001,
   },
   titleDate: {
-    marginTop: StatusBar.currentHeight * 0.4,
+    marginTop: windowHeight * 0.001,
     flexDirection: 'column',
     marginLeft: 15,
   },
@@ -64,20 +67,20 @@ const styles = StyleSheet.create({
   bandeau: {
     backgroundColor: COLORS.GREY_LIGHT,
     width: '100%',
-    height: StatusBar.currentHeight * 0.05,
+    height: windowHeight * 0.006,
   },
   content: {
-    height: '80%',
+    height: windowHeight * 0.8,
     padding: 10,
   },
   BottomBar: {
     flexDirection: 'row',
-    marginTop: StatusBar.currentHeight * 0.9,
-    marginLeft: 13,
+    marginTop: windowHeight * 0.01,
+    justifyContent: 'center',
   },
   input: {
-    maxWidth: 264,
-    maxHeight: 40,
+    maxWidth: windowWidth * 0.7,
+    //: 40,
     width: '100%',
     height: '100%',
     borderRadius: 13,
@@ -89,6 +92,7 @@ const styles = StyleSheet.create({
     fontWeight: '300',
     fontSize: 14,
     lineHeight: 21,
+    paddingLeft: 15,
   },
   sendIcon: {
     marginLeft: 15,
@@ -117,6 +121,10 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
   const handleBack = () => navigation.goBack();
 
   const sendMessage = () => {
+    if (text.length < 1) {
+      return;
+    };
+
     socket.emit('sendMessage', {
       userId: currentUser.user.id,
       message: text,
@@ -167,7 +175,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
                 style={styles.leftButton}
                 activeOpacity={0.7}
               >
-                <Entypo name="chevron-thin-left" size={32} color={COLORS.BLACK}/>
+                <Entypo name="chevron-thin-left" size={32} color={COLORS.BLACK} />
               </CustomTouchableOpacity>
               <CustomAvatar
                 style={styles.avatar}
@@ -181,7 +189,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
                 <Text style={styles.activeTime}>{activeTime}</Text>
               </View>
             </View>
-            <View style={styles.bandeau}/>
+            <View style={styles.bandeau} />
             <View style={styles.content}>
               <ScrollView
                 ref={scrollViewRef}
@@ -200,7 +208,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
             </View>
             <View style={styles.BottomBar}>
               <TouchableOpacity style={{ transform: [{ rotate: '45deg' }] }}>
-                <MaterialCommunityIcons name="paperclip" size={30} color={COLORS.BLUE_LIGHT}/>
+                <MaterialCommunityIcons name="paperclip" size={30} color={COLORS.BLUE_LIGHT} />
               </TouchableOpacity>
               <View style={styles.input}>
                 <TextInput
@@ -216,7 +224,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
                 <TouchableOpacity
                   onPress={sendMessage}
                 >
-                  <MaterialCommunityIcons name="send" size={30} color={COLORS.BLUE_LIGHT}/>
+                  <MaterialCommunityIcons name="send" size={30} color={COLORS.BLUE_LIGHT} />
                 </TouchableOpacity>
               </View>
             </View>
