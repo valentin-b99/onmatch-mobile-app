@@ -58,6 +58,10 @@ const ConfirmEmail = ({ navigation }) => {
             placeholder={t('common:placeholder.password')}
             type="password"
             label={t('verificationCode')}
+            autoCapitalize="none"
+            autoCompleteType="password"
+            textContentType="password"
+            keyboardType="default"
           />
           <TextButton onPress={handleEmailNotReceived} style={{ marginBottom: 70 }}>
             {t('noReceivedCode')}

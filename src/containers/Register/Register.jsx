@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import { Text, View, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
@@ -77,7 +77,9 @@ const Register = ({ navigation }) => {
     >
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Header subtitle={t('subtitle')} margin />
-        <View>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        >
           <View style={styles.inputBox}>
             <CustomInput
               placeholder={t('common:placeholder.email')}
@@ -86,6 +88,10 @@ const Register = ({ navigation }) => {
               onChange={handleChange(setEmail)}
               required
               t={t}
+              autoCapitalize="none"
+              autoCompleteType="email"
+              textContentType="emailAddress"
+              keyboardType="email-address"
             />
             <CustomInput
               placeholder={t('common:placeholder.password')}
@@ -94,6 +100,10 @@ const Register = ({ navigation }) => {
               onChange={handleChange(setPassword)}
               required
               t={t}
+              autoCapitalize="none"
+              autoCompleteType="password"
+              textContentType="password"
+              keyboardType="default"
             />
             <CustomSwitch
               title={t('iAmRecruiter')}
@@ -123,7 +133,7 @@ const Register = ({ navigation }) => {
               {t('haveAccount')}
             </TextButton>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </View>
     </Layout>
   );
