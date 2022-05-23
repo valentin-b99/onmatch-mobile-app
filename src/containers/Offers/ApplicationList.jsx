@@ -36,7 +36,7 @@ const ApplicationList = ({ navigation }) => {
 
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
-  const [refreshing, setRefreshing] = React.useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   //TODO
   // eslint-disable-next-line no-unused-vars
   const [offers, setOffers] = useState(null);

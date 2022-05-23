@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { Text, View, StyleSheet, ScrollView } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Layout from '../../components/Layout/Layout';
 import Header from '../../components/Header/Header';
@@ -12,7 +12,8 @@ import CustomButton from '../../components/Button/CustomButton';
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: 100,
+    marginTop: 80,
+    paddingBottom: 50,
   },
   mandatoryFields: {
     flexDirection: 'row',
@@ -27,23 +28,24 @@ const styles = StyleSheet.create({
 const NewOffer = ({ navigation }) => {
   const { t } = useTranslation();
   const { getUser, getUrl, request } = useStrapi();
+  const [contractsDesired, setContractsDesired] = useState([]);
   const container = useContainerDimensions();
+  const height = container.height;
   const currentUser = getUser();
 
-  const contractsDesired = [
-    'fullTime',
-    'partTime',
-    'permanentContract',
-    'fixedTermContract',
-    'interim',
-    'independant',
-    'civicService',
-    'alternant',
-    'internship',
-  ];
+  useEffect(async () => {
+    try {
+      const res = await request('GET', '/job-contracts');
+      setContractsDesired(res);
+    } catch (e) {
+      console.error(e);
+      alert('An error occured.');
+    }
+  }, []);
+
 
   const [info, setInfo] = useState({
-    ...contractsDesired.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
+    ...contractsDesired?.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
     title: '',
     skills: '',
     description: '',
@@ -70,7 +72,6 @@ const NewOffer = ({ navigation }) => {
 
   const handleSubmit = async () => {
     // TODO submit
-
     const req = {
       job_offer: {
         title: info.title,
@@ -113,7 +114,7 @@ const NewOffer = ({ navigation }) => {
   return (
     <Layout type="wave" medium backButton avatar={getUrl(currentUser?.avatar[0].url)} scrollable>
       <Header subtitle="Offre d'emploi" helper="Poster une offre d'emploi"/>
-      <View style={[styles.container, { height: 1200 }]} onLayout={container.handleOnLayout}>
+      <View style={[styles.container, { height: height }]} onLayout={container.handleOnLayout}>
         <View style={styles.mandatoryFields}>
           <Text style={{ color: 'red' }}>* </Text>
           <Text>Champs obligatoires</Text>
@@ -131,12 +132,12 @@ const NewOffer = ({ navigation }) => {
           <Text>Types d'emploi voulu </Text>
           <Text style={{ color: 'red' }}>*</Text>
         </View>
-        {contractsDesired.map(key => (
+        {contractsDesired?.map(value => (
           <CustomCheckbox
-            key={key}
-            title={t(`common:contracts.${key}`)}
-            checked={info[key]}
-            onPress={handleChangeCheckbox(key)}
+            key={value?.id}
+            title={t(`common:contracts.${value?.name}`)}
+            checked={info[value?.name]}
+            onPress={handleChangeCheckbox(value?.name)}
           />
         ))}
         <View style={[styles.mandatoryFields, styles.title]}>
@@ -195,7 +196,7 @@ const NewOffer = ({ navigation }) => {
           t={t}
         />
         <CustomButton
-          style={{ marginTop: 35 }}
+          // TODO: ameliorer le margin
           onPress={handleSubmit}>
           Valider
         </CustomButton>
