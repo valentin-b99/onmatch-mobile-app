@@ -41,6 +41,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.WHITE,
     flexDirection: 'row',
     paddingLeft: 10,
+    zIndex: 1,
   },
   avatar: {
     marginTop: windowHeight * 0.001,
@@ -72,6 +73,7 @@ const styles = StyleSheet.create({
   content: {
     height: windowHeight * 0.8,
     padding: 10,
+    overflow: 'hidden',
   },
   BottomBar: {
     flexDirection: 'row',
@@ -80,7 +82,6 @@ const styles = StyleSheet.create({
   },
   input: {
     maxWidth: windowWidth * 0.7,
-    //: 40,
     width: '100%',
     height: '100%',
     borderRadius: 13,
@@ -123,7 +124,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
   const sendMessage = () => {
     if (text.length < 1) {
       return;
-    };
+    }
 
     socket.emit('sendMessage', {
       userId: currentUser.user.id,
@@ -165,10 +166,19 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
   }, []);
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={styles.container}>
+    <View
+      style={styles.container}
+    >
+      <StatusBar
+        barStyle="dark-content"
+        backgroundColor={COLORS.WHITE}
+      />
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.inner}>
-          <SafeAreaView>
+          <SafeAreaView
+            backgroundColor={COLORS.WHITE}
+            accessibilityElementsHidden
+          >
             <View style={styles.topbar}>
               <CustomTouchableOpacity
                 onPress={handleBack}
@@ -190,48 +200,53 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
               </View>
             </View>
             <View style={styles.bandeau} />
-            <View style={styles.content}>
-              <ScrollView
-                ref={scrollViewRef}
-                onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: true })}
-              >
-                {messages.map(message => (
-                  <MessageBubble
-                    key={message.id}
-                    message={message.msg}
-                    isMe={message.userId === currentUser.user.id}
-                    status="disconnected" // TODO
-                    uri={message.userId === currentUser.user.id ? getUrl(currentUser.avatar[0].url) : recipient.avatar}
-                  />
-                ))}
-              </ScrollView>
-            </View>
-            <View style={styles.BottomBar}>
-              <TouchableOpacity style={{ transform: [{ rotate: '45deg' }] }}>
-                <MaterialCommunityIcons name="paperclip" size={30} color={COLORS.BLUE_LIGHT} />
-              </TouchableOpacity>
-              <View style={styles.input}>
-                <TextInput
-                  style={styles.inputText}
-                  placeholder="Aa"
-                  placeholderTextColor="rgba(68, 68, 68, 0.8)"
-                  multiline
-                  onChangeText={txt => setText(txt)}
-                  value={text}
-                />
-              </View>
-              <View style={styles.sendIcon}>
-                <TouchableOpacity
-                  onPress={sendMessage}
+            <KeyboardAvoidingView
+              behavior={'position'}
+              style={{ overflow: 'hidden' }}
+            >
+              <View style={styles.content}>
+                <ScrollView
+                  ref={scrollViewRef}
+                  onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: true })}
                 >
-                  <MaterialCommunityIcons name="send" size={30} color={COLORS.BLUE_LIGHT} />
-                </TouchableOpacity>
+                  {messages.map(message => (
+                    <MessageBubble
+                      key={message.id}
+                      message={message.msg}
+                      isMe={message.userId === currentUser.user.id}
+                      status="disconnected" // TODO
+                      uri={message.userId === currentUser.user.id ? getUrl(currentUser.avatar[0].url) : recipient.avatar}
+                    />
+                  ))}
+                </ScrollView>
               </View>
-            </View>
+              <View style={styles.BottomBar}>
+                <TouchableOpacity style={{ transform: [{ rotate: '45deg' }] }}>
+                  <MaterialCommunityIcons name="paperclip" size={30} color={COLORS.BLUE_LIGHT} />
+                </TouchableOpacity>
+                <View style={styles.input}>
+                  <TextInput
+                    style={styles.inputText}
+                    placeholder="Aa"
+                    placeholderTextColor="rgba(68, 68, 68, 0.8)"
+                    multiline
+                    onChangeText={txt => setText(txt)}
+                    value={text}
+                  />
+                </View>
+                <View style={styles.sendIcon}>
+                  <TouchableOpacity
+                    onPress={sendMessage}
+                  >
+                    <MaterialCommunityIcons name="send" size={30} color={COLORS.BLUE_LIGHT} />
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </KeyboardAvoidingView>
           </SafeAreaView>
         </View>
       </TouchableWithoutFeedback>
-    </KeyboardAvoidingView>
+    </View>
   );
 };
 
