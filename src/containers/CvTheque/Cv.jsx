@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   skill: {
-    marginBottom: 10,
+    marginBottom: 50,
   },
 });
 
@@ -133,7 +133,7 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
       scrollable
       loading={loading}
     >
-      <View style={[styles.container]} onLayout={container.handleOnLayout}>
+      <View style={[styles.container]}>
         <View style={styles.header}>
           <CustomAvatar uri={getUrl(cv?.avatar)} size="large" editable={me} onPress={() => alert('coming soon')} />
           <Text style={styles.headerTitle}>{`${cv?.firstName} ${cv?.lastName}`}</Text>
@@ -193,7 +193,7 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
             {cv?.cv.skills.map(skill => (
               <SkillCard
                 key={skill.id}
-                img={skill.logo}
+                img={getUrl(skill.logo)}
                 title={skill.name}
                 subtitle={skill.detail}
                 size="normal"

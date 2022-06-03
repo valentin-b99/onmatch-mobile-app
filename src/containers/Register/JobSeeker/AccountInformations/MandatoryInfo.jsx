@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -9,6 +9,7 @@ import Header from 'components/Header/Header';
 import CustomCheckbox from 'components/Checkbox/CustomCheckbox';
 import CustomButton from 'components/Button/CustomButton';
 import CustomMultiSlider from 'components/Slider/CustomSlider';
+import { useStrapi } from '../../../../hooks/strapi';
 
 
 const styles = StyleSheet.create({
@@ -31,52 +32,42 @@ const styles = StyleSheet.create({
 
 const MandatoryInfo = ({ navigation }) => {
   const { t } = useTranslation('accountMandatoryInfoPage');
-
-  const contractsDesired = [
-    'fullTime',
-    'partTime',
-    'permanentContract',
-    'fixedTermContract',
-    'interim',
-    'independant',
-    'civicService',
-    'alternant',
-    'internship',
-  ];
-
-  const hoursPeriod = [
-    'mondayToFriday',
-    'weekendAvailable',
-    'weekendOnly',
-  ];
-
-  const hoursOther = [
-    'holidays',
-    'overtime',
-  ];
-
-  const hoursRolling = [
-    'periodEightHours',
-    'periodeTenHours',
-    'periodeTwelveHours',
-    'dayWork',
-    'nightWork',
-    'flexibleHours',
-  ];
-
+  const [contractsDesired, setContractsDesired] = useState([]);
+  const [hours, setHours] = useState([]);
   const [info, setInfo] = useState({
-    ...contractsDesired.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
-    ...hoursPeriod.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
-    ...hoursOther.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
-    ...hoursRolling.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
-
+    jobWorkHours: {},
+    jobContracts: {},
     salary: [15000, 30000],
   });
 
-  const handleChangeCheckbox = key => () =>
+  const { find, create, request } = useStrapi();
+
+  useEffect(async () => {
+    try {
+      const jobWorkHourList = await find('job-work-hours');
+      const jobContractsList = await find('job-contracts');
+      const UserJobContracts = await find('user-has-job-contracts/me');
+      const UserJobWorkHours = await find('user-has-job-work-hours/me');
+      const jobContracts = UserJobContracts?.reduce((a, v) => ({ ...a, [v?.job_contract?.name]: [true, v?.job_contract?.id] }), {});
+      const jobWorkHours = UserJobWorkHours?.reduce((a, v) => ({ ...a, [v?.job_work_hour?.name]: [true, v?.job_work_hour?.id] }), {});
+      setInfo({ ...info, jobContracts: jobContracts, jobWorkHours: jobWorkHours });
+      setContractsDesired(jobContractsList);
+      setHours(jobWorkHourList);
+    } catch (e) {
+      console.error(e);
+    }
+  }, []);
+
+  // console.log({ info })
+
+  // console.log({ info })
+  const handleChangeCheckbox = (key, name) => () =>
     setInfo({
       ...info,
-      [key]: !info[key],
+      [name]: {
+        ...info[name],
+        [key.name]: [!info[name][key.name]?.[0], key.id],
+      },
     });
 
   const handleChangeSlider = key => values =>
@@ -85,10 +76,23 @@ const MandatoryInfo = ({ navigation }) => {
       [key]: values,
     });
 
-  const handleSubmit = () => {
-    // TODO submit
+  const handleSubmit = async () => {
+    try {
+      await request('DELETE', 'user-has-job-work-hours');
+      await request('DELETE', 'user-has-job-contracts');
+      Object.entries(info.jobContracts).map(async contract => {
+          if (contract[0] !== 'undefined' && contract[1][0] === true)
+            await create('user-has-job-contracts', { jobContractsId: contract[1][1] });
+      });
+      Object.entries(info.jobWorkHours).map(async workHour => {
+        if (workHour[0] !== 'undefined' && workHour[1][0] === true)
+          await create('user-has-job-work-hours', { jobWorkHoursId: workHour[1][1] });
+      });
+      navigation.navigate('JobSeeker/AccountInformations/CreateCV/ChoicePage');
+    } catch (e) {
+      console.error(e);
+    }
 
-    navigation.navigate('JobSeeker/AccountInformations/CreateCV/ChoicePage');
   };
 
   return (
@@ -97,18 +101,18 @@ const MandatoryInfo = ({ navigation }) => {
       hideNavbar
       scrollable
     >
-      <Header subtitle={t('subtitle')} helper={t('helper')} margin />
+      <Header subtitle={t('subtitle')} helper={t('helper')} margin/>
       <View style={styles.container}>
         <View>
           <Text style={styles.title}>
             {t('contractsDesired')}
           </Text>
-          {contractsDesired.map(key => (
+          {contractsDesired.map(value => (
             <CustomCheckbox
-              key={key}
-              title={t(`common:contracts.${key}`)}
-              checked={info[key]}
-              onPress={handleChangeCheckbox(key)}
+              key={value.id}
+              title={t(`common:contracts.${value.name}`)}
+              checked={info.jobContracts[value.name]?.[0]}
+              onPress={handleChangeCheckbox(value, 'jobContracts')}
             />
           ))}
         </View>
@@ -119,34 +123,12 @@ const MandatoryInfo = ({ navigation }) => {
           <Text style={styles.subtitle}>
             {t('hoursPeriod')}
           </Text>
-          {hoursPeriod.map(key => (
+          {hours?.map(key => (
             <CustomCheckbox
-              key={key}
-              title={t(`common:workHours.hoursPeriod.${key}`)}
-              checked={info[key]}
-              onPress={handleChangeCheckbox(key)}
-            />
-          ))}
-          <Text style={styles.subtitle}>
-            {t('hoursOther')}
-          </Text>
-          {hoursOther.map(key => (
-            <CustomCheckbox
-              key={key}
-              title={t(`common:workHours.hoursOther.${key}`)}
-              checked={info[key]}
-              onPress={handleChangeCheckbox(key)}
-            />
-          ))}
-          <Text style={styles.subtitle}>
-            {t('hoursRolling')}
-          </Text>
-          {hoursRolling.map(key => (
-            <CustomCheckbox
-              key={key}
-              title={t(`common:workHours.hoursRolling.${key}`)}
-              checked={info[key]}
-              onPress={handleChangeCheckbox(key)}
+              key={key.id}
+              title={t(`common:workHours.${key.name}`)}
+              checked={info.jobWorkHours[key.name]?.[0]}
+              onPress={handleChangeCheckbox(key, 'jobWorkHours')}
             />
           ))}
         </View>

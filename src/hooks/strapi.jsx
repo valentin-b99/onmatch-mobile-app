@@ -105,7 +105,7 @@ export const useStrapi = () => {
    */
   const register = async ({ email, password, type }) => {
     await removeToken();
-    const { user, jwt } = await request('post', '/auth/local/register', { data: { email, password, type } });
+    const { user, jwt } = await request('post', '/auth/local/register', { data: { email, password, type, confirmed: false } });
     await setToken(jwt);
     await setUser(user);
     return { user, jwt };

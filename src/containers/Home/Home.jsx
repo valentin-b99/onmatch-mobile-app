@@ -111,7 +111,7 @@ const Home = ({ navigation }) => {
     let isDislike = direction < 0;
 
     const card = cards[cards.length - 1];
-    console.log(card.id);
+    // console.log(card.id);
     navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
     removeTopCard();
   };

@@ -55,7 +55,7 @@ const MessageList = ({ navigation }) => {
     try {
       return find('message-rooms');
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 
@@ -75,7 +75,7 @@ const MessageList = ({ navigation }) => {
     try {
       return findOne('user-informations', id);
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 

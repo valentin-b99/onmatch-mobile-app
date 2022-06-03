@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { View, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import moment from 'moment';
@@ -14,6 +14,7 @@ import ExperienceCard from 'components/Card/ExperienceCard';
 import CustomPicker from 'components/Picker/CustomPicker';
 
 import jobSeekerConnected from 'mockData/jobSeekerConnected';
+import { useStrapi } from '../../../../../hooks/strapi';
 
 const EXPERIENCES_INFO = [
   'titleOfFormation',
@@ -60,6 +61,7 @@ const styles = StyleSheet.create({
 // TODO: add api for login
 const CreateCvExperiencesInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvExperiencesPage');
+  const { request } = useStrapi();
 
   const [info, setInfo] = useState({
     monthsBegin: [],
@@ -80,9 +82,23 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
   const handleOnChangeSelect = key => selectedValues => setInfo({ ...info, [key]: selectedValues });
 
-  const handleSubmit = () => {
-    // TODO upload
+  useEffect(async () => {
+    const res = await request('GET', 'experiences/me');
+    setInfo({
+      ...info,
+      description: res?.description ?? '',
+      city: res?.city ?? '',
+      company: res?.company ?? '',
+      titleOfFormation: res?.title ?? '',
+    });
+  }, []);
 
+  const handleSubmit = async () => {
+    try {
+      await request('POST', 'experiences/addExperience', { data: { info } });
+    } catch (e) {
+      console.error(e);
+    }
     navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfoPage');
   };
 
@@ -198,6 +214,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
               placeholder={t('placeholder.describe')}
               label={t('describe')}
               value={info.description}
+              multiline
               onChange={handleOnChange('description')}
             />
           </View>
