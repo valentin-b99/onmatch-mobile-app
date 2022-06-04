@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Text, View, StyleSheet, ScrollView } from 'react-native';
+import { Text, View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Layout from '../../components/Layout/Layout';
 import Header from '../../components/Header/Header';
@@ -9,6 +9,7 @@ import CustomInput from '../../components/Input/CustomInput';
 import CustomCheckbox from '../../components/Checkbox/CustomCheckbox';
 import CustomMultiSlider from '../../components/Slider/CustomSlider';
 import CustomButton from '../../components/Button/CustomButton';
+import CustomPickerMultiple from '../../components/Picker/CustomPickerMultiple';
 
 const styles = StyleSheet.create({
   container: {
@@ -26,16 +27,26 @@ const styles = StyleSheet.create({
 });
 
 const NewOffer = ({ navigation }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('newOfferPage');
   const { getUser, getUrl, request } = useStrapi();
   const [contractsDesired, setContractsDesired] = useState([]);
   const container = useContainerDimensions();
-  const height = container.height;
+  const [skills, setSkills] = useState(null);
+  const [mySkills, setMySkills] = useState([]);
   const currentUser = getUser();
 
   useEffect(async () => {
     try {
       const res = await request('GET', '/job-contracts');
+      const result = await request('GET', 'skills');
+      let tabSkills = [];
+      for (const skill of result) {
+        tabSkills.push({
+          id: skill.id,
+          item: skill.name,
+        });
+      }
+      setSkills(tabSkills);
       setContractsDesired(res);
     } catch (e) {
       console.error(e);
@@ -101,7 +112,6 @@ const NewOffer = ({ navigation }) => {
       ],
     };
 
-
     try {
       await request('POST', '/recruiter/job-offers', { data: req });
       navigation.navigate('HomePage');
@@ -111,25 +121,26 @@ const NewOffer = ({ navigation }) => {
     }
   };
 
+
   return (
-    <Layout type="wave" medium backButton avatar={getUrl(currentUser?.avatar[0].url)} scrollable>
-      <Header subtitle="Offre d'emploi" helper="Poster une offre d'emploi"/>
-      <View style={[styles.container, { height: height }]} onLayout={container.handleOnLayout}>
+    <Layout type="wave" medium backButton avatar={getUrl(currentUser?.avatar?.[0].url)} scrollable>
+      <Header subtitle="Offre d'emploi" helper="Poster une offre d'emploi" />
+      <View style={[styles.container, { height: 1350 }]} onLayout={container.handleOnLayout}>
         <View style={styles.mandatoryFields}>
+          <Text>{t('mandatory')}</Text>
           <Text style={{ color: 'red' }}>* </Text>
-          <Text>Champs obligatoires</Text>
         </View>
         <CustomInput
           type="text"
-          label="Nom de l'annonce"
-          placeholder="Nom de l'annonce"
+          label={t('title')}
+          placeholder={t('title')}
           value={info.title}
           onChange={handleOnChange('title')}
           required
           t={t}
         />
         <View style={[styles.mandatoryFields, styles.title]}>
-          <Text>Types d'emploi voulu </Text>
+          <Text>{t('type')}</Text>
           <Text style={{ color: 'red' }}>*</Text>
         </View>
         {contractsDesired?.map(value => (
@@ -141,22 +152,24 @@ const NewOffer = ({ navigation }) => {
           />
         ))}
         <View style={[styles.mandatoryFields, styles.title]}>
-          <Text>Salaire </Text>
+          <Text>{t('salary')}</Text>
           <Text style={{ color: 'red' }}>*</Text>
         </View>
-        <CustomMultiSlider values={info.salary} onChange={handleChangeSlider} minValue={15000} maxValue={30000}/>
-        <CustomInput
-          type="text"
-          label="Compétences"
-          placeholder="Excel, javascript..."
-          required
+        <CustomMultiSlider values={info.salary} onChange={handleChangeSlider} minValue={15000} maxValue={30000} />
+        {skills && <CustomPickerMultiple
           t={t}
-        />
+          // style={styles.input}
+          label={t('competences')}
+          options={skills}
+          selectedValues={mySkills}
+          onValueChange={handleOnChange}
+        />}
         <CustomInput
           type="text"
           style={{ marginTop: 25 }}
-          label="Description"
-          placeholder={t('salaryDesired')}
+          label={t('description')}
+          placeholder={t('descriptionPlaceholder')}
+          multiline
           t={t}
           value={info.description}
           onChange={handleOnChange('description')}
@@ -168,8 +181,8 @@ const NewOffer = ({ navigation }) => {
         </View>
         <CustomInput
           type="text"
-          label="Question 1"
-          placeholder="Présentez-vous."
+          label={t('question1')}
+          placeholder={t('question1Placeholder')}
           value={info.questions1}
           onChange={handleOnChange('questions1')}
           required
@@ -177,9 +190,9 @@ const NewOffer = ({ navigation }) => {
         />
         <CustomInput
           type="text"
-          label="Question 2"
+          label={t('question2')}
+          placeholder={t('question2Placeholder')}
           style={{ marginTop: 25 }}
-          placeholder="Présentez-vous."
           value={info.questions2}
           onChange={handleOnChange('questions2')}
           required
@@ -187,9 +200,9 @@ const NewOffer = ({ navigation }) => {
         />
         <CustomInput
           type="text"
-          label="Question 3"
-          placeholder="Présentez-vous."
-          style={{ marginTop: 25 }}
+          label={t('question3')}
+          placeholder={t('question3Placeholder')}
+          style={{ marginTop: 25, marginBottom: 25 }}
           value={info.questions3}
           onChange={handleOnChange('questions3')}
           required
@@ -198,7 +211,7 @@ const NewOffer = ({ navigation }) => {
         <CustomButton
           // TODO: ameliorer le margin
           onPress={handleSubmit}>
-          Valider
+          {t('button')}
         </CustomButton>
       </View>
     </Layout>

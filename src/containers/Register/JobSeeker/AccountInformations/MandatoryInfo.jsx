@@ -10,6 +10,7 @@ import CustomCheckbox from 'components/Checkbox/CustomCheckbox';
 import CustomButton from 'components/Button/CustomButton';
 import CustomMultiSlider from 'components/Slider/CustomSlider';
 import { useStrapi } from '../../../../hooks/strapi';
+import { getUser } from '../../../../redux/user/selector';
 
 
 const styles = StyleSheet.create({
@@ -48,8 +49,10 @@ const MandatoryInfo = ({ navigation }) => {
       const jobContractsList = await find('job-contracts');
       const UserJobContracts = await find('user-has-job-contracts/me');
       const UserJobWorkHours = await find('user-has-job-work-hours/me');
-      const jobContracts = UserJobContracts?.reduce((a, v) => ({ ...a, [v?.job_contract?.name]: [true, v?.job_contract?.id] }), {});
-      const jobWorkHours = UserJobWorkHours?.reduce((a, v) => ({ ...a, [v?.job_work_hour?.name]: [true, v?.job_work_hour?.id] }), {});
+      const jobContracts
+        = UserJobContracts?.reduce((a, v) => ({ ...a, [v?.job_contract?.name]: [true, v?.job_contract?.id] }), {});
+      const jobWorkHours
+        = UserJobWorkHours?.reduce((a, v) => ({ ...a, [v?.job_work_hour?.name]: [true, v?.job_work_hour?.id] }), {});
       setInfo({ ...info, jobContracts: jobContracts, jobWorkHours: jobWorkHours });
       setContractsDesired(jobContractsList);
       setHours(jobWorkHourList);
@@ -58,9 +61,6 @@ const MandatoryInfo = ({ navigation }) => {
     }
   }, []);
 
-  // console.log({ info })
-
-  // console.log({ info })
   const handleChangeCheckbox = (key, name) => () =>
     setInfo({
       ...info,
@@ -81,8 +81,8 @@ const MandatoryInfo = ({ navigation }) => {
       await request('DELETE', 'user-has-job-work-hours');
       await request('DELETE', 'user-has-job-contracts');
       Object.entries(info.jobContracts).map(async contract => {
-          if (contract[0] !== 'undefined' && contract[1][0] === true)
-            await create('user-has-job-contracts', { jobContractsId: contract[1][1] });
+        if (contract[0] !== 'undefined' && contract[1][0] === true)
+          await create('user-has-job-contracts', { jobContractsId: contract[1][1] });
       });
       Object.entries(info.jobWorkHours).map(async workHour => {
         if (workHour[0] !== 'undefined' && workHour[1][0] === true)

@@ -45,7 +45,7 @@ const DIPLOMAS = [
 // TODO: add api for login
 const CreateCvSkillsInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvSkillsPage');
-  const { login, find, request, create } = useStrapi();
+  const { request, create } = useStrapi();
 
   const [skills, setSkills] = useState(null);
   const [mySkills, setMySkills] = useState([]);
@@ -68,8 +68,6 @@ const CreateCvSkillsInfo = ({ navigation }) => {
 
   const handleOnChange = selectedValues => setMySkills(selectedValues);
 
-  console.log(skills);
-  console.log(mySkills);
   const handleSubmit = async () => {
     try {
       await request('DELETE', 'user-has-skills');

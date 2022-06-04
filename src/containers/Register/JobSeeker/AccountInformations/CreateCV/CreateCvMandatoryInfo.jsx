@@ -11,7 +11,6 @@ import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import { useStrapi } from '../../../../../hooks/strapi';
-import DatePicker from 'react-native-date-picker';
 
 const MANDATORY_INFO = [
   'firstName',
@@ -32,7 +31,7 @@ const styles = StyleSheet.create({
 // TODO: add api for login
 const CreateCvMandatoryInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvMandatoryInfoPage');
-  const { request, find } = useStrapi();
+  const { request } = useStrapi();
 
   const [info, setInfo] = useState({
     ...MANDATORY_INFO.reduce((acc, k) => ({ ...acc, [k]: '' }), {}),

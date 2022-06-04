@@ -44,7 +44,7 @@ const ApplicationList = ({ navigation }) => {
 
   const getApplications = () => {
     try {
-      return request('GET', '/job-seeker/applications');
+      return request('GET', `/job-seeker/applications?search=${search}`);
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -53,8 +53,7 @@ const ApplicationList = ({ navigation }) => {
 
   const getJobOffers = () => {
     try {
-      // return request('GET', '/recruiter/job-offers');
-      return request('GET', '/recruiter/job-offers');
+      return request('GET', `/recruiter/job-offers?search=${search}`);
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -101,7 +100,7 @@ const ApplicationList = ({ navigation }) => {
     result.reverse((a, b) => new Date(a.updated_at) - new Date(b.updated_at));
     setOffers(result);
     setRefreshing(false);
-  }, []);
+  }, [search]);
 
 
   // eslint-disable-next-line no-unused-vars
@@ -138,6 +137,7 @@ const ApplicationList = ({ navigation }) => {
           placeholder={t(currentUser?.type === 'job_seeker' ? 'titleJobSeeker' : 'titleRecruiter')}
           value={search}
           onChangeText={setSearch}
+          onBlur={onRefresh}
           style={styles.searchBar}
         />
         <CustomScrollView  refreshControl={
