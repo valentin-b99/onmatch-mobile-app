@@ -76,7 +76,7 @@ const CvTheque = ({ navigation }) => {
 
   const getCvs = async () => {
     try {
-      const result = await request('GET', '/recruiter/cvs');
+      const result = await request('GET', `/recruiter/cvs?search=${search}`);
       setCv(result);
     } catch (e) {
       console.error(e);
@@ -94,7 +94,7 @@ const CvTheque = ({ navigation }) => {
     setRefreshing(true);
     await getCvs();
     setRefreshing(false);
-  }, []);
+  }, [search]);
 
   // eslint-disable-next-line no-unused-vars
   const handleDeleteMessage = id => () => {
@@ -123,6 +123,7 @@ const CvTheque = ({ navigation }) => {
           placeholder={t('searchPlaceholder')}
           value={search}
           onChangeText={setSearch}
+          onBlur={onRefresh}
           style={styles.searchBar}
         />
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
@@ -132,9 +133,9 @@ const CvTheque = ({ navigation }) => {
           <CustomPicker
             placeholder="Filtrer par"
             value={info.toMonthFinish}
-            options={FILTERS.map(month => ({
-              value: month,
-              label: month,
+            options={FILTERS.map(filter => ({
+              value: t(filter),
+              label: t(filter),
             }))}
             selectedValue={info.monthsFinish}
             onValueChange={handleOnChangeSelect('monthsFinish')}

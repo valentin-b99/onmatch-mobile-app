@@ -274,6 +274,8 @@ export default {
     bottomModalTitle: 'Que voulez-vous faire ?',
     bottomModalDeleteButton: 'Seulement supprimer cette candidature',
     bottomModalDeleteAndReportButton: 'Supprimer et signaler cette candidature',
+    asc: 'Ordre croissant',
+    desc: 'Ordre décroissant',
   },
   profilePage: {
     welcomeOnYourProfile: 'Bienvenue sur ton profil !',
