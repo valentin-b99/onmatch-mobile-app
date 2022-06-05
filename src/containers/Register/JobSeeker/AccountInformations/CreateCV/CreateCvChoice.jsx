@@ -53,7 +53,7 @@ const CreateCvChoice = ({ navigation }) => {
             </HelperText>
           </View>
           <View>
-            <CustomButton onPress={handleUploadCV} style={{ marginBottom: 20 }}>
+            <CustomButton onPress={handleUploadCV} style={{ marginBottom: 20 }} disabled>
               <Text>
                 {t('uploadCv')}
                 <Text style={{ fontSize: 11 }}>
@@ -68,8 +68,8 @@ const CreateCvChoice = ({ navigation }) => {
             </CustomButton>
           </View>
         </View>
-        <TextButton onPress={() => navigation.navigate('HomePage')} style={styles.skip}>
-          {t('skipStep')}
+        <TextButton style={styles.skip}>
+          {t('')}
         </TextButton>
       </View>
     </Layout>

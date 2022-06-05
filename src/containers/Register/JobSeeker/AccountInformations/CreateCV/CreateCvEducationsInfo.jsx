@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -12,19 +12,21 @@ import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import CustomSwitch from 'components/Checkbox/CustomSwitch';
 import CustomPickerMultiple from 'components/Picker/CustomPickerMultiple';
+import { useStrapi } from '../../../../../hooks/strapi';
+import CustomPicker from '../../../../../components/Picker/CustomPicker';
 
 const DIPLOMAS = [
   {
-    id: 'BAC',
-    item: 'BAC + 1',
+    label: 'BAC + 1',
+    value: 'BAC + 1',
   },
   {
-    id: 'BTS',
-    item: 'BTS COM',
+    label: 'BTS',
+    value: 'BTS',
   },
   {
-    id: 'BAC + 5',
-    item: 'BAC + 5',
+    label: 'BAC + 5',
+    value: 'BAC + 5',
   },
 ];
 
@@ -50,21 +52,42 @@ const styles = StyleSheet.create({
 // TODO: add api for login
 const CreateCvEducationsInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvEducationPage');
+  const { request } = useStrapi();
 
   const [schoolActually, setSchoolActually] = useState(false);
   const [info, setInfo] = useState({
-    diploma: [],
+    diploma: '',
     ...EDUCATION_INFO.reduce((acc, k) => ({ ...acc, [k]: '' }), {}),
+    currentSchool: schoolActually,
   });
 
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
 
   const onChange = selectedValues => setInfo({ ...info, diploma: selectedValues });
 
-  const handleSubmit = () => {
-    // TODO upload
+  useEffect(async () => {
+    const res = await request('GET', 'educations/me');
+    setInfo({
+      ...info,
+      diploma: res?.title ?? '',
+      city: res?.city ?? '',
+      fieldOfStudy: res?.domain ?? '',
+      school: res?.school ?? '',
+      currentSchool: res?.current_school ?? false,
+    });
+    setSchoolActually(res?.current_school ?? false);
+  }, []);
 
-    navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfoPage');
+  useEffect(() => setInfo({ ...info, currentSchool: schoolActually }), [schoolActually]);
+
+
+  const handleSubmit = async () => {
+    try {
+      await request('POST', 'educations/addEducation',{ data: { info } });
+      navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfoPage');
+    } catch (e) {
+      console.error(e);
+    }
   };
 
   return (
@@ -79,12 +102,12 @@ const CreateCvEducationsInfo = ({ navigation }) => {
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>
           <RequiredFields t={t} />
-          <CustomPickerMultiple
+          <CustomPicker
             t={t}
             style={styles.input}
             label={t('diploma')}
             options={DIPLOMAS}
-            selectedValues={info.diploma}
+            selectedValue={info.diploma}
             onValueChange={onChange}
 
           />

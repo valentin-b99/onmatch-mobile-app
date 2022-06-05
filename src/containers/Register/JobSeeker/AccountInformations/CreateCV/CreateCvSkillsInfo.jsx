@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -13,6 +13,7 @@ import SkillCard from 'components/Card/SkillCard';
 
 import jobSeekerConnected from 'mockData/jobSeekerConnected';
 import { useStrapi } from '../../../../../hooks/strapi';
+import CustomPickerMultiple from '../../../../../components/Picker/CustomPickerMultiple';
 
 const styles = StyleSheet.create({
   container: {
@@ -26,23 +27,59 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
 });
+const DIPLOMAS = [
+  {
+    id: 'BAC + 1',
+    label: 'BAC + 1',
+  },
+  {
+    id: 'BTS',
+    label: 'BTS',
+  },
+  {
+    id: 'BAC + 5',
+    label: 'BAC + 5',
+  },
+];
 
 // TODO: add api for login
 const CreateCvSkillsInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvSkillsPage');
-  const { login } = useStrapi();
+  const { request, create } = useStrapi();
 
-  const [skills, setSkills] = useState('');
+  const [skills, setSkills] = useState(null);
+  const [mySkills, setMySkills] = useState([]);
   // TODO
   // eslint-disable-next-line no-unused-vars
   const [skillsCard, setSkillsCards] = useState(jobSeekerConnected.skillsV2);
 
-  const handleOnChange = e => setSkills(e.nativeEvent.text);
+  useEffect(async () => {
+    const res = await request('GET', 'skills');
+    let tabSkills = [];
+    for (const skill of res) {
+      tabSkills.push({
+        id: skill.id,
+        item: skill.name,
+      });
+    }
+    setSkills(tabSkills);
+    // console.log(res);
+  }, []);
+
+  const handleOnChange = selectedValues => setMySkills(selectedValues);
 
   const handleSubmit = async () => {
-    // TODO upload
-    await login({ identifier: 'julien.l@gmail.com', password: '123456789' });
-    navigation.navigate('HomePage');
+    try {
+      await request('DELETE', 'user-has-skills');
+      Promise.all(mySkills.map(async value => {
+        await create('user-has-skills', { id: value.id });
+      }));
+      await request('PATCH', 'user-informations/confirmUser', { data: { confirmed: true } });
+      navigation.navigate('HomePage');
+    } catch (e) {
+      console.error(e);
+    }
+
   };
 
   return (
@@ -80,14 +117,22 @@ const CreateCvSkillsInfo = ({ navigation }) => {
               }}
             />
           ))*/}
-          <CustomInput
-            placeholder={t('placeholder.skills')}
+          {/*<CustomInput*/}
+          {/*  placeholder={t('placeholder.skills')}*/}
+          {/*  label={t('skills')}*/}
+          {/*  required*/}
+          {/*  value={skills}*/}
+          {/*  onChange={handleOnChange}*/}
+          {/*  style={styles.input}*/}
+          {/*/>*/}
+          {skills && <CustomPickerMultiple
+            t={t}
+            // style={styles.input}
             label={t('skills')}
-            required
-            value={skills}
-            onChange={handleOnChange}
-            style={styles.input}
-          />
+            options={skills}
+            selectedValues={mySkills}
+            onValueChange={handleOnChange}
+          />}
           <View>
             {/*<CustomButton onPress={() => alert('coming soon')} style={styles.button} invertColor>*/}
             {/*  {t('addSkills')}*/}

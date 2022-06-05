@@ -31,6 +31,7 @@ const MessageList = ({ navigation }) => {
   const [search, setSearch] = useState('');
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [blur, setBlur] = useState(false);
   const currentUser = getUser();
 
   // eslint-disable-next-line no-unused-vars
@@ -55,7 +56,7 @@ const MessageList = ({ navigation }) => {
     try {
       return find('message-rooms');
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 
@@ -75,7 +76,7 @@ const MessageList = ({ navigation }) => {
     try {
       return findOne('user-informations', id);
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 
@@ -122,12 +123,17 @@ const MessageList = ({ navigation }) => {
     tmpmessages.sort((a, b) => {
       return new Date(b.created_at) - new Date(a.created_at);
     });
+    if (search !== '')
+      tmpmessages = tmpmessages.filter(x => {
+        return x?.recipient?.firstName?.toLowerCase().includes(search?.toLowerCase() ?? '')
+          || x?.recipient?.lastName?.toLowerCase().includes(search?.toLowerCase() ?? '');
+      });
     setMessages(tmpmessages);
     setLoading(false);
-  }, []);
+  }, [blur]);
 
   return (
-    <Layout large avatar={getUrl(currentUser.avatar[0].url)} backButton scrollable loading={loading}>
+    <Layout large avatar={getUrl(currentUser?.avatar?.[0]?.url)} backButton scrollable loading={loading}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t('title')}
@@ -136,6 +142,7 @@ const MessageList = ({ navigation }) => {
           placeholder={t('searchPlaceholder')}
           value={search}
           onChangeText={setSearch}
+          onBlur={() => setBlur(!blur)}
           style={styles.searchBar}
         />
         {messages.map(value => (

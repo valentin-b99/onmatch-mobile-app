@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -10,6 +10,7 @@ import HelperText from 'components/Text/HelperText';
 import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
+import { useStrapi } from '../../../../../hooks/strapi';
 
 const MANDATORY_INFO = [
   'firstName',
@@ -30,18 +31,36 @@ const styles = StyleSheet.create({
 // TODO: add api for login
 const CreateCvMandatoryInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvMandatoryInfoPage');
+  const { request } = useStrapi();
 
   const [info, setInfo] = useState({
     ...MANDATORY_INFO.reduce((acc, k) => ({ ...acc, [k]: '' }), {}),
   });
 
+  useEffect(async () => {
+    const res = await request('GET', 'user-informations/me');
+    setInfo({
+      ...info,
+      city: res?.city ?? '',
+      country: res?.country ?? '',
+      description: res?.description ?? '',
+      firstName: res?.first_name ?? '',
+      lastName: res?.last_name ?? '',
+      phoneNumber: res?.phone ?? '',
+      title: res?.title ?? '',
+    });
+  }, []);
+
+
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
 
-  const handleSubmit = () => {
-    // TODO upload
-    // navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvStudingInfo');
-
-    navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage');
+  const handleSubmit = async () => {
+    try {
+      await request('POST', 'userInformations/addUserInfo' , { data: { info } });
+      navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage');
+    } catch (e) {
+      console.error(e);
+    }
   };
 
   return (
@@ -74,6 +93,24 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
             label={t('phoneNumber')}
             value={info.phoneNumber}
             onChange={handleOnChange('phoneNumber')}
+            style={styles.input}
+          />
+          <HelperText grey style={{ marginTop: 5, marginBottom: 35 }}>
+            {t('persoInfo')}
+          </HelperText>
+          <CustomInput
+            placeholder={t('placeholder.title')}
+            label={t('title')}
+            value={info.title}
+            onChange={handleOnChange('title')}
+            style={styles.input}
+          />
+          <CustomInput
+            placeholder={t('placeholder.description')}
+            label={t('description')}
+            value={info.description}
+            onChange={handleOnChange('description')}
+            multiline
             style={styles.input}
           />
           <CustomButton onPress={handleSubmit} style={{ marginTop: 20 }}>

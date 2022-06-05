@@ -14,7 +14,7 @@ import TextButton from 'components/Button/TextButton';
 import { useStrapi } from 'hooks/strapi';
 
 const styles = StyleSheet.create({
-  fixedRatio:{
+  fixedRatio: {
     flex: 1,
   },
   video: {
@@ -70,17 +70,33 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     backgroundColor: 'red',
   },
+  upload: {
+    position: 'absolute',
+    height: '100%',
+    width: '100%',
+    backgroundColor: '#000000AA',
+    zIndex: 1000,
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  textUpload: {
+    fontSize: 25,
+    color: COLORS.WHITE,
+  },
 });
 
 const Record = ({ route, navigation }) => {
   const { step, question, applicationId } = route.params;
   const { t } = useTranslation('recordPage');
-  const { request } = useStrapi();
+  const { request, uploadMedia } = useStrapi();
 
   const [hasAudioPermission, setHasAudioPermission] = useState(null);
   const [hasCameraPermission, setHasCameraPermission] = useState(null);
   const [camera, setCamera] = useState(null);
   const [record, setRecord] = useState(null);
+  const [mediaId, setMediaId] = useState(null);
+  const [uploading, setUploading] = useState(false);
   const type = Camera.Constants.Type.front;
   const video = useRef(null);
   const [recording, setRecording] = useState(false);
@@ -96,8 +112,18 @@ const Record = ({ route, navigation }) => {
     })();
   }, []);
 
+  useEffect(async () => {
+    if (record) {
+      setUploading(true);
+      const name = record?.split('/')[record?.split('/').length - 1];
+      const response = await uploadMedia(record, 'video/mp4', name);
+      setMediaId(response?.[0]?.id);
+      setUploading(false);
+    }
+  }, [record]);
+
   const takeVideo = async () => {
-    if(camera){
+    if (camera) {
       setRecording(true);
       const data = await camera.recordAsync();
       setRecord(data.uri);
@@ -128,7 +154,7 @@ const Record = ({ route, navigation }) => {
   };
 
   if (hasCameraPermission === null || hasAudioPermission === null) {
-    return <View />;
+    return <View/>;
   }
   if (hasCameraPermission === false || hasAudioPermission === false) {
     return <Text>{t.noCameraAccess}</Text>;
@@ -137,6 +163,9 @@ const Record = ({ route, navigation }) => {
   if (record !== null) {
     return (
       <View style={{ flex: 1 }}>
+        {uploading && <View style={styles.upload}>
+          <Text style={styles.textUpload}>Uploading...</Text>
+        </View>}
         <Video
           ref={video}
           style={styles.video}
@@ -155,7 +184,14 @@ const Record = ({ route, navigation }) => {
           </CustomButton>
           <TextButton
             style={{ alignSelf: 'center', marginTop: 15 }}
-            onPress={() => setRecord(null)}
+            onPress={async () => {
+              setRecord(null);
+              try {
+                await request('DELETE', 'upload/files/' + mediaId)
+              } catch (e) {
+                console.error(e);
+              }
+            }}
           >
             {t('retakeVideo')}
           </TextButton>
@@ -168,25 +204,25 @@ const Record = ({ route, navigation }) => {
         ref={ref => setCamera(ref)}
         style={styles.fixedRatio}
         type={type}
-        ratio="4:3"
+        ratio="16:9"
       >
         <View style={styles.backPosition}>
           <TouchableOpacity style={styles.back} onPress={() => backPressed()}>
-            <Entypo name="chevron-thin-left" size={32} color={COLORS.WHITE} />
+            <Entypo name="chevron-thin-left" size={32} color={COLORS.WHITE}/>
           </TouchableOpacity>
         </View>
         <View style={styles.messagePosition}>
           <View style={styles.message}>
-            <QuestionCardPreInterview t={t} number={step} question={question} />
+            <QuestionCardPreInterview t={t} number={step} question={question}/>
           </View>
         </View>
         <View style={styles.icons}>
           {recording ? (
-            <TouchableOpacity style={styles.iconBtn} onPress={() => stopVideo()}>
-              <View style={styles.liveIcon} />
+            <TouchableOpacity disabled={uploading} style={styles.iconBtn} onPress={() => stopVideo()}>
+              <View style={styles.liveIcon}/>
             </TouchableOpacity>
           ) : (
-            <TouchableOpacity style={styles.iconBtn} onPress={() => takeVideo()}>
+            <TouchableOpacity disabled={uploading} style={styles.iconBtn} onPress={() => takeVideo()}>
               <Icon
                 type="feather"
                 name="video"

@@ -105,7 +105,14 @@ export const useStrapi = () => {
    */
   const register = async ({ email, password, type }) => {
     await removeToken();
-    const { user, jwt } = await request('post', '/auth/local/register', { data: { email, password, type } });
+    const { user, jwt } = await request('post', '/auth/local/register', {
+      data: {
+        email,
+        password,
+        type,
+        confirmed: false
+      }
+    });
     await setToken(jwt);
     await setUser(user);
     return { user, jwt };
@@ -164,7 +171,7 @@ export const useStrapi = () => {
    * Get a list of {content-type} entries
    *
    * @param  {string} contentType - Content type's name pluralized
-   * @param  {AxiosRequestConfig["params"]} params? - Filter and order queries
+   * @param  {AxiosRequestConfig['params']} params? - Filter and order queries
    * @returns Promise
    */
   const find = (contentType, params) => request('get', `/${contentType}`, { params });
@@ -182,7 +189,7 @@ export const useStrapi = () => {
    * Create a {content-type} entry
    *
    * @param  {string} contentType - Content type's name pluralized
-   * @param  {AxiosRequestConfig["data"]} data - New entry
+   * @param  {AxiosRequestConfig['data']} data - New entry
    * @returns Promise
    */
   const create = (contentType, data, params) => request('post', `/${contentType}`, { data: { data }, params });
@@ -192,7 +199,7 @@ export const useStrapi = () => {
    *
    * @param  {string} contentType - Content type's name pluralized
    * @param  {string|number} id - ID of entry to be updated
-   * @param  {AxiosRequestConfig["data"]} data - New entry data
+   * @param  {AxiosRequestConfig['data']} data - New entry data
    * @returns Promise
    */
   const update = (contentType, id, data, params) => request('put', `/${contentType}/${id}`, { data: { data }, params });
@@ -221,6 +228,31 @@ export const useStrapi = () => {
     }
 
     return null;
+  };
+
+  const uploadMedia = async (file, type, name) => {
+    let data = new FormData();
+    data.append('files', {
+      uri: file,
+      type: type,
+      name: name,
+    });
+
+    const myHeaders = new Headers();
+    myHeaders.append('Authorization', 'Bearer ' + currentUserToken);
+
+    const requestOptions = {
+      method: 'POST',
+      headers: myHeaders,
+      body: data,
+    };
+
+    try {
+      const response = await fetch(`${axiosDefaultOptions.url}upload`, requestOptions);
+      return response.json();
+    } catch (e) {
+      throw e;
+    }
   };
 
   /**
@@ -289,5 +321,6 @@ export const useStrapi = () => {
     updateUser,
     removeToken,
     getUrl,
+    uploadMedia,
   };
 };
