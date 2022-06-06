@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Text, View, StyleSheet, RefreshControl } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useStrapi } from 'hooks/strapi';
 import { useContainerDimensions } from 'hooks/container';
@@ -7,6 +7,7 @@ import COLORS from 'constants/colors';
 import Layout from 'components/Layout/Layout';
 import MessageCard from 'components/Card/MessageCard';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
+import CustomScrollView from 'components/ScrollView/CustomScrollView';
 
 const styles = StyleSheet.create({
   container: {
@@ -33,6 +34,7 @@ const MessageList = ({ navigation }) => {
   const [loading, setLoading] = useState(true);
   const [blur, setBlur] = useState(false);
   const currentUser = getUser();
+  const [refreshing, setRefreshing] = useState(false);
 
   // eslint-disable-next-line no-unused-vars
   const handleDeleteMessage = id => () => {
@@ -105,8 +107,7 @@ const MessageList = ({ navigation }) => {
     return tmpmessages;
   };
 
-  useEffect(async () => {
-    setLoading(true);
+  const loadMessages = async () => {
     let listOfRooms;
     listOfRooms = await getMessageRoom();
     let Myrooms = getMyRooms(listOfRooms);
@@ -123,17 +124,32 @@ const MessageList = ({ navigation }) => {
     tmpmessages.sort((a, b) => {
       return new Date(b.created_at) - new Date(a.created_at);
     });
+    return tmpmessages;
+  };
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    let result;
+    result = await loadMessages();
+    setMessages(result);
+    setRefreshing(false);
+  }, []);
+
+  useEffect(async () => {
+    setLoading(true);
+    let result;
+    result = await loadMessages();
     if (search !== '')
-      tmpmessages = tmpmessages.filter(x => {
+      result = result.filter(x => {
         return x?.recipient?.firstName?.toLowerCase().includes(search?.toLowerCase() ?? '')
           || x?.recipient?.lastName?.toLowerCase().includes(search?.toLowerCase() ?? '');
       });
-    setMessages(tmpmessages);
+    setMessages(result);
     setLoading(false);
   }, [blur]);
 
   return (
-    <Layout large avatar={getUrl(currentUser?.avatar?.[0]?.url)} backButton scrollable loading={loading}>
+    <Layout large avatar={getUrl(currentUser?.avatar?.[0]?.url)} backButton loading={loading}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t('title')}
@@ -145,38 +161,46 @@ const MessageList = ({ navigation }) => {
           onBlur={() => setBlur(!blur)}
           style={styles.searchBar}
         />
-        {messages.map(value => (
-          <MessageCard
-            key={value.id}
-            t={t}
-            firstName={value.recipient.firstName}
-            lastName={value.recipient.lastName}
-            avatar={value.recipient.avatar}
-            lastMessageContent={value.content}
-            lastMessageDate={value.created_at}
-            lastMessageSentByYou={value.author.id === currentUser.user.id}
-            lastMessageUnread={!value.readed_at}
-            onPress={handleOpenMessage(value.id, value.recipient)}
-            longPressBottomModalProps={{
-              title: t('bottomModalTitle'),
-              buttons: [
-                {
-                  key: 'delete',
-                  text: t('bottomModalDeleteButton'),
-                  squared: true,
-                  onPress: handleDeleteMessage(value.id),
-                },
-                {
-                  key: 'delete-and-report',
-                  text: t('bottomModalDeleteAndReportButton'),
-                  squared: true,
-                  invertColor: true,
-                  onPress: handleDeleteAndReportMessage(value.id),
-                },
-              ],
-            }}
+        <CustomScrollView refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
           />
-        ))}
+        }
+        >
+          {messages.map(value => (
+            <MessageCard
+              key={value.id}
+              t={t}
+              firstName={value.recipient.firstName}
+              lastName={value.recipient.lastName}
+              avatar={value.recipient.avatar}
+              lastMessageContent={value.content}
+              lastMessageDate={value.created_at}
+              lastMessageSentByYou={value.author.id === currentUser.user.id}
+              lastMessageUnread={!value.readed_at}
+              onPress={handleOpenMessage(value.id, value.recipient)}
+              longPressBottomModalProps={{
+                title: t('bottomModalTitle'),
+                buttons: [
+                  {
+                    key: 'delete',
+                    text: t('bottomModalDeleteButton'),
+                    squared: true,
+                    onPress: handleDeleteMessage(value.id),
+                  },
+                  {
+                    key: 'delete-and-report',
+                    text: t('bottomModalDeleteAndReportButton'),
+                    squared: true,
+                    invertColor: true,
+                    onPress: handleDeleteAndReportMessage(value.id),
+                  },
+                ],
+              }}
+            />
+          ))}
+        </CustomScrollView>
       </View>
     </Layout>
   );
