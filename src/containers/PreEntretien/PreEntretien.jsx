@@ -53,7 +53,7 @@ const PreEntretien = ({ navigation, route: { params: { offerId, companyName, tit
   };
 
   return (
-    <Layout backButton type="wave" medium hideNavbar>
+    <Layout backButton type="wave" medium>
       <Header
         subtitle="Pré-entretien"
       />
