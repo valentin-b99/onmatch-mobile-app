@@ -134,7 +134,9 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
       setLoading(true);
       const result = await request('GET', `/job-seeker/job-offers/${id}`);
       const { status } = await request('GET', `/job-seeker/job-offers/${id}`);
-      setOffer({ ...result, status: status });
+      const { questions } = await request('GET', `/job-seeker/job-offers/${id}`);
+      console.log('result: ' + JSON.stringify(result.questions));
+      setOffer({ ...result, status: status, questions: questions });
       setLoading(false);
     } catch (e) {
       console.error(e);
@@ -242,16 +244,16 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
             ))}
           </View>
           <TitleText style={styles.title}>Pré-entretien</TitleText>
-          {offer?.questions.map((question, i) => (
+          {offer?.questions.map(({ id, text }, i) => (
             <QuestionCardApplication
-              key={question.id}
+              key={id}
               t={t}
               number={i + 1}
               onPress={() => {
-                questionPressed(i + 1, question, offer.id);
+                questionPressed(i + 1, { id, text }, offer.id);
               }}
             >
-              {question}
+              {text}
             </QuestionCardApplication>
           ))}
         </View>

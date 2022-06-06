@@ -137,11 +137,11 @@ const Record = ({ route, navigation }) => {
 
   const sendVideo = async () => {
     try {
-      await request('post', `/job-seeker/job-offer-answers`, {
+      await request('post', `/job-seeker/job-offer-answers`, { data: {
         job_offer_question: question.id,
         job_seeker_application: applicationId,
-        video: record,
-      });
+        video: mediaId,
+      } });
       navigation.goBack();
     } catch (e) {
       console.error(e);
@@ -213,7 +213,7 @@ const Record = ({ route, navigation }) => {
         </View>
         <View style={styles.messagePosition}>
           <View style={styles.message}>
-            <QuestionCardPreInterview t={t} number={step} question={question}/>
+            <QuestionCardPreInterview t={t} number={step} question={question.text} />
           </View>
         </View>
         <View style={styles.icons}>

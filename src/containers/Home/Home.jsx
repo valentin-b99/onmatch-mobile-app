@@ -97,7 +97,10 @@ const Home = ({ navigation }) => {
   };
 
   useEffect(async () => {
-    getOffers(3 - cards.length);
+    if (cards.length) {
+      return;
+    }
+    await getOffers(50);
   }, [cards.length]);
 
   const removeTopCard = useCallback(() => {
@@ -105,19 +108,59 @@ const Home = ({ navigation }) => {
     swipe.setValue({ x: 0, y: 0 });
   }, [swipe]);
 
-  const handleLike = direction => () => {
+  const handleLike = direction => async () => {
     // eslint-disable-next-line no-unused-vars
     // todo
     let isDislike = direction < 0;
-
     const card = cards[cards.length - 1];
-    // console.log(card.id);
-    navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
-    removeTopCard();
+
+    if (isDislike) {
+      try {
+        await request('post', `/job-seeker/job-offer-status`, {
+          data: {
+            job_offer: card.id,
+            status: 'unlike',
+          },
+        });
+        removeTopCard();
+      } catch (e) {
+        console.error(e);
+        alert('An error occured');
+      }
+
+      return;
+    }
+    try {
+      await request('post', `/job-seeker/job-offer-status`, {
+        data: {
+          job_offer: card.id,
+          status: 'like',
+        },
+      });
+      navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
+      removeTopCard();
+    } catch (e) {
+      console.error(e);
+      alert('An error occured');
+    }
   };
 
-  const handleSuperlike = () => {
-    // todo
+  const handleSuperlike = async () => {
+    const card = cards[cards.length - 1];
+
+    try {
+      await request('post', `/job-seeker/job-offer-status`, {
+        data: {
+          job_offer: card.id,
+          status: 'favourite',
+        },
+      });
+      navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
+      removeTopCard();
+    } catch (e) {
+      console.error(e);
+      alert('An error occured');
+    }
 
     removeTopCard();
   };
@@ -166,7 +209,7 @@ const Home = ({ navigation }) => {
   });
 
   const handleButtonLike = useCallback(direction => () => {
-    if (direction !== 0) {
+    if (direction === 0) {
       Animated.timing(swipe.x, {
         toValue: direction * 500,
         duration: 400,
@@ -199,9 +242,9 @@ const Home = ({ navigation }) => {
           </View>
         </View>
         <View style={{ position: 'relative', height: cardHeight, zIndex: 1 }}>
-          {cards.map((data, index) => {
-            const isFirst = index === cards.length - 1;
-            const isThird = index === 0;
+          {cards.slice(- 3).map((data, index) => {
+            const isFirst = index === cards.slice(- 3).length - 1;
+            const isThird = index === 0 && !isFirst;
             const dragHandlers = isFirst ? panResponder.panHandlers : {};
 
             return (
