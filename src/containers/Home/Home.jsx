@@ -116,8 +116,8 @@ const Home = ({ navigation }) => {
   };
 
   const setupNotification = async () => {
-    let expoToken = 'XcjHsdEbUtGfdkkiFhsJ40';
-    registerForPushNotificationsAsync().then(token => {
+    let expoToken;
+    await registerForPushNotificationsAsync().then(token => {
       if (token) {
         expoToken = token.slice(18, token.length - 1);
       }
@@ -125,7 +125,7 @@ const Home = ({ navigation }) => {
       console.error(e); // TODO sentry
     });
 
-    if (!currentUser.user_notification_token && expoToken) {
+    if (currentUser.user_notification_token === null && expoToken) {
       try {
         await create('user-notification-tokens', { user: currentUser.id, token: expoToken });
       } catch (e) {
