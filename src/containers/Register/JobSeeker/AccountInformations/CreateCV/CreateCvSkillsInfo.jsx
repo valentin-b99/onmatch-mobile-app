@@ -45,7 +45,7 @@ const DIPLOMAS = [
 // TODO: add api for login
 const CreateCvSkillsInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvSkillsPage');
-  const { request, create } = useStrapi();
+  const { request, create, setUser, getUser, fetchUser } = useStrapi();
 
   const [skills, setSkills] = useState(null);
   const [mySkills, setMySkills] = useState([]);
@@ -75,7 +75,7 @@ const CreateCvSkillsInfo = ({ navigation }) => {
         await create('user-has-skills', { id: value.id });
       }));
       await request('PATCH', 'user-informations/confirmUser', { data: { confirmed: true } });
-      navigation.navigate('HomePage');
+      fetchUser();
     } catch (e) {
       console.error(e);
     }
