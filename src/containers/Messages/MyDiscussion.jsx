@@ -17,6 +17,7 @@ import { Entypo, MaterialCommunityIcons } from '@expo/vector-icons';
 import io from 'socket.io-client';
 import { useStrapi } from 'hooks/strapi';
 import { useTranslation } from 'react-i18next';
+import axios from 'axios';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import COLORS from 'constants/colors';
@@ -121,11 +122,34 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
 
   const handleBack = () => navigation.goBack();
 
+  const getTokenNotificationRecipient = async () => {
+    const user = await findOne('users', recipient.id);
+    return user;
+  };
+
+  const sendNotificationPush = token => {
+    axios.post('https://exp.host/--/api/v2/push/send', {
+      to: 'ExponentPushToken[' + token + ']',
+      title: `${currentUser.first_name} ${currentUser.last_name}`,
+      body: 'Nouveau message : ' + text,
+      data: {
+        type: 'message',
+        id: messageRoomId,
+      },
+    });
+  };
+
   const sendMessage = () => {
     if (text.length < 1) {
       return;
     }
 
+    getTokenNotificationRecipient().then(user => {
+      if (user.user_notification_token !== null) {
+        console.log(user.user_notification_token.token);
+        sendNotificationPush(user.user_notification_token.token);
+      }
+    });
     socket.emit('sendMessage', {
       userId: currentUser.user.id,
       message: text,

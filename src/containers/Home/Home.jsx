@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, StyleSheet, Text, Animated, PanResponder } from 'react-native';
+import { View, StyleSheet, Text, Animated, PanResponder, Platform } from 'react-native';
 import { FontAwesome, Fontisto } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import * as Notifications from 'expo-notifications';
+import * as Device from 'expo-device';
 
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
@@ -60,10 +62,18 @@ const styles = StyleSheet.create({
   },
 });
 
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldPlaySound: true,
+    shouldSetBadge: false,
+  }),
+});
+
 const Home = ({ navigation }) => {
   const { t } = useTranslation('homePage');
   const container = useContainerDimensions();
-  const { getUser, request, getUrl } = useStrapi();
+  const { getUser, request, getUrl, findOne, update, create } = useStrapi();
   const currentUser = getUser();
 
   const [cards, setCards] = useState([]);
@@ -96,9 +106,80 @@ const Home = ({ navigation }) => {
     }
   };
 
+  const getToken = async id => {
+    try {
+      return findOne('user-notification-tokens', id);
+    } catch (e) {
+      console.error(e); // TODO sentry
+      alert('An error occured!'); // TODO translate
+    }
+  };
+
+  const setupNotification = async () => {
+    let expoToken = 'XcjHsdEbUtGfdkkiFhsJ40';
+    registerForPushNotificationsAsync().then(token => {
+      if (token) {
+        expoToken = token.slice(18, token.length - 1);
+      }
+    }).catch(e => {
+      console.error(e); // TODO sentry
+    });
+
+    if (!currentUser.user_notification_token && expoToken) {
+      try {
+        await create('user-notification-tokens', { user: currentUser.id, token: expoToken });
+      } catch (e) {
+        console.error(e); // TODO sentry
+        alert('An error occured!'); // TODO translate
+      }
+    } else if (currentUser.user_notification_token && expoToken) {
+      const token = await getToken(currentUser.user_notification_token);
+      if (token.token != expoToken) {
+        try {
+          await update('user-notification-tokens', currentUser.user_notification_token, { token: expoToken });
+          currentUser.user_notification_token = expoToken;
+        } catch (e) {
+          console.error(e); // TODO sentry
+          alert('An error occured!'); // TODO translate
+        }
+      }
+    }
+  };
+
   useEffect(async () => {
     getOffers(3 - cards.length);
+    setupNotification();
   }, [cards.length]);
+
+  async function registerForPushNotificationsAsync() {
+    let token;
+    if (Device.isDevice) {
+      const { status: existingStatus } = await Notifications.getPermissionsAsync();
+      let finalStatus = existingStatus;
+      if (existingStatus !== 'granted') {
+        const { status } = await Notifications.requestPermissionsAsync();
+        finalStatus = status;
+      }
+      if (finalStatus !== 'granted') {
+        alert('Failed to get push token for push notification!');
+        return;
+      }
+      token = (await Notifications.getExpoPushTokenAsync()).data;
+    } else {
+      alert('Must use physical device for Push Notifications');
+    }
+
+    if (Platform.OS === 'android') {
+      Notifications.setNotificationChannelAsync('default', {
+        name: 'default',
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 250, 250, 250],
+        lightColor: '#FF231F7C',
+      });
+    }
+
+    return token;
+  }
 
   const removeTopCard = useCallback(() => {
     setCards(prevState => prevState.slice(0, -1));
