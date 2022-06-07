@@ -12,6 +12,7 @@ import QuestionCardPreInterview from 'components/Card/QuestionCard/QuestionCardP
 import CustomButton from 'components/Button/CustomButton';
 import TextButton from 'components/Button/TextButton';
 import { useStrapi } from 'hooks/strapi';
+import { getUser } from '../../redux/user/selector';
 
 const styles = StyleSheet.create({
   fixedRatio: {
@@ -89,7 +90,7 @@ const styles = StyleSheet.create({
 const Record = ({ route, navigation }) => {
   const { step, question, applicationId } = route.params;
   const { t } = useTranslation('recordPage');
-  const { request, uploadMedia } = useStrapi();
+  const { request, uploadMedia, getUser, getUrl } = useStrapi();
 
   const [hasAudioPermission, setHasAudioPermission] = useState(null);
   const [hasCameraPermission, setHasCameraPermission] = useState(null);
@@ -97,9 +98,20 @@ const Record = ({ route, navigation }) => {
   const [record, setRecord] = useState(null);
   const [mediaId, setMediaId] = useState(null);
   const [uploading, setUploading] = useState(false);
+  const [recruiterVideo, setRecruiterVideo] = useState(null);
   const type = Camera.Constants.Type.front;
   const video = useRef(null);
   const [recording, setRecording] = useState(false);
+  const currentUser = getUser();
+
+  useEffect(async () => {
+    if (currentUser?.type === 'recruiter' && recruiterVideo === null) {
+      setUploading(true);
+      const { url } = await request('GET', '/upload/files/54');
+      setRecruiterVideo(getUrl(url));
+      setUploading(false);
+    }
+  }, []);
 
   useEffect(() => {
     (async () => {
@@ -122,6 +134,9 @@ const Record = ({ route, navigation }) => {
     }
   }, [record]);
 
+  // useEffect(async () => {
+  // }, []);
+
   const takeVideo = async () => {
     if (camera) {
       setRecording(true);
@@ -137,11 +152,13 @@ const Record = ({ route, navigation }) => {
 
   const sendVideo = async () => {
     try {
-      await request('post', `/job-seeker/job-offer-answers`, { data: {
-        job_offer_question: question.id,
-        job_seeker_application: applicationId,
-        video: mediaId,
-      } });
+      await request('post', `/job-seeker/job-offer-answers`, {
+        data: {
+          job_offer_question: question.id,
+          job_seeker_application: applicationId,
+          video: mediaId,
+        },
+      });
       navigation.goBack();
     } catch (e) {
       console.error(e);
@@ -160,23 +177,23 @@ const Record = ({ route, navigation }) => {
     return <Text>{t.noCameraAccess}</Text>;
   }
 
-  if (record !== null) {
+  if (record !== null || currentUser?.type === 'recruiter') {
     return (
       <View style={{ flex: 1 }}>
         {uploading && <View style={styles.upload}>
           <Text style={styles.textUpload}>Uploading...</Text>
         </View>}
-        <Video
+        {recruiterVideo && <Video
           ref={video}
           style={styles.video}
           source={{
-            uri: record,
+            uri: currentUser?.type !== 'recruiter' ? record : recruiterVideo,
           }}
           useNativeControls
           resizeMode="contain"
-          isLooping
-        />
-        <View style={{ alignItems: 'center' }}>
+          isLooping={currentUser?.type !== 'recruiter'}
+        />}
+        {currentUser?.type !== 'recruiter' && <View style={{ alignItems: 'center' }}>
           <CustomButton
             onPress={() => sendVideo()}
           >
@@ -195,7 +212,7 @@ const Record = ({ route, navigation }) => {
           >
             {t('retakeVideo')}
           </TextButton>
-        </View>
+        </View>}
       </View>
     );
   } else {
@@ -213,7 +230,7 @@ const Record = ({ route, navigation }) => {
         </View>
         <View style={styles.messagePosition}>
           <View style={styles.message}>
-            <QuestionCardPreInterview t={t} number={step} question={question.text} />
+            <QuestionCardPreInterview t={t} number={step} question={question.text}/>
           </View>
         </View>
         <View style={styles.icons}>

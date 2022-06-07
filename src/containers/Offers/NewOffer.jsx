@@ -58,11 +58,11 @@ const NewOffer = ({ navigation }) => {
   const [info, setInfo] = useState({
     ...contractsDesired?.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
     title: '',
-    skills: '',
     description: '',
     questions1: '',
     questions2: '',
     questions3: '',
+    skills: [],
     salary: [15000, 30000],
   });
 
@@ -74,6 +74,10 @@ const NewOffer = ({ navigation }) => {
 
 
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
+  const handleOnSkillChange = key => {
+    setMySkills(key);
+    setInfo({ ...info, skills: Object.values(key) });
+  };
 
   const handleChangeSlider = key => values =>
     setInfo({
@@ -105,13 +109,21 @@ const NewOffer = ({ navigation }) => {
         //   job_salary: 1,
         // },
       ],
-      skills: [
-        // {
-        //   skill: 1,
-        // },
+      skills: info.skills,
+      questions: [
+        {
+          text: info?.questions1 || info?.questions1 !== '' ? info?.questions1 : 'Présentez-vous',
+        },
+        {
+          text:  info?.questions2 || info?.questions3 !== '' ? info?.questions3 : 'Quels sont vos atouts ?',
+        },
+        {
+          text:  info?.questions2 || info?.questions3 !== '' ? info?.questions3 : 'Pourquoi nous ?',
+        },
       ],
     };
 
+    console.log(req)
     try {
       await request('POST', '/recruiter/job-offers', { data: req });
       navigation.navigate('HomePage');
@@ -121,6 +133,7 @@ const NewOffer = ({ navigation }) => {
     }
   };
 
+  console.log(info)
 
   return (
     <Layout type="wave" medium backButton avatar={getUrl(currentUser?.avatar?.[0]?.url)} scrollable>
@@ -162,7 +175,7 @@ const NewOffer = ({ navigation }) => {
           label={t('competences')}
           options={skills}
           selectedValues={mySkills}
-          onValueChange={handleOnChange}
+          onValueChange={handleOnSkillChange}
         />}
         <CustomInput
           type="text"
