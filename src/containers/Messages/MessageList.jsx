@@ -129,8 +129,7 @@ const MessageList = ({ navigation }) => {
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    let result;
-    result = await loadMessages();
+    const result = await loadMessages();
     setMessages(result);
     setRefreshing(false);
   }, []);
