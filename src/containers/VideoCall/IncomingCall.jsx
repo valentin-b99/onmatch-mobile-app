@@ -219,6 +219,15 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#787878',
   },
+  text: {
+    fontSize: 18,
+    color: '#787878',
+  },
+  onCall: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 });
 
 export default IncomingCall;

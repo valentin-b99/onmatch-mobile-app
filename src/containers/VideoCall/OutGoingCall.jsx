@@ -37,6 +37,9 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
   }, []);
 
   useEffect(() => {
+    socket.on('endCall', () => {
+      closeStreams();
+    });
     startCall();
   }, [localStream]);
 
@@ -56,7 +59,6 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
     offerIceCandidate.length > 0
       && offerDescription
       && socket.emit('offer', data);
-    //console.log(data);
   }, [offerIceCandidate, offerDescription]);
 
   const startLocalStream = async () => {
@@ -157,7 +159,6 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
 
   return (
     <View style={styles.container}>
-      {/* if connectionStatus is not connected display thus view else another one */}
       {connectionStatus !== 'connected' ? (
         <View style={styles.onConnection}>
           <CustomAvatar
@@ -243,6 +244,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 1,
     borderColor: '#787878',
+  },
+  text: {
+    fontSize: 18,
+    color: '#787878',
+  },
+  onCall: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 

@@ -130,7 +130,6 @@ const Home = ({ navigation }) => {
               text: 'Answer',
               onPress: () => {
                 setIncomingCall(false);
-                console.log('answer');
                 navigation.navigate('IncomingCallPage', {
                   offerIceCandidate: data.data.offerIceCandidate,
                   offerLocalDescription: data.data.offerLocalDescription,
@@ -144,7 +143,9 @@ const Home = ({ navigation }) => {
               text: 'Reject',
               onPress: () => {
                 setIncomingCall(false);
-                console.log('reject');
+                socket.emit('sendEndCall', {
+                  receiver: data.data.receiver,
+                });
               },
             },
           ],
