@@ -1,7 +1,6 @@
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import moment from 'moment';
 
 import WINDOW from 'constants/window';
 
@@ -10,8 +9,9 @@ import Header from 'components/Header/Header';
 import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
-import CustomPicker from 'components/Picker/CustomPicker';
+import ExperienceCard from 'components/Card/ExperienceCard';
 
+import DateTimePicker from '@react-native-community/datetimepicker';
 import { useStrapi } from '../../../../../hooks/strapi';
 
 const EXPERIENCES_INFO = [
@@ -19,23 +19,6 @@ const EXPERIENCES_INFO = [
   'company',
   'city',
 ];
-
-const MONTHS = [
-  'january',
-  'february',
-  'march',
-  'april',
-  'may',
-  'june',
-  'july',
-  'august',
-  'september',
-  'october',
-  'november',
-  'december',
-];
-
-const MAX_YEAR_BEFORE_CHOICE = 80;
 
 const styles = StyleSheet.create({
   container: {
@@ -52,51 +35,89 @@ const styles = StyleSheet.create({
   },
 });
 
-// TODO: add api for login
 const CreateCvExperiencesInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvExperiencesPage');
   const { find, create } = useStrapi();
 
+  const [displayFromDate, setDisplayFromDate] = useState(false);
+  const [displayToDate, setDisplayToDate] = useState(false);
+  const [fromDate, setFromDate] = useState(new Date());
+  const [toDate, setToDate] = useState(new Date());
   const [info, setInfo] = useState({
-    monthsBegin: [],
-    yearsBegin: [],
-    monthsFinish: [],
-    yearsFinish: [],
-    fromMonthBegin: '',
-    fromYearBegin: '',
-    toMonthFinish: '',
-    toYearFinish: '',
     description: '',
     ...EXPERIENCES_INFO.reduce((acc, k) => ({ ...acc, [k]: '' }), {}),
+    from_date: fromDate,
+    to_date: toDate,
   });
+  const [save, setSave] = useState([]);
 
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
-  const handleOnChangeSelect = key => selectedValues => setInfo({ ...info, [key]: selectedValues });
 
   useEffect(async () => {
-    const res = await find('experiences/me');
-    setInfo({
-      ...info,
-      description: res?.description ?? '',
-      city: res?.city ?? '',
-      company: res?.company ?? '',
-      titleOfFormation: res?.title ?? '',
-    });
+    setSave([]);
+    const res = await request('GET', 'experiences/me');
+    res?.map(value => setSave(current => [...current, {
+      description: value?.description ?? '',
+      city: value?.city ?? '',
+      company: value?.company ?? '',
+      titleOfFormation: value?.title ?? '',
+      from_date: value?.from_date ?? new Date(),
+      to_date: value?.to_date ?? new Date(),
+    }]));
   }, []);
+
+  const onToDateChange = (event, selectedDate) => {
+    const currentDate = selectedDate;
+    setDisplayToDate(false);
+    if (currentDate) {
+      setToDate(currentDate);
+      setInfo({
+        ...info,
+        to_date: currentDate,
+      });
+    }
+  };
+
+  const onFromDateChange = (event, selectedDate) => {
+    const currentDate = selectedDate;
+    setDisplayFromDate(false);
+    if (currentDate) {
+      setFromDate(currentDate);
+      setInfo({
+        ...info,
+        from_date: currentDate,
+      });
+    }
+  };
+
+  const deleteExperience = experience => async () => {
+    const myArray = save;
+    setSave([]);
+    const myIndex = myArray.indexOf(experience);
+    if (myIndex !== -1) {
+      myArray.splice(myIndex, 1);
+    }
+    setSave(myArray);
+  };
+
+  const handleSave = () => {
+    setSave(current => [...current, info]);
+    setInfo({
+      description: '',
+      ...EXPERIENCES_INFO.reduce((acc, k) => ({ ...acc, [k]: '' }), {}),
+      from_date: fromDate,
+      to_date: toDate,
+    });
+  };
 
   const handleSubmit = async () => {
     try {
-      await create('experiences/addExperience', { info });
+      Promise.all(save?.map(async info => await request('POST', 'experiences/addExperience', { data: { info } })));
+      navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfoPage');
     } catch (e) {
       console.error(e);
     }
-    navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfoPage');
   };
-
-  const yearsChoices = useMemo(() => {
-    const currentYearMin = moment().year() - MAX_YEAR_BEFORE_CHOICE;
-    return Array.from(Array(MAX_YEAR_BEFORE_CHOICE), (_, i) => (currentYearMin + i).toString()).reverse();
-  }, []);
 
   return (
     <Layout
@@ -110,6 +131,27 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>
           <RequiredFields t={t} />
+          {save?.map(experience => (
+            <ExperienceCard
+              t={t}
+              key={experience.id}
+              avatar={experience.avatar}
+              company={experience.company}
+              title={experience.titleOfFormation}
+              city={experience.city}
+              education
+              longPressBottomModalProps={{
+                title: t('whatDoYouWant'),
+                buttons: [
+                  {
+                    text: t('onlyDelete'),
+                    squared: true,
+                    onPress: deleteExperience(experience),
+                  },
+                ],
+              }}
+            />
+          ))}
           {EXPERIENCES_INFO.map(key => (
             <CustomInput
               key={key}
@@ -120,62 +162,21 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
               style={styles.input}
             />
           ))}
-          <Text>
-            {t('begin')}
-          </Text>
-          <View style={styles.row}>
-            <CustomPicker
-              placeholder={t('months')}
-              value={info.fromMonthBegin}
-              options={MONTHS.map(month => ({
-                value: month,
-                label: t(`common:months.${month}`),
-              }))}
-              selectedValue={info.monthsBegin}
-              onValueChange={handleOnChangeSelect('monthsBegin')}
-              style={styles.input}
-            />
-            <CustomPicker
-              placeholder={t('years')}
-              value={info.fromYearBegin}
-              options={yearsChoices.map(year => ({
-                value: year,
-                label: year,
-              }))}
-              selectedValue={info.yearsBegin}
-              onValueChange={handleOnChangeSelect('yearsBegin')}
-              style={styles.input}
-            />
-          </View>
-          <Text>
-            {t('end')}
-          </Text>
-          <View style={styles.row}>
-            <CustomPicker
-              placeholder={t('months')}
-              value={info.toMonthFinish}
-              options={MONTHS.map(month => ({
-                value: month,
-                label: t(`common:months.${month}`),
-              }))}
-              selectedValue={info.monthsFinish}
-              onValueChange={handleOnChangeSelect('monthsFinish')}
-              style={styles.input}
-            />
-            <CustomPicker
-              placeholder={t('years')}
-              value={info.toYearFinish}
-              options={yearsChoices.map(year => ({
-                value: year,
-                label: year,
-              }))}
-              selectedValue={info.yearsFinish}
-              onValueChange={handleOnChangeSelect('yearsFinish')}
-              style={styles.input}
-
-            />
-          </View>
-          <View style={styles.input}>
+          <CustomButton onPress={() => setDisplayFromDate(!displayFromDate)} squared>De:</CustomButton>
+          {displayFromDate && <DateTimePicker
+            value={fromDate}
+            testID="dateTimePicker"
+            onChange={onFromDateChange}
+          />}
+          <Text>{fromDate && fromDate.toLocaleString()}</Text>
+          <CustomButton onPress={() => setDisplayToDate(!displayToDate)} squared>A:</CustomButton>
+          {displayToDate && <DateTimePicker
+            value={toDate}
+            testID="dateTimePicker"
+            onChange={onToDateChange}
+          />}
+          <Text>{toDate && toDate.toLocaleString()}</Text>
+          <View style={[styles.input, { marginTop: 30 }]}>
             <CustomInput
               placeholder={t('placeholder.describe')}
               label={t('describe')}
@@ -185,6 +186,9 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
             />
           </View>
           <View >
+            <CustomButton onPress={handleSave} style={styles.button} invertColor>
+              {t('addExperiences')}
+            </CustomButton>
             <CustomButton onPress={handleSubmit} style={{ marginTop: 20 }}>
               {t('common:next')}
             </CustomButton>

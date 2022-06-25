@@ -40,7 +40,8 @@ const MandatoryInfo = ({ navigation }) => {
     salary: [15000, 30000],
   });
 
-  const { find, create, delete: del } = useStrapi();
+  const { find, create, request, getUser } = useStrapi();
+  const currentUser = getUser();
 
   useEffect(async () => {
     try {
@@ -87,6 +88,7 @@ const MandatoryInfo = ({ navigation }) => {
         if (workHour[0] !== 'undefined' && workHour[1][0] === true)
           await create('user-has-job-work-hours', { jobWorkHoursId: workHour[1][1] });
       });
+      await request('POST', 'job-seeker-informations', { data: { user: currentUser.id } });
       navigation.navigate('JobSeeker/AccountInformations/CreateCV/ChoicePage');
     } catch (e) {
       console.error(e);

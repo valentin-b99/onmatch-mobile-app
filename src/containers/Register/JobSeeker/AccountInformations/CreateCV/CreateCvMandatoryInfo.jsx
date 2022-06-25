@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import WINDOW from 'constants/window';
@@ -10,7 +10,10 @@ import HelperText from 'components/Text/HelperText';
 import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
+import * as DocumentPicker from 'expo-document-picker';
+import DateTimePicker from '@react-native-community/datetimepicker';
 import { useStrapi } from '../../../../../hooks/strapi';
+import CustomAvatar from '../../../../../components/Avatar/CustomAvatar';
 
 const MANDATORY_INFO = [
   'firstName',
@@ -21,7 +24,7 @@ const MANDATORY_INFO = [
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: WINDOW.height * 0.11,
+    marginTop: WINDOW.height * 0.2,
   },
   input: {
     marginBottom: 30,
@@ -31,14 +34,19 @@ const styles = StyleSheet.create({
 // TODO: add api for login
 const CreateCvMandatoryInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvMandatoryInfoPage');
-  const { find, create } = useStrapi();
+  const [image, setImage] = useState(null);
+  const [date, setDate] = useState(new Date());
+  const [displayDate, setDisplayDate] = useState(false);
+  const { request, uploadMedia, getUser } = useStrapi();
+  const currentUser = getUser();
 
   const [info, setInfo] = useState({
     ...MANDATORY_INFO.reduce((acc, k) => ({ ...acc, [k]: '' }), {}),
   });
 
   useEffect(async () => {
-    const res = await find('user-informations/me');
+    const res = await request('GET', 'user-informations/me');
+    res?.birth_date && setDate(new Date(res?.birth_date));
     setInfo({
       ...info,
       city: res?.city ?? '',
@@ -48,16 +56,49 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
       lastName: res?.last_name ?? '',
       phoneNumber: res?.phone ?? '',
       title: res?.title ?? '',
+      avatar: res?.avatar?.[0]?.id ?? 14,
+      birthDate: new Date(res?.birth_date),
     });
   }, []);
 
+  const onChange = (event, selectedDate) => {
+    const currentDate = selectedDate;
+    setDisplayDate(false);
+    if (currentDate) {
+      setDate(currentDate);
+      setInfo({
+        ...info,
+        birthDate: currentDate,
+      });
+    }
+  };
 
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
 
+  const checkIfEmpty = () => {
+    if (info.firstName === '') throw Error('missing data');
+    if (info.city === '') throw Error('missing data');
+    if (info.lastName === '') throw Error('missing data');
+    if (info.country === '') throw Error('missing data');
+    if (info.title === '') throw Error('missing data');
+  };
+
   const handleSubmit = async () => {
     try {
-      await create('userInformations/addUserInfo' , { info });
-      navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage');
+      checkIfEmpty();
+      const file = await uploadMedia(image?.uri, image?.mimeType, image?.name);
+      const data = {
+        ...info,
+        avatar: file?.[0]?.id ?? 14,
+      };
+
+      await request('POST', 'userInformations/addUserInfo', {
+        data,
+      });
+      if (currentUser.type === 'recruiter')
+        navigation.navigate('Recruiter/CreateCompany');
+      else
+        navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage');
     } catch (e) {
       console.error(e);
     }
@@ -68,20 +109,32 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
       type="wave"
       medium
       hideNavbar
-      backButton
+      backButton={currentUser.type !== 'recruiter'}
       scrollable
     >
       <View>
-        <Header subtitle={t('subtitle')} helper={t('helper')} />
+        {currentUser.type === 'recruiter' && <Header subtitle={t('subtitle_rec')} helper={t('helper_rec')}/>}
+        {currentUser.type === 'job_seeker' && <Header subtitle={t('subtitle_js')} helper={t('helper_js')}/>}
         <View style={styles.container}>
-          <RequiredFields t={t} />
+          <RequiredFields t={t}/>
+          <CustomAvatar
+            editable
+            size="large"
+            style={{ backgroundColor: 'grey', marginBottom: 10, alignSelf: 'center' }}
+            uri={image?.uri}
+            onPress={async () => {
+              const result = await DocumentPicker.getDocumentAsync();
+              setImage(result);
+            }}/>
           {MANDATORY_INFO.map(key => (
             <CustomInput
+              t={t}
               key={key}
               placeholder={t(`placeholder.${key}`)}
               label={t(key)}
               value={info[key]}
               onChange={handleOnChange(key)}
+              required
               style={styles.input}
             />
           ))}
@@ -95,17 +148,28 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
             onChange={handleOnChange('phoneNumber')}
             style={styles.input}
           />
+          <CustomButton onPress={() => setDisplayDate(!displayDate)} squared>Date de naissance</CustomButton>
+          {displayDate && <DateTimePicker
+            value={date}
+            testID="dateTimePicker"
+            onChange={onChange}
+          />}
+          {console.log(date)}
+          <Text>{date && date.toLocaleString()}</Text>
           <HelperText grey style={{ marginTop: 5, marginBottom: 35 }}>
             {t('persoInfo')}
           </HelperText>
           <CustomInput
+            t={t}
             placeholder={t('placeholder.title')}
             label={t('title')}
             value={info.title}
+            required
             onChange={handleOnChange('title')}
             style={styles.input}
           />
           <CustomInput
+            t={t}
             placeholder={t('placeholder.description')}
             label={t('description')}
             value={info.description}

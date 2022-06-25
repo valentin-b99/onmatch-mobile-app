@@ -116,10 +116,12 @@ const Home = ({ navigation }) => {
 
     if (isDislike) {
       try {
+        if (currentUser?.type !== 'recruiter') {
         await create('/job-seeker/job-offer-status', {
           job_offer: card.id,
           status: 'unlike',
         });
+        }
         removeTopCard();
       } catch (e) {
         console.error(e);
@@ -129,11 +131,13 @@ const Home = ({ navigation }) => {
       return;
     }
     try {
+      if (currentUser?.type !== 'recruiter') {
       await create('/job-seeker/job-offer-status', {
         job_offer: card.id,
         status: 'like',
       });
       navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
+      }
       removeTopCard();
     } catch (e) {
       console.error(e);
@@ -145,11 +149,13 @@ const Home = ({ navigation }) => {
     const card = cards[cards.length - 1];
 
     try {
+      if (currentUser?.type !== 'recruiter') {
       await create('/job-seeker/job-offer-status', {
         job_offer: card.id,
         status: 'favourite',
       });
       navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
+      }
       removeTopCard();
     } catch (e) {
       console.error(e);
@@ -229,7 +235,7 @@ const Home = ({ navigation }) => {
             onPress={() => navigation.navigate('ProfilePage')}
           />
           <View style={styles.topBarText}>
-            <TextLogo height={20} />
+            <TextLogo height={20}/>
             <Text style={styles.username}>
               {t('common:fullName', { firstName: currentUser?.first_name, lastName: currentUser?.last_name })}
             </Text>
@@ -251,15 +257,15 @@ const Home = ({ navigation }) => {
                 {...dragHandlers}
               >
                 {currentUser.type === 'job_seeker' ? (
-                  <JobSeekerOfferContent data={data} />
+                  <JobSeekerOfferContent data={data}/>
                 ) : (
-                  <RecruiterOfferContent data={data} />
+                  <RecruiterOfferContent data={data}/>
                 )}
               </SwipableCard>
             );
           })}
           <View style={styles.backCardWrapper}>
-            <CustomCard shadow="strong" style={styles.backCard} />
+            <CustomCard shadow="strong" style={styles.backCard}/>
           </View>
         </View>
         <View style={styles.buttonsBar}>

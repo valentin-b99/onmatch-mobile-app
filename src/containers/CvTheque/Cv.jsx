@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
 });
 
 const Cv = ({ navigation, route: { params: { id, me } } }) => {
-  const { t } = useTranslation('offerPage');
+  const { t } = useTranslation('cv');
   const [cv, setCv] = useState(null);
   const [loading, setLoading] = useState(false);
   const { findOne, getUrl } = useStrapi();
@@ -137,7 +137,7 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
           <Text style={styles.headerCompany}>{`${cv?.title}, ${cv?.city}`}</Text>
         </View>
         <View>
-          <TitleText style={styles.title}>Etudes</TitleText>
+          <TitleText style={styles.title}>{t('educations')}</TitleText>
           {cv?.cv.educations.map(education => (
             <CustomCard key={education.id}>
               {Object.entries(education).map(([key, value]) => (
@@ -145,7 +145,7 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
                   {(typeof value === 'string') && (
                     <>
                       <Text style={styles.detailName}>
-                        {key}
+                        {t(`card.${key}`)}
                         &nbsp;:
                       </Text>
                       <Label textStyle={styles.detailLabel}>{value}</Label>
@@ -156,7 +156,7 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
               ))}
             </CustomCard>
           ))}
-          <TitleText style={styles.title}>Formations</TitleText>
+          <TitleText style={styles.title}>{t('experiences')}</TitleText>
           {cv?.cv.experiences.map(experience => (
             <CustomCard key={experience.id}>
               {Object.entries(experience).map(([key, value]) => (
@@ -166,7 +166,7 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
                       {(value.length < 25) ? (
                         <>
                           <Text style={styles.detailName}>
-                            {key}
+                            {t(`card.${key}`)}
                             &nbsp;:
                           </Text>
                           <Label textStyle={styles.detailLabel}>{value}</Label>
@@ -185,7 +185,7 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
               ))}
             </CustomCard>
           ))}
-          <TitleText style={styles.title}>Compétences</TitleText>
+          <TitleText style={styles.title}>{t('skills')}</TitleText>
           <View style={styles.skills}>
             {cv?.cv.skills.map(skill => (
               <SkillCard
