@@ -14,7 +14,6 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Entypo, MaterialCommunityIcons } from '@expo/vector-icons';
-import io from 'socket.io-client';
 import { useStrapi } from 'hooks/strapi';
 import { useTranslation } from 'react-i18next';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
@@ -22,6 +21,7 @@ import CustomAvatar from 'components/Avatar/CustomAvatar';
 import COLORS from 'constants/colors';
 import MessageBubble from 'components/MessageBubble/MessageBubble';
 import Config from '../../../config';
+import { socket } from '../../utils/socket';
 
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
@@ -105,8 +105,6 @@ const styles = StyleSheet.create({
   messages: {},
 });
 
-const socket = io(Config.api.url);
-
 const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
 
   const [text, setText] = useState('');
@@ -151,9 +149,9 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
 
   useEffect(() => {
     getMessageRoom();
-    socket.emit('join', {
-      roomId: messageRoomId,
-    });
+    // socket.emit('join', {
+    //   roomId: messageRoomId,
+    // });
     socket.on('newMessage', message => {
       const newMessage = {
         id: message.id,
@@ -161,7 +159,9 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
         userId: message.user,
         updated_at: message.updated_at,
       };
-      setMessages(messages => [...messages, newMessage]);
+      if (message.user === currentUser.user.id || message.user === recipient.id) {
+        setMessages(messages => [...messages, newMessage]);
+      }
     });
   }, []);
 

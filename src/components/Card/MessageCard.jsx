@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, Button } from 'react-native';
 import { Entypo, MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
@@ -90,6 +90,7 @@ const STATUS_MAPPING = {
  *                                                onPress: this method get one param: "handleClose" to close the modal
  *                                              ]
  *                                             }
+ * @param {Function} onPressStartCall - Define the action of button when it press.
  */
 const MessageCard = ({
   t,
@@ -104,6 +105,8 @@ const MessageCard = ({
   onPress,
   status,
   longPressBottomModalProps,
+  onPressStartCall,
+  isJobSeeker,
 }) => (
   <CustomCard
     t={t}
@@ -125,6 +128,14 @@ const MessageCard = ({
         <Text style={styles.name}>
           {t('common:fullName', { firstName, lastName })}
         </Text>
+        {isJobSeeker == false && (
+          <Button
+            onPress={onPressStartCall}
+            title="OKOK"
+            color={COLORS.BLUE_LIGHT}
+            accessibilityLabel="OKOK"
+          />
+        )}
         <Text numberOfLines={1} ellipsizeMode="tail" style={styles.lastMessage}>
           {t('common:lastMessageResume', {
             personTranslation: lastMessageSentByYou ? 'lastMessageResumeYou' : 'lastMessageResumeName',

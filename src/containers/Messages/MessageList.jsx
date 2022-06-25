@@ -7,6 +7,7 @@ import COLORS from 'constants/colors';
 import Layout from 'components/Layout/Layout';
 import MessageCard from 'components/Card/MessageCard';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
+import { socket } from 'utils/socket';
 
 const styles = StyleSheet.create({
   container: {
@@ -87,11 +88,11 @@ const MessageList = ({ navigation }) => {
       const lastmessage = room.messages[room.messages.length - 1];
       const tmp = {
         id: room.id,
-        content: lastmessage.content,
-        created_at: lastmessage.created_at,
-        readed_at: lastmessage.readed_at,
+        content: lastmessage ? lastmessage.content : '',
+        created_at: lastmessage ? lastmessage.created_at : '',
+        readed_at: lastmessage ? lastmessage.readed_at : '',
         author: {
-          id: lastmessage.user,
+          id: lastmessage ? lastmessage.user : '',
         },
         recipient: {
           id: usersInformations[i].user.id,
@@ -103,6 +104,10 @@ const MessageList = ({ navigation }) => {
       tmpmessages.push(tmp);
     });
     return tmpmessages;
+  };
+
+  const handleStartCall = (messageRoomId, recipient) => () => {
+    navigation.navigate('OutGoingCallPage', { messageRoomId: messageRoomId, recipient: recipient });
   };
 
   useEffect(async () => {
@@ -175,6 +180,8 @@ const MessageList = ({ navigation }) => {
                 },
               ],
             }}
+            onPressStartCall={handleStartCall(value.id, value.recipient)}
+            isJobSeeker={currentUser?.type === 'job_seeker'}
           />
         ))}
       </View>

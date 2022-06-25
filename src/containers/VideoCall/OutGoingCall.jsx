@@ -1,0 +1,249 @@
+import React, { useEffect, useState } from 'react';
+import {
+  View,
+  StatusBar,
+  Dimensions,
+  ActivityIndicator,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native';
+import { RTCPeerConnection, RTCView, mediaDevices } from 'react-native-webrtc';
+
+import { socket } from 'utils/socket';
+import CustomAvatar from 'components/Avatar/CustomAvatar';
+import { useStrapi } from '../../hooks/strapi';
+
+const { height, width } = Dimensions.get('screen');
+
+const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
+  const { getUser } = useStrapi();
+  const [localStream, setLocalStream] = useState(null);
+  const [remoteStream, setRemoteStream] = useState(null);
+  const [cachedLocalPC, setCachedLocalPC] = useState(null);
+  const [cachedRemotePC, setCachedRemotePC] = useState(null);
+  const [offerIceCandidate, setOfferIceCandidate] = useState([]);
+  const [offerDescription, setofferDescription] = useState(null);
+  const [isMuted, setIsMuted] = useState(false);
+  const [isFront] = useState(true);
+  const [audio] = useState(true);
+  const [video] = useState(true);
+  const currentUser = getUser();
+  const [receiver] = useState(receiver);
+  const [connectionStatus, setConnectionStatus] = useState('connecting');
+
+  useEffect(async () => {
+    startLocalStream();
+  }, []);
+
+  useEffect(() => {
+    startCall();
+  }, [localStream]);
+
+  useEffect(() => {
+    connectionStatus == 'disconnected' && closeStreams();
+  }, [connectionStatus]);
+
+  useEffect(() => {
+    console.log('MessageRoomId: ', messageRoomId);
+    const data = {
+      sender: currentUser.id,
+      receiver: messageRoomId,
+      senderName: currentUser.first_name + ' ' + currentUser.last_name,
+      offerIceCandidate: offerIceCandidate,
+      offerLocalDescription: offerDescription,
+    };
+    offerIceCandidate.length > 0
+      && offerDescription
+      && socket.emit('offer', data);
+    //console.log(data);
+  }, [offerIceCandidate, offerDescription]);
+
+  const startLocalStream = async () => {
+    const devices = await mediaDevices.enumerateDevices();
+    const facing = isFront ? 'front' : 'environment';
+    const videoSourceId = devices.find(
+      device => device.kind === 'videoinput' && device.facing === facing
+    );
+    const facingMode = isFront ? 'user' : 'environment';
+    const constraints = {
+      audio: audio,
+      video: video
+        ? {
+          height: height,
+          width: width,
+          facingMode,
+          optional: videoSourceId ? [{ sourceId: videoSourceId }] : [],
+        }
+        : false,
+    };
+    const newStream = await mediaDevices.getUserMedia(constraints);
+    setLocalStream(newStream);
+  };
+
+  const startCall = async () => {
+    let newOfferIceCandidate = [];
+    let newOfferLocalDescription = null;
+    const configuration = {
+      iceServers: [
+        {
+          urls: ['stun:stun.l.google.com:19302'],
+        },
+      ],
+    };
+    const localPC = new RTCPeerConnection(configuration);
+    //console.log('localstream', localStream);
+    localPC.addStream(localStream);
+    localPC.onaddstream = e => {
+      if (e.stream && remoteStream !== e.stream) {
+        setRemoteStream(e.stream);
+      }
+    };
+    localPC.onicecandidate = async e => {
+      try {
+        if (e.candidate) {
+          newOfferIceCandidate.push(e.candidate);
+          await setOfferIceCandidate(newOfferIceCandidate);
+        }
+      } catch (err) {
+        console.error(`Error adding remotePC iceCandidate: ${err}`);
+      }
+    };
+
+    newOfferLocalDescription = await localPC.createOffer();
+    await localPC.setLocalDescription(newOfferLocalDescription);
+    setofferDescription(newOfferLocalDescription);
+    socket.on('answerLocalDescription', async data => {
+      console.log('answerLocalDescription', data.data.answerLocalDescription);
+      localPC.setRemoteDescription(data.data.answerLocalDescription);
+    });
+    socket.on('answerIceCandiate', async data => {
+      console.log('answerIceCandiate', data.data.offerIceCandidate);
+      localPC.addIceCandidate(data.data.offerIceCandidate);
+    });
+    localPC.onconnectionstatechange = e => {
+      //console.log('state', e.target);
+      console.log('connectionStatus',connectionStatus);
+      setConnectionStatus(e.target.connectionState);
+    };
+    setCachedLocalPC(localPC);
+  };
+
+  const closeStreams = () => {
+    if (cachedLocalPC) {
+      cachedLocalPC.removeStream(localStream);
+      cachedLocalPC.close();
+    }
+    if (cachedRemotePC) {
+      cachedRemotePC.removeStream(remoteStream);
+      cachedRemotePC.close();
+    }
+    navigation.goBack();
+  };
+
+  const toggleMute = () => {
+    if (!remoteStream) return;
+    else {
+      localStream.getAudioTracks().forEach(track => {
+        track.enabled = !track.enabled;
+        setIsMuted(!isMuted);
+      });
+    }
+  };
+
+  const switchCamera = () => {
+    localStream.getVideoTracks().forEach(track => track._switchCamera());
+  };
+
+  return (
+    <View style={styles.container}>
+      {/* if connectionStatus is not connected display thus view else another one */}
+      {connectionStatus !== 'connected' ? (
+        <View style={styles.onConnection}>
+          <CustomAvatar
+            style={styles.avatar}
+            size="large"
+            uri={recipient.avatar}
+            status="connected"
+          />
+          <Text style={styles.name}>{recipient.firstName + ' ' + recipient.lastName}</Text>
+          <Text style={styles.textCall}>Appel en cours...</Text>
+        </View>
+      ) : (
+        <View style={styles.onCall}>
+          <Text>
+            Connecter a l'appel
+          </Text>
+        </View>
+      )}
+      <View style={styles.buttons}>
+        <TouchableOpacity
+          onPress={toggleMute}
+          style={styles.button}
+        >
+          <Text style={styles.text}>{isMuted ? 'Unmute' : 'Mute'}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={switchCamera}
+          style={styles.button}
+        >
+          <Text style={styles.text}>Switch Camera</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={closeStreams}
+          style={styles.button}
+        >
+          <Text style={styles.text}>Hang Up</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+  onConnection: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  avatar: {
+    marginBottom: 10,
+  },
+  name: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
+  textCall: {
+    fontSize: 18,
+    marginBottom: 10,
+    color: '#787878',
+  },
+  buttons: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    height: height * 0.2,
+    width: width,
+    backgroundColor: 'transparent',
+    position: 'absolute',
+    bottom: 0,
+    marginBottom: height * 0.1,
+  },
+  button: {
+    width: 75,
+    height: 75,
+    borderRadius: 50,
+    backgroundColor: '#fff',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#787878',
+  },
+});
+
+export default OutGoingCall;
