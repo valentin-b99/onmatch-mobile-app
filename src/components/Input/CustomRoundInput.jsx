@@ -27,7 +27,8 @@ const styles = StyleSheet.create({
  *
  * @param {string} placeholder - Define the placeholder of the input.
  * @param {string} value - Define the value in the input.
- * @param {Function} onChange - Define the fuction when the input value is changed.
+ * @param {Function} onChangeText - Define the function when the text input value is changed.
+ * @param {Function} onBlur - Define the function when the text input focus ending.
  * @param {object} style - Define more style on the input if needed.
  */
 const CustomRoundInput = ({ placeholder = '', value, onChangeText, onBlur, style }) => (
