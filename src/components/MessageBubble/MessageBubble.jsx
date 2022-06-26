@@ -9,7 +9,7 @@ const MessageBubble = ({ message, isMe, status, uri }) => {
       <View style={!isMe ? styles.messageBubbleAvatarOther : styles.DisplayNone}>
         <Avatar uri={uri} status={status} size="small" />
       </View>
-      <View style={[isMe ? styles.messageBubbleMe : styles.messageBubbleOther]}>
+      <View style={isMe ? styles.messageBubbleMe : styles.messageBubbleOther}>
         <View>
           <Text style={[isMe ? styles.messageBubbleMessageContentMe : styles.messageBubbleMessageContent]}>
             {message}
