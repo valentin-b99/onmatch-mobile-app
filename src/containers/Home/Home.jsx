@@ -236,8 +236,8 @@ const Home = ({ navigation }) => {
           </View>
         </View>
         <View style={{ position: 'relative', height: cardHeight, zIndex: 1 }}>
-          {cards.slice(- 3).map((data, index) => {
-            const isFirst = index === cards.slice(- 3).length - 1;
+          {cards.slice(-3).map((data, index) => {
+            const isFirst = index === cards.slice(-3).length - 1;
             const isThird = index === 0 && !isFirst;
             const dragHandlers = isFirst ? panResponder.panHandlers : {};
 
