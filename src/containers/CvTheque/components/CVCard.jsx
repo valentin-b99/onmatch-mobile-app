@@ -114,7 +114,7 @@ const CVCard = ({
               <SkillCard
                 key={skill.id}
                 img={getUrl(skill.logo)}
-                size={'small'}
+                size="small"
               />
             ))}
             {skills.length > 5 && (
