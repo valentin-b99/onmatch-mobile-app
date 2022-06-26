@@ -10,7 +10,6 @@ import CustomCheckbox from 'components/Checkbox/CustomCheckbox';
 import CustomButton from 'components/Button/CustomButton';
 import CustomMultiSlider from 'components/Slider/CustomSlider';
 import { useStrapi } from '../../../../hooks/strapi';
-import { getUser } from '../../../../redux/user/selector';
 
 
 const styles = StyleSheet.create({
@@ -101,7 +100,7 @@ const MandatoryInfo = ({ navigation }) => {
       hideNavbar
       scrollable
     >
-      <Header subtitle={t('subtitle')} helper={t('helper')} margin/>
+      <Header subtitle={t('subtitle')} helper={t('helper')} margin />
       <View style={styles.container}>
         <View>
           <Text style={styles.title}>

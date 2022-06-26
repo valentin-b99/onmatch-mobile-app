@@ -6,8 +6,6 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
 
-import { useContainerDimensions } from 'hooks/container';
-
 import Layout from 'components/Layout/Layout';
 
 import jobSeekerConnected from 'mockData/jobSeekerConnected';
@@ -104,7 +102,6 @@ const styles = StyleSheet.create({
 
 const Offer = ({ navigation, route: { params: { id } } }) => {
   const { t } = useTranslation('offerPage');
-  const container = useContainerDimensions();
   const [offer, setOffer] = useState(null);
   const [loading, setLoading] = useState(false);
   const { request, getUrl, getUser } = useStrapi();
@@ -135,7 +132,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
       const result = await request('GET', `/job-seeker/job-offers/${id}`);
       const { status } = await request('GET', `/job-seeker/job-offers/${id}`);
       const { questions } = await request('GET', `/job-seeker/job-offers/${id}`);
-      console.log('result: ' + JSON.stringify(result.questions));
+
       setOffer({ ...result, status: status, questions: questions });
       setLoading(false);
     } catch (e) {
@@ -199,14 +196,14 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
           )}
           <View style={styles.companyInfo}>
             <View style={styles.companyLogoWrapper}>
-              <Image source={{ uri: getUrl(offer?.company?.logo?.url) }} style={styles.companyLogo}/>
+              <Image source={{ uri: getUrl(offer?.company?.logo?.url) }} style={styles.companyLogo} />
             </View>
             <View style={{ flex: 1, justifyContent: 'center' }}>
               <Text style={styles.companyCity}>
                 {`${offer?.company?.city}, ${offer?.company?.country}`}
               </Text>
               <Text style={styles.companyCity}>
-                <MaterialCommunityIcons name="map-marker-outline" size={12} color={COLORS.DARK_GREY}/>
+                <MaterialCommunityIcons name="map-marker-outline" size={12} color={COLORS.DARK_GREY} />
                 ~
                 {/*{offer && offer.company.distanceFromLocation}*/}
               </Text>

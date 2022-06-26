@@ -110,8 +110,8 @@ export const useStrapi = () => {
         email,
         password,
         type,
-        confirmed: false
-      }
+        confirmed: false,
+      },
     });
     await setToken(jwt);
     await setUser(user);
@@ -247,12 +247,8 @@ export const useStrapi = () => {
       body: data,
     };
 
-    try {
-      const response = await fetch(`${axiosDefaultOptions.url}upload`, requestOptions);
-      return response.json();
-    } catch (e) {
-      throw e;
-    }
+    const response = await fetch(`${axiosDefaultOptions.url}upload`, requestOptions);
+    return response.json();
   };
 
   /**

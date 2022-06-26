@@ -33,27 +33,11 @@ const FILTERS = [
   'desc',
 ];
 
-const MONTHS = [
-  'january',
-  'february',
-  'march',
-  'april',
-  'may',
-  'june',
-  'july',
-  'august',
-  'september',
-  'october',
-  'november',
-  'december',
-];
-
 const CvTheque = ({ navigation }) => {
   const { t } = useTranslation('cvThequePage');
   const { request, getUrl, getUser } = useStrapi();
   const [refreshing, setRefreshing] = useState(false);
   const [visible, setVisible] = useState(false);
-  // const [picker, setPicker] = useState([]);
   const [info, setInfo] = useState({
     monthsBegin: [],
     yearsBegin: [],

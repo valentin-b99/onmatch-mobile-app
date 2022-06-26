@@ -12,7 +12,6 @@ import QuestionCardPreInterview from 'components/Card/QuestionCard/QuestionCardP
 import CustomButton from 'components/Button/CustomButton';
 import TextButton from 'components/Button/TextButton';
 import { useStrapi } from 'hooks/strapi';
-import { getUser } from '../../redux/user/selector';
 
 const styles = StyleSheet.create({
   fixedRatio: {
@@ -134,9 +133,6 @@ const Record = ({ route, navigation }) => {
     }
   }, [record]);
 
-  // useEffect(async () => {
-  // }, []);
-
   const takeVideo = async () => {
     if (camera) {
       setRecording(true);
@@ -171,7 +167,7 @@ const Record = ({ route, navigation }) => {
   };
 
   if (hasCameraPermission === null || hasAudioPermission === null) {
-    return <View/>;
+    return <View />;
   }
   if (hasCameraPermission === false || hasAudioPermission === false) {
     return <Text>{t.noCameraAccess}</Text>;
@@ -204,7 +200,7 @@ const Record = ({ route, navigation }) => {
             onPress={async () => {
               setRecord(null);
               try {
-                await request('DELETE', 'upload/files/' + mediaId)
+                await request('DELETE', 'upload/files/' + mediaId);
               } catch (e) {
                 console.error(e);
               }
@@ -225,18 +221,18 @@ const Record = ({ route, navigation }) => {
       >
         <View style={styles.backPosition}>
           <TouchableOpacity style={styles.back} onPress={() => backPressed()}>
-            <Entypo name="chevron-thin-left" size={32} color={COLORS.WHITE}/>
+            <Entypo name="chevron-thin-left" size={32} color={COLORS.WHITE} />
           </TouchableOpacity>
         </View>
         <View style={styles.messagePosition}>
           <View style={styles.message}>
-            <QuestionCardPreInterview t={t} number={step} question={question.text}/>
+            <QuestionCardPreInterview t={t} number={step} question={question.text} />
           </View>
         </View>
         <View style={styles.icons}>
           {recording ? (
             <TouchableOpacity disabled={uploading} style={styles.iconBtn} onPress={() => stopVideo()}>
-              <View style={styles.liveIcon}/>
+              <View style={styles.liveIcon} />
             </TouchableOpacity>
           ) : (
             <TouchableOpacity disabled={uploading} style={styles.iconBtn} onPress={() => takeVideo()}>

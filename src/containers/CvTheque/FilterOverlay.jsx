@@ -71,6 +71,8 @@ const distance = [
     value: '6',
   }];
 
+// TODO
+// eslint-disable-next-line no-unused-vars
 const FilterButton = ({ title, options, setOptions }) => {
   const [open, setOpen] = useState(false);
 

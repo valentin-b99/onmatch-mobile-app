@@ -131,11 +131,16 @@ const Profile = () => {
             </Text>
           </View>
           <View style={styles.buttonBox}>
-            <ProfileIconButton icon="gear" Library={FontAwesome} label={t('settings')} navigateTo="SettingsPage"/>
+            <ProfileIconButton icon="gear" Library={FontAwesome} label={t('settings')} navigateTo="SettingsPage" />
             {type === 'job_seeker' && (
-              <ProfileIconButton icon="eye" label={t('cv')} navigateTo="CvPage" navigationParams={{ id: 1, me: true }}/>
+              <ProfileIconButton
+                icon="eye"
+                label={t('cv')}
+                navigateTo="CvPage"
+                navigationParams={{ id: 1, me: true }}
+              />
             )}
-            <ProfileIconButton icon="shield" label={t('subscription')} navigateTo="TODO"/>
+            <ProfileIconButton icon="shield" label={t('subscription')} navigateTo="TODO" />
           </View>
         </View>
         <View style={styles.bottomContainer}>
@@ -160,9 +165,10 @@ const Profile = () => {
               status={info?.lastOffer.status}
               onPress={() => alert('coming soon')}
             />
+          ) : type === 'job_seeker' ? (
+            <Text style={{ marginTop: 8 }}>Vous n&apos;avez pas de dernières offres d&apos;emploi</Text>
           ) : (
-            type === 'job_seeker' ? <Text style={{ marginTop: 8 }}>Vous n'avez pas de dernieres offres d'emploi</Text>
-              : <Text style={{ marginTop: 8 }}>Vous n'avez pas de dernieres candidatures</Text>
+            <Text style={{ marginTop: 8 }}>Vous n&apos;avez pas de dernières candidatures</Text>
           )}
           <View style={styles.bottomTextWrapper}>
             <Text style={styles.bottomText}>
@@ -187,7 +193,7 @@ const Profile = () => {
               onPress={() => alert('coming soon')}
             />
           ) : (
-            <Text style={{ marginTop: 8 }}>Vous n'avez pas de derniers messages</Text>
+            <Text style={{ marginTop: 8 }}>Vous n&apos;avez pas de derniers messages</Text>
           )}
         </View>
       </View>

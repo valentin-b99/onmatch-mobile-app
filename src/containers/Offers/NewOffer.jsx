@@ -123,7 +123,6 @@ const NewOffer = ({ navigation }) => {
       ],
     };
 
-    console.log(req)
     try {
       await request('POST', '/recruiter/job-offers', { data: req });
       navigation.navigate('HomePage');
@@ -132,8 +131,6 @@ const NewOffer = ({ navigation }) => {
       alert('An error occured.');
     }
   };
-
-  console.log(info)
 
   return (
     <Layout type="wave" medium backButton avatar={getUrl(currentUser?.avatar?.[0]?.url)} scrollable>

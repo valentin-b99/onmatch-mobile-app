@@ -10,10 +10,8 @@ import Header from 'components/Header/Header';
 import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
-import ExperienceCard from 'components/Card/ExperienceCard';
 import CustomPicker from 'components/Picker/CustomPicker';
 
-import jobSeekerConnected from 'mockData/jobSeekerConnected';
 import { useStrapi } from '../../../../../hooks/strapi';
 
 const EXPERIENCES_INFO = [
@@ -52,10 +50,6 @@ const styles = StyleSheet.create({
     marginBottom: 30,
     justifyContent: 'space-around',
   },
-  button: {
-    marginTop: 20,
-    flexDirection: 'row',
-  },
 });
 
 // TODO: add api for login
@@ -75,9 +69,6 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
     description: '',
     ...EXPERIENCES_INFO.reduce((acc, k) => ({ ...acc, [k]: '' }), {}),
   });
-  // TODO
-  // eslint-disable-next-line no-unused-vars
-  const [experiencesCard, setExperiencesCard] = useState(jobSeekerConnected.experiences);
 
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
   const handleOnChangeSelect = key => selectedValues => setInfo({ ...info, [key]: selectedValues });
@@ -119,31 +110,6 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>
           <RequiredFields t={t} />
-          {/*experiencesCard.map(experience => (
-            <ExperienceCard
-              t={t}
-              key={experience.id}
-              avatar={experience.avatar}
-              company={experience.company}
-              title={experience.title}
-              city={experience.city}
-              longPressBottomModalProps={{
-                title: t('whatDoYouWant'),
-                buttons: [
-                  {
-                    text: t('onlyDelete'),
-                    squared: true,
-                    onPress: () => alert('coming soon'),
-                  },
-                  {
-                    text: t('deleteAndSignal'),
-                    invertColor: true,
-                    onPress: () => alert('coming soon'),
-                  },
-                ],
-              }}
-            />
-          ))*/}
           {EXPERIENCES_INFO.map(key => (
             <CustomInput
               key={key}
@@ -219,9 +185,6 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
             />
           </View>
           <View >
-            {/*<CustomButton onPress={() => alert('coming soon')} style={styles.button} invertColor>*/}
-            {/*  {t('addExperiences')}*/}
-            {/*</CustomButton>*/}
             <CustomButton onPress={handleSubmit} style={{ marginTop: 20 }}>
               {t('common:next')}
             </CustomButton>

@@ -145,7 +145,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
         };
       });
       setMessages(newMessages);
-    }).catch(err => alert('an error occured'));
+    }).catch(() => alert('an error occured'));
   };
 
 
@@ -215,7 +215,10 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
                       message={message.msg}
                       isMe={message.userId === currentUser.user.id}
                       status="disconnected" // TODO
-                      uri={message.userId === currentUser.user.id ? getUrl(currentUser.avatar[0].url) : recipient.avatar}
+                      uri={message.userId === currentUser.user.id
+                        ? getUrl(currentUser.avatar[0].url)
+                        : recipient.avatar
+                      }
                     />
                   ))}
                 </ScrollView>

@@ -11,7 +11,6 @@ import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import CustomSwitch from 'components/Checkbox/CustomSwitch';
-import CustomPickerMultiple from 'components/Picker/CustomPickerMultiple';
 import { useStrapi } from '../../../../../hooks/strapi';
 import CustomPicker from '../../../../../components/Picker/CustomPicker';
 
@@ -102,7 +101,7 @@ const CreateCvEducationsInfo = ({ navigation }) => {
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>
           <RequiredFields t={t} />
-          <CustomPicker
+          <CustomPicker // TODO c'est pas clair la
             t={t}
             style={styles.input}
             label={t('diploma')}

@@ -128,7 +128,7 @@ const CVCard = ({
         </View>
       </View>
       <View style={styles.bottomLine}>
-        <Entypo name="chevron-right" size={18} color={COLORS.DARK_GREY} style={styles.goToIcon}/>
+        <Entypo name="chevron-right" size={18} color={COLORS.DARK_GREY} style={styles.goToIcon} />
       </View>
     </CustomCard>
   );

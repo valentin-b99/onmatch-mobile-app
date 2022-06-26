@@ -7,11 +7,8 @@ import WINDOW from 'constants/window';
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
 import RequiredFields from 'components/Text/RequiredFields';
-import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
-import SkillCard from 'components/Card/SkillCard';
 
-import jobSeekerConnected from 'mockData/jobSeekerConnected';
 import { useStrapi } from '../../../../../hooks/strapi';
 import CustomPickerMultiple from '../../../../../components/Picker/CustomPickerMultiple';
 
@@ -19,39 +16,15 @@ const styles = StyleSheet.create({
   container: {
     marginTop: WINDOW.height * 0.11,
   },
-  input: {
-    marginBottom: 30,
-  },
-  button: {
-    marginTop: 20,
-    flexDirection: 'row',
-  },
 });
-const DIPLOMAS = [
-  {
-    id: 'BAC + 1',
-    label: 'BAC + 1',
-  },
-  {
-    id: 'BTS',
-    label: 'BTS',
-  },
-  {
-    id: 'BAC + 5',
-    label: 'BAC + 5',
-  },
-];
 
 // TODO: add api for login
-const CreateCvSkillsInfo = ({ navigation }) => {
+const CreateCvSkillsInfo = () => {
   const { t } = useTranslation('createCvSkillsPage');
-  const { request, create, setUser, getUser, fetchUser } = useStrapi();
+  const { request, create, fetchUser } = useStrapi();
 
   const [skills, setSkills] = useState(null);
   const [mySkills, setMySkills] = useState([]);
-  // TODO
-  // eslint-disable-next-line no-unused-vars
-  const [skillsCard, setSkillsCards] = useState(jobSeekerConnected.skillsV2);
 
   useEffect(async () => {
     const res = await request('GET', 'skills');
@@ -63,7 +36,6 @@ const CreateCvSkillsInfo = ({ navigation }) => {
       });
     }
     setSkills(tabSkills);
-    // console.log(res);
   }, []);
 
   const handleOnChange = selectedValues => setMySkills(selectedValues);
@@ -91,52 +63,19 @@ const CreateCvSkillsInfo = ({ navigation }) => {
       scrollable
     >
       <View>
-        <Header subtitle={t('subtitle')} helper={t('helper')}/>
+        <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>
-          <RequiredFields t={t}/>
-          {/*skillsCard.map(skill => (
-            <SkillCard
-              key={skill.id}
-              img={skill.logo}
-              title={t(`common:skills.${skill.name}`).replace('skills.', '')}
-              subtitle={skill.detail && t(`common:skills.details.${skill.detail}`).replace('skills.details.', '')}
-              longPressBottomModalProps={{
-                title: t('whatDoYouWant'),
-                buttons: [
-                  {
-                    text: t('onlyDelete'),
-                    squared: true,
-                    onPress: () => alert('coming soon'),
-                  },
-                  {
-                    text: t('deleteAndSignal'),
-                    invertColor: true,
-                    onPress: () => alert('coming soon'),
-                  },
-                ],
-              }}
+          <RequiredFields t={t} />
+          {skills && (
+            <CustomPickerMultiple
+              t={t}
+              label={t('skills')}
+              options={skills}
+              selectedValues={mySkills}
+              onValueChange={handleOnChange}
             />
-          ))*/}
-          {/*<CustomInput*/}
-          {/*  placeholder={t('placeholder.skills')}*/}
-          {/*  label={t('skills')}*/}
-          {/*  required*/}
-          {/*  value={skills}*/}
-          {/*  onChange={handleOnChange}*/}
-          {/*  style={styles.input}*/}
-          {/*/>*/}
-          {skills && <CustomPickerMultiple
-            t={t}
-            // style={styles.input}
-            label={t('skills')}
-            options={skills}
-            selectedValues={mySkills}
-            onValueChange={handleOnChange}
-          />}
+          )}
           <View>
-            {/*<CustomButton onPress={() => alert('coming soon')} style={styles.button} invertColor>*/}
-            {/*  {t('addSkills')}*/}
-            {/*</CustomButton>*/}
             <CustomButton onPress={handleSubmit} style={{ marginTop: 20 }}>
               {t('subtitle')}
             </CustomButton>

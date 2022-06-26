@@ -5,8 +5,6 @@ import { useTranslation } from 'react-i18next';
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
 
-import { useContainerDimensions } from 'hooks/container';
-
 import Layout from 'components/Layout/Layout';
 
 import TitleText from 'components/Text/TitleText';
@@ -99,7 +97,6 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
   const { t } = useTranslation('offerPage');
   const [cv, setCv] = useState(null);
   const [loading, setLoading] = useState(false);
-  const container = useContainerDimensions();
   const { request, getUrl } = useStrapi();
 
   useEffect(() => {

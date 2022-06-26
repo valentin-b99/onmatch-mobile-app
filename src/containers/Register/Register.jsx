@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
 const Register = ({ navigation }) => {
   const { t } = useTranslation('registerPage');
   const container = useContainerDimensions();
-  const { register, sendEmailConfirmation } = useStrapi();
+  const { register } = useStrapi();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -61,7 +61,7 @@ const Register = ({ navigation }) => {
   const handleRegister = async () => {
     try {
       await register({ email, password, type: isRecruiter ? 'recruiter' : 'job_seeker' });
-      // await sendEmailConfirmation({ email });
+      // await sendEmailConfirmation({ email }); TODO
       navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage');
     } catch(e) {
       console.error(e); // TODO sentry
@@ -127,7 +127,9 @@ const Register = ({ navigation }) => {
               </Text>
             </View>
             <CustomButton onPress={handleRegister}>
-            {/*<CustomButton onPress={() => navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage')}>*/}
+              {/* TODO
+                <CustomButton onPress={() => navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage')}>
+              */}
               {t('common:register')}
             </CustomButton>
             <TextButton onPress={() => navigation.navigate('LoginPage')} style={{ alignSelf: 'center', marginTop: 15 }}>
