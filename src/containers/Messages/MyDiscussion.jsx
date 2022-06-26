@@ -136,15 +136,12 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
 
   const getMessageRoom = () => {
     findOne('message-rooms', messageRoomId).then(res => {
-      const newMessages = res.messages.map(message => {
-        return {
-          id: message.id,
-          msg: message.content,
-          userId: message.user,
-          updated_at: message.updated_at,
-        };
-      });
-      setMessages(newMessages);
+      setMessages(res.messages.map(message => ({
+        id: message.id,
+        msg: message.content,
+        userId: message.user,
+        updated_at: message.updated_at,
+      })));
     }).catch(() => alert('an error occured'));
   };
 
