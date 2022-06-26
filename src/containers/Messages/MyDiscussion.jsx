@@ -198,7 +198,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
             </View>
             <View style={styles.bandeau} />
             <KeyboardAvoidingView
-              behavior={'position'}
+              behavior="position"
               style={{ overflow: 'hidden' }}
             >
               <View style={styles.content}>
