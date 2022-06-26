@@ -130,7 +130,7 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
       scrollable
       loading={loading}
     >
-      <View style={[styles.container]}>
+      <View style={styles.container}>
         <View style={styles.header}>
           <CustomAvatar uri={getUrl(cv?.avatar)} size="large" editable={me} onPress={() => alert('coming soon')} />
           <Text style={styles.headerTitle}>{`${cv?.firstName} ${cv?.lastName}`}</Text>
