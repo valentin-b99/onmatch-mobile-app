@@ -6,7 +6,7 @@ import Avatar from '../Avatar/CustomAvatar';
 const MessageBubble = ({ message, isMe, status, uri }) => {
   return (
     <View style={styles.messageBubble}>
-      <View style={[!isMe ? styles.messageBubbleAvatarOther : styles.DisplayNone]}>
+      <View style={!isMe ? styles.messageBubbleAvatarOther : styles.DisplayNone}>
         <Avatar uri={uri} status={status} size="small" />
       </View>
       <View style={[isMe ? styles.messageBubbleMe : styles.messageBubbleOther]}>
