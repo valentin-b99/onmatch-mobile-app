@@ -109,7 +109,7 @@ const CVCard = ({
           <Text style={styles.prof}>
             {profession}
           </Text>
-          <View style={[styles.skills]}>
+          <View style={styles.skills}>
             {skills.slice(0, 5).map(skill => (
               <SkillCard
                 key={skill.id}
