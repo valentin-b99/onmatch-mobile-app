@@ -40,14 +40,14 @@ const MandatoryInfo = ({ navigation }) => {
     salary: [15000, 30000],
   });
 
-  const { find, create, request } = useStrapi();
+  const { find, create, delete: del } = useStrapi();
 
   useEffect(async () => {
     try {
-      const jobWorkHourList = await find('job-work-hours');
-      const jobContractsList = await find('job-contracts');
-      const UserJobContracts = await find('user-has-job-contracts/me');
-      const UserJobWorkHours = await find('user-has-job-work-hours/me');
+      const jobWorkHourList = await find('/job-work-hours');
+      const jobContractsList = await find('/job-contracts');
+      const UserJobContracts = await find('/user-has-job-contracts/me');
+      const UserJobWorkHours = await find('/user-has-job-work-hours/me');
       const jobContracts
         = UserJobContracts?.reduce((a, v) => ({ ...a, [v?.job_contract?.name]: [true, v?.job_contract?.id] }), {});
       const jobWorkHours
@@ -77,8 +77,8 @@ const MandatoryInfo = ({ navigation }) => {
 
   const handleSubmit = async () => {
     try {
-      await request('DELETE', 'user-has-job-work-hours');
-      await request('DELETE', 'user-has-job-contracts');
+      await del('/user-has-job-work-hours');
+      await del('/user-has-job-contracts');
       Object.entries(info.jobContracts).map(async contract => {
         if (contract[0] !== 'undefined' && contract[1][0] === true)
           await create('user-has-job-contracts', { jobContractsId: contract[1][1] });

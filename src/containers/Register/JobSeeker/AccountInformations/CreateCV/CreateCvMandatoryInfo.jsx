@@ -31,14 +31,14 @@ const styles = StyleSheet.create({
 // TODO: add api for login
 const CreateCvMandatoryInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvMandatoryInfoPage');
-  const { request } = useStrapi();
+  const { find, create } = useStrapi();
 
   const [info, setInfo] = useState({
     ...MANDATORY_INFO.reduce((acc, k) => ({ ...acc, [k]: '' }), {}),
   });
 
   useEffect(async () => {
-    const res = await request('GET', 'user-informations/me');
+    const res = await find('user-informations/me');
     setInfo({
       ...info,
       city: res?.city ?? '',
@@ -56,7 +56,7 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
 
   const handleSubmit = async () => {
     try {
-      await request('POST', 'userInformations/addUserInfo' , { data: { info } });
+      await create('userInformations/addUserInfo' , { info });
       navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage');
     } catch (e) {
       console.error(e);

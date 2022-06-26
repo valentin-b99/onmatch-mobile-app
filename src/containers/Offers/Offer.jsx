@@ -104,7 +104,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const { t } = useTranslation('offerPage');
   const [offer, setOffer] = useState(null);
   const [loading, setLoading] = useState(false);
-  const { request, getUrl, getUser } = useStrapi();
+  const { findOne, getUrl, getUser } = useStrapi();
   const currentUser = getUser();
 
 
@@ -129,11 +129,9 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const getOneApplication = async () => {
     try {
       setLoading(true);
-      const result = await request('GET', `/job-seeker/job-offers/${id}`);
-      const { status } = await request('GET', `/job-seeker/job-offers/${id}`);
-      const { questions } = await request('GET', `/job-seeker/job-offers/${id}`);
+      const offer = await findOne('/job-seeker/job-offers', id);
 
-      setOffer({ ...result, status: status, questions: questions });
+      setOffer(offer);
       setLoading(false);
     } catch (e) {
       console.error(e);
@@ -144,8 +142,8 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const getOneOffer = async () => {
     try {
       setLoading(true);
-      const result = await request('GET', `/recruiter/job-offers/${id}`);
-      setOffer(result);
+      const offer = await findOne('/recruiter/job-offers', id);
+      setOffer(offer);
       setLoading(false);
     } catch (e) {
       console.error(e);

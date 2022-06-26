@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
 // TODO: add api for login
 const CreateCvExperiencesInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvExperiencesPage');
-  const { request } = useStrapi();
+  const { find, create } = useStrapi();
 
   const [info, setInfo] = useState({
     monthsBegin: [],
@@ -74,7 +74,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
   const handleOnChangeSelect = key => selectedValues => setInfo({ ...info, [key]: selectedValues });
 
   useEffect(async () => {
-    const res = await request('GET', 'experiences/me');
+    const res = await find('experiences/me');
     setInfo({
       ...info,
       description: res?.description ?? '',
@@ -86,7 +86,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
 
   const handleSubmit = async () => {
     try {
-      await request('POST', 'experiences/addExperience', { data: { info } });
+      await create('experiences/addExperience', { info });
     } catch (e) {
       console.error(e);
     }

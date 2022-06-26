@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
 const Record = ({ route, navigation }) => {
   const { step, question, applicationId } = route.params;
   const { t } = useTranslation('recordPage');
-  const { request, uploadMedia, getUser, getUrl } = useStrapi();
+  const { find, create, delete: del, uploadMedia, getUser, getUrl } = useStrapi();
 
   const [hasAudioPermission, setHasAudioPermission] = useState(null);
   const [hasCameraPermission, setHasCameraPermission] = useState(null);
@@ -106,7 +106,7 @@ const Record = ({ route, navigation }) => {
   useEffect(async () => {
     if (currentUser?.type === 'recruiter' && recruiterVideo === null) {
       setUploading(true);
-      const { url } = await request('GET', '/upload/files/54');
+      const { url } = await find('/upload/files/54');
       setRecruiterVideo(getUrl(url));
       setUploading(false);
     }
@@ -148,12 +148,10 @@ const Record = ({ route, navigation }) => {
 
   const sendVideo = async () => {
     try {
-      await request('post', `/job-seeker/job-offer-answers`, {
-        data: {
-          job_offer_question: question.id,
-          job_seeker_application: applicationId,
-          video: mediaId,
-        },
+      await create('/job-seeker/job-offer-answers', {
+        job_offer_question: question.id,
+        job_seeker_application: applicationId,
+        video: mediaId,
       });
       navigation.goBack();
     } catch (e) {
@@ -200,7 +198,7 @@ const Record = ({ route, navigation }) => {
             onPress={async () => {
               setRecord(null);
               try {
-                await request('DELETE', 'upload/files/' + mediaId);
+                await del('upload/files', mediaId);
               } catch (e) {
                 console.error(e);
               }

@@ -97,7 +97,7 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
   const { t } = useTranslation('offerPage');
   const [cv, setCv] = useState(null);
   const [loading, setLoading] = useState(false);
-  const { request, getUrl } = useStrapi();
+  const { findOne, getUrl } = useStrapi();
 
   useEffect(() => {
     if (id) return;
@@ -106,10 +106,10 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
     navigation.navigate('HomePage');
   }, [id]);
 
-  const getInfoCv = async endpoint => {
+  const getInfoCv = async (endpoint, id) => {
     try {
       setLoading(true);
-      const result = await request('GET', endpoint);
+      const result = await findOne(endpoint, id);
       setCv(result);
       setLoading(false);
     } catch (e) {
@@ -118,8 +118,8 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
   };
 
   useEffect(() => {
-    if (me) getInfoCv('job-seeker/me');
-    else getInfoCv('recruiter/cvs/' + id);
+    if (me) getInfoCv('job-seeker', 'me');
+    else getInfoCv('recruiter/cvs', id);
   }, []);
 
   return (

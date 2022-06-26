@@ -35,7 +35,7 @@ const FILTERS = [
 
 const CvTheque = ({ navigation }) => {
   const { t } = useTranslation('cvThequePage');
-  const { request, getUrl, getUser } = useStrapi();
+  const { find, getUrl, getUser } = useStrapi();
   const [refreshing, setRefreshing] = useState(false);
   const [visible, setVisible] = useState(false);
   const [info, setInfo] = useState({
@@ -60,7 +60,7 @@ const CvTheque = ({ navigation }) => {
 
   const getCvs = async () => {
     try {
-      const result = await request('GET', `/recruiter/cvs?search=${search}`);
+      const result = await find('/recruiter/cvs', { search });
       setCv(result);
     } catch (e) {
       console.error(e);

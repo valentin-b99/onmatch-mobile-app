@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
 const ApplicationList = ({ navigation }) => {
   const { t } = useTranslation('applicationListPage');
   const container = useContainerDimensions();
-  const { request, getUrl, getUser } = useStrapi();
+  const { find, delete: del, getUrl, getUser } = useStrapi();
 
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -44,7 +44,7 @@ const ApplicationList = ({ navigation }) => {
 
   const getApplications = () => {
     try {
-      return request('GET', `/job-seeker/applications?search=${search}`);
+      return find('/job-seeker/applications', { search });
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -53,7 +53,7 @@ const ApplicationList = ({ navigation }) => {
 
   const getJobOffers = () => {
     try {
-      return request('GET', `/recruiter/job-offers?search=${search}`);
+      return find('/recruiter/job-offers', { search });
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -62,7 +62,7 @@ const ApplicationList = ({ navigation }) => {
 
   const deleteApplication = async id => {
     try {
-      return await request('DELETE', '/job-seeker/applications/' + id);
+      return await del('/job-seeker/applications', id);
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -71,7 +71,7 @@ const ApplicationList = ({ navigation }) => {
 
   const deleteOffer = async id => {
     try {
-      return await request('DELETE', '/recruiter/job-offers/' + id);
+      return await del('/recruiter/job-offers', id);
     } catch (e) {
       console.error(e);
       alert('An error occured');

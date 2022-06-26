@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
 // TODO: add api for login
 const CreateCvEducationsInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvEducationPage');
-  const { request } = useStrapi();
+  const { find, create } = useStrapi();
 
   const [schoolActually, setSchoolActually] = useState(false);
   const [info, setInfo] = useState({
@@ -65,7 +65,7 @@ const CreateCvEducationsInfo = ({ navigation }) => {
   const onChange = selectedValues => setInfo({ ...info, diploma: selectedValues });
 
   useEffect(async () => {
-    const res = await request('GET', 'educations/me');
+    const res = await find('educations/me');
     setInfo({
       ...info,
       diploma: res?.title ?? '',
@@ -82,7 +82,7 @@ const CreateCvEducationsInfo = ({ navigation }) => {
 
   const handleSubmit = async () => {
     try {
-      await request('POST', 'educations/addEducation',{ data: { info } });
+      await create('educations/addEducation',{ info });
       navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfoPage');
     } catch (e) {
       console.error(e);

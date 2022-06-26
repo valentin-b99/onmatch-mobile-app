@@ -21,13 +21,13 @@ const styles = StyleSheet.create({
 // TODO: add api for login
 const CreateCvSkillsInfo = () => {
   const { t } = useTranslation('createCvSkillsPage');
-  const { request, create, fetchUser } = useStrapi();
+  const { find, create, update, delete: del, fetchUser } = useStrapi();
 
   const [skills, setSkills] = useState(null);
   const [mySkills, setMySkills] = useState([]);
 
   useEffect(async () => {
-    const res = await request('GET', 'skills');
+    const res = await find('/skills');
     let tabSkills = [];
     for (const skill of res) {
       tabSkills.push({
@@ -42,11 +42,11 @@ const CreateCvSkillsInfo = () => {
 
   const handleSubmit = async () => {
     try {
-      await request('DELETE', 'user-has-skills');
-      Promise.all(mySkills.map(async value => {
+      await del('/user-has-skills');
+      await Promise.all(mySkills.map(async value => {
         await create('user-has-skills', { id: value.id });
       }));
-      await request('PATCH', 'user-informations/confirmUser', { data: { confirmed: true } });
+      await update('/user-informations', 'confirmUser', { confirmed: true });
       fetchUser();
     } catch (e) {
       console.error(e);

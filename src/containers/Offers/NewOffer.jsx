@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
 
 const NewOffer = ({ navigation }) => {
   const { t } = useTranslation('newOfferPage');
-  const { getUser, getUrl, request } = useStrapi();
+  const { getUser, getUrl, find, create } = useStrapi();
   const [contractsDesired, setContractsDesired] = useState([]);
   const container = useContainerDimensions();
   const [skills, setSkills] = useState(null);
@@ -37,17 +37,17 @@ const NewOffer = ({ navigation }) => {
 
   useEffect(async () => {
     try {
-      const res = await request('GET', '/job-contracts');
-      const result = await request('GET', 'skills');
+      const jobContracts = await find('/job-contracts');
+      const skills = await find('/skills');
       let tabSkills = [];
-      for (const skill of result) {
+      for (const skill of skills) {
         tabSkills.push({
           id: skill.id,
           item: skill.name,
         });
       }
       setSkills(tabSkills);
-      setContractsDesired(res);
+      setContractsDesired(jobContracts);
     } catch (e) {
       console.error(e);
       alert('An error occured.');
@@ -124,7 +124,7 @@ const NewOffer = ({ navigation }) => {
     };
 
     try {
-      await request('POST', '/recruiter/job-offers', { data: req });
+      await create('/recruiter/job-offers', req);
       navigation.navigate('HomePage');
     } catch (e) {
       console.error(e);

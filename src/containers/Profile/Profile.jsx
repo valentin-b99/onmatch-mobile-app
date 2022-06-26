@@ -75,7 +75,7 @@ const Profile = () => {
   const navigation = useNavigation();
   const container = useContainerDimensions();
   const { t } = useTranslation('profilePage');
-  const { getUrl, request, getUser } = useStrapi();
+  const { getUrl, findOne, getUser } = useStrapi();
   const { type } = getUser();
   const [info, setInfo] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -84,15 +84,14 @@ const Profile = () => {
     if (type && type === 'job_seeker') {
       try {
         setLoading(true);
-        return request('GET', '/job-seeker/me');
+        return findOne('/job-seeker', 'me');
       } catch (e) {
         console.error(e);
       }
     } else {
-      //TODO: changer par /recruiter/me quand ça sera créé
       try {
         setLoading(true);
-        return request('GET', '/job-seeker/me');
+        return findOne('/recruiter', 'me');
       } catch (e) {
         console.error(e);
       }
