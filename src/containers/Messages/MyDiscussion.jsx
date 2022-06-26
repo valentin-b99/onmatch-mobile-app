@@ -135,7 +135,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
   };
 
   const getMessageRoom = () => {
-    findOne('message-rooms', messageRoomId).then(res => {
+    findOne('message-rooms', messageRoomId.toString()).then(res => {
       setMessages(res.messages.map(message => ({
         id: message.id,
         msg: message.content,

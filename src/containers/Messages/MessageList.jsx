@@ -74,7 +74,7 @@ const MessageList = ({ navigation }) => {
 
   const getUsersInformations = async id => {
     try {
-      return findOne('user-informations', id);
+      return findOne('user-informations', id.toString());
     } catch (error) {
       console.error(error);
     }
@@ -87,11 +87,11 @@ const MessageList = ({ navigation }) => {
       const lastmessage = room.messages[room.messages.length - 1];
       const tmp = {
         id: room.id,
-        content: lastmessage.content,
-        created_at: lastmessage.created_at,
-        readed_at: lastmessage.readed_at,
+        content: lastmessage?.content || '',
+        created_at: lastmessage?.created_at || '',
+        readed_at: lastmessage?.readed_at || '',
         author: {
-          id: lastmessage.user,
+          id: lastmessage?.user || '',
         },
         recipient: {
           id: usersInformations[i].user.id,

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, StyleSheet, Text, Animated, PanResponder } from 'react-native';
+import { View, StyleSheet, Text, Animated, PanResponder, AppState } from 'react-native';
 import { FontAwesome, Fontisto } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
@@ -73,6 +73,24 @@ const Home = ({ navigation }) => {
 
   const cardHeight = useMemo(() => container.heightFull - 10 - 5 - 54 - 45 - 5, [container.heightFull]);
   // topBar.marginTop - topBar.marginBottom - Avatar size - RoundedIconButton size - buttonsBar.marginTop
+
+
+  useEffect(() => {
+    console.log('Home.jsx: useEffect');
+    const handleAppStateChange = nextAppState => {
+      if (nextAppState === 'active') {
+        console.log('App is in the foreground!');
+      }
+      if (nextAppState === 'background') {
+        console.log('App is in the background!');
+      }
+    };
+    AppState.addEventListener('change', handleAppStateChange);
+    return () => {
+      console.log('App is closing!');
+      handleAppStateChange.remove();
+    };
+  }, []);
 
   const getOffers = async limit => {
     if (!currentUser) return;
