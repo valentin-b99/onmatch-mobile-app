@@ -37,8 +37,8 @@ const CustomRoundInput = ({ placeholder = '', value, onChangeText, onBlur, style
     value={value}
     onChangeText={onChangeText}
     style={[styles.textRoundInput, style]}
-    onBlur={onBlur}>
-  </TextInput>
+    onBlur={onBlur}
+  />
 );
 
 export default CustomRoundInput;
