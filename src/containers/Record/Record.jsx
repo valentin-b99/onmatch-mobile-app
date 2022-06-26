@@ -179,16 +179,16 @@ const Record = ({ route, navigation }) => {
             <Text style={styles.textUpload}>Uploading...</Text>
           </View>
         )}
-        {recruiterVideo && <Video
-          ref={video}
-          style={styles.video}
-          source={{
-            uri: currentUser?.type !== 'recruiter' ? record : recruiterVideo,
-          }}
-          useNativeControls
-          resizeMode="contain"
-          isLooping={currentUser?.type !== 'recruiter'}
-        />}
+        {recruiterVideo && (
+          <Video
+            ref={video}
+            style={styles.video}
+            source={{ uri: currentUser?.type !== 'recruiter' ? record : recruiterVideo }}
+            useNativeControls
+            resizeMode="contain"
+            isLooping={currentUser?.type !== 'recruiter'}
+          />
+        )}
         {currentUser?.type !== 'recruiter' && <View style={{ alignItems: 'center' }}>
           <CustomButton
             onPress={() => sendVideo()}
