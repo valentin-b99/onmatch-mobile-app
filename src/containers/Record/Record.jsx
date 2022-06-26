@@ -174,9 +174,11 @@ const Record = ({ route, navigation }) => {
   if (record !== null || currentUser?.type === 'recruiter') {
     return (
       <View style={{ flex: 1 }}>
-        {uploading && <View style={styles.upload}>
-          <Text style={styles.textUpload}>Uploading...</Text>
-        </View>}
+        {uploading && (
+          <View style={styles.upload}>
+            <Text style={styles.textUpload}>Uploading...</Text>
+          </View>
+        )}
         {recruiterVideo && <Video
           ref={video}
           style={styles.video}
