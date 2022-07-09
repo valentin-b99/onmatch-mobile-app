@@ -7,11 +7,11 @@ import { Entypo } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
+import { useStrapi } from 'hooks/strapi';
 
 import QuestionCardPreInterview from 'components/Card/QuestionCard/QuestionCardPreInterview';
 import CustomButton from 'components/Button/CustomButton';
 import TextButton from 'components/Button/TextButton';
-import { useStrapi } from 'hooks/strapi';
 
 const styles = StyleSheet.create({
   fixedRatio: {
@@ -68,13 +68,13 @@ const styles = StyleSheet.create({
     height: 80,
     width: 80,
     borderRadius: 50,
-    backgroundColor: 'red',
+    backgroundColor: COLORS.RED,
   },
   upload: {
     position: 'absolute',
     height: '100%',
     width: '100%',
-    backgroundColor: '#000000AA',
+    backgroundColor: COLORS.BLACK_08,
     zIndex: 1000,
     display: 'flex',
     justifyContent: 'center',
@@ -176,7 +176,7 @@ const Record = ({ route, navigation }) => {
     return (
       <View style={{ flex: 1 }}>
         {uploading && <View style={styles.upload}>
-          <Text style={styles.textUpload}>Uploading...</Text>
+          <Text style={styles.textUpload}>{t('uploading')}</Text>
         </View>}
         {<Video
           ref={video}
@@ -188,7 +188,7 @@ const Record = ({ route, navigation }) => {
           resizeMode="contain"
           isLooping={currentUser?.type !== 'recruiter'}
         />}
-        {currentUser?.type !== 'recruiter' && <View style={{ alignItems: 'center' }}>
+        {(currentUser?.type !== 'recruiter') && <View style={{ alignItems: 'center' }}>
           <CustomButton
             onPress={() => sendVideo()}
           >

@@ -10,21 +10,20 @@ import {
   KeyboardAvoidingView,
   TouchableWithoutFeedback,
   Keyboard,
-  Dimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Entypo, MaterialCommunityIcons } from '@expo/vector-icons';
 import io from 'socket.io-client';
-import { useStrapi } from 'hooks/strapi';
 import { useTranslation } from 'react-i18next';
+
+import COLORS from 'constants/colors';
+import WINDOW from 'constants/window';
+import { useStrapi } from 'hooks/strapi';
+import Config from 'config';
+
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
-import COLORS from 'constants/colors';
 import MessageBubble from 'components/MessageBubble/MessageBubble';
-import Config from '../../../config';
-
-const windowWidth = Dimensions.get('window').width;
-const windowHeight = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
   container: {
@@ -33,21 +32,21 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   leftButton: {
-    marginTop: windowHeight * 0.01,
+    marginTop: WINDOW.height * 0.01,
   },
   topbar: {
     width: '100%',
-    height: windowHeight * 0.08,
+    height: WINDOW.height * 0.08,
     backgroundColor: COLORS.WHITE,
     flexDirection: 'row',
     paddingLeft: 10,
     zIndex: 1,
   },
   avatar: {
-    marginTop: windowHeight * 0.001,
+    marginTop: WINDOW.height * 0.001,
   },
   titleDate: {
-    marginTop: windowHeight * 0.001,
+    marginTop: WINDOW.height * 0.001,
     flexDirection: 'column',
     marginLeft: 15,
   },
@@ -68,20 +67,20 @@ const styles = StyleSheet.create({
   bandeau: {
     backgroundColor: COLORS.GREY_LIGHT,
     width: '100%',
-    height: windowHeight * 0.006,
+    height: WINDOW.height * 0.006,
   },
   content: {
-    height: windowHeight * 0.8,
+    height: WINDOW.height * 0.8,
     padding: 10,
     overflow: 'hidden',
   },
   BottomBar: {
     flexDirection: 'row',
-    marginTop: windowHeight * 0.01,
+    marginTop: WINDOW.height * 0.01,
     justifyContent: 'center',
   },
   input: {
-    maxWidth: windowWidth * 0.7,
+    maxWidth: WINDOW.width * 0.7,
     width: '100%',
     height: '100%',
     borderRadius: 13,
@@ -108,16 +107,13 @@ const styles = StyleSheet.create({
 const socket = io(Config.api.url);
 
 const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
+  const { t } = useTranslation('myDiscussionPage');
+  const { findOne, getUser, getUrl } = useStrapi();
+  const currentUser = getUser();
+  const scrollViewRef = useRef();
 
   const [text, setText] = useState('');
   const [messages, setMessages] = useState([]);
-  const { findOne, getUser, getUrl } = useStrapi();
-  const { t } = useTranslation();   // TODO : translate
-  const scrollViewRef = useRef();
-  const currentUser = getUser();
-  const firstName = recipient.firstName;
-  const lastName = recipient.lastName;
-  const activeTime = 'Actif il y a 2 heures'; // TODO
 
   const handleBack = () => navigation.goBack();
 
@@ -143,6 +139,10 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
         updated_at: message.updated_at,
       })));
     }).catch(() => alert('an error occured'));
+  };
+
+  const handleOnChangeText = txt => {
+    setText(txt);
   };
 
 
@@ -191,9 +191,10 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
               />
               <View style={styles.titleDate}>
                 <Text style={styles.title}>
-                  {t('common:fullName', { firstName, lastName })}
+                  {t('common:fullName', recipient)}
                 </Text>
-                <Text style={styles.activeTime}>{activeTime}</Text>
+                {/* TODO Will do it later */}
+                <Text style={styles.activeTime}>{t('activeTwoHoursAgo')}</Text>
               </View>
             </View>
             <View style={styles.bandeau} />
@@ -204,7 +205,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
               <View style={styles.content}>
                 <ScrollView
                   ref={scrollViewRef}
-                  onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: true })}
+                  onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
                 >
                   {messages.map(message => (
                     <MessageBubble
@@ -228,9 +229,9 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
                   <TextInput
                     style={styles.inputText}
                     placeholder="Aa"
-                    placeholderTextColor="rgba(68, 68, 68, 0.8)"
+                    placeholderTextColor={COLORS.GREY_08}
                     multiline
-                    onChangeText={txt => setText(txt)}
+                    onChangeText={handleOnChangeText}
                     value={text}
                   />
                 </View>

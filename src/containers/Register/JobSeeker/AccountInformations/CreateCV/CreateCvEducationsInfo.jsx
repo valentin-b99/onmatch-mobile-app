@@ -17,6 +17,7 @@ import CustomSwitch from 'components/Checkbox/CustomSwitch';
 import CustomPicker from 'components/Picker/CustomPicker';
 import EducationCard from 'components/Card/ExperienceCard';
 
+//@todo put it in the database and do an endpoint to add a diploma
 const DIPLOMAS = [
   {
     label: 'BEP',
