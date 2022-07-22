@@ -33,6 +33,7 @@ import Settings from '../containers/Settings/Settings';
 import NewOffer from '../containers/Offers/NewOffer';
 import ContactTake from '../containers/Record/ContactTake';
 import CreateCompany from '../containers/Register/JobSeeker/AccountInformations/CreateCompany';
+import JobSeekerApplications from '../containers/Offers/JobSeekerApplications';
 
 const Stack = createNativeStackNavigator();
 
@@ -97,6 +98,7 @@ const Navigation = () => {
             <Stack.Screen name="CvPage" component={Cv} />
             <Stack.Screen name="ApplicationListPage" component={ApplicationList} />
             <Stack.Screen name="OfferPage" component={Offer} />
+            <Stack.Screen name="JobSeekerApplications" component={JobSeekerApplications}/>
             {/* todo translate the headerTitle */}
             <Stack.Screen
               name="SettingsPage"

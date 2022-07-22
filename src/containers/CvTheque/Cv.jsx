@@ -13,6 +13,9 @@ import SkillCard from 'components/Card/SkillCard';
 import CustomAvatar from '../../components/Avatar/CustomAvatar';
 import CustomCard from '../../components/Card/CustomCard';
 import { useStrapi } from '../../hooks/strapi';
+import QuestionCardApplication from '../../components/Card/QuestionCard/QuestionCardApplication';
+import CustomButton from '../../components/Button/CustomButton';
+import { getUser } from '../../redux/user/selector';
 
 const styles = StyleSheet.create({
   container: {
@@ -93,11 +96,13 @@ const styles = StyleSheet.create({
   },
 });
 
-const Cv = ({ navigation, route: { params: { id, me } } }) => {
+const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicationId } } }) => {
   const { t } = useTranslation('cv');
   const [cv, setCv] = useState(null);
   const [loading, setLoading] = useState(false);
-  const { findOne, getUrl } = useStrapi();
+  const [questions, setQuestions] = useState([false, null]);
+  const { request, getUrl, getUser, create } = useStrapi();
+  const currentUser = getUser();
 
   useEffect(() => {
     if (id) return;
@@ -110,10 +115,40 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
     try {
       setLoading(true);
       const result = await findOne(endpoint, id);
+      if (jobApplication) {
+        const { questions } = await request('GET', `/job-seeker/job-offers/${jobApplicationId}`);
+        setQuestions([true, questions]);
+      }
       setCv(result);
       setLoading(false);
     } catch (e) {
       console.error(e);
+    }
+  };
+
+  const questionPressed = (step, question, applicationId) => {
+    navigation.navigate('RecordPage', {
+      step: step,
+      question: question,
+      applicationId: applicationId,
+    });
+  };
+
+  const handleSendTo = async () => {
+    try {
+      await request('POST', 'message-rooms', {
+        data: {
+          uuid: id.toString() + '-' +  currentUser.user.id.toString(),
+          users: [
+            id,
+            currentUser.user.id,
+          ],
+        },
+      }).then(() => {
+        navigation.navigate('MessageListPage');
+      });
+    } catch (e) {
+      navigation.navigate('MessageListPage');
     }
   };
 
@@ -132,7 +167,7 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
     >
       <View style={styles.container}>
         <View style={styles.header}>
-          <CustomAvatar uri={getUrl(cv?.avatar)} size="large" editable={me} onPress={() => alert('coming soon')} />
+          <CustomAvatar uri={getUrl(cv?.avatar)} size="large" editable={me} onPress={() => alert('coming soon')}/>
           <Text style={styles.headerTitle}>{`${cv?.firstName} ${cv?.lastName}`}</Text>
           <Text style={styles.headerCompany}>{`${cv?.title}, ${cv?.city}`}</Text>
         </View>
@@ -198,6 +233,30 @@ const Cv = ({ navigation, route: { params: { id, me } } }) => {
               />
             ))}
           </View>
+          {questions[0] && <View style={{ marginBottom: 70 }}>
+            <TitleText style={styles.title}>Pré-entretien</TitleText>
+            {questions[1]?.map(({ id, text }, i) => (
+              <QuestionCardApplication
+                key={id}
+                t={t}
+                number={i + 1}
+                onPress={() => {
+                  questionPressed(i + 1, { id, text }, id);
+                }}
+              >
+                {text}
+              </QuestionCardApplication>
+            ))}
+            <CustomButton
+              onPress={handleSendTo}>
+              {t('sendMessageTo', { name: cv?.firstName })}
+            </CustomButton>
+            <CustomButton
+              invertColor
+              onPress={() => null}>
+              {t('refuse', { name: cv?.firstName })}
+            </CustomButton>
+          </View>}
         </View>
       </View>
     </Layout>

@@ -121,6 +121,12 @@ const Home = ({ navigation }) => {
           job_offer: card.id,
           status: 'unlike',
         });
+        } else {
+          await request('patch', '/recruiter/job-seekers/application/' + card.job_seeker_application_id, {
+            data: {
+              status: 'refused',
+            },
+          });
         }
         removeTopCard();
       } catch (e) {
@@ -137,6 +143,12 @@ const Home = ({ navigation }) => {
         status: 'like',
       });
       navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
+      } else {
+        await request('patch', '/recruiter/job-seekers/application/' + card.job_seeker_application_id, {
+          data: {
+            status: 'liked',
+          },
+        });
       }
       removeTopCard();
     } catch (e) {

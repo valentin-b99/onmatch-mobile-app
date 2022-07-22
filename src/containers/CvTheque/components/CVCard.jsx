@@ -8,6 +8,7 @@ import SkillCard from '../../../components/Card/SkillCard';
 
 import jobSeekerConnected from '../../../mockData/jobSeekerConnected';
 import { useStrapi } from '../../../hooks/strapi';
+import { Icon } from 'react-native-elements';
 
 const styles = StyleSheet.create({
   iconStatus: {
@@ -90,9 +91,27 @@ const CVCard = ({
   onPress,
   profession,
   skills,
+  status = null,
   longPressBottomModalProps,
 }) => {
   const { getUrl } = useStrapi();
+
+  const getStatusIcon = status => {
+    switch (status) {
+      case 'waiting':
+        return <Icon name="pending" color={COLORS.ORANGE}/>;
+      case 'liked':
+        return <Icon name="thumb-up" color={COLORS.GREEN}/>;
+      case 'accepted':
+        return <Icon name="thumb-up" color={COLORS.GREEN}/>;
+      case 'refused':
+        return <Icon name="thumb-down" color={COLORS.RED}/>;
+      case 'pre_interview_viwed':
+        return <Icon name="visibility" color={COLORS.BLUE}/>;
+      default:
+        return <Icon name="stop"/>;
+    }
+  };
 
   return (
     <CustomCard
@@ -101,15 +120,22 @@ const CVCard = ({
       longPressBottomModalProps={longPressBottomModalProps}
     >
       <View style={styles.topLine}>
-        <CustomAvatar uri={getUrl(avatar)} />
+        <CustomAvatar uri={getUrl(avatar)}/>
         <View style={styles.details}>
-          <Text style={styles.name}>
-            {t('common:fullName', { firstName, lastName })}
-          </Text>
-          <Text style={styles.prof}>
-            {profession}
-          </Text>
-          <View style={styles.skills}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <View style={{ flexDirection: 'column' }}>
+              <Text style={styles.name}>
+                {t('common:fullName', { firstName, lastName })}
+              </Text>
+              <Text style={styles.prof}>
+                {profession}
+              </Text>
+            </View>
+            {status && <Text style={styles.prof}>
+              {getStatusIcon(status)}
+            </Text>}
+          </View>
+          <View style={[styles.skills]}>
             {skills.slice(0, 5).map(skill => (
               <SkillCard
                 key={skill.id}

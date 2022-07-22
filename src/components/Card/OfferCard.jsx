@@ -30,6 +30,9 @@ const styles = StyleSheet.create({
   statusRefused: {
     color: COLORS.RED,
   },
+  statusLiked: {
+    color: COLORS.BLUE,
+  },
   logo: {
     maxHeight: 50,
     maxWidth: '50%',
@@ -59,6 +62,7 @@ export const STATUS_MAPPING = {
   interviewViewed: styles.statusInterviewViewed,
   accepted: styles.statusAccepted,
   refused: styles.statusRefused,
+  liked: styles.statusLiked,
 };
 
 /**

@@ -31,6 +31,7 @@ export default {
       interviewViewed: 'Pré-entretien visionnée',
       accepted: 'Acceptée',
       refused: 'Refusée',
+      liked: 'Aimé',
       none: '',
     },
     viewOffer: 'Voir l\'offre',
@@ -321,6 +322,8 @@ export default {
     educations: 'Études',
     experiences: 'Expériences',
     skills: 'Compétences',
+    sendMessageTo: 'Envoyer un message à {{name}}',
+    refuse: 'Refuser {{name}}',
     card: {
       diploma: 'Niveau',
       domain: 'Diplôme',
