@@ -187,7 +187,7 @@ export const useStrapi = () => {
    * @returns Promise
    */
   const findOne = (endpoint, id, params = {}) =>
-    request('get', join('/', endpoint, id), { params });
+    request('get', join('/', endpoint, id.toString()), { params });
 
   /**
    * Create a {content-type} entry
@@ -209,8 +209,8 @@ export const useStrapi = () => {
    * @param  {AxiosRequestConfig['params']} params? - Filter and order queries
    * @returns Promise
    */
-  const update = (endpoint, id= '', data, params = {}) =>
-    request('patch', join('/', endpoint, id), { data: { data }, params });
+  const update = (endpoint, id = '', data, params = {}) =>
+    request('patch', join('/', endpoint, id.toString()), { data: { data }, params });
 
   /**
    * Delete en entry
@@ -221,7 +221,7 @@ export const useStrapi = () => {
    * @returns Promise
    */
   const _delete = (endpoint, id = '', params = {}) =>
-    request('delete', join('/', endpoint, id), { params });
+    request('delete', join('/', endpoint, id.toString()), { params });
 
   /**
    * Refresh local data of the logged-in user
