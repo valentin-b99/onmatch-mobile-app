@@ -56,12 +56,12 @@ const Navigation = () => {
         ) : !currentUser.confirmed ? (
           currentUser.type === 'job_seeker' ? (
             <>
-              <Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo}/>
+              <Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />
               <Stack.Screen
                 name="JobSeeker/AccountInformations/CreateCV/MandatoryInfoPage"
                 component={CreateCvMandatoryInfo}
               />
-              <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice}/>
+              <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice} />
               <Stack.Screen
                 name="JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage"
                 component={CreateCvEducationsInfo}
@@ -82,12 +82,12 @@ const Navigation = () => {
                 name="JobSeeker/AccountInformations/CreateCV/MandatoryInfoPage"
                 component={CreateCvMandatoryInfo}
               />
-              <Stack.Screen name="Recruiter/CreateCompany" component={CreateCompany}/>
+              <Stack.Screen name="Recruiter/CreateCompany" component={CreateCompany} />
             </>
           )
         ) : (
           <>
-            <Stack.Screen name="HomePage" component={Home}/>
+            <Stack.Screen name="HomePage" component={Home} />
             {/*<Stack.Screen name="HomePage" component={ContactTake}/>*/}
 
             {/*<Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />*/}
@@ -98,7 +98,7 @@ const Navigation = () => {
             <Stack.Screen name="CvPage" component={Cv} />
             <Stack.Screen name="ApplicationListPage" component={ApplicationList} />
             <Stack.Screen name="OfferPage" component={Offer} />
-            <Stack.Screen name="JobSeekerApplications" component={JobSeekerApplications}/>
+            <Stack.Screen name="JobSeekerApplications" component={JobSeekerApplications} />
             {/* todo translate the headerTitle */}
             <Stack.Screen
               name="SettingsPage"
@@ -110,10 +110,10 @@ const Navigation = () => {
             <Stack.Screen
               name="RecordPage"
               component={Record}
-              initialParams={{ step: null, question: null, applicationId: null }}/>
-            <Stack.Screen name="MydiscussionPage" component={Mydiscussion}/>
-            <Stack.Screen name="PreEntretienPage" component={PreEntretien}/>
-            <Stack.Screen name="ContactTakePage" component={ContactTake}/>
+              initialParams={{ step: null, question: null, applicationId: null }} />
+            <Stack.Screen name="MydiscussionPage" component={Mydiscussion} />
+            <Stack.Screen name="PreEntretienPage" component={PreEntretien} />
+            <Stack.Screen name="ContactTakePage" component={ContactTake} />
           </>
         )}
       </Stack.Navigator>

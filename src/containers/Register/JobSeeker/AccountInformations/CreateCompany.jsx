@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import * as DocumentPicker from 'expo-document-picker';
@@ -8,7 +8,6 @@ import CustomInput from '../../../../components/Input/CustomInput';
 import CustomAvatar from '../../../../components/Avatar/CustomAvatar';
 import CustomButton from '../../../../components/Button/CustomButton';
 import { useStrapi } from '../../../../hooks/strapi';
-import RequiredFields from '../../../../components/Text/RequiredFields';
 
 const styles = StyleSheet.create({
   container: {
@@ -34,7 +33,7 @@ const COMPANY_INFO = [
 
 const CreateCompany = () => {
   const { t } = useTranslation('createCompany');
-  const { request, uploadMedia, getUser, fetchUser } = useStrapi();
+  const { create, uploadMedia, getUser, fetchUser, update } = useStrapi();
   const [info, setInfo] = useState({
     ...COMPANY_INFO.reduce((acc, k) => ({ ...acc, [k]: '' }), {}),
   });
@@ -56,20 +55,16 @@ const CreateCompany = () => {
     try {
       checkIfEmpty();
       const file = await uploadMedia(avatar?.uri, avatar?.mimeType, avatar?.name);
-      const entreprise = await request('POST', 'companies', {
-        data: {
-          ...info,
-          logo: file?.[0]?.id ?? 14, //14 = id par défaut
-          user: currentUser.user.id,
-        },
+      const entreprise = await create('companies', {
+        ...info,
+        logo: file?.[0]?.id ?? 14, //14 = id par défaut
+        user: currentUser.user.id,
       });
-      await request('POST', 'recruiter-informations', {
-        data: {
-          user: currentUser.user.id,
-          company: entreprise.id,
-        },
+      await create('recruiter-informations', {
+        user: currentUser.user.id,
+        company: entreprise.id,
       });
-      await request('PATCH', 'user-informations/confirmUser', { data: { confirmed: true } });
+      await update('/user-informations', 'confirmUser', { confirmed: true });
       fetchUser();
     } catch (e) {
       console.error(e);
@@ -79,7 +74,7 @@ const CreateCompany = () => {
 
   return (
     <Layout type="wave" hideNavbar containerStyle={styles.container}>
-      <Header subtitle={t('subtitle')} helper={t('helper')}/>
+      <Header subtitle={t('subtitle')} helper={t('helper')} />
       <View>
         <CustomAvatar
           size="large"

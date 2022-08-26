@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
 const Home = ({ navigation }) => {
   const { t } = useTranslation('homePage');
   const container = useContainerDimensions();
-  const { getUser, find, create, getUrl } = useStrapi();
+  const { getUser, find, create, getUrl, update } = useStrapi();
   const currentUser = getUser();
 
   const [cards, setCards] = useState([]);
@@ -117,12 +117,12 @@ const Home = ({ navigation }) => {
     if (isDislike) {
       try {
         if (currentUser?.type !== 'recruiter') {
-        await create('/job-seeker/job-offer-status', {
-          job_offer: card.id,
-          status: 'unlike',
-        });
+          await create('/job-seeker/job-offer-status', {
+            job_offer: card.id,
+            status: 'unlike',
+          });
         } else {
-          await request('patch', '/recruiter/job-seekers/application/' + card.job_seeker_application_id, {
+          await update('/recruiter/job-seekers/application/', card.job_seeker_application_id, {
             data: {
               status: 'refused',
             },
@@ -138,13 +138,17 @@ const Home = ({ navigation }) => {
     }
     try {
       if (currentUser?.type !== 'recruiter') {
-      await create('/job-seeker/job-offer-status', {
-        job_offer: card.id,
-        status: 'like',
-      });
-      navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
+        await create('/job-seeker/job-offer-status', {
+          job_offer: card.id,
+          status: 'like',
+        });
+        navigation.navigate('PreEntretienPage', {
+          offerId: card.id,
+          companyName: card.company.name,
+          title: card.title,
+        });
       } else {
-        await request('patch', '/recruiter/job-seekers/application/' + card.job_seeker_application_id, {
+        await update('/recruiter/job-seekers/application/', card.job_seeker_application_id, {
           data: {
             status: 'liked',
           },
@@ -162,11 +166,15 @@ const Home = ({ navigation }) => {
 
     try {
       if (currentUser?.type !== 'recruiter') {
-      await create('/job-seeker/job-offer-status', {
-        job_offer: card.id,
-        status: 'favourite',
-      });
-      navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
+        await create('/job-seeker/job-offer-status', {
+          job_offer: card.id,
+          status: 'favourite',
+        });
+        navigation.navigate('PreEntretienPage', {
+          offerId: card.id,
+          companyName: card.company.name,
+          title: card.title,
+        });
       }
       removeTopCard();
     } catch (e) {
@@ -247,7 +255,7 @@ const Home = ({ navigation }) => {
             onPress={() => navigation.navigate('ProfilePage')}
           />
           <View style={styles.topBarText}>
-            <TextLogo height={20}/>
+            <TextLogo height={20} />
             <Text style={styles.username}>
               {t('common:fullName', { firstName: currentUser?.first_name, lastName: currentUser?.last_name })}
             </Text>
@@ -269,15 +277,15 @@ const Home = ({ navigation }) => {
                 {...dragHandlers}
               >
                 {currentUser.type === 'job_seeker' ? (
-                  <JobSeekerOfferContent data={data}/>
+                  <JobSeekerOfferContent data={data} />
                 ) : (
-                  <RecruiterOfferContent data={data}/>
+                  <RecruiterOfferContent data={data} />
                 )}
               </SwipableCard>
             );
           })}
           <View style={styles.backCardWrapper}>
-            <CustomCard shadow="strong" style={styles.backCard}/>
+            <CustomCard shadow="strong" style={styles.backCard} />
           </View>
         </View>
         <View style={styles.buttonsBar}>

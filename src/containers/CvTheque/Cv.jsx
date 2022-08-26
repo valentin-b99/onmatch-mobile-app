@@ -15,7 +15,6 @@ import CustomCard from '../../components/Card/CustomCard';
 import { useStrapi } from '../../hooks/strapi';
 import QuestionCardApplication from '../../components/Card/QuestionCard/QuestionCardApplication';
 import CustomButton from '../../components/Button/CustomButton';
-import { getUser } from '../../redux/user/selector';
 
 const styles = StyleSheet.create({
   container: {
@@ -101,7 +100,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
   const [cv, setCv] = useState(null);
   const [loading, setLoading] = useState(false);
   const [questions, setQuestions] = useState([false, null]);
-  const { request, getUrl, getUser, create } = useStrapi();
+  const { getUrl, getUser, create, findOne } = useStrapi();
   const currentUser = getUser();
 
   useEffect(() => {
@@ -116,7 +115,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
       setLoading(true);
       const result = await findOne(endpoint, id);
       if (jobApplication) {
-        const { questions } = await request('GET', `/job-seeker/job-offers/${jobApplicationId}`);
+        const { questions } = await findOne('/job-seeker/job-offers/', jobApplicationId);
         setQuestions([true, questions]);
       }
       setCv(result);
@@ -136,14 +135,12 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
 
   const handleSendTo = async () => {
     try {
-      await request('POST', 'message-rooms', {
-        data: {
-          uuid: id.toString() + '-' +  currentUser.user.id.toString(),
-          users: [
-            id,
-            currentUser.user.id,
-          ],
-        },
+      await create('message-rooms', {
+        uuid: id.toString() + '-' + currentUser.user.id.toString(),
+        users: [
+          id,
+          currentUser.user.id,
+        ],
       }).then(() => {
         navigation.navigate('MessageListPage');
       });
@@ -167,7 +164,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
     >
       <View style={styles.container}>
         <View style={styles.header}>
-          <CustomAvatar uri={getUrl(cv?.avatar)} size="large" editable={me} onPress={() => alert('coming soon')}/>
+          <CustomAvatar uri={getUrl(cv?.avatar)} size="large" editable={me} onPress={() => alert('coming soon')} />
           <Text style={styles.headerTitle}>{`${cv?.firstName} ${cv?.lastName}`}</Text>
           <Text style={styles.headerCompany}>{`${cv?.title}, ${cv?.city}`}</Text>
         </View>

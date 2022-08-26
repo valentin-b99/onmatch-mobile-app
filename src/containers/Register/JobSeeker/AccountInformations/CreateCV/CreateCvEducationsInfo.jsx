@@ -111,7 +111,7 @@ const CreateCvEducationsInfo = ({ navigation }) => {
 
   useEffect(async () => {
     setSave([]);
-    const res = await request('GET', 'educations/me');
+    const res = await find('educations/me');
     res?.map(value => setSave(current => [...current, {
       diploma: value?.title ?? '',
       city: value?.city ?? '',
@@ -151,7 +151,7 @@ const CreateCvEducationsInfo = ({ navigation }) => {
 
   const handleSubmit = async () => {
     try {
-      Promise.all(save?.map(async info => await request('POST', 'educations/addEducation', { data: { info } })));
+      Promise.all(save?.map(async info => await create('educations/addEducation', { info })));
       navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfoPage');
     } catch (e) {
       console.error(e);
@@ -192,8 +192,8 @@ const CreateCvEducationsInfo = ({ navigation }) => {
       loading={loading}
     >
       <View>
-        <Header subtitle={t('subtitle')} helper={t('helper')}/>
-        <RequiredFields t={t}/>
+        <Header subtitle={t('subtitle')} helper={t('helper')} />
+        <RequiredFields t={t} />
         <View style={styles.container}>
           {save?.map(experience => (
             <EducationCard

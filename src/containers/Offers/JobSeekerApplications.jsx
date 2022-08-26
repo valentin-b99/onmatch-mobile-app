@@ -39,7 +39,7 @@ const JobSeekerApplications = ({ navigation }) => {
   const { t } = useTranslation('jobSeekerApplications');
   const container = useContainerDimensions();
   const { params } = useRoute();
-  const { request, getUrl, getUser } = useStrapi();
+  const { findOne, getUrl, getUser } = useStrapi();
 
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -50,7 +50,7 @@ const JobSeekerApplications = ({ navigation }) => {
 
   const getAllApplications = async () => {
     setLoading(true);
-    await request('GET', '/recruiter/job-offers/applications/' + params.id)
+    await findOne('/recruiter/job-offers/applications/', params.id)
       .then(response => {
         setJobSeekers(response);
       })
@@ -98,7 +98,12 @@ const JobSeekerApplications = ({ navigation }) => {
               profession={value.user.title}
               skills={value.user.skills}
               status={value.status}
-              onPress={() => navigation.navigate('CvPage', { id: value.user.id, me: false, jobApplication: true, jobApplicationId: params.id })}
+              onPress={() => navigation.navigate('CvPage', {
+                id: value.user.id,
+                me: false,
+                jobApplication: true,
+                jobApplicationId: params.id,
+              })}
               longPressBottomModalProps={{
                 title: t('bottomModalTitle'),
                 buttons: [

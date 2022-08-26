@@ -55,7 +55,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
 
   useEffect(async () => {
     setSave([]);
-    const res = await request('GET', 'experiences/me');
+    const res = await find('experiences/me');
     res?.map(value => setSave(current => [...current, {
       description: value?.description ?? '',
       city: value?.city ?? '',
@@ -112,7 +112,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
 
   const handleSubmit = async () => {
     try {
-      Promise.all(save?.map(async info => await request('POST', 'experiences/addExperience', { data: { info } })));
+      Promise.all(save?.map(async info => await create('experiences/addExperience', { info })));
       navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfoPage');
     } catch (e) {
       console.error(e);

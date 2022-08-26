@@ -37,7 +37,7 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
   const [image, setImage] = useState(null);
   const [date, setDate] = useState(new Date());
   const [displayDate, setDisplayDate] = useState(false);
-  const { request, uploadMedia, getUser } = useStrapi();
+  const { find, uploadMedia, create, getUser } = useStrapi();
   const currentUser = getUser();
 
   const [info, setInfo] = useState({
@@ -45,7 +45,7 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
   });
 
   useEffect(async () => {
-    const res = await request('GET', 'user-informations/me');
+    const res = await find('user-informations/me');
     res?.birth_date && setDate(new Date(res?.birth_date));
     setInfo({
       ...info,
@@ -87,13 +87,10 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
     try {
       checkIfEmpty();
       const file = await uploadMedia(image?.uri, image?.mimeType, image?.name);
-      const data = {
+
+      await create('userInformations/addUserInfo', {
         ...info,
         avatar: file?.[0]?.id ?? 14,
-      };
-
-      await request('POST', 'userInformations/addUserInfo', {
-        data,
       });
       if (currentUser.type === 'recruiter')
         navigation.navigate('Recruiter/CreateCompany');
@@ -113,10 +110,10 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
       scrollable
     >
       <View>
-        {currentUser.type === 'recruiter' && <Header subtitle={t('subtitle_rec')} helper={t('helper_rec')}/>}
-        {currentUser.type === 'job_seeker' && <Header subtitle={t('subtitle_js')} helper={t('helper_js')}/>}
+        {currentUser.type === 'recruiter' && <Header subtitle={t('subtitle_rec')} helper={t('helper_rec')} />}
+        {currentUser.type === 'job_seeker' && <Header subtitle={t('subtitle_js')} helper={t('helper_js')} />}
         <View style={styles.container}>
-          <RequiredFields t={t}/>
+          <RequiredFields t={t} />
           <CustomAvatar
             editable
             size="large"
@@ -125,7 +122,7 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
             onPress={async () => {
               const result = await DocumentPicker.getDocumentAsync();
               setImage(result);
-            }}/>
+            }} />
           {MANDATORY_INFO.map(key => (
             <CustomInput
               t={t}
@@ -154,7 +151,6 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
             testID="dateTimePicker"
             onChange={onChange}
           />}
-          {console.log(date)}
           <Text>{date && date.toLocaleString()}</Text>
           <HelperText grey style={{ marginTop: 5, marginBottom: 35 }}>
             {t('persoInfo')}

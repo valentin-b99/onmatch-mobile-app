@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
 const Record = ({ route, navigation }) => {
   const { step, question, applicationId } = route.params;
   const { t } = useTranslation('recordPage');
-  const { find, create, delete: del, uploadMedia, getUser, getUrl } = useStrapi();
+  const { findOne, create, delete: del, uploadMedia, getUser, getUrl } = useStrapi();
 
   const [hasAudioPermission, setHasAudioPermission] = useState(null);
   const [hasCameraPermission, setHasCameraPermission] = useState(null);
@@ -106,8 +106,8 @@ const Record = ({ route, navigation }) => {
   useEffect(async () => {
     if (currentUser?.type === 'recruiter' && recruiterVideo === null) {
       setUploading(true);
-      const question = await request('GET', '/recruiter/job-offer-answers/' + route.params.question?.id);
-      const { url } = await request('GET', '/upload/files/' + question[question.length - 1]?.video?.id);
+      const question = await findOne('/recruiter/job-offer-answers/', route.params.question?.id);
+      const { url } = await findOne('/upload/files/', question[question.length - 1]?.video?.id);
       setRecruiterVideo(getUrl(url));
       setUploading(false);
     }

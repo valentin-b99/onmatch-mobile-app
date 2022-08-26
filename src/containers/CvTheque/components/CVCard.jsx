@@ -1,6 +1,7 @@
 import React from 'react';
 import { Entypo } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
+import { Icon } from 'react-native-elements';
 import CustomCard from '../../../components/Card/CustomCard';
 import CustomAvatar from '../../../components/Avatar/CustomAvatar';
 import COLORS from '../../../constants/colors';
@@ -8,7 +9,6 @@ import SkillCard from '../../../components/Card/SkillCard';
 
 import jobSeekerConnected from '../../../mockData/jobSeekerConnected';
 import { useStrapi } from '../../../hooks/strapi';
-import { Icon } from 'react-native-elements';
 
 const styles = StyleSheet.create({
   iconStatus: {
@@ -99,17 +99,17 @@ const CVCard = ({
   const getStatusIcon = status => {
     switch (status) {
       case 'waiting':
-        return <Icon name="pending" color={COLORS.ORANGE}/>;
+        return <Icon name="pending" color={COLORS.ORANGE} />;
       case 'liked':
-        return <Icon name="thumb-up" color={COLORS.GREEN}/>;
+        return <Icon name="thumb-up" color={COLORS.GREEN} />;
       case 'accepted':
-        return <Icon name="thumb-up" color={COLORS.GREEN}/>;
+        return <Icon name="thumb-up" color={COLORS.GREEN} />;
       case 'refused':
-        return <Icon name="thumb-down" color={COLORS.RED}/>;
+        return <Icon name="thumb-down" color={COLORS.RED} />;
       case 'pre_interview_viwed':
-        return <Icon name="visibility" color={COLORS.BLUE}/>;
+        return <Icon name="visibility" color={COLORS.BLUE} />;
       default:
-        return <Icon name="stop"/>;
+        return <Icon name="stop" />;
     }
   };
 
@@ -120,7 +120,7 @@ const CVCard = ({
       longPressBottomModalProps={longPressBottomModalProps}
     >
       <View style={styles.topLine}>
-        <CustomAvatar uri={getUrl(avatar)}/>
+        <CustomAvatar uri={getUrl(avatar)} />
         <View style={styles.details}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <View style={{ flexDirection: 'column' }}>
