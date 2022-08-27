@@ -12,7 +12,7 @@ import CustomButton from 'components/Button/CustomButton';
 import ExperienceCard from 'components/Card/ExperienceCard';
 
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { useStrapi } from '../../../../../hooks/strapi';
+import { useStrapi } from 'hooks/strapi';
 
 const EXPERIENCES_INFO = [
   'titleOfFormation',

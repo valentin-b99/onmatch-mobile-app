@@ -2,13 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import { useRoute } from '@react-navigation/native';
-import Layout from '../../components/Layout/Layout';
-import CustomRoundInput from '../../components/Input/CustomRoundInput';
-import { useContainerDimensions } from '../../hooks/container';
-import { useStrapi } from '../../hooks/strapi';
-import COLORS from '../../constants/colors';
-import CVCard from '../CvTheque/components/CVCard';
-import CustomButton from '../../components/Button/CustomButton';
+import Layout from 'components/Layout/Layout';
+import CustomRoundInput from 'components/Input/CustomRoundInput';
+import { useContainerDimensions } from 'hooks/container';
+import { useStrapi } from 'hooks/strapi';
+import COLORS from 'constants/colors';
+import CVCard from 'containers/CvTheque/components/CVCard';
+import CustomButton from 'components/Button/CustomButton';
 
 const styles = StyleSheet.create({
   container: {

@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import * as DocumentPicker from 'expo-document-picker';
-import Layout from '../../../../components/Layout/Layout';
-import Header from '../../../../components/Header/Header';
-import CustomInput from '../../../../components/Input/CustomInput';
-import CustomAvatar from '../../../../components/Avatar/CustomAvatar';
-import CustomButton from '../../../../components/Button/CustomButton';
-import { useStrapi } from '../../../../hooks/strapi';
+import Layout from 'components/Layout/Layout';
+import Header from 'components/Header/Header';
+import CustomInput from 'components/Input/CustomInput';
+import CustomAvatar from 'components/Avatar/CustomAvatar';
+import CustomButton from 'components/Button/CustomButton';
+import { useStrapi } from 'hooks/strapi';
 
 const styles = StyleSheet.create({
   container: {

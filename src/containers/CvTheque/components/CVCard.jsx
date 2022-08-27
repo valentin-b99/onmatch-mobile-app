@@ -2,13 +2,13 @@ import React from 'react';
 import { Entypo } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from 'react-native-elements';
-import CustomCard from '../../../components/Card/CustomCard';
-import CustomAvatar from '../../../components/Avatar/CustomAvatar';
-import COLORS from '../../../constants/colors';
-import SkillCard from '../../../components/Card/SkillCard';
+import CustomCard from 'components/Card/CustomCard';
+import CustomAvatar from 'components/Avatar/CustomAvatar';
+import COLORS from 'constants/colors';
+import SkillCard from 'components/Card/SkillCard';
 
-import jobSeekerConnected from '../../../mockData/jobSeekerConnected';
-import { useStrapi } from '../../../hooks/strapi';
+import jobSeekerConnected from 'mockData/jobSeekerConnected';
+import { useStrapi } from 'hooks/strapi';
 
 const styles = StyleSheet.create({
   iconStatus: {

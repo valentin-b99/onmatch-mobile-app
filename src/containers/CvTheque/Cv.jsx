@@ -10,11 +10,11 @@ import Layout from 'components/Layout/Layout';
 import TitleText from 'components/Text/TitleText';
 import Label from 'components/Text/Label';
 import SkillCard from 'components/Card/SkillCard';
-import CustomAvatar from '../../components/Avatar/CustomAvatar';
-import CustomCard from '../../components/Card/CustomCard';
-import { useStrapi } from '../../hooks/strapi';
-import QuestionCardApplication from '../../components/Card/QuestionCard/QuestionCardApplication';
-import CustomButton from '../../components/Button/CustomButton';
+import CustomAvatar from 'components/Avatar/CustomAvatar';
+import CustomCard from 'components/Card/CustomCard';
+import { useStrapi } from 'hooks/strapi';
+import QuestionCardApplication from 'components/Card/QuestionCard/QuestionCardApplication';
+import CustomButton from 'components/Button/CustomButton';
 
 const styles = StyleSheet.create({
   container: {

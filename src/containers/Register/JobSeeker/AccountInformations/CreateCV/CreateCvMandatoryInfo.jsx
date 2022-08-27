@@ -12,8 +12,8 @@ import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import * as DocumentPicker from 'expo-document-picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { useStrapi } from '../../../../../hooks/strapi';
-import CustomAvatar from '../../../../../components/Avatar/CustomAvatar';
+import { useStrapi } from 'hooks/strapi';
+import CustomAvatar from 'components/Avatar/CustomAvatar';
 
 const MANDATORY_INFO = [
   'firstName',

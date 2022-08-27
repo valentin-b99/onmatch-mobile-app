@@ -26,14 +26,14 @@ import Offer from 'containers/Offers/Offer';
 import MessageList from 'containers/Messages/MessageList';
 import Mydiscussion from 'containers/Messages/MyDiscussion';
 import PreEntretien from 'containers/PreEntretien/PreEntretien';
-import CvTheque from '../containers/CvTheque/CvTheque';
-import Cv from '../containers/CvTheque/Cv';
-import Record from '../containers/Record/Record';
-import Settings from '../containers/Settings/Settings';
-import NewOffer from '../containers/Offers/NewOffer';
-import ContactTake from '../containers/Record/ContactTake';
-import CreateCompany from '../containers/Register/JobSeeker/AccountInformations/CreateCompany';
-import JobSeekerApplications from '../containers/Offers/JobSeekerApplications';
+import CvTheque from 'containers/CvTheque/CvTheque';
+import Cv from 'containers/CvTheque/Cv';
+import Record from 'containers/Record/Record';
+import Settings from 'containers/Settings/Settings';
+import NewOffer from 'containers/Offers/NewOffer';
+import ContactTake from 'containers/Record/ContactTake';
+import CreateCompany from 'containers/Register/JobSeeker/AccountInformations/CreateCompany';
+import JobSeekerApplications from 'containers/Offers/JobSeekerApplications';
 
 const Stack = createNativeStackNavigator();
 
