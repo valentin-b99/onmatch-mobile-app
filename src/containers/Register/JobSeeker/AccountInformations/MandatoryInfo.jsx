@@ -4,12 +4,13 @@ import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
 
+import { useStrapi } from 'hooks/strapi';
+
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
 import CustomCheckbox from 'components/Checkbox/CustomCheckbox';
 import CustomButton from 'components/Button/CustomButton';
 import CustomMultiSlider from 'components/Slider/CustomSlider';
-import { useStrapi } from '../../../../hooks/strapi';
 
 
 const styles = StyleSheet.create({

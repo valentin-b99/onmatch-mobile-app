@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import DateTimePicker from '@react-native-community/datetimepicker';
 
 import WINDOW from 'constants/window';
+
+import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
@@ -10,9 +13,6 @@ import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import ExperienceCard from 'components/Card/ExperienceCard';
-
-import DateTimePicker from '@react-native-community/datetimepicker';
-import { useStrapi } from 'hooks/strapi';
 
 const EXPERIENCES_INFO = [
   'titleOfFormation',

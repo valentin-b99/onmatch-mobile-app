@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import DateTimePicker from '@react-native-community/datetimepicker';
 
 import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
+
+import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
@@ -11,10 +14,8 @@ import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import CustomSwitch from 'components/Checkbox/CustomSwitch';
-import DateTimePicker from '@react-native-community/datetimepicker';
-import { useStrapi } from 'hooks/strapi';
 import CustomPicker from 'components/Picker/CustomPicker';
-import { default as EducationCard } from 'components/Card/ExperienceCard';
+import EducationCard from 'components/Card/ExperienceCard';
 
 const DIPLOMAS = [
   {
