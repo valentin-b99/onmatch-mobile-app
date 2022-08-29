@@ -140,7 +140,7 @@ const ApplicationList = ({ navigation }) => {
           onBlur={onRefresh}
           style={styles.searchBar}
         />
-        <CustomScrollView  refreshControl={
+        <CustomScrollView refreshControl={
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
@@ -154,8 +154,10 @@ const ApplicationList = ({ navigation }) => {
               logo={getUrl(value.company.logo.url)}
               status={currentUser?.type === 'job_seeker' ? value.status : 'none'}
               date={value.updated_at}
-              onPress={() => navigation.navigate('OfferPage',
-                { id: currentUser?.type === 'job_seeker' ? value.job_offer.id : value.id })}
+              onPress={() =>
+                currentUser?.type === 'job_seeker'
+                  ? navigation.navigate('OfferPage', { id: value.job_offer.id })
+                  : navigation.navigate('JobSeekerApplications', value)}
               longPressBottomModalProps={{
                 title: t('bottomModalTitle'),
                 buttons: [

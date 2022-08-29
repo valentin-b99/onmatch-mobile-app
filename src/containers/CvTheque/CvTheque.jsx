@@ -1,15 +1,18 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, StyleSheet, Text, View } from 'react-native';
-import Layout from '../../components/Layout/Layout';
-import { useContainerDimensions } from '../../hooks/container';
-import CustomRoundInput from '../../components/Input/CustomRoundInput';
-import COLORS from '../../constants/colors';
+
+import COLORS from 'constants/colors';
+
+import { useStrapi } from 'hooks/strapi';
+
+import Layout from 'components/Layout/Layout';
+import { useContainerDimensions } from 'hooks/container';
+import CustomRoundInput from 'components/Input/CustomRoundInput';
+import CustomScrollView from 'components/ScrollView/CustomScrollView';
+import CustomButton from 'components/Button/CustomButton';
+import CustomPicker from 'components/Picker/CustomPicker';
 import CVCard from './components/CVCard';
-import { useStrapi } from '../../hooks/strapi';
-import CustomScrollView from '../../components/ScrollView/CustomScrollView';
-import CustomButton from '../../components/Button/CustomButton';
-import CustomPicker from '../../components/Picker/CustomPicker';
 import FilterOverlay from './FilterOverlay';
 
 const styles = StyleSheet.create({

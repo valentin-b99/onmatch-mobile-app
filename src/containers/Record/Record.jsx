@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
 const Record = ({ route, navigation }) => {
   const { step, question, applicationId } = route.params;
   const { t } = useTranslation('recordPage');
-  const { find, create, delete: del, uploadMedia, getUser, getUrl } = useStrapi();
+  const { findOne, create, delete: del, uploadMedia, getUser, getUrl } = useStrapi();
 
   const [hasAudioPermission, setHasAudioPermission] = useState(null);
   const [hasCameraPermission, setHasCameraPermission] = useState(null);
@@ -106,7 +106,8 @@ const Record = ({ route, navigation }) => {
   useEffect(async () => {
     if (currentUser?.type === 'recruiter' && recruiterVideo === null) {
       setUploading(true);
-      const { url } = await find('/upload/files/54');
+      const question = await findOne('/recruiter/job-offer-answers/', route.params.question?.id);
+      const { url } = await findOne('/upload/files/', question[question.length - 1]?.video?.id);
       setRecruiterVideo(getUrl(url));
       setUploading(false);
     }
@@ -153,7 +154,7 @@ const Record = ({ route, navigation }) => {
         job_seeker_application: applicationId,
         video: mediaId,
       });
-      navigation.goBack();
+      navigation.navigate('ContactTakePage');
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -174,21 +175,19 @@ const Record = ({ route, navigation }) => {
   if (record !== null || currentUser?.type === 'recruiter') {
     return (
       <View style={{ flex: 1 }}>
-        {uploading && (
-          <View style={styles.upload}>
-            <Text style={styles.textUpload}>Uploading...</Text>
-          </View>
-        )}
-        {recruiterVideo && (
-          <Video
-            ref={video}
-            style={styles.video}
-            source={{ uri: currentUser?.type !== 'recruiter' ? record : recruiterVideo }}
-            useNativeControls
-            resizeMode="contain"
-            isLooping={currentUser?.type !== 'recruiter'}
-          />
-        )}
+        {uploading && <View style={styles.upload}>
+          <Text style={styles.textUpload}>Uploading...</Text>
+        </View>}
+        {<Video
+          ref={video}
+          style={styles.video}
+          source={{
+            uri: currentUser?.type !== 'recruiter' ? record : recruiterVideo,
+          }}
+          useNativeControls
+          resizeMode="contain"
+          isLooping={currentUser?.type !== 'recruiter'}
+        />}
         {currentUser?.type !== 'recruiter' && <View style={{ alignItems: 'center' }}>
           <CustomButton
             onPress={() => sendVideo()}

@@ -91,7 +91,7 @@ const Profile = () => {
     } else {
       try {
         setLoading(true);
-        return findOne('/recruiter', 'me');
+        return findOne('/job-seeker', 'me');
       } catch (e) {
         console.error(e);
       }

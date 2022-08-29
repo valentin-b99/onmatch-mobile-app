@@ -4,12 +4,13 @@ import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
 
+import { useStrapi } from 'hooks/strapi';
+
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
 import CustomCheckbox from 'components/Checkbox/CustomCheckbox';
 import CustomButton from 'components/Button/CustomButton';
 import CustomMultiSlider from 'components/Slider/CustomSlider';
-import { useStrapi } from '../../../../hooks/strapi';
 
 
 const styles = StyleSheet.create({
@@ -40,7 +41,8 @@ const MandatoryInfo = ({ navigation }) => {
     salary: [15000, 30000],
   });
 
-  const { find, create, delete: del } = useStrapi();
+  const { find, create, getUser, delete:del } = useStrapi();
+  const currentUser = getUser();
 
   useEffect(async () => {
     try {
@@ -87,6 +89,7 @@ const MandatoryInfo = ({ navigation }) => {
         if (workHour[0] !== 'undefined' && workHour[1][0] === true)
           await create('user-has-job-work-hours', { jobWorkHoursId: workHour[1][1] });
       });
+      await create('job-seeker-informations', { user: currentUser.id });
       navigation.navigate('JobSeeker/AccountInformations/CreateCV/ChoicePage');
     } catch (e) {
       console.error(e);
