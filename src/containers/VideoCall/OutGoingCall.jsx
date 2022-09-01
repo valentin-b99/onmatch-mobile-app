@@ -1,18 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import {
   View,
-  StatusBar,
   Dimensions,
-  ActivityIndicator,
   Text,
-  TouchableOpacity,
   StyleSheet,
 } from 'react-native';
-import { RTCPeerConnection, RTCView, mediaDevices } from 'react-native-webrtc';
+import { RTCPeerConnection, mediaDevices } from 'react-native-webrtc';
 
 import { socket } from 'utils/socket';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import { useStrapi } from '../../hooks/strapi';
+import COLORS from 'constants/colors';
+import RoundedIconButton from '../../components/Button/RoundedIconButton';
 
 const { height, width } = Dimensions.get('screen');
 
@@ -57,8 +56,8 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
       offerLocalDescription: offerDescription,
     };
     offerIceCandidate.length > 0
-      && offerDescription
-      && socket.emit('offer', data);
+    && offerDescription
+    && socket.emit('offer', data);
   }, [offerIceCandidate, offerDescription]);
 
   const startLocalStream = async () => {
@@ -125,7 +124,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
     });
     localPC.onconnectionstatechange = e => {
       //console.log('state', e.target);
-      console.log('connectionStatus',connectionStatus);
+      console.log('connectionStatus', connectionStatus);
       setConnectionStatus(e.target.connectionState);
     };
     setCachedLocalPC(localPC);
@@ -195,24 +194,33 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
         </View>
       )}
       <View style={styles.buttons}>
-        <TouchableOpacity
-          onPress={toggleMute}
-          style={styles.button}
-        >
-          <Text style={styles.text}>{isMuted ? 'Unmute' : 'Mute'}</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={switchCamera}
-          style={styles.button}
-        >
-          <Text style={styles.text}>Switch Camera</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
+        <View style={styles.firstRowButtons}>
+          <RoundedIconButton
+            name={isMuted ? 'microphone-off' : 'microphone'}
+            iconColor={COLORS.DARK_GREY}
+            backgroundColor={COLORS.WHITE}
+            onPress={toggleMute}
+            buttonSize={70}
+            iconSize={33}>
+          </RoundedIconButton>
+          <RoundedIconButton
+            name="atom-variant"
+            iconColor={COLORS.DARK_GREY}
+            backgroundColor={COLORS.WHITE}
+            onPress={switchCamera}
+            buttonSize={70}
+            iconSize={33}>
+          </RoundedIconButton>
+        </View>
+        <RoundedIconButton
+          name="phone"
+          iconColor={COLORS.WHITE}
+          backgroundColor={COLORS.RED}
           onPress={closeStreams}
-          style={styles.button}
-        >
-          <Text style={styles.text}>Hang Up</Text>
-        </TouchableOpacity>
+          buttonSize={70}
+          iconSize={33}
+          style={styles.endCallButton}>
+        </RoundedIconButton>
       </View>
     </View>
   );
@@ -221,7 +229,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: COLORS.WHITE_08,
   },
   onConnection: {
     flex: 1,
@@ -267,32 +275,24 @@ const styles = StyleSheet.create({
   textCall: {
     fontSize: 18,
     marginBottom: 10,
-    color: '#787878',
+    color: COLORS.DARK_GREY,
   },
   buttons: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    height: height * 0.2,
-    width: width,
-    backgroundColor: 'transparent',
-    position: 'absolute',
-    bottom: 0,
+    flexDirection: 'column',
+    marginHorizontal: width * 0.15,
     marginBottom: height * 0.1,
   },
-  button: {
-    width: 75,
-    height: 75,
-    borderRadius: 50,
-    backgroundColor: '#fff',
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#787878',
+  firstRowButtons: {
+    flexDirection: 'row',
+    marginBottom: 150,
+    justifyContent: 'space-between',
+  },
+  endCallButton: {
+    alignSelf: 'center',
   },
   text: {
     fontSize: 18,
-    color: '#787878',
+    color: COLORS.DARK_GREY,
   },
 });
 
