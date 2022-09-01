@@ -110,8 +110,8 @@ export const useStrapi = () => {
         email,
         password,
         type,
-        confirmed: false
-      }
+        confirmed: false,
+      },
     });
     await setToken(jwt);
     await setUser(user);

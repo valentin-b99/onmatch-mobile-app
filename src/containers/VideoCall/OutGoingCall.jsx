@@ -172,9 +172,26 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
         </View>
       ) : (
         <View style={styles.onCall}>
-          <Text>
-            Connecter a l'appel
-          </Text>
+          <View style={styles.videoContainer}>
+            {remoteStream && (
+              <RTCView
+                style={styles.remoteView}
+                streamURL={remoteStream.toURL()}
+                objectFit="cover"
+                mirror
+              />
+            )}
+          </View>
+          <View style={styles.myVideoContainer}>
+            {localStream && (
+              <RTCView
+                style={styles.localView}
+                streamURL={localStream.toURL()}
+                objectFit="cover"
+                mirror
+              />
+            )}
+          </View>
         </View>
       )}
       <View style={styles.buttons}>
@@ -210,6 +227,34 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  onCall: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  videoContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  myVideoContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  remoteView: {
+    width: '100%',
+    height: '100%',
+  },
+  localView: {
+    height: height * 0.15,
+    borderRadius: 5,
+    width: width * 0.2,
+    position: 'absolute',
+    top: height * 0.09,
+    left: width * 0.2,
+    overflow: 'hidden',
   },
   avatar: {
     marginBottom: 10,
@@ -248,11 +293,6 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 18,
     color: '#787878',
-  },
-  onCall: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
   },
 });
 

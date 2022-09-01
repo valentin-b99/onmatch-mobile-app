@@ -131,9 +131,9 @@ const MessageCard = ({
         {isJobSeeker == false && (
           <Button
             onPress={onPressStartCall}
-            title="OKOK"
+            title="Call"
             color={COLORS.BLUE_LIGHT}
-            accessibilityLabel="OKOK"
+            accessibilityLabel="Call"
           />
         )}
         <Text numberOfLines={1} ellipsizeMode="tail" style={styles.lastMessage}>
