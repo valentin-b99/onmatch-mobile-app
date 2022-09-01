@@ -5,31 +5,32 @@ import {
   Text,
   StyleSheet,
 } from 'react-native';
-import { RTCPeerConnection, mediaDevices } from 'react-native-webrtc';
+import { RTCPeerConnection, mediaDevices, RTCView } from 'react-native-webrtc';
 
 import { socket } from 'utils/socket';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
-import { useStrapi } from '../../hooks/strapi';
 import COLORS from 'constants/colors';
+import { useStrapi } from '../../hooks/strapi';
 import RoundedIconButton from '../../components/Button/RoundedIconButton';
 
 const { height, width } = Dimensions.get('screen');
 
 const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
   const { getUser } = useStrapi();
-  const [localStream, setLocalStream] = useState(null);
-  const [remoteStream, setRemoteStream] = useState(null);
+  const currentUser = getUser();
+
+  const [audio] = useState(true);
+  const [connectionStatus, setConnectionStatus] = useState('connecting');
   const [cachedLocalPC, setCachedLocalPC] = useState(null);
   const [cachedRemotePC, setCachedRemotePC] = useState(null);
-  const [offerIceCandidate, setOfferIceCandidate] = useState([]);
-  const [offerDescription, setofferDescription] = useState(null);
+  const [localStream, setLocalStream] = useState(null);
   const [isMuted, setIsMuted] = useState(false);
   const [isFront] = useState(true);
-  const [audio] = useState(true);
-  const [video] = useState(true);
-  const currentUser = getUser();
+  const [offerDescription, setofferDescription] = useState(null);
+  const [offerIceCandidate, setOfferIceCandidate] = useState([]);
   const [receiver] = useState(receiver);
-  const [connectionStatus, setConnectionStatus] = useState('connecting');
+  const [remoteStream, setRemoteStream] = useState(null);
+  const [video] = useState(true);
 
   useEffect(async () => {
     startLocalStream();
