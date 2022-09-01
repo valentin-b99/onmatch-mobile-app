@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View, Button } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { Entypo, MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
@@ -124,21 +124,8 @@ const MessageCard = ({
       />
     )}
     <View style={styles.topLine}>
-      <CustomAvatar uri={avatar} status={avatarStatus}/>
+      <CustomAvatar uri={avatar} status={avatarStatus} />
       <View style={styles.details}>
-<<<<<<< HEAD
-        <Text style={styles.name}>
-          {t('common:fullName', { firstName, lastName })}
-        </Text>
-        {isJobSeeker == false && (
-          <Button
-            onPress={onPressStartCall}
-            title="Call"
-            color={COLORS.BLUE_LIGHT}
-            accessibilityLabel="Call"
-          />
-        )}
-=======
         <View style={{
           flexDirection: 'row',
           justifyContent: 'space-between',
@@ -157,7 +144,6 @@ const MessageCard = ({
           )}
 
         </View>
->>>>>>> 51978d007147d9f442f9767749298cc37a4ed6c6
         <Text numberOfLines={1} ellipsizeMode="tail" style={styles.lastMessage}>
           {t('common:lastMessageResume', {
             personTranslation: lastMessageSentByYou ? 'lastMessageResumeYou' : 'lastMessageResumeName',
@@ -170,9 +156,9 @@ const MessageCard = ({
     </View>
     <View style={styles.bottomLine}>
       <Text style={styles.smallText}>
-        <DateFromNowText t={t} date={lastMessageDate} format="shortDateHour"/>
+        <DateFromNowText t={t} date={lastMessageDate} format="shortDateHour" />
       </Text>
-      <Entypo name="chevron-right" size={18} color={COLORS.DARK_GREY} style={styles.goToIcon}/>
+      <Entypo name="chevron-right" size={18} color={COLORS.DARK_GREY} style={styles.goToIcon} />
     </View>
   </CustomCard>
 );
