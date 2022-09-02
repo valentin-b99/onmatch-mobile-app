@@ -129,7 +129,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const getOneApplication = async () => {
     try {
       setLoading(true);
-      const offer = await findOne('/job-seeker/job-offers', id);
+      const offer = await findOne('/job-seekers/job-offers', id);
 
       setOffer(offer);
       setLoading(false);
@@ -142,7 +142,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const getOneOffer = async () => {
     try {
       setLoading(true);
-      const offer = await findOne('/recruiter/job-offers', id);
+      const offer = await findOne('/recruiters/job-offers', id);
       setOffer(offer);
       setLoading(false);
     } catch (e) {

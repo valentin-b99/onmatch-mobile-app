@@ -21,13 +21,14 @@ const styles = StyleSheet.create({
 // TODO: add api for login
 const CreateCvSkillsInfo = () => {
   const { t } = useTranslation('createCvSkillsPage');
-  const { find, create, update, delete: del, fetchUser } = useStrapi();
+  const { findOne, create, update, delete: del, fetchUser } = useStrapi();
 
   const [skills, setSkills] = useState(null);
   const [mySkills, setMySkills] = useState([]);
 
   useEffect(async () => {
-    const res = await find('/skills');
+    const jobSeeker = await findOne('/job-seekers/me');
+    const res = jobSeeker.userSkills;
     let tabSkills = [];
     for (const skill of res) {
       tabSkills.push({

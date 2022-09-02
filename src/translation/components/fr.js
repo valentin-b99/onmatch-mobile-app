@@ -229,8 +229,8 @@ export default {
       distanceFromLocation: ' ~{{ distance }}',
       detailName: '{{ name }} :',
       detailsNameList: {
-        job_contracts: 'Type de contract',
-        job_position_takings: 'Prise de poste',
+        jobContracts: 'Type de contract',
+        jobPositionTakings: 'Prise de poste',
         educations: 'Formation',
         experiences: 'Expérience',
         job_salaries: 'Salaire (en euros)',
@@ -262,8 +262,8 @@ export default {
       distanceFromLocation: ' ~{{ distance }}',
       detailName: '{{ name }} :',
       detailsNameList: {
-        job_contracts: 'Type de contract',
-        job_position_takings: 'Prise de poste',
+        jobContracts: 'Type de contract',
+        jobPositionTakings: 'Prise de poste',
         educations: 'Formation',
         experiences: 'Expérience',
         job_salaries: 'Salaire (en euros)',

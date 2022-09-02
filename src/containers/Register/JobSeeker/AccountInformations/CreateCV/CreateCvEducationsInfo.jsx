@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
 
 const CreateCvEducationsInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvEducationPage');
-  const { find, create } = useStrapi();
+  const { findOne, update } = useStrapi();
 
   const [schoolActually, setSchoolActually] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -112,7 +112,8 @@ const CreateCvEducationsInfo = ({ navigation }) => {
 
   useEffect(async () => {
     setSave([]);
-    const res = await find('educations/me');
+    const jobSeeker = await findOne('/job-seekers/me');
+    const res = jobSeeker.educations;
     res?.map(value => setSave(current => [...current, {
       diploma: value?.title ?? '',
       city: value?.city ?? '',
@@ -152,7 +153,7 @@ const CreateCvEducationsInfo = ({ navigation }) => {
 
   const handleSubmit = async () => {
     try {
-      Promise.all(save?.map(async info => await create('educations/addEducation', { info })));
+      Promise.all(save?.map(async info => await update('/job-seekers/educations', { info })));
       navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfoPage');
     } catch (e) {
       console.error(e);

@@ -57,7 +57,7 @@ const CreateCompany = () => {
     try {
       checkIfEmpty();
       const file = await uploadMedia(avatar?.uri, avatar?.mimeType, avatar?.name);
-      const entreprise = await create('companies', {
+      const entreprise = await create('/recruiter/companies', {
         ...info,
         logo: file?.[0]?.id ?? 14, //14 = id par défaut
         user: currentUser.user.id,

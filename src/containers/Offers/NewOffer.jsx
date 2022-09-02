@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
 
 const NewOffer = ({ navigation }) => {
   const { t } = useTranslation('newOfferPage');
-  const { getUser, getUrl, find, create } = useStrapi();
+  const { getUser, getUrl, find, findOne, create } = useStrapi();
   const [contractsDesired, setContractsDesired] = useState([]);
   const container = useContainerDimensions();
   const [skills, setSkills] = useState(null);
@@ -37,8 +37,9 @@ const NewOffer = ({ navigation }) => {
 
   useEffect(async () => {
     try {
-      const jobContracts = await find('/job-contracts');
-      const skills = await find('/skills');
+      const jobContracts = await find('/jobs/contracts');
+      const jobSeeker = await findOne('/job-seekers/me');
+      const skills = jobSeeker.userSkills;
       let tabSkills = [];
       for (const skill of skills) {
         tabSkills.push({
@@ -94,17 +95,17 @@ const NewOffer = ({ navigation }) => {
         educations_required: '',
         experiences_required: '',
       },
-      job_contracts: [
+      jobContracts: [
         {
-          job_contract: 1,
+          jobContract: 1,
         },
       ],
-      position_takings: [
+      positionTakings: [
         // {
         //   job_position_taking: 1,
         // },
       ],
-      job_salaries: [
+      jobSalaries: [
         // {
         //   job_salary: 1,
         // },
@@ -124,7 +125,7 @@ const NewOffer = ({ navigation }) => {
     };
 
     try {
-      await create('/recruiter/job-offers', req);
+      await create('/recruiters/job-offers', req);
       navigation.navigate('HomePage');
     } catch (e) {
       console.error(e);

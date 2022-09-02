@@ -96,8 +96,8 @@ const MessageList = ({ navigation }) => {
         recipient: {
           id: usersInformations[i].user.id,
           avatar: getUrl(usersInformations[i].avatar[0].url),
-          firstName: usersInformations[i].first_name,
-          lastName: usersInformations[i].last_name,
+          firstName: usersInformations[i].firstName,
+          lastName: usersInformations[i].lastName,
         },
       };
       tmpmessages.push(tmp);

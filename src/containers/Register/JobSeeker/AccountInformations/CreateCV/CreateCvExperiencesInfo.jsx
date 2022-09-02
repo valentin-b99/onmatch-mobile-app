@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
 
 const CreateCvExperiencesInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvExperiencesPage');
-  const { find, create } = useStrapi();
+  const { findOne, update } = useStrapi();
 
   const [displayFromDate, setDisplayFromDate] = useState(false);
   const [displayToDate, setDisplayToDate] = useState(false);
@@ -55,7 +55,8 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
 
   useEffect(async () => {
     setSave([]);
-    const res = await find('experiences/me');
+    const jobSeeker = await findOne('/job-seekers/me');
+    const res = jobSeeker.experiences;
     res?.map(value => setSave(current => [...current, {
       description: value?.description ?? '',
       city: value?.city ?? '',
@@ -112,7 +113,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
 
   const handleSubmit = async () => {
     try {
-      Promise.all(save?.map(async info => await create('experiences/addExperience', { info })));
+      Promise.all(save?.map(async info => await update('/job-seekers/experiences', { info })));
       navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfoPage');
     } catch (e) {
       console.error(e);

@@ -46,19 +46,19 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
   });
 
   useEffect(async () => {
-    const res = await find('user-informations/me');
-    res?.birth_date && setDate(new Date(res?.birth_date));
+    const res = await find('/job-seekers/me');
+    res?.birthDate && setDate(new Date(res?.birthDate));
     setInfo({
       ...info,
       city: res?.city ?? '',
       country: res?.country ?? '',
       description: res?.description ?? '',
-      firstName: res?.first_name ?? '',
-      lastName: res?.last_name ?? '',
+      firstName: res?.firstName ?? '',
+      lastName: res?.lastName ?? '',
       phoneNumber: res?.phone ?? '',
       title: res?.title ?? '',
       avatar: res?.avatar?.[0]?.id ?? 14,
-      birthDate: new Date(res?.birth_date),
+      birthDate: new Date(res?.birthDate),
     });
   }, []);
 

@@ -15,7 +15,7 @@ import Config from '../../config';
 
 const axiosDefaultOptions = {
   url: 'http://localhost:1337/',
-  prefix: '',
+  prefix: '/api',
   responseType: 'json',
   ...Config.api,
 };
@@ -186,7 +186,7 @@ export const useStrapi = () => {
    * @param  {AxiosRequestConfig['params']} params? - Filter and order queries
    * @returns Promise
    */
-  const findOne = (endpoint, id, params = {}) =>
+  const findOne = (endpoint, id = '', params = {}) =>
     request('get', join('/', endpoint, id.toString()), { params });
 
   /**

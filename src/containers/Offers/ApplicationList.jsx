@@ -44,7 +44,7 @@ const ApplicationList = ({ navigation }) => {
 
   const getApplications = () => {
     try {
-      return find('/job-seeker/applications', { search });
+      return find('/job-seekers/job-offers/applications', { search });
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -53,7 +53,7 @@ const ApplicationList = ({ navigation }) => {
 
   const getJobOffers = () => {
     try {
-      return find('/recruiter/job-offers', { search });
+      return find('/recruiters/job-offers', { search });
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -62,7 +62,7 @@ const ApplicationList = ({ navigation }) => {
 
   const deleteApplication = async id => {
     try {
-      return await del('/job-seeker/applications', id);
+      return await del('/job-seekers/job-offers/applications', id);
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -71,7 +71,7 @@ const ApplicationList = ({ navigation }) => {
 
   const deleteOffer = async id => {
     try {
-      return await del('/recruiter/job-offers', id);
+      return await del('/recruiters/job-offers', id);
     } catch (e) {
       console.error(e);
       alert('An error occured');

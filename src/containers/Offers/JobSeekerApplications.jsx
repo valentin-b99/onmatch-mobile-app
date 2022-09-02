@@ -53,7 +53,7 @@ const JobSeekerApplications = ({ navigation }) => {
 
   const getAllApplications = async () => {
     setLoading(true);
-    await findOne('/recruiter/job-offers/applications/', params.id)
+    await findOne(`/recruiter/job-offers/${params.id}/applications/`)
       .then(response => {
         setJobSeekers(response);
       })

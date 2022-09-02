@@ -41,19 +41,20 @@ const MandatoryInfo = ({ navigation }) => {
     salary: [15000, 30000],
   });
 
-  const { find, create, getUser, delete:del } = useStrapi();
+  const { find, findOne, create, getUser, delete:del } = useStrapi();
   const currentUser = getUser();
 
   useEffect(async () => {
     try {
-      const jobWorkHourList = await find('/job-work-hours');
-      const jobContractsList = await find('/job-contracts');
-      const UserJobContracts = await find('/user-has-job-contracts/me');
-      const UserJobWorkHours = await find('/user-has-job-work-hours/me');
+      const jobWorkHourList = await find('/jobs/work-hours');
+      const jobContractsList = await find('/jobs/contracts');
+      const jobSeeker = await findOne('/job-seekers/me');
+      const UserJobContracts = jobSeeker.jobContracts;
+      const UserJobWorkHours = jobSeeker.jobWorkHours;
       const jobContracts
-        = UserJobContracts?.reduce((a, v) => ({ ...a, [v?.job_contract?.name]: [true, v?.job_contract?.id] }), {});
+        = UserJobContracts?.reduce((a, v) => ({ ...a, [v?.jobContract?.name]: [true, v?.jobContract?.id] }), {});
       const jobWorkHours
-        = UserJobWorkHours?.reduce((a, v) => ({ ...a, [v?.job_work_hour?.name]: [true, v?.job_work_hour?.id] }), {});
+        = UserJobWorkHours?.reduce((a, v) => ({ ...a, [v?.jobWorkHour?.name]: [true, v?.jobWorkHour?.id] }), {});
       setInfo({ ...info, jobContracts: jobContracts, jobWorkHours: jobWorkHours });
       setContractsDesired(jobContractsList);
       setHours(jobWorkHourList);

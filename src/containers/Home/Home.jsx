@@ -74,12 +74,18 @@ const Home = ({ navigation }) => {
   const cardHeight = useMemo(() => container.heightFull - 10 - 5 - 54 - 45 - 5, [container.heightFull]);
   // topBar.marginTop - topBar.marginBottom - Avatar size - RoundedIconButton size - buttonsBar.marginTop
 
+  useEffect(() => {
+    if (!currentUser.userInformation) {
+      navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage');
+    }
+  }, [currentUser.userInformation]);
+
   const getOffers = async limit => {
     if (!currentUser) return;
 
     if (currentUser.type === 'job_seeker') {
       try {
-        const offersResult = await find('/job-seeker/job-offers', { limit });
+        const offersResult = await find('/job-seekers/job-offers', { limit });
         setCards([...offersResult.reverse(), ...cards]);
       } catch (e) {
         console.error(e); // TODO sentry
@@ -87,7 +93,7 @@ const Home = ({ navigation }) => {
       }
     } else {
       try {
-        const offersResult = await find('/recruiter/job-seekers', { limit });
+        const offersResult = await find('/recruiters/job-seekers', { limit });
         setCards([...offersResult.reverse(), ...cards]);
       } catch (e) {
         console.error(e); // TODO sentry
@@ -117,12 +123,11 @@ const Home = ({ navigation }) => {
     if (isDislike) {
       try {
         if (currentUser?.type !== 'recruiter') {
-          await create('/job-seeker/job-offer-status', {
-            job_offer: card.id,
+          await create(`/job-seekers/job-offers/${card.id}/status`, {
             status: 'unlike',
           });
         } else {
-          await update('/recruiter/job-seekers/application/', card.job_seeker_application_id, {
+          await update(`/recruiters/job-offers/${card.job_seeker_application_id}/applications`, '', {
             data: {
               status: 'refused',
             },
@@ -138,8 +143,7 @@ const Home = ({ navigation }) => {
     }
     try {
       if (currentUser?.type !== 'recruiter') {
-        await create('/job-seeker/job-offer-status', {
-          job_offer: card.id,
+        await create(`/job-seekers/job-offers/${card.id}/status`, {
           status: 'like',
         });
         navigation.navigate('PreEntretienPage', {
@@ -148,7 +152,7 @@ const Home = ({ navigation }) => {
           title: card.title,
         });
       } else {
-        await update('/recruiter/job-seekers/application/', card.job_seeker_application_id, {
+        await update(`/recruiters/job-offers/${card.job_seeker_application_id}/applications`, '', {
           data: {
             status: 'liked',
           },
@@ -166,8 +170,7 @@ const Home = ({ navigation }) => {
 
     try {
       if (currentUser?.type !== 'recruiter') {
-        await create('/job-seeker/job-offer-status', {
-          job_offer: card.id,
+        await create(`/job-seekers/job-offers/${card.id}/status`, {
           status: 'favourite',
         });
         navigation.navigate('PreEntretienPage', {
@@ -257,7 +260,7 @@ const Home = ({ navigation }) => {
           <View style={styles.topBarText}>
             <TextLogo height={20} />
             <Text style={styles.username}>
-              {t('common:fullName', { firstName: currentUser?.first_name, lastName: currentUser?.last_name })}
+              {t('common:fullName', { firstName: currentUser?.firstName, lastName: currentUser?.lastName })}
             </Text>
           </View>
         </View>

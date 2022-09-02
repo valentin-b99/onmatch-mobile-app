@@ -149,8 +149,7 @@ const Record = ({ route, navigation }) => {
 
   const sendVideo = async () => {
     try {
-      await create('/job-seeker/job-offer-answers', {
-        job_offer_question: question.id,
+      await create(`/job-seekers/job-offers/questions/${question.id}/answers`, {
         job_seeker_application: applicationId,
         video: mediaId,
       });
