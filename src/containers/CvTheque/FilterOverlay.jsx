@@ -71,6 +71,8 @@ const distance = [
     value: '6',
   }];
 
+// TODO
+// eslint-disable-next-line no-unused-vars
 const FilterButton = ({ title, options, setOptions }) => {
   const [open, setOpen] = useState(false);
 
@@ -81,16 +83,16 @@ const FilterButton = ({ title, options, setOptions }) => {
           <MaterialCommunityIcons name="plus" size={20} color="black" />
           <Text>{title}</Text>
         </View>
-        {open && <View style={{ display: 'flex', flexDirection: 'column' }}>
-          {options?.map(value => (
-            <CustomCheckbox
-              key={value}
-              title={value}
-            />
-          ))
-          }
-        </View>
-        }
+        {open && (
+          <View style={{ display: 'flex', flexDirection: 'column' }}>
+            {options?.map(value => (
+              <CustomCheckbox
+                key={value}
+                title={value}
+              />
+            ))}
+          </View>
+        )}
       </View>
     </CustomTouchableOpacity>
   );

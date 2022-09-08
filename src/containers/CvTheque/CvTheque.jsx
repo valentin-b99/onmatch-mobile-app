@@ -1,15 +1,18 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, StyleSheet, Text, View } from 'react-native';
-import Layout from '../../components/Layout/Layout';
-import { useContainerDimensions } from '../../hooks/container';
-import CustomRoundInput from '../../components/Input/CustomRoundInput';
-import COLORS from '../../constants/colors';
+
+import COLORS from 'constants/colors';
+
+import { useStrapi } from 'hooks/strapi';
+
+import Layout from 'components/Layout/Layout';
+import { useContainerDimensions } from 'hooks/container';
+import CustomRoundInput from 'components/Input/CustomRoundInput';
+import CustomScrollView from 'components/ScrollView/CustomScrollView';
+import CustomButton from 'components/Button/CustomButton';
+import CustomPicker from 'components/Picker/CustomPicker';
 import CVCard from './components/CVCard';
-import { useStrapi } from '../../hooks/strapi';
-import CustomScrollView from '../../components/ScrollView/CustomScrollView';
-import CustomButton from '../../components/Button/CustomButton';
-import CustomPicker from '../../components/Picker/CustomPicker';
 import FilterOverlay from './FilterOverlay';
 
 const styles = StyleSheet.create({
@@ -33,27 +36,11 @@ const FILTERS = [
   'desc',
 ];
 
-const MONTHS = [
-  'january',
-  'february',
-  'march',
-  'april',
-  'may',
-  'june',
-  'july',
-  'august',
-  'september',
-  'october',
-  'november',
-  'december',
-];
-
 const CvTheque = ({ navigation }) => {
   const { t } = useTranslation('cvThequePage');
-  const { request, getUrl, getUser } = useStrapi();
+  const { find, getUrl, getUser } = useStrapi();
   const [refreshing, setRefreshing] = useState(false);
   const [visible, setVisible] = useState(false);
-  // const [picker, setPicker] = useState([]);
   const [info, setInfo] = useState({
     monthsBegin: [],
     yearsBegin: [],
@@ -76,7 +63,7 @@ const CvTheque = ({ navigation }) => {
 
   const getCvs = async () => {
     try {
-      const result = await request('GET', `/recruiter/cvs?search=${search}`);
+      const result = await find('/recruiter/cvs', { search });
       setCv(result);
     } catch (e) {
       console.error(e);

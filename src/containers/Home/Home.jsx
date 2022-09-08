@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
 const Home = ({ navigation }) => {
   const { t } = useTranslation('homePage');
   const container = useContainerDimensions();
-  const { getUser, request, getUrl } = useStrapi();
+  const { getUser, find, create, getUrl, update } = useStrapi();
   const currentUser = getUser();
 
   const [cards, setCards] = useState([]);
@@ -79,7 +79,7 @@ const Home = ({ navigation }) => {
 
     if (currentUser.type === 'job_seeker') {
       try {
-        const offersResult = await request('GET', `/job-seeker/job-offers?limit=${limit}`);
+        const offersResult = await find('/job-seeker/job-offers', { limit });
         setCards([...offersResult.reverse(), ...cards]);
       } catch (e) {
         console.error(e); // TODO sentry
@@ -87,7 +87,7 @@ const Home = ({ navigation }) => {
       }
     } else {
       try {
-        const offersResult = await request('GET', `/recruiter/job-seekers?limit=${limit}`);
+        const offersResult = await find('/recruiter/job-seekers', { limit });
         setCards([...offersResult.reverse(), ...cards]);
       } catch (e) {
         console.error(e); // TODO sentry
@@ -97,7 +97,10 @@ const Home = ({ navigation }) => {
   };
 
   useEffect(async () => {
-    getOffers(3 - cards.length);
+    if (cards.length) {
+      return;
+    }
+    await getOffers(50);
   }, [cards.length]);
 
   const removeTopCard = useCallback(() => {
@@ -105,19 +108,79 @@ const Home = ({ navigation }) => {
     swipe.setValue({ x: 0, y: 0 });
   }, [swipe]);
 
-  const handleLike = direction => () => {
+  const handleLike = direction => async () => {
     // eslint-disable-next-line no-unused-vars
     // todo
     let isDislike = direction < 0;
-
     const card = cards[cards.length - 1];
-    // console.log(card.id);
-    navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
-    removeTopCard();
+
+    if (isDislike) {
+      try {
+        if (currentUser?.type !== 'recruiter') {
+          await create('/job-seeker/job-offer-status', {
+            job_offer: card.id,
+            status: 'unlike',
+          });
+        } else {
+          await update('/recruiter/job-seekers/application/', card.job_seeker_application_id, {
+            data: {
+              status: 'refused',
+            },
+          });
+        }
+        removeTopCard();
+      } catch (e) {
+        console.error(e);
+        alert('An error occured');
+      }
+
+      return;
+    }
+    try {
+      if (currentUser?.type !== 'recruiter') {
+        await create('/job-seeker/job-offer-status', {
+          job_offer: card.id,
+          status: 'like',
+        });
+        navigation.navigate('PreEntretienPage', {
+          offerId: card.id,
+          companyName: card.company.name,
+          title: card.title,
+        });
+      } else {
+        await update('/recruiter/job-seekers/application/', card.job_seeker_application_id, {
+          data: {
+            status: 'liked',
+          },
+        });
+      }
+      removeTopCard();
+    } catch (e) {
+      console.error(e);
+      alert('An error occured');
+    }
   };
 
-  const handleSuperlike = () => {
-    // todo
+  const handleSuperlike = async () => {
+    const card = cards[cards.length - 1];
+
+    try {
+      if (currentUser?.type !== 'recruiter') {
+        await create('/job-seeker/job-offer-status', {
+          job_offer: card.id,
+          status: 'favourite',
+        });
+        navigation.navigate('PreEntretienPage', {
+          offerId: card.id,
+          companyName: card.company.name,
+          title: card.title,
+        });
+      }
+      removeTopCard();
+    } catch (e) {
+      console.error(e);
+      alert('An error occured');
+    }
 
     removeTopCard();
   };
@@ -166,7 +229,7 @@ const Home = ({ navigation }) => {
   });
 
   const handleButtonLike = useCallback(direction => () => {
-    if (direction !== 0) {
+    if (direction === 0) {
       Animated.timing(swipe.x, {
         toValue: direction * 500,
         duration: 400,
@@ -199,9 +262,9 @@ const Home = ({ navigation }) => {
           </View>
         </View>
         <View style={{ position: 'relative', height: cardHeight, zIndex: 1 }}>
-          {cards.map((data, index) => {
-            const isFirst = index === cards.length - 1;
-            const isThird = index === 0;
+          {cards.slice(-3).map((data, index) => {
+            const isFirst = index === cards.slice(-3).length - 1;
+            const isThird = index === 0 && !isFirst;
             const dragHandlers = isFirst ? panResponder.panHandlers : {};
 
             return (

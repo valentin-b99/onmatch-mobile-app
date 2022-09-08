@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, View, StyleSheet, Dimensions, ScrollView } from 'react-native';
+import { Text, View, StyleSheet, ScrollView } from 'react-native';
 
 import { useContainerDimensions } from 'hooks/container';
 
@@ -53,7 +53,7 @@ const PreEntretien = ({ navigation, route: { params: { offerId, companyName, tit
   };
 
   return (
-    <Layout backButton type="wave" medium hideNavbar>
+    <Layout backButton type="wave" medium>
       <Header
         subtitle="Pré-entretien"
       />

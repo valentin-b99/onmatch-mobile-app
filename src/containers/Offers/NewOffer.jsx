@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
 
 const NewOffer = ({ navigation }) => {
   const { t } = useTranslation('newOfferPage');
-  const { getUser, getUrl, request } = useStrapi();
+  const { getUser, getUrl, find, create } = useStrapi();
   const [contractsDesired, setContractsDesired] = useState([]);
   const container = useContainerDimensions();
   const [skills, setSkills] = useState(null);
@@ -37,17 +37,17 @@ const NewOffer = ({ navigation }) => {
 
   useEffect(async () => {
     try {
-      const res = await request('GET', '/job-contracts');
-      const result = await request('GET', 'skills');
+      const jobContracts = await find('/job-contracts');
+      const skills = await find('/skills');
       let tabSkills = [];
-      for (const skill of result) {
+      for (const skill of skills) {
         tabSkills.push({
           id: skill.id,
           item: skill.name,
         });
       }
       setSkills(tabSkills);
-      setContractsDesired(res);
+      setContractsDesired(jobContracts);
     } catch (e) {
       console.error(e);
       alert('An error occured.');
@@ -58,11 +58,11 @@ const NewOffer = ({ navigation }) => {
   const [info, setInfo] = useState({
     ...contractsDesired?.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
     title: '',
-    skills: '',
     description: '',
     questions1: '',
     questions2: '',
     questions3: '',
+    skills: [],
     salary: [15000, 30000],
   });
 
@@ -74,6 +74,10 @@ const NewOffer = ({ navigation }) => {
 
 
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
+  const handleOnSkillChange = key => {
+    setMySkills(key);
+    setInfo({ ...info, skills: Object.values(key) });
+  };
 
   const handleChangeSlider = key => values =>
     setInfo({
@@ -105,22 +109,28 @@ const NewOffer = ({ navigation }) => {
         //   job_salary: 1,
         // },
       ],
-      skills: [
-        // {
-        //   skill: 1,
-        // },
+      skills: info.skills,
+      questions: [
+        {
+          text: info?.questions1 || info?.questions1 !== '' ? info?.questions1 : 'Présentez-vous',
+        },
+        {
+          text:  info?.questions2 || info?.questions3 !== '' ? info?.questions3 : 'Quels sont vos atouts ?',
+        },
+        {
+          text:  info?.questions2 || info?.questions3 !== '' ? info?.questions3 : 'Pourquoi nous ?',
+        },
       ],
     };
 
     try {
-      await request('POST', '/recruiter/job-offers', { data: req });
+      await create('/recruiter/job-offers', req);
       navigation.navigate('HomePage');
     } catch (e) {
       console.error(e);
       alert('An error occured.');
     }
   };
-
 
   return (
     <Layout type="wave" medium backButton avatar={getUrl(currentUser?.avatar?.[0]?.url)} scrollable>
@@ -162,7 +172,7 @@ const NewOffer = ({ navigation }) => {
           label={t('competences')}
           options={skills}
           selectedValues={mySkills}
-          onValueChange={handleOnChange}
+          onValueChange={handleOnSkillChange}
         />}
         <CustomInput
           type="text"

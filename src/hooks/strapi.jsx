@@ -155,7 +155,8 @@ export const useStrapi = () => {
    * @param  {string} email - Email of the user who want to be confirmed
    * @returns Promise
    */
-  const sendEmailConfirmation = ({ email }) => request('post', '/auth/send-email-confirmation', { data: { email } });
+  const sendEmailConfirmation = ({ email }) =>
+    request('post', '/auth/send-email-confirmation', { data: { email } });
 
   /**
    * Logout by removing authentication token
@@ -170,48 +171,57 @@ export const useStrapi = () => {
   /**
    * Get a list of {content-type} entries
    *
-   * @param  {string} contentType - Content type's name pluralized
+   * @param  {string} endpoint - Endpoint
    * @param  {AxiosRequestConfig['params']} params? - Filter and order queries
    * @returns Promise
    */
-  const find = (contentType, params) => request('get', `/${contentType}`, { params });
+  const find = (endpoint, params = {}) =>
+    request('get', join('/', endpoint), { params });
 
   /**
    * Get a specific {content-type} entry
    *
-   * @param  {string} contentType - Content type's name pluralized
+   * @param  {string} endpoint - Endpoint
    * @param  {string|number} id - ID of entry
+   * @param  {AxiosRequestConfig['params']} params? - Filter and order queries
    * @returns Promise
    */
-  const findOne = (contentType, id, params) => request('get', `/${contentType}/${id}`, { params });
+  const findOne = (endpoint, id, params = {}) =>
+    request('get', join('/', endpoint, id.toString()), { params });
 
   /**
    * Create a {content-type} entry
    *
-   * @param  {string} contentType - Content type's name pluralized
+   * @param  {string} endpoint - Endpoint name pluralized
    * @param  {AxiosRequestConfig['data']} data - New entry
+   * @param  {AxiosRequestConfig['params']} params? - Filter and order queries
    * @returns Promise
    */
-  const create = (contentType, data, params) => request('post', `/${contentType}`, { data: { data }, params });
+  const create = (endpoint, data, params = {}) =>
+    request('post', join('/', endpoint), { data: { data }, params });
 
   /**
    * Update a specific entry
    *
-   * @param  {string} contentType - Content type's name pluralized
+   * @param  {string} endpoint - Endpoint
    * @param  {string|number} id - ID of entry to be updated
    * @param  {AxiosRequestConfig['data']} data - New entry data
+   * @param  {AxiosRequestConfig['params']} params? - Filter and order queries
    * @returns Promise
    */
-  const update = (contentType, id, data, params) => request('put', `/${contentType}/${id}`, { data: { data }, params });
+  const update = (endpoint, id = '', data, params = {}) =>
+    request('patch', join('/', endpoint, id.toString()), { data: { data }, params });
 
   /**
    * Delete en entry
    *
-   * @param  {string} contentType - Content type's name pluralized
+   * @param  {string} endpoint - Endpoint
    * @param  {string|number} id - ID of entry to be deleted
+   * @param  {AxiosRequestConfig['params']} params? - Filter and order queries
    * @returns Promise
    */
-  const _delete = (contentType, id, params) => request('delete', `/${contentType}/${id}`, { params });
+  const _delete = (endpoint, id = '', params = {}) =>
+    request('delete', join('/', endpoint, id.toString()), { params });
 
   /**
    * Refresh local data of the logged-in user
@@ -239,7 +249,7 @@ export const useStrapi = () => {
     });
 
     const myHeaders = new Headers();
-    myHeaders.append('Authorization', 'Bearer ' + currentUserToken);
+    myHeaders.append('Authorization', `Bearer ${currentUserToken}`);
 
     const requestOptions = {
       method: 'POST',
@@ -247,12 +257,8 @@ export const useStrapi = () => {
       body: data,
     };
 
-    try {
-      const response = await fetch(`${axiosDefaultOptions.url}upload`, requestOptions);
-      return response.json();
-    } catch (e) {
-      throw e;
-    }
+    const response = await fetch(join(axiosDefaultOptions.url, 'upload'), requestOptions);
+    return response.json();
   };
 
   /**
