@@ -21,8 +21,8 @@ const App = () => {
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
         <SafeAreaProvider>
-          <StatusBar style="light" translucent backgroundColor={COLORS.DARK_BLUE}/>
-          <Navigation/>
+          <StatusBar style="light" translucent backgroundColor={COLORS.DARK_BLUE} />
+          <Navigation />
         </SafeAreaProvider>
       </PersistGate>
     </Provider>

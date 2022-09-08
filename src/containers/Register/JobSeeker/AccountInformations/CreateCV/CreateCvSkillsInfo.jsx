@@ -91,9 +91,9 @@ const CreateCvSkillsInfo = ({ navigation }) => {
       scrollable
     >
       <View>
-        <Header subtitle={t('subtitle')} helper={t('helper')}/>
+        <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>
-          <RequiredFields t={t}/>
+          <RequiredFields t={t} />
           {/*skillsCard.map(skill => (
             <SkillCard
               key={skill.id}

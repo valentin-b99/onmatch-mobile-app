@@ -101,7 +101,7 @@ const MandatoryInfo = ({ navigation }) => {
       hideNavbar
       scrollable
     >
-      <Header subtitle={t('subtitle')} helper={t('helper')} margin/>
+      <Header subtitle={t('subtitle')} helper={t('helper')} margin />
       <View style={styles.container}>
         <View>
           <Text style={styles.title}>

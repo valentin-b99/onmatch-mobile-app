@@ -13,11 +13,11 @@ import ConfirmEmail from 'containers/Register/ConfirmEmail';
 import MandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/MandatoryInfo';
 import CreateCvChoice from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvChoice';
 import CreateCvMandatoryInfo from
-    'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvMandatoryInfo';
+  'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvMandatoryInfo';
 import CreateCvEducationsInfo from
-    'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvEducationsInfo';
+  'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvEducationsInfo';
 import CreateCvExperiencesInfo from
-    'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfo';
+  'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfo';
 import CreateCvSkillsInfo from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfo';
 import Home from 'containers/Home/Home';
 import Profile from 'containers/Profile/Profile';
@@ -43,14 +43,14 @@ const Navigation = () => {
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {!currentUser ? (
           <>
-            <Stack.Screen name="WelcomePage" component={Welcome}/>
+            <Stack.Screen name="WelcomePage" component={Welcome} />
 
-            <Stack.Screen name="LoginPage" component={Login}/>
-            <Stack.Screen name="ForgotPasswordPage" component={ForgotPassword}/>
-            <Stack.Screen name="RegisterPage" component={Register}/>
-            <Stack.Screen name="TermsOfUsePage" component={TermsOfUse}/>
-            <Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo}/>
-            <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice}/>
+            <Stack.Screen name="LoginPage" component={Login} />
+            <Stack.Screen name="ForgotPasswordPage" component={ForgotPassword} />
+            <Stack.Screen name="RegisterPage" component={Register} />
+            <Stack.Screen name="TermsOfUsePage" component={TermsOfUse} />
+            <Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />
+            <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice} />
             <Stack.Screen
               name="JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage"
               component={CreateCvEducationsInfo}
@@ -65,36 +65,36 @@ const Navigation = () => {
             />
           </>
         ) : !currentUser.confirmed ? (
-            <>
-              {/*<Stack.Screen name="ConfirmEmailPage" component={ConfirmEmail}/>*/}
-              <Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo}/>
-              <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice}/>
-              <Stack.Screen
-                name="JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage"
-                component={CreateCvEducationsInfo}
-              />
-              <Stack.Screen
-                name="JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfoPage"
-                component={CreateCvExperiencesInfo}
-              />
-              <Stack.Screen
-                name="JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfoPage"
-                component={CreateCvSkillsInfo}
-              />
-              <Stack.Screen name="HomePage" component={Home}/>
-            </>
+          <>
+            {/*<Stack.Screen name="ConfirmEmailPage" component={ConfirmEmail}/>*/}
+            <Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />
+            <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice} />
+            <Stack.Screen
+              name="JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage"
+              component={CreateCvEducationsInfo}
+            />
+            <Stack.Screen
+              name="JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfoPage"
+              component={CreateCvExperiencesInfo}
+            />
+            <Stack.Screen
+              name="JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfoPage"
+              component={CreateCvSkillsInfo}
+            />
+            <Stack.Screen name="HomePage" component={Home} />
+          </>
         ) : (
           <>
-            <Stack.Screen name="HomePage" component={Home}/>
+            <Stack.Screen name="HomePage" component={Home} />
 
             {/*<Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />*/}
             {/*<Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice} />*/}
 
-            <Stack.Screen name="ProfilePage" component={Profile}/>
-            <Stack.Screen name="CvThequePage" component={CvTheque}/>
-            <Stack.Screen name="CvPage" component={Cv}/>
-            <Stack.Screen name="ApplicationListPage" component={ApplicationList}/>
-            <Stack.Screen name="OfferPage" component={Offer}/>
+            <Stack.Screen name="ProfilePage" component={Profile} />
+            <Stack.Screen name="CvThequePage" component={CvTheque} />
+            <Stack.Screen name="CvPage" component={Cv} />
+            <Stack.Screen name="ApplicationListPage" component={ApplicationList} />
+            <Stack.Screen name="OfferPage" component={Offer} />
             {/* todo translate the headerTitle */}
             <Stack.Screen
               name="SettingsPage"
@@ -102,15 +102,15 @@ const Navigation = () => {
               options={{ headerShown: true, headerTitle: 'Paramètres', headerBackTitle: '' }}
             />
 
-            <Stack.Screen name="NewOfferPage" component={NewOffer}/>
+            <Stack.Screen name="NewOfferPage" component={NewOffer} />
 
-            <Stack.Screen name="MessageListPage" component={MessageList}/>
+            <Stack.Screen name="MessageListPage" component={MessageList} />
 
             <Stack.Screen name="RecordPage" component={Record}
-                          initialParams={{ step: null, question: null, applicationId: null }}/>
+              initialParams={{ step: null, question: null, applicationId: null }} />
 
-            <Stack.Screen name="MydiscussionPage" component={Mydiscussion}/>
-            <Stack.Screen name="PreEntretienPage" component={PreEntretien}/>
+            <Stack.Screen name="MydiscussionPage" component={Mydiscussion} />
+            <Stack.Screen name="PreEntretienPage" component={PreEntretien} />
 
           </>
         )}

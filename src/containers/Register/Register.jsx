@@ -127,7 +127,7 @@ const Register = ({ navigation }) => {
               </Text>
             </View>
             <CustomButton onPress={handleRegister}>
-            {/*<CustomButton onPress={() => navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage')}>*/}
+              {/*<CustomButton onPress={() => navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage')}>*/}
               {t('common:register')}
             </CustomButton>
             <TextButton onPress={() => navigation.navigate('LoginPage')} style={{ alignSelf: 'center', marginTop: 15 }}>

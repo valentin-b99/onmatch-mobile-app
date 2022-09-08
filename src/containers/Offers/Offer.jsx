@@ -197,14 +197,14 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
           )}
           <View style={styles.companyInfo}>
             <View style={styles.companyLogoWrapper}>
-              <Image source={{ uri: getUrl(offer?.company?.logo?.url) }} style={styles.companyLogo}/>
+              <Image source={{ uri: getUrl(offer?.company?.logo?.url) }} style={styles.companyLogo} />
             </View>
             <View style={{ flex: 1, justifyContent: 'center' }}>
               <Text style={styles.companyCity}>
                 {`${offer?.company?.city}, ${offer?.company?.country}`}
               </Text>
               <Text style={styles.companyCity}>
-                <MaterialCommunityIcons name="map-marker-outline" size={12} color={COLORS.DARK_GREY}/>
+                <MaterialCommunityIcons name="map-marker-outline" size={12} color={COLORS.DARK_GREY} />
                 ~
                 {/*{offer && offer.company.distanceFromLocation}*/}
               </Text>
