@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Text, View, StyleSheet, RefreshControl } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useStrapi } from 'hooks/strapi';
@@ -129,8 +129,7 @@ const MessageList = ({ navigation }) => {
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    let result;
-    result = await loadMessages();
+    const result = await loadMessages();
     setMessages(result);
     setRefreshing(false);
   }, []);
