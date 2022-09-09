@@ -116,13 +116,14 @@ const Home = ({ navigation }) => {
   };
 
   const setupNotification = async () => {
-    try {
-      const tokenRegister = await registerForPushNotificationsAsync();
-      const expoToken = token && token.slice(18, token.length - 1);
-    } catch (e) {
+    let expoToken;
+    await registerForPushNotificationsAsync().then(token => {
+      if (token) {
+        expoToken = token.slice(18, token.length - 1);
+      }
+    }).catch(e => {
       console.error(e); // TODO sentry
-      alert('An error occured!'); // TODO translate
-    }
+    });
 
     if (currentUser.user_notification_token === null && expoToken) {
       try {
@@ -153,7 +154,7 @@ const Home = ({ navigation }) => {
     setupNotification();
   }, [cards.length]);
 
-  const registerForPushNotificationsAsync = async () => {
+  async function registerForPushNotificationsAsync() {
     let token;
     if (Device.isDevice) {
       const { status: existingStatus } = await Notifications.getPermissionsAsync();
@@ -176,7 +177,7 @@ const Home = ({ navigation }) => {
         name: 'default',
         importance: Notifications.AndroidImportance.MAX,
         vibrationPattern: [0, 250, 250, 250],
-        lightColor: '#FF231F7C',
+        lightColor: COLORS.BLUE,
       });
     }
 

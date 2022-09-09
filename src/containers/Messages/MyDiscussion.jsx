@@ -125,7 +125,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
   const getTokenNotificationRecipient = () => findOne('users', recipient.id);
 
   const sendNotificationPush = token => {
-    axios.post('https://exp.host/--/api/v2/push/send', {
+    axios.post(Config.notification.url, {
       to: `ExponentPushToken[${token}]`,
       title: `${currentUser.first_name} ${currentUser.last_name}`,
       body: `Nouveau message : ${text}`,
