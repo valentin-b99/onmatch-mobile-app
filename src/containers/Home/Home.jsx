@@ -116,14 +116,13 @@ const Home = ({ navigation }) => {
   };
 
   const setupNotification = async () => {
-    let expoToken;
-    await registerForPushNotificationsAsync().then(token => {
-      if (token) {
-        expoToken = token.slice(18, token.length - 1);
-      }
-    }).catch(e => {
+    try {
+      const tokenRegister = await registerForPushNotificationsAsync();
+      const expoToken = token && token.slice(18, token.length - 1);
+    } catch (e) {
       console.error(e); // TODO sentry
-    });
+      alert('An error occured!'); // TODO translate
+    }
 
     if (currentUser.user_notification_token === null && expoToken) {
       try {
