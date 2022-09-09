@@ -128,7 +128,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
     axios.post('https://exp.host/--/api/v2/push/send', {
       to: `ExponentPushToken[${token}]`,
       title: `${currentUser.first_name} ${currentUser.last_name}`,
-      body: 'Nouveau message : ' + text,
+      body: `Nouveau message : ${text}`,
       data: {
         type: 'message',
         id: messageRoomId,
