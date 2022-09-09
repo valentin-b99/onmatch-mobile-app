@@ -73,7 +73,7 @@ Notifications.setNotificationHandler({
 const Home = ({ navigation }) => {
   const { t } = useTranslation('homePage');
   const container = useContainerDimensions();
-  const { getUser, find, create, getUrl, update, findOne, update, create } = useStrapi();
+  const { getUser, find, create, getUrl, update, findOne } = useStrapi();
   const currentUser = getUser();
 
   const [cards, setCards] = useState([]);
