@@ -61,8 +61,11 @@ const Register = ({ navigation }) => {
   const handleRegister = async () => {
     try {
       await register({ email, password, type: isRecruiter ? 'recruiter' : 'job_seeker' });
-      // await sendEmailConfirmation({ email }); TODO
-      navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage');
+      // await sendEmailConfirmation({ email });
+      if (isRecruiter)
+        navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage');
+      else
+        navigation.navigate('Recruiter/CreateCompany');
     } catch(e) {
       console.error(e); // TODO sentry
       alert('An error occured!'); // TODO translate

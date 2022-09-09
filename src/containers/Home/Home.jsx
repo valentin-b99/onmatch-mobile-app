@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
 const Home = ({ navigation }) => {
   const { t } = useTranslation('homePage');
   const container = useContainerDimensions();
-  const { getUser, find, create, getUrl } = useStrapi();
+  const { getUser, find, create, getUrl, update } = useStrapi();
   const currentUser = getUser();
 
   const [cards, setCards] = useState([]);
@@ -134,10 +134,18 @@ const Home = ({ navigation }) => {
 
     if (isDislike) {
       try {
-        await create('/job-seeker/job-offer-status', {
-          job_offer: card.id,
-          status: 'unlike',
-        });
+        if (currentUser?.type !== 'recruiter') {
+          await create('/job-seeker/job-offer-status', {
+            job_offer: card.id,
+            status: 'unlike',
+          });
+        } else {
+          await update('/recruiter/job-seekers/application/', card.job_seeker_application_id, {
+            data: {
+              status: 'refused',
+            },
+          });
+        }
         removeTopCard();
       } catch (e) {
         console.error(e);
@@ -147,11 +155,23 @@ const Home = ({ navigation }) => {
       return;
     }
     try {
-      await create('/job-seeker/job-offer-status', {
-        job_offer: card.id,
-        status: 'like',
-      });
-      navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
+      if (currentUser?.type !== 'recruiter') {
+        await create('/job-seeker/job-offer-status', {
+          job_offer: card.id,
+          status: 'like',
+        });
+        navigation.navigate('PreEntretienPage', {
+          offerId: card.id,
+          companyName: card.company.name,
+          title: card.title,
+        });
+      } else {
+        await update('/recruiter/job-seekers/application/', card.job_seeker_application_id, {
+          data: {
+            status: 'liked',
+          },
+        });
+      }
       removeTopCard();
     } catch (e) {
       console.error(e);
@@ -163,11 +183,17 @@ const Home = ({ navigation }) => {
     const card = cards[cards.length - 1];
 
     try {
-      await create('/job-seeker/job-offer-status', {
-        job_offer: card.id,
-        status: 'favourite',
-      });
-      navigation.navigate('PreEntretienPage', { offerId: card.id, companyName: card.company.name, title: card.title });
+      if (currentUser?.type !== 'recruiter') {
+        await create('/job-seeker/job-offer-status', {
+          job_offer: card.id,
+          status: 'favourite',
+        });
+        navigation.navigate('PreEntretienPage', {
+          offerId: card.id,
+          companyName: card.company.name,
+          title: card.title,
+        });
+      }
       removeTopCard();
     } catch (e) {
       console.error(e);
