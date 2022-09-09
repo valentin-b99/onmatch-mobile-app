@@ -122,10 +122,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
 
   const handleBack = () => navigation.goBack();
 
-  const getTokenNotificationRecipient = async () => {
-    const user = await findOne('users', recipient.id);
-    return user;
-  };
+  const getTokenNotificationRecipient = () => findOne('users', recipient.id);
 
   const sendNotificationPush = token => {
     axios.post('https://exp.host/--/api/v2/push/send', {
