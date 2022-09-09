@@ -4,13 +4,13 @@ import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
 
+import { useStrapi } from 'hooks/strapi';
+
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
 import CustomCheckbox from 'components/Checkbox/CustomCheckbox';
 import CustomButton from 'components/Button/CustomButton';
 import CustomMultiSlider from 'components/Slider/CustomSlider';
-import { useStrapi } from '../../../../hooks/strapi';
-import { getUser } from '../../../../redux/user/selector';
 
 
 const styles = StyleSheet.create({
@@ -41,14 +41,15 @@ const MandatoryInfo = ({ navigation }) => {
     salary: [15000, 30000],
   });
 
-  const { find, create, request } = useStrapi();
+  const { find, create, getUser, delete:del } = useStrapi();
+  const currentUser = getUser();
 
   useEffect(async () => {
     try {
-      const jobWorkHourList = await find('job-work-hours');
-      const jobContractsList = await find('job-contracts');
-      const UserJobContracts = await find('user-has-job-contracts/me');
-      const UserJobWorkHours = await find('user-has-job-work-hours/me');
+      const jobWorkHourList = await find('/job-work-hours');
+      const jobContractsList = await find('/job-contracts');
+      const UserJobContracts = await find('/user-has-job-contracts/me');
+      const UserJobWorkHours = await find('/user-has-job-work-hours/me');
       const jobContracts
         = UserJobContracts?.reduce((a, v) => ({ ...a, [v?.job_contract?.name]: [true, v?.job_contract?.id] }), {});
       const jobWorkHours
@@ -78,8 +79,8 @@ const MandatoryInfo = ({ navigation }) => {
 
   const handleSubmit = async () => {
     try {
-      await request('DELETE', 'user-has-job-work-hours');
-      await request('DELETE', 'user-has-job-contracts');
+      await del('/user-has-job-work-hours');
+      await del('/user-has-job-contracts');
       Object.entries(info.jobContracts).map(async contract => {
         if (contract[0] !== 'undefined' && contract[1][0] === true)
           await create('user-has-job-contracts', { jobContractsId: contract[1][1] });
@@ -88,6 +89,7 @@ const MandatoryInfo = ({ navigation }) => {
         if (workHour[0] !== 'undefined' && workHour[1][0] === true)
           await create('user-has-job-work-hours', { jobWorkHoursId: workHour[1][1] });
       });
+      await create('job-seeker-informations', { user: currentUser.id });
       navigation.navigate('JobSeeker/AccountInformations/CreateCV/ChoicePage');
     } catch (e) {
       console.error(e);
@@ -101,7 +103,7 @@ const MandatoryInfo = ({ navigation }) => {
       hideNavbar
       scrollable
     >
-      <Header subtitle={t('subtitle')} helper={t('helper')} margin/>
+      <Header subtitle={t('subtitle')} helper={t('helper')} margin />
       <View style={styles.container}>
         <View>
           <Text style={styles.title}>

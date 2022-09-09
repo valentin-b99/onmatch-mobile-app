@@ -54,11 +54,12 @@ const ExperienceCard = ({
   title,
   city,
   onPress,
+  education = false,
   longPressBottomModalProps,
 }) => (
   <CustomCard t={t} onPress={onPress} longPressBottomModalProps={longPressBottomModalProps}>
     <View style={styles.topLine}>
-      <CustomAvatar uri={avatar} />
+      {!education && <CustomAvatar uri={avatar} />}
       <View style={styles.details}>
         <Text style={styles.name}>
           {company}

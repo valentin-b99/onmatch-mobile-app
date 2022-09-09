@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
 const Record = ({ route, navigation }) => {
   const { step, question, applicationId } = route.params;
   const { t } = useTranslation('recordPage');
-  const { request, uploadMedia } = useStrapi();
+  const { findOne, create, delete: del, uploadMedia, getUser, getUrl } = useStrapi();
 
   const [hasAudioPermission, setHasAudioPermission] = useState(null);
   const [hasCameraPermission, setHasCameraPermission] = useState(null);
@@ -97,9 +97,21 @@ const Record = ({ route, navigation }) => {
   const [record, setRecord] = useState(null);
   const [mediaId, setMediaId] = useState(null);
   const [uploading, setUploading] = useState(false);
+  const [recruiterVideo, setRecruiterVideo] = useState(null);
   const type = Camera.Constants.Type.front;
   const video = useRef(null);
   const [recording, setRecording] = useState(false);
+  const currentUser = getUser();
+
+  useEffect(async () => {
+    if (currentUser?.type === 'recruiter' && recruiterVideo === null) {
+      setUploading(true);
+      const question = await findOne('/recruiter/job-offer-answers/', route.params.question?.id);
+      const { url } = await findOne('/upload/files/', question[question.length - 1]?.video?.id);
+      setRecruiterVideo(getUrl(url));
+      setUploading(false);
+    }
+  }, []);
 
   useEffect(() => {
     (async () => {
@@ -137,12 +149,12 @@ const Record = ({ route, navigation }) => {
 
   const sendVideo = async () => {
     try {
-      await request('post', `/job-seeker/job-offer-answers`, {
+      await create('/job-seeker/job-offer-answers', {
         job_offer_question: question.id,
         job_seeker_application: applicationId,
-        video: record,
+        video: mediaId,
       });
-      navigation.goBack();
+      navigation.navigate('ContactTakePage');
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -154,29 +166,29 @@ const Record = ({ route, navigation }) => {
   };
 
   if (hasCameraPermission === null || hasAudioPermission === null) {
-    return <View/>;
+    return <View />;
   }
   if (hasCameraPermission === false || hasAudioPermission === false) {
     return <Text>{t.noCameraAccess}</Text>;
   }
 
-  if (record !== null) {
+  if (record !== null || currentUser?.type === 'recruiter') {
     return (
       <View style={{ flex: 1 }}>
         {uploading && <View style={styles.upload}>
           <Text style={styles.textUpload}>Uploading...</Text>
         </View>}
-        <Video
+        {<Video
           ref={video}
           style={styles.video}
           source={{
-            uri: record,
+            uri: currentUser?.type !== 'recruiter' ? record : recruiterVideo,
           }}
           useNativeControls
           resizeMode="contain"
-          isLooping
-        />
-        <View style={{ alignItems: 'center' }}>
+          isLooping={currentUser?.type !== 'recruiter'}
+        />}
+        {currentUser?.type !== 'recruiter' && <View style={{ alignItems: 'center' }}>
           <CustomButton
             onPress={() => sendVideo()}
           >
@@ -187,7 +199,7 @@ const Record = ({ route, navigation }) => {
             onPress={async () => {
               setRecord(null);
               try {
-                await request('DELETE', 'upload/files/' + mediaId)
+                await del('upload/files', mediaId);
               } catch (e) {
                 console.error(e);
               }
@@ -195,7 +207,7 @@ const Record = ({ route, navigation }) => {
           >
             {t('retakeVideo')}
           </TextButton>
-        </View>
+        </View>}
       </View>
     );
   } else {
@@ -208,18 +220,18 @@ const Record = ({ route, navigation }) => {
       >
         <View style={styles.backPosition}>
           <TouchableOpacity style={styles.back} onPress={() => backPressed()}>
-            <Entypo name="chevron-thin-left" size={32} color={COLORS.WHITE}/>
+            <Entypo name="chevron-thin-left" size={32} color={COLORS.WHITE} />
           </TouchableOpacity>
         </View>
         <View style={styles.messagePosition}>
           <View style={styles.message}>
-            <QuestionCardPreInterview t={t} number={step} question={question}/>
+            <QuestionCardPreInterview t={t} number={step} question={question.text} />
           </View>
         </View>
         <View style={styles.icons}>
           {recording ? (
             <TouchableOpacity disabled={uploading} style={styles.iconBtn} onPress={() => stopVideo()}>
-              <View style={styles.liveIcon}/>
+              <View style={styles.liveIcon} />
             </TouchableOpacity>
           ) : (
             <TouchableOpacity disabled={uploading} style={styles.iconBtn} onPress={() => takeVideo()}>

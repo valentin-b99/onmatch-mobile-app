@@ -160,16 +160,13 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
 
   const getMessageRoom = () => {
     findOne('message-rooms', messageRoomId).then(res => {
-      const newMessages = res.messages.map(message => {
-        return {
-          id: message.id,
-          msg: message.content,
-          userId: message.user,
-          updated_at: message.updated_at,
-        };
-      });
-      setMessages(newMessages);
-    }).catch(err => alert('an error occured'));
+      setMessages(res.messages.map(message => ({
+        id: message.id,
+        msg: message.content,
+        userId: message.user,
+        updated_at: message.updated_at,
+      })));
+    }).catch(() => alert('an error occured'));
   };
 
 
@@ -225,7 +222,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
             </View>
             <View style={styles.bandeau} />
             <KeyboardAvoidingView
-              behavior={'position'}
+              behavior="position"
               style={{ overflow: 'hidden' }}
             >
               <View style={styles.content}>
@@ -239,7 +236,10 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
                       message={message.msg}
                       isMe={message.userId === currentUser.user.id}
                       status="disconnected" // TODO
-                      uri={message.userId === currentUser.user.id ? getUrl(currentUser.avatar[0].url) : recipient.avatar}
+                      uri={message.userId === currentUser.user.id
+                        ? getUrl(currentUser.avatar[0].url)
+                        : recipient.avatar
+                      }
                     />
                   ))}
                 </ScrollView>

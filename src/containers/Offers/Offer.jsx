@@ -6,8 +6,6 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
 
-import { useContainerDimensions } from 'hooks/container';
-
 import Layout from 'components/Layout/Layout';
 
 import jobSeekerConnected from 'mockData/jobSeekerConnected';
@@ -104,10 +102,9 @@ const styles = StyleSheet.create({
 
 const Offer = ({ navigation, route: { params: { id } } }) => {
   const { t } = useTranslation('offerPage');
-  const container = useContainerDimensions();
   const [offer, setOffer] = useState(null);
   const [loading, setLoading] = useState(false);
-  const { request, getUrl, getUser } = useStrapi();
+  const { findOne, getUrl, getUser } = useStrapi();
   const currentUser = getUser();
 
 
@@ -132,9 +129,9 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const getOneApplication = async () => {
     try {
       setLoading(true);
-      const result = await request('GET', `/job-seeker/job-offers/${id}`);
-      const { status } = await request('GET', `/job-seeker/job-offers/${id}`);
-      setOffer({ ...result, status: status });
+      const offer = await findOne('/job-seeker/job-offers', id);
+
+      setOffer(offer);
       setLoading(false);
     } catch (e) {
       console.error(e);
@@ -145,8 +142,8 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const getOneOffer = async () => {
     try {
       setLoading(true);
-      const result = await request('GET', `/recruiter/job-offers/${id}`);
-      setOffer(result);
+      const offer = await findOne('/recruiter/job-offers', id);
+      setOffer(offer);
       setLoading(false);
     } catch (e) {
       console.error(e);
@@ -197,14 +194,14 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
           )}
           <View style={styles.companyInfo}>
             <View style={styles.companyLogoWrapper}>
-              <Image source={{ uri: getUrl(offer?.company?.logo?.url) }} style={styles.companyLogo}/>
+              <Image source={{ uri: getUrl(offer?.company?.logo?.url) }} style={styles.companyLogo} />
             </View>
             <View style={{ flex: 1, justifyContent: 'center' }}>
               <Text style={styles.companyCity}>
                 {`${offer?.company?.city}, ${offer?.company?.country}`}
               </Text>
               <Text style={styles.companyCity}>
-                <MaterialCommunityIcons name="map-marker-outline" size={12} color={COLORS.DARK_GREY}/>
+                <MaterialCommunityIcons name="map-marker-outline" size={12} color={COLORS.DARK_GREY} />
                 ~
                 {/*{offer && offer.company.distanceFromLocation}*/}
               </Text>
@@ -242,16 +239,16 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
             ))}
           </View>
           <TitleText style={styles.title}>Pré-entretien</TitleText>
-          {offer?.questions.map((question, i) => (
+          {offer?.questions.map(({ id, text }, i) => (
             <QuestionCardApplication
-              key={question.id}
+              key={id}
               t={t}
               number={i + 1}
               onPress={() => {
-                questionPressed(i + 1, question, offer.id);
+                questionPressed(i + 1, { id, text }, offer.id);
               }}
             >
-              {question}
+              {text}
             </QuestionCardApplication>
           ))}
         </View>

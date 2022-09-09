@@ -213,7 +213,7 @@ const JobSeekerOfferContent = ({ data }) => {
           <Text style={styles.detailName}>
             À postulé à l&apos;offre
           </Text>
-          <Label>{data.job_offer?.name}</Label>
+          <Label>{data.job_offer?.title}</Label>
         </View>
       </View>
       <View style={styles.footer}>

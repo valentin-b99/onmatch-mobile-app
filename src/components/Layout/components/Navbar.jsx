@@ -8,11 +8,12 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
 
+import { useStrapi } from 'hooks/strapi';
+
 import { getNavbarDisplay } from 'redux/navbar/selector';
 import { keyboardIsShow as setKeyboardIsShow, keyboardIsHide as setKeyboardIsHide } from 'redux/navbar/actions';
 
 import { NAVBAR_JOB_SEEKER_TABS, NAVBAR_RECRUITER_TABS } from 'navigation/navbar';
-import { useStrapi } from '../../../hooks/strapi';
 
 export const NAVBAR_HEIGHT = 50;
 
