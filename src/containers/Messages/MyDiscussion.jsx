@@ -146,7 +146,6 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
 
     getTokenNotificationRecipient().then(user => {
       if (user.user_notification_token !== null) {
-        console.log(user.user_notification_token.token);
         sendNotificationPush(user.user_notification_token.token);
       }
     });
