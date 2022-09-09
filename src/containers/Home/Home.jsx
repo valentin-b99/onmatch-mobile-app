@@ -153,7 +153,7 @@ const Home = ({ navigation }) => {
     setupNotification();
   }, [cards.length]);
 
-  async function registerForPushNotificationsAsync() {
+  const registerForPushNotificationsAsync = async () => {
     let token;
     if (Device.isDevice) {
       const { status: existingStatus } = await Notifications.getPermissionsAsync();
