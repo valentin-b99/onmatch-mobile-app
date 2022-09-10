@@ -36,7 +36,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
     startLocalStream();
   }, []);
 
-  useEffect(() => {
+  useEffect(async () => {
     socket.on('endCall', () => {
       closeStreams();
     });
@@ -94,7 +94,8 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
       ],
     };
     const localPC = new RTCPeerConnection(configuration);
-    //console.log('localstream', localStream);
+    console.log('localstream', localStream);
+    console.log('remotestream', remoteStream);
     localPC.addStream(localStream);
     localPC.onaddstream = e => {
       if (e.stream && remoteStream !== e.stream) {
@@ -194,8 +195,8 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
           </View>
         </View>
       )}
-      <View style={styles.buttons}>
-        <View style={styles.firstRowButtons}>
+      <View style={[styles.buttons, connectionStatus === 'connected' && { position: 'absolute'}]}>
+        {connectionStatus !== 'connected' && <View style={styles.firstRowButtons}>
           <RoundedIconButton
             name={isMuted ? 'microphone-off' : 'microphone'}
             iconColor={COLORS.DARK_GREY}
@@ -212,16 +213,34 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
             buttonSize={70}
             iconSize={33}>
           </RoundedIconButton>
+        </View>}
+        <View style={styles.secondRowButtons}>
+          {connectionStatus === 'connected' && <RoundedIconButton
+            name={isMuted ? 'microphone-off' : 'microphone'}
+            iconColor={COLORS.DARK_GREY}
+            backgroundColor={COLORS.WHITE}
+            onPress={toggleMute}
+            buttonSize={70}
+            iconSize={33}>
+          </RoundedIconButton>}
+          <RoundedIconButton
+            name="phone"
+            iconColor={COLORS.WHITE}
+            backgroundColor={COLORS.RED}
+            onPress={closeStreams}
+            buttonSize={70}
+            iconSize={33}
+            style={styles.endCallButton}>
+          </RoundedIconButton>
+          {connectionStatus === 'connected' && <RoundedIconButton
+            name="atom-variant"
+            iconColor={COLORS.DARK_GREY}
+            backgroundColor={COLORS.WHITE}
+            onPress={switchCamera}
+            buttonSize={70}
+            iconSize={33}>
+          </RoundedIconButton>}
         </View>
-        <RoundedIconButton
-          name="phone"
-          iconColor={COLORS.WHITE}
-          backgroundColor={COLORS.RED}
-          onPress={closeStreams}
-          buttonSize={70}
-          iconSize={33}
-          style={styles.endCallButton}>
-        </RoundedIconButton>
       </View>
     </View>
   );
@@ -248,21 +267,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   myVideoContainer: {
-    flex: 1,
+    top: height * 0.2,
+    right: height * 0.05,
+    position: 'absolute',
     justifyContent: 'center',
     alignItems: 'center',
   },
   remoteView: {
-    width: '100%',
     height: '100%',
+    width: width,
   },
   localView: {
     height: height * 0.15,
     borderRadius: 5,
     width: width * 0.2,
     position: 'absolute',
-    top: height * 0.09,
-    left: width * 0.2,
     overflow: 'hidden',
   },
   avatar: {
@@ -279,6 +298,7 @@ const styles = StyleSheet.create({
     color: COLORS.DARK_GREY,
   },
   buttons: {
+    bottom: 0,
     flexDirection: 'column',
     marginHorizontal: width * 0.15,
     marginBottom: height * 0.1,
@@ -288,7 +308,12 @@ const styles = StyleSheet.create({
     marginBottom: 150,
     justifyContent: 'space-between',
   },
+  secondRowButtons: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
   endCallButton: {
+    marginHorizontal: 35,
     alignSelf: 'center',
   },
   text: {

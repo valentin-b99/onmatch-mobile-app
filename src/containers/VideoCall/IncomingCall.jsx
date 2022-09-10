@@ -1,12 +1,18 @@
-import React, { useState, useEffect }  from 'react';
+import React, { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, Dimensions } from 'react-native';
 import { RTCPeerConnection, RTCView, mediaDevices } from 'react-native-webrtc';
 import { useStrapi } from 'hooks/strapi';
 
 import { socket } from 'utils/socket';
+import RoundedIconButton from '../../components/Button/RoundedIconButton';
+import COLORS from '../../constants/colors';
+
 const { height, width } = Dimensions.get('screen');
 
-const IncomingCall = ({ navigation, route: { params: { offerIceCandidate, offerLocalDescription, receiver, sender, senderName } } }) => {
+const IncomingCall = ({
+  navigation,
+  route: { params: { offerIceCandidate, offerLocalDescription, receiver, sender, senderName } }
+}) => {
   const [localStream, setLocalStream] = useState(null);
   const [remoteStream, setRemoteStream] = useState(null);
   const [cachedLocalPC, setCachedLocalPC] = useState(null);
@@ -169,24 +175,33 @@ const IncomingCall = ({ navigation, route: { params: { offerIceCandidate, offerL
         </View>
       )}
       <View style={styles.buttons}>
-        <TouchableOpacity
-          onPress={toggleMute}
-          style={styles.button}
-        >
-          <Text style={styles.text}>{isMuted ? 'Unmute' : 'Mute'}</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={switchCamera}
-          style={styles.button}
-        >
-          <Text style={styles.text}>Switch Camera</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={closeStreams}
-          style={styles.button}
-        >
-          <Text style={styles.text}>Hang Up</Text>
-        </TouchableOpacity>
+        <View style={styles.secondRowButtons}>
+          <RoundedIconButton
+            name={isMuted ? 'microphone-off' : 'microphone'}
+            iconColor={COLORS.DARK_GREY}
+            backgroundColor={COLORS.WHITE}
+            onPress={toggleMute}
+            buttonSize={70}
+            iconSize={33}>
+          </RoundedIconButton>
+          <RoundedIconButton
+            name="phone"
+            iconColor={COLORS.WHITE}
+            backgroundColor={COLORS.RED}
+            onPress={closeStreams}
+            buttonSize={70}
+            iconSize={33}
+            style={styles.endCallButton}>
+          </RoundedIconButton>
+          <RoundedIconButton
+            name="atom-variant"
+            iconColor={COLORS.DARK_GREY}
+            backgroundColor={COLORS.WHITE}
+            onPress={switchCamera}
+            buttonSize={70}
+            iconSize={33}>
+          </RoundedIconButton>
+        </View>
       </View>
     </View>
   );
@@ -213,12 +228,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   myVideoContainer: {
-    flex: 1,
+    top: height * 0.2,
+    right: height * 0.05,
+    position: 'absolute',
     justifyContent: 'center',
     alignItems: 'center',
   },
   remoteView: {
-    width: '100%',
+    width: width,
     height: '100%',
   },
   localView: {
@@ -226,8 +243,6 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     width: width * 0.2,
     position: 'absolute',
-    top: height * 0.09,
-    left: width * 0.2,
     overflow: 'hidden',
   },
   avatar: {
@@ -243,11 +258,18 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     color: '#787878',
   },
+  secondRowButtons: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  endCallButton: {
+    marginHorizontal: 35,
+    alignSelf: 'center',
+  },
   buttons: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
-    height: height * 0.2,
     width: width,
     backgroundColor: 'transparent',
     position: 'absolute',
