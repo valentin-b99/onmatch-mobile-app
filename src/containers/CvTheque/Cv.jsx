@@ -164,7 +164,12 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
     >
       <View style={styles.container}>
         <View style={styles.header}>
-          <CustomAvatar uri={getFileUrl(cv?.avatar, 'avatar')} size="large" editable={me} onPress={() => alert('coming soon')} />
+          <CustomAvatar
+            uri={getFileUrl(cv?.avatar, 'avatar')}
+            size="large"
+            editable={me}
+            onPress={() => alert('coming soon')}
+          />
           <Text style={styles.headerTitle}>{`${cv?.firstName} ${cv?.lastName}`}</Text>
           <Text style={styles.headerCompany}>{`${cv?.title}, ${cv?.city}`}</Text>
         </View>
