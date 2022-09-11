@@ -42,7 +42,7 @@ const JobSeekerApplications = ({ navigation }) => {
   const { t } = useTranslation('jobSeekerApplications');
   const container = useContainerDimensions();
   const { params } = useRoute();
-  const { findOne, getUrl, getUser } = useStrapi();
+  const { findOne, getFileUrl, getUser } = useStrapi();
 
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -73,7 +73,7 @@ const JobSeekerApplications = ({ navigation }) => {
     <Layout
       backButton
       large
-      avatar={getUrl(currentUser?.avatar?.[0]?.url)}
+      avatar={getFileUrl(currentUser?.avatar, 'avatar')}
       loading={loading}
       onPressAvatar={() => navigation.navigate('ProfilePage')}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>

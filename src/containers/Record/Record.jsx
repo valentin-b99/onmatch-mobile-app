@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
 const Record = ({ route, navigation }) => {
   const { step, question, applicationId } = route.params;
   const { t } = useTranslation('recordPage');
-  const { findOne, create, delete: del, uploadMedia, getUser, getUrl } = useStrapi();
+  const { findOne, create, delete: del, uploadMedia, getUser, getFileUrl } = useStrapi();
 
   const [hasAudioPermission, setHasAudioPermission] = useState(null);
   const [hasCameraPermission, setHasCameraPermission] = useState(null);
@@ -108,7 +108,7 @@ const Record = ({ route, navigation }) => {
       setUploading(true);
       const question = await findOne('/recruiter/job-offer-answers/', route.params.question?.id);
       const { url } = await findOne('/upload/files/', question[question.length - 1]?.video?.id);
-      setRecruiterVideo(getUrl(url));
+      setRecruiterVideo(getFileUrl(url));
       setUploading(false);
     }
   }, []);

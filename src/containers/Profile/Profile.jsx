@@ -75,7 +75,7 @@ const Profile = () => {
   const navigation = useNavigation();
   const container = useContainerDimensions();
   const { t } = useTranslation('profilePage');
-  const { getUrl, findOne, getUser } = useStrapi();
+  const { getFileUrl, findOne, getUser } = useStrapi();
   const { type } = getUser();
   const [info, setInfo] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -114,7 +114,7 @@ const Profile = () => {
           </Text>
           <View style={{ alignItems: 'center' }}>
             <CustomAvatar
-              uri={getUrl(info?.avatar)}
+              uri={getFileUrl(info?.avatar, 'avatar')}
               editable
               size="large"
               onPress={() => alert('coming soon')}
@@ -158,7 +158,7 @@ const Profile = () => {
             <OfferCard
               t={t}
               title={info?.lastOffer.title}
-              logo={getUrl(info?.lastOffer.logo)}
+              logo={getFileUrl(info?.lastOffer.logo, 'offer')}
               date={info?.lastOffer.updated_at}
               isRecruiter={type !== 'job_seeker'}
               status={info?.lastOffer.status}

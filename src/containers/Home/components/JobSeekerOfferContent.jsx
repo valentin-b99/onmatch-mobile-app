@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
 const JobSeekerOfferContent = ({ data }) => {
   const { t } = useTranslation('homePage');
   const navigation = useNavigation();
-  const { getUrl } = useStrapi();
+  const { getFileUrl } = useStrapi();
 
   const [isSmall, setIsSmall] = useState(false);
 
@@ -148,7 +148,7 @@ const JobSeekerOfferContent = ({ data }) => {
       <View style={styles.headerWrapper}>
         <View style={styles.header}>
           <View style={[styles.companyLogoWrapper, isSmall && styles.companyLogoWrapperSmall]}>
-            <Image source={{ uri: getUrl(data.company.logo?.url) }} style={styles.companyLogo} />
+            <Image source={{ uri: getFileUrl(data.company.logo, 'company') }} style={styles.companyLogo} />
           </View>
           <View>
             <Text style={[styles.companyName, isSmall && styles.companyNameSmall]}>
@@ -225,7 +225,7 @@ const JobSeekerOfferContent = ({ data }) => {
           {data.job_skills.slice(0, 5).map(skill => (
             <SkillCard
               key={skill.id}
-              img={getUrl(skill.icon.url)}
+              img={getFileUrl(skill.icon, 'skill')}
               title={t(`common:skills.${skill.name}`).replace('skills.', '')}
               subtitle={skill.detail && t(`common:skills.details.${skill.detail}`).replace('skills.details.', '')}
               size={isSmall ? 'small' : 'normal'}

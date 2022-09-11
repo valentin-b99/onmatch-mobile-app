@@ -38,7 +38,7 @@ const FILTERS = [
 
 const CvTheque = ({ navigation }) => {
   const { t } = useTranslation('cvThequePage');
-  const { find, getUrl, getUser } = useStrapi();
+  const { find, getFileUrl, getUser } = useStrapi();
   const [refreshing, setRefreshing] = useState(false);
   const [visible, setVisible] = useState(false);
   const [info, setInfo] = useState({
@@ -100,7 +100,7 @@ const CvTheque = ({ navigation }) => {
   const handleOnChangeSelect = key => selectedValues => setInfo({ ...info, [key]: selectedValues });
 
   return (
-    <Layout large avatar={getUrl(currentUser?.avatar[0]?.url)} scrollable loading={loading}>
+    <Layout large avatar={getFileUrl(currentUser?.avatar, 'avatar')} scrollable loading={loading}>
       {visible && <FilterOverlay onExit={setVisible} />}
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>

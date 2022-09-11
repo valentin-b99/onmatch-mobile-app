@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
 const MessageList = ({ navigation }) => {
   const { t } = useTranslation('messageListPage');
   const container = useContainerDimensions();
-  const { getUser, find, getUrl, findOne } = useStrapi();
+  const { getUser, find, getFileUrl, findOne } = useStrapi();
   const [search, setSearch] = useState('');
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -95,7 +95,7 @@ const MessageList = ({ navigation }) => {
         },
         recipient: {
           id: usersInformations[i].user.id,
-          avatar: getUrl(usersInformations[i].avatar[0].url),
+          avatar: getFileUrl(usersInformations[i].avatar, 'avatar'),
           firstName: usersInformations[i].firstName,
           lastName: usersInformations[i].lastName,
         },
@@ -133,7 +133,7 @@ const MessageList = ({ navigation }) => {
   }, [blur]);
 
   return (
-    <Layout large avatar={getUrl(currentUser?.avatar?.[0]?.url)} backButton scrollable loading={loading}>
+    <Layout large avatar={getFileUrl(currentUser?.avatar, 'avatar')} backButton scrollable loading={loading}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t('title')}

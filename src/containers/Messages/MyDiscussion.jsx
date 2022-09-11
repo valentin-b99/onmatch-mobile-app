@@ -111,7 +111,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
 
   const [text, setText] = useState('');
   const [messages, setMessages] = useState([]);
-  const { findOne, getUser, getUrl } = useStrapi();
+  const { findOne, getUser, getFileUrl } = useStrapi();
   const { t } = useTranslation();   // TODO : translate
   const scrollViewRef = useRef();
   const currentUser = getUser();
@@ -213,7 +213,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
                       isMe={message.userId === currentUser.user.id}
                       status="disconnected" // TODO
                       uri={message.userId === currentUser.user.id
-                        ? getUrl(currentUser.avatar[0].url)
+                        ? getFileUrl(currentUser.avatar, 'avatar')
                         : recipient.avatar
                       }
                     />

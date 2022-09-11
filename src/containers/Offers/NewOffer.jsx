@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
 
 const NewOffer = ({ navigation }) => {
   const { t } = useTranslation('newOfferPage');
-  const { getUser, getUrl, find, findOne, create } = useStrapi();
+  const { getUser, getFileUrl, find, findOne, create } = useStrapi();
   const [contractsDesired, setContractsDesired] = useState([]);
   const container = useContainerDimensions();
   const [skills, setSkills] = useState(null);
@@ -134,7 +134,7 @@ const NewOffer = ({ navigation }) => {
   };
 
   return (
-    <Layout type="wave" medium backButton avatar={getUrl(currentUser?.avatar?.[0]?.url)} scrollable>
+    <Layout type="wave" medium backButton avatar={getFileUrl(currentUser?.avatar, 'avatar')} scrollable>
       <Header subtitle="Offre d'emploi" helper="Poster une offre d'emploi" />
       <View style={[styles.container, { height: 1350 }]} onLayout={container.handleOnLayout}>
         <View style={styles.mandatoryFields}>

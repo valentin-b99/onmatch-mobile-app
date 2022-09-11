@@ -104,7 +104,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const { t } = useTranslation('offerPage');
   const [offer, setOffer] = useState(null);
   const [loading, setLoading] = useState(false);
-  const { findOne, getUrl, getUser } = useStrapi();
+  const { findOne, getFileUrl, getUser } = useStrapi();
   const currentUser = getUser();
 
 
@@ -161,7 +161,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   return (
     <Layout
       type="wave"
-      avatar={getUrl(currentUser?.avatar?.[0]?.url)}
+      avatar={getFileUrl(currentUser?.avatar, 'avatar')}
       onPressAvatar={() => alert('coming soon')}
       backButton
       medium
@@ -194,7 +194,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
           )}
           <View style={styles.companyInfo}>
             <View style={styles.companyLogoWrapper}>
-              <Image source={{ uri: getUrl(offer?.company?.logo?.url) }} style={styles.companyLogo} />
+              <Image source={{ uri: getFileUrl(offer?.company?.logo, 'company') }} style={styles.companyLogo} />
             </View>
             <View style={{ flex: 1, justifyContent: 'center' }}>
               <Text style={styles.companyCity}>
@@ -231,7 +231,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
             {offer?.job_skills.map(skill => (
               <SkillCard
                 key={skill.id}
-                img={getUrl(skill.icon.url)}
+                img={getFileUrl(skill.icon, 'skill')}
                 title={skill.name}
                 size="normal"
                 style={styles.skill}

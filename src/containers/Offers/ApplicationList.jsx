@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
 const ApplicationList = ({ navigation }) => {
   const { t } = useTranslation('applicationListPage');
   const container = useContainerDimensions();
-  const { find, delete: del, getUrl, getUser } = useStrapi();
+  const { find, delete: del, getFileUrl, getUser } = useStrapi();
 
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -126,7 +126,7 @@ const ApplicationList = ({ navigation }) => {
   return (
     <Layout
       large
-      avatar={getUrl(currentUser?.avatar?.[0]?.url)}
+      avatar={getFileUrl(currentUser?.avatar, 'avatar')}
       loading={loading}
       onPressAvatar={() => navigation.navigate('ProfilePage')}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
@@ -151,7 +151,7 @@ const ApplicationList = ({ navigation }) => {
               key={value.id}
               t={t}
               title={currentUser?.type === 'job_seeker' ? value.job_offer.title : value.title}
-              logo={getUrl(value.company.logo.url)}
+              logo={getFileUrl(value.company.logo, 'company')}
               status={currentUser?.type === 'job_seeker' ? value.status : 'none'}
               date={value.updated_at}
               onPress={() =>

@@ -100,7 +100,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
   const [cv, setCv] = useState(null);
   const [loading, setLoading] = useState(false);
   const [questions, setQuestions] = useState([false, null]);
-  const { getUrl, getUser, create, findOne } = useStrapi();
+  const { getFileUrl, getUser, create, findOne } = useStrapi();
   const currentUser = getUser();
 
   useEffect(() => {
@@ -164,7 +164,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
     >
       <View style={styles.container}>
         <View style={styles.header}>
-          <CustomAvatar uri={getUrl(cv?.avatar)} size="large" editable={me} onPress={() => alert('coming soon')} />
+          <CustomAvatar uri={getFileUrl(cv?.avatar, 'avatar')} size="large" editable={me} onPress={() => alert('coming soon')} />
           <Text style={styles.headerTitle}>{`${cv?.firstName} ${cv?.lastName}`}</Text>
           <Text style={styles.headerCompany}>{`${cv?.title}, ${cv?.city}`}</Text>
         </View>
@@ -222,7 +222,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
             {cv?.cv.skills.map(skill => (
               <SkillCard
                 key={skill.id}
-                img={getUrl(skill.logo)}
+                img={getFileUrl(skill.logo, 'skill')}
                 title={skill.name}
                 subtitle={skill.detail}
                 size="normal"

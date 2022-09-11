@@ -40,7 +40,15 @@ export const useStrapi = () => {
     }
   }, [currentUserToken]);
 
-  const getUrl = (path = undefined) => join(axiosDefaultOptions.url, axiosDefaultOptions.prefix, path ?? '');
+  const getFileUrl = (fileObj, type = 'avatar') => {
+    if (fileObj?.url) {
+      if (fileObj.url.startsWith('https://') || fileObj.url.startsWith('http://')) {
+        return fileObj.url;
+      }
+      return join(axiosDefaultOptions.url, fileObj.url);
+    }
+    return `https://onmatch.s3.eu-west-3.amazonaws.com/default-${type}.png`;
+  };
 
   /**
    * Basic axios request
@@ -326,7 +334,7 @@ export const useStrapi = () => {
     setUser,
     updateUser,
     removeToken,
-    getUrl,
+    getFileUrl,
     uploadMedia,
   };
 };

@@ -130,7 +130,7 @@ const JobSeekerOfferContent = ({ data }) => {
   const { t } = useTranslation('homePage');
   const navigation = useNavigation();
   const container = useContainerDimensions();
-  const { getUrl } = useStrapi();
+  const { getFileUrl } = useStrapi();
 
   const [isSmall, setIsSmall] = useState(false);
 
@@ -149,7 +149,7 @@ const JobSeekerOfferContent = ({ data }) => {
       <View style={styles.headerWrapper}>
         <View style={styles.header}>
           <View style={[styles.userAvatarWrapper, isSmall && styles.userAvatarWrapperSmall]}>
-            <Image source={{ uri: getUrl(data.avatar) }} style={styles.userAvatar} />
+            <Image source={{ uri: getFileUrl(data.avatar, 'avatar') }} style={styles.userAvatar} />
           </View>
           <View>
             <Text style={[styles.userName, isSmall && styles.userNameSmall]}>
@@ -224,7 +224,7 @@ const JobSeekerOfferContent = ({ data }) => {
           {data.skills.slice(0, 6).map(skill => (
             <SkillCard
               key={skill.id}
-              img={getUrl(skill.logo)}
+              img={getFileUrl(skill.logo, 'skill')}
               title={t(`common:skills.${skill.name}`).replace('skills.', '')}
               subtitle={skill.detail && t(`common:skills.details.${skill.detail}`).replace('skills.details.', '')}
               size={isSmall ? 'small' : 'normal'}
@@ -236,7 +236,7 @@ const JobSeekerOfferContent = ({ data }) => {
             {data.skills.slice(6, 10).map(skill => (
               <SkillCard
                 key={skill.id}
-                img={getUrl(skill.logo)}
+                img={getFileUrl(skill.logo, 'skill')}
                 title={t(`common:skills.${skill.name}`).replace('skills.', '')}
                 subtitle={skill.detail && t(`common:skills.details.${skill.detail}`).replace('skills.details.', '')}
                 size={isSmall ? 'small' : 'normal'}
