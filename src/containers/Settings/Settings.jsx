@@ -4,6 +4,7 @@ import { Text, StyleSheet, View, TouchableOpacity } from 'react-native';
 import COLORS from 'constants/colors';
 
 import { useStrapi } from 'hooks/strapi';
+import { useTranslation } from 'react-i18next';
 
 const styles = StyleSheet.create({
   container: {
@@ -37,6 +38,7 @@ const styles = StyleSheet.create({
 });
 
 const Settings = () => {
+  const { t } = useTranslation('settingsPage');
   const { logout } = useStrapi();
 
   const handleLogout = async () => {
@@ -54,38 +56,38 @@ const Settings = () => {
 
       <View style={styles.options}>
         <Text style={styles.title}>
-          Nous contacter
+          {t('contactUs')}
         </Text>
         <View style={styles.btnOptions}>
           <Text style={styles.textOptions}>
-            Numéro de téléphone
+            {t('phoneNumber')}
           </Text>
         </View>
         <View style={styles.btnOptions}>
           <Text style={styles.textOptions}>
-            Compte connectés
+            {t('connectedAccount')}
           </Text>
         </View>
         <View style={styles.btnOptions}>
           <Text style={styles.textOptions}>
-            Email
+            {t('email')}
           </Text>
         </View>
       </View>
 
       <View style={styles.options}>
         <Text style={styles.title}>
-          Nous contacter
+          {t('contactUs')}
         </Text>
         <View style={styles.btnOptions}>
           <Text style={styles.textOptions}>
-            Aide et support
+            {t('helpAndSupport')}
           </Text>
         </View>
       </View>
 
       <TouchableOpacity onPress={handleLogout} style={styles.btnLogout}>
-        <Text>Se déconnecter</Text>
+        <Text>{t('disconnect')}</Text>
       </TouchableOpacity>
     </View>
   );

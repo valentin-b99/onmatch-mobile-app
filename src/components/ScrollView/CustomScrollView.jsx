@@ -5,7 +5,8 @@ const CustomScrollView = props => (
   <ScrollView
     showsVerticalScrollIndicator={false}
     showsHorizontalScrollIndicator={false}
-    {...props}>
+    {...props}
+  >
     {props.children}
   </ScrollView>
 );

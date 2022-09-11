@@ -14,9 +14,6 @@ import { store, persistor } from 'redux/configureStore';
 import Navigation from 'navigation/Navigation';
 
 const App = () => {
-  // React.useEffect(() => {
-  //   SystemNavigationBar.navigationHide();
-  // }, [])
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>

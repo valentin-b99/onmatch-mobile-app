@@ -69,7 +69,7 @@ const CreateCvChoice = ({ navigation }) => {
           </View>
         </View>
         <TextButton style={styles.skip}>
-          {t('')}
+          {t('skipStep')}
         </TextButton>
       </View>
     </Layout>

@@ -3,15 +3,13 @@ import { Text, View, StyleSheet, RefreshControl } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
-
 import { useContainerDimensions } from 'hooks/container';
+import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import OfferCard from 'components/Card/OfferCard';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
-
-import { useStrapi } from '../../hooks/strapi';
-import CustomScrollView from '../../components/ScrollView/CustomScrollView';
+import CustomScrollView from 'components/ScrollView/CustomScrollView';
 
 const styles = StyleSheet.create({
   container: {
@@ -37,8 +35,6 @@ const ApplicationList = ({ navigation }) => {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [refreshing, setRefreshing] = useState(false);
-  //TODO
-  // eslint-disable-next-line no-unused-vars
   const [offers, setOffers] = useState(null);
   const currentUser = getUser();
 
@@ -81,10 +77,11 @@ const ApplicationList = ({ navigation }) => {
   useEffect(async () => {
     setLoading(true);
     let result;
-    if (currentUser.type === 'job_seeker')
+    if (currentUser.type === 'job_seeker') {
       result = await getApplications();
-    else
+    } else {
       result = await getJobOffers();
+    }
     result.reverse((a, b) => new Date(a.updated_at) - new Date(b.updated_at));
     setOffers(result);
     setLoading(false);
@@ -93,25 +90,22 @@ const ApplicationList = ({ navigation }) => {
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     let result;
-    if (currentUser.type === 'job_seeker')
+    if (currentUser.type === 'job_seeker') {
       result = await getApplications();
-    else
+    } else {
       result = await getJobOffers();
+    }
     result.reverse((a, b) => new Date(a.updated_at) - new Date(b.updated_at));
     setOffers(result);
     setRefreshing(false);
   }, [search]);
 
-
-  // eslint-disable-next-line no-unused-vars
   const handleDeleteApplication = id => async () => {
     if (currentUser?.type === 'job_seeker') {
       await deleteApplication(id);
-      await getApplications();
       await onRefresh();
     } else {
       await deleteOffer(id);
-      await getJobOffers();
       await onRefresh();
     }
   };

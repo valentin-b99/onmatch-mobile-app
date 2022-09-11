@@ -9,16 +9,14 @@ import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
 
 import { useContainerDimensions } from 'hooks/container';
+import JobSeekerConnected from 'mockData/jobSeekerConnected';
+import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import OfferCard from 'components/Card/OfferCard';
 import MessageCard from 'components/Card/MessageCard';
-
-import JobSeekerConnected from 'mockData/jobSeekerConnected';
-
-import ProfileIconButton from './components/ProfileIconButton';
-import { useStrapi } from '../../hooks/strapi';
+import ProfileIconButton from 'components/ProfileIconButton';
 
 const styles = StyleSheet.create({
   container: {
@@ -77,6 +75,7 @@ const Profile = () => {
   const { t } = useTranslation('profilePage');
   const { getFileUrl, findOne, getUser } = useStrapi();
   const { type } = getUser();
+
   const [info, setInfo] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -165,9 +164,9 @@ const Profile = () => {
               onPress={() => alert('coming soon')}
             />
           ) : type === 'job_seeker' ? (
-            <Text style={{ marginTop: 8 }}>Vous n&apos;avez pas de dernières offres d&apos;emploi</Text>
+            <Text style={{ marginTop: 8 }}>{t('noJobOffers')}</Text>
           ) : (
-            <Text style={{ marginTop: 8 }}>Vous n&apos;avez pas de dernières candidatures</Text>
+            <Text style={{ marginTop: 8 }}>{t('noApplications')}</Text>
           )}
           <View style={styles.bottomTextWrapper}>
             <Text style={styles.bottomText}>
@@ -187,12 +186,12 @@ const Profile = () => {
               lastName="Finel"
               avatarStatus="idle"
               avatar={JobSeekerConnected.avatar}
-              lastMessageContent="Merci beaucoup"
+              lastMessageContent={t('thanks')}
               lastMessageDate="2022-03-17"
               onPress={() => alert('coming soon')}
             />
           ) : (
-            <Text style={{ marginTop: 8 }}>Vous n&apos;avez pas de derniers messages</Text>
+            <Text style={{ marginTop: 8 }}>{t('noMessage')}</Text>
           )}
         </View>
       </View>

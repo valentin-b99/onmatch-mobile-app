@@ -3,14 +3,13 @@ import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import WINDOW from 'constants/window';
+import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
 import RequiredFields from 'components/Text/RequiredFields';
 import CustomButton from 'components/Button/CustomButton';
-
-import { useStrapi } from '../../../../../hooks/strapi';
-import CustomPickerMultiple from '../../../../../components/Picker/CustomPickerMultiple';
+import CustomPickerMultiple from 'components/Picker/CustomPickerMultiple';
 
 const styles = StyleSheet.create({
   container: {
@@ -18,7 +17,6 @@ const styles = StyleSheet.create({
   },
 });
 
-// TODO: add api for login
 const CreateCvSkillsInfo = () => {
   const { t } = useTranslation('createCvSkillsPage');
   const { findOne, create, update, delete: del, fetchUser } = useStrapi();
@@ -52,7 +50,6 @@ const CreateCvSkillsInfo = () => {
     } catch (e) {
       console.error(e);
     }
-
   };
 
   return (

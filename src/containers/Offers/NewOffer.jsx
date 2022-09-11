@@ -1,15 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import Layout from '../../components/Layout/Layout';
-import Header from '../../components/Header/Header';
-import { useStrapi } from '../../hooks/strapi';
-import { useContainerDimensions } from '../../hooks/container';
-import CustomInput from '../../components/Input/CustomInput';
-import CustomCheckbox from '../../components/Checkbox/CustomCheckbox';
-import CustomMultiSlider from '../../components/Slider/CustomSlider';
-import CustomButton from '../../components/Button/CustomButton';
-import CustomPickerMultiple from '../../components/Picker/CustomPickerMultiple';
+
+import { useStrapi } from 'hooks/strapi';
+import { useContainerDimensions } from 'hooks/container';
+import Colors from 'constants/colors';
+
+import Layout from 'components/Layout/Layout';
+import Header from 'components/Header/Header';
+import CustomInput from 'components/Input/CustomInput';
+import CustomCheckbox from 'components/Checkbox/CustomCheckbox';
+import CustomMultiSlider from 'components/Slider/CustomSlider';
+import CustomButton from 'components/Button/CustomButton';
+import CustomPickerMultiple from 'components/Picker/CustomPickerMultiple';
+import RequiredFields from '../../components/Text/RequiredFields';
 
 const styles = StyleSheet.create({
   container: {
@@ -41,12 +45,12 @@ const NewOffer = ({ navigation }) => {
       const jobSeeker = await findOne('/job-seekers/me');
       const skills = jobSeeker.userSkills;
       let tabSkills = [];
-      for (const skill of skills) {
+      skills.map(skill => {
         tabSkills.push({
           id: skill.id,
           item: skill.name,
         });
-      }
+      });
       setSkills(tabSkills);
       setContractsDesired(jobContracts);
     } catch (e) {
@@ -67,12 +71,12 @@ const NewOffer = ({ navigation }) => {
     salary: [15000, 30000],
   });
 
-  const handleChangeCheckbox = key => () =>
+  const handleChangeCheckbox = key => () => {
     setInfo({
       ...info,
       [key]: !info[key],
     });
-
+  };
 
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
   const handleOnSkillChange = key => {
@@ -80,14 +84,14 @@ const NewOffer = ({ navigation }) => {
     setInfo({ ...info, skills: Object.values(key) });
   };
 
-  const handleChangeSlider = key => values =>
+  const handleChangeSlider = key => values => {
     setInfo({
       ...info,
       [key]: values,
     });
+  };
 
   const handleSubmit = async () => {
-    // TODO submit
     const req = {
       job_offer: {
         title: info.title,
@@ -97,30 +101,23 @@ const NewOffer = ({ navigation }) => {
       },
       jobContracts: [
         {
-          jobContract: 1,
+          jobContract: 1, //@TODO WTF ????
         },
       ],
-      positionTakings: [
-        // {
-        //   job_position_taking: 1,
-        // },
-      ],
-      jobSalaries: [
-        // {
-        //   job_salary: 1,
-        // },
-      ],
+      positionTakings: [],
+      jobSalaries: [],
       skills: info.skills,
       questions: [
         {
-          text: info?.questions1 || info?.questions1 !== '' ? info?.questions1 : 'Présentez-vous',
+          text: info?.questions1 || 'Présentez-vous',
         },
         {
-          text:  info?.questions2 || info?.questions3 !== '' ? info?.questions3 : 'Quels sont vos atouts ?',
+          text: info?.questions2 || 'Quels sont vos atouts ?',
         },
         {
-          text:  info?.questions2 || info?.questions3 !== '' ? info?.questions3 : 'Pourquoi nous ?',
+          text: info?.questions3 || 'Pourquoi nous ?',
         },
+        //@todo add as many as question that user want with a limit
       ],
     };
 
@@ -136,10 +133,10 @@ const NewOffer = ({ navigation }) => {
   return (
     <Layout type="wave" medium backButton avatar={getFileUrl(currentUser?.avatar, 'avatar')} scrollable>
       <Header subtitle="Offre d'emploi" helper="Poster une offre d'emploi" />
+      {/* @todo remove this height */}
       <View style={[styles.container, { height: 1350 }]} onLayout={container.handleOnLayout}>
         <View style={styles.mandatoryFields}>
-          <Text>{t('mandatory')}</Text>
-          <Text style={{ color: 'red' }}>* </Text>
+          <RequiredFields t={t} />
         </View>
         <CustomInput
           type="text"
@@ -152,7 +149,7 @@ const NewOffer = ({ navigation }) => {
         />
         <View style={[styles.mandatoryFields, styles.title]}>
           <Text>{t('type')}</Text>
-          <Text style={{ color: 'red' }}>*</Text>
+          <Text style={{ color: Colors.RED }}>*</Text>
         </View>
         {contractsDesired?.map(value => (
           <CustomCheckbox
@@ -164,12 +161,11 @@ const NewOffer = ({ navigation }) => {
         ))}
         <View style={[styles.mandatoryFields, styles.title]}>
           <Text>{t('salary')}</Text>
-          <Text style={{ color: 'red' }}>*</Text>
+          <Text style={{ color: Colors.RED }}>*</Text>
         </View>
         <CustomMultiSlider values={info.salary} onChange={handleChangeSlider} minValue={15000} maxValue={30000} />
         {skills && <CustomPickerMultiple
           t={t}
-          // style={styles.input}
           label={t('competences')}
           options={skills}
           selectedValues={mySkills}
@@ -187,8 +183,11 @@ const NewOffer = ({ navigation }) => {
           required
         />
         <View style={[styles.mandatoryFields, styles.title]}>
-          <Text>Pré-entretien </Text>
-          <Text style={{ color: 'red' }}>*</Text>
+          <Text>
+            {t('preInterView')}
+            {' '}
+          </Text>
+          <Text style={{ color: Colors.RED }}>*</Text>
         </View>
         <CustomInput
           type="text"

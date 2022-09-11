@@ -180,38 +180,26 @@ const JobSeekerOfferContent = ({ data }) => {
         {data.education && (
           <View style={[styles.detail, { maxWidth: container.width - 130 }]}>
             <Text style={styles.detailName}>
-              École actuelle:
+              {t('offerContent.actualSchool')}
             </Text>
             <Label>
-              {data.education.school}
-              &nbsp;
-              -
-              &nbsp;
-              {data.education.title}
-              &nbsp;
-              (
-              {data.education.domain}
-              )
+              {t('offerContent.schoolTitle', data.education)}
             </Label>
           </View>
         )}
         {data.experience && (
           <View style={[styles.detail, { maxWidth: container.width - 130 }]}>
             <Text style={styles.detailName}>
-              Société actuelle:
+              {t('offerContent.actualCompany')}
             </Text>
             <Label>
-              {data.experience.title}
-              &nbsp;
-              -
-              &nbsp;
-              {data.experience.company}
+              {t('offerContent.experienceTitle', data.experience)}
             </Label>
           </View>
         )}
         <View style={[styles.detail, { maxWidth: container.width - 130 }]}>
           <Text style={styles.detailName}>
-            À postulé à l&apos;offre
+            {t('offerContent.applyToOffer')}
           </Text>
           <Label>{data.job_offer?.title}</Label>
         </View>
