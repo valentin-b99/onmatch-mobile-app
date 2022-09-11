@@ -29,6 +29,7 @@ export default {
   BLACK_025: 'rgba(0, 0, 0, 0.25)',
   BLACK_05: 'rgba(0, 0, 0, 0.5)',
   BLACK_07: 'rgba(0, 0, 0, 0.7)',
+  BLACK_08: 'rgba(0, 0, 0, 0.67)',
 
   RED: '#f42e4a',
   ORANGE: '#ffa500',

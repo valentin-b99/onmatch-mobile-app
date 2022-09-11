@@ -11,7 +11,7 @@ import {
   resetToken as resetUserToken,
 } from 'redux/user/actions';
 
-import Config from '../../config';
+import Config from 'config';
 
 const axiosDefaultOptions = {
   url: 'http://localhost:1337/',

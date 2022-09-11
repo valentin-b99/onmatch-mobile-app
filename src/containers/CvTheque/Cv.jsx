@@ -5,8 +5,6 @@ import { useTranslation } from 'react-i18next';
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
 
-import { useStrapi } from 'hooks/strapi';
-
 import Layout from 'components/Layout/Layout';
 import TitleText from 'components/Text/TitleText';
 import Label from 'components/Text/Label';
@@ -15,6 +13,8 @@ import CustomAvatar from 'components/Avatar/CustomAvatar';
 import CustomCard from 'components/Card/CustomCard';
 import QuestionCardApplication from 'components/Card/QuestionCard/QuestionCardApplication';
 import CustomButton from 'components/Button/CustomButton';
+
+import { useStrapi } from 'hooks/strapi';
 
 const styles = StyleSheet.create({
   container: {
@@ -97,11 +97,13 @@ const styles = StyleSheet.create({
 
 const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicationId } } }) => {
   const { t } = useTranslation('cv');
-  const [cv, setCv] = useState(null);
+  const currentUser = getUser();
+
+  const [cvInformations, setCvInformations] = useState(null);
   const [loading, setLoading] = useState(false);
   const [questions, setQuestions] = useState([false, null]);
+
   const { getUrl, getUser, create, findOne } = useStrapi();
-  const currentUser = getUser();
 
   useEffect(() => {
     if (id) return;
@@ -118,7 +120,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
         const { questions } = await findOne('/job-seeker/job-offers/', jobApplicationId);
         setQuestions([true, questions]);
       }
-      setCv(result);
+      setCvInformations(result);
       setLoading(false);
     } catch (e) {
       console.error(e);
@@ -149,9 +151,12 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
     }
   };
 
-  useEffect(() => {
-    if (me) getInfoCv('job-seeker', 'me');
-    else getInfoCv('recruiter/cvs', id);
+  useEffect(async () => {
+    if (me) {
+      await getInfoCv('job-seeker', 'me');
+    } else {
+      await getInfoCv('recruiter/cvs', id);
+    }
   }, []);
 
   return (
@@ -164,16 +169,24 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
     >
       <View style={styles.container}>
         <View style={styles.header}>
-          <CustomAvatar uri={getUrl(cv?.avatar)} size="large" editable={me} onPress={() => alert('coming soon')} />
-          <Text style={styles.headerTitle}>{`${cv?.firstName} ${cv?.lastName}`}</Text>
-          <Text style={styles.headerCompany}>{`${cv?.title}, ${cv?.city}`}</Text>
+          <CustomAvatar
+            uri={getUrl(cvInformations?.avatar)}
+            size="large"
+            editable={me}
+            onPress={() => alert('coming soon')}
+          />
+          <Text style={styles.headerTitle}>
+            {t('common:fullName', { firstName: cvInformations?.firstName, lastName: cvInformations?.lastName })}
+          </Text>
+          <Text style={styles.headerCompany}>{`${cvInformations?.title}, ${cvInformations?.city}`}</Text>
         </View>
         <View>
           <TitleText style={styles.title}>{t('educations')}</TitleText>
-          {cv?.cv.educations.map(education => (
+          {cvInformations?.cv.educations.map(education => (
             <CustomCard key={education.id}>
               {Object.entries(education).map(([key, value]) => (
                 <View key={key} style={styles.detail}>
+                  {/*@todo weird stuff need to change it*/}
                   {(typeof value === 'string') && (
                     <>
                       <Text style={styles.detailName}>
@@ -182,19 +195,19 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
                       </Text>
                       <Label textStyle={styles.detailLabel}>{value}</Label>
                     </>
-                  )
-                  }
+                  )}
                 </View>
               ))}
             </CustomCard>
           ))}
           <TitleText style={styles.title}>{t('experiences')}</TitleText>
-          {cv?.cv.experiences.map(experience => (
+          {cvInformations?.cv.experiences.map(experience => (
             <CustomCard key={experience.id}>
               {Object.entries(experience).map(([key, value]) => (
                 <View key={key} style={styles.detail}>
                   {(typeof value === 'string') && (
                     <>
+                      {/*@todo weird stuff need to change it*/}
                       {(value.length < 25) ? (
                         <>
                           <Text style={styles.detailName}>
@@ -219,7 +232,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
           ))}
           <TitleText style={styles.title}>{t('skills')}</TitleText>
           <View style={styles.skills}>
-            {cv?.cv.skills.map(skill => (
+            {cvInformations?.cv.skills.map(skill => (
               <SkillCard
                 key={skill.id}
                 img={getUrl(skill.logo)}
@@ -246,12 +259,12 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
             ))}
             <CustomButton
               onPress={handleSendTo}>
-              {t('sendMessageTo', { name: cv?.firstName })}
+              {t('sendMessageTo', { name: cvInformations?.firstName })}
             </CustomButton>
             <CustomButton
               invertColor
               onPress={() => null}>
-              {t('refuse', { name: cv?.firstName })}
+              {t('refuse', { name: cvInformations?.firstName })}
             </CustomButton>
           </View>}
         </View>

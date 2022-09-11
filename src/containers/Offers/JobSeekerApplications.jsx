@@ -94,7 +94,6 @@ const JobSeekerApplications = ({ navigation }) => {
           {jobSeekers && jobSeekers.map(value => (
             <CVCard
               key={value.id}
-              t={t}
               firstName={value.user.firstName}
               lastName={value.user.lastName}
               avatar={value.user.avatar}

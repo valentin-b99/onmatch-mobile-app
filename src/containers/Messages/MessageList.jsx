@@ -24,15 +24,17 @@ const styles = StyleSheet.create({
   },
 });
 
+//@TODO Change API call to just take room of user
 const MessageList = ({ navigation }) => {
   const { t } = useTranslation('messageListPage');
   const container = useContainerDimensions();
   const { getUser, find, getUrl, findOne } = useStrapi();
+  const currentUser = getUser();
+
   const [search, setSearch] = useState('');
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [blur, setBlur] = useState(false);
-  const currentUser = getUser();
 
   // eslint-disable-next-line no-unused-vars
   const handleDeleteMessage = id => () => {

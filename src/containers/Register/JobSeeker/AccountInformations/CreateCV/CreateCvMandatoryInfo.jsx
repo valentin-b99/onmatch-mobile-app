@@ -32,7 +32,6 @@ const styles = StyleSheet.create({
   },
 });
 
-// TODO: add api for login
 const CreateCvMandatoryInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvMandatoryInfoPage');
   const [image, setImage] = useState(null);
