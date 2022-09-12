@@ -7,8 +7,8 @@ import CustomRoundInput from 'components/Input/CustomRoundInput';
 import CustomScrollView from 'components/ScrollView/CustomScrollView';
 import CustomButton from 'components/Button/CustomButton';
 import CustomPicker from 'components/Picker/CustomPicker';
-import CVCard from 'components/CVCard';
-import FilterOverlay from 'containers/CvTheque/components/FilterOverlay';
+import CVCard from 'components/Card/CVCard';
+import FilterOverlay from 'components/FilterOverlay/FilterOverlay';
 
 import { useContainerDimensions } from 'hooks/container';
 import COLORS from 'constants/colors';

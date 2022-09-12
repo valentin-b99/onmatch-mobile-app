@@ -19,11 +19,13 @@ import { useTranslation } from 'react-i18next';
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
 import { useStrapi } from 'hooks/strapi';
-import Config from 'config';
 
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import MessageBubble from 'components/MessageBubble/MessageBubble';
+
+import Config from '../../../config';
+
 
 const styles = StyleSheet.create({
   container: {

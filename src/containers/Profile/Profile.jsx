@@ -16,7 +16,7 @@ import Layout from 'components/Layout/Layout';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import OfferCard from 'components/Card/OfferCard';
 import MessageCard from 'components/Card/MessageCard';
-import ProfileIconButton from 'components/ProfileIconButton';
+import ProfileIconButton from 'components/Profile/ProfileIconButton';
 
 const styles = StyleSheet.create({
   container: {
