@@ -10,7 +10,7 @@ import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
-import CVCard from 'containers/CvTheque/components/CVCard';
+import CVCard from 'components/Card/CVCard';
 import CustomButton from 'components/Button/CustomButton';
 
 const styles = StyleSheet.create({
