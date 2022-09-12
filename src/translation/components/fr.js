@@ -125,8 +125,8 @@ export default {
     subtitle: 'Bienvenue',
     confirmYourEmail: 'Confirmez votre email',
     explanations: 'Nous vous avons envoyé un code de vérification à l\'adresse {{ email }} afin de confirmer votre compte.',
-    verificationCode: 'Code de vérification',
-    noReceivedCode: 'Vous n\'avez pas reçu notre code de vérification ?',
+    noReceivedEmail: 'Vous n\'avez pas reçu notre email de vérification ?',
+    continue: 'J\'ai validé mon email',
   },
   accountMandatoryInfoPage: {
     subtitle: 'Informations nécessaires',
@@ -252,7 +252,7 @@ export default {
     bottomModalDeleteButton: 'Seulement supprimer ce message',
     bottomModalDeleteAndReportButton: 'Supprimer et signaler ce message',
   },
-  myDiscussionPage: {
+  discussionPage: {
     activeTwoHoursAgo: 'Actif il y a 2 heures',
   },
   applicationListPage: {

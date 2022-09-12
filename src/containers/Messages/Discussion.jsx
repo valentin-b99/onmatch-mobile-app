@@ -108,8 +108,8 @@ const styles = StyleSheet.create({
 
 const socket = io(Config.api.url);
 
-const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
-  const { t } = useTranslation('myDiscussionPage');
+const Discussion = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
+  const { t } = useTranslation('discussionPage');
   const { findOne, getUser, getFileUrl } = useStrapi();
   const currentUser = getUser();
 
@@ -253,4 +253,4 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
   );
 };
 
-export default Mydiscussion;
+export default Discussion;

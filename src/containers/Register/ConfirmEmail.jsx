@@ -7,7 +7,6 @@ import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
-import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import TitleText from 'components/Text/TitleText';
 import HelperText from 'components/Text/HelperText';
@@ -25,25 +24,23 @@ const styles = StyleSheet.create({
   },
 });
 
-const ConfirmEmail = ({ navigation }) => {
+const ConfirmEmail = ({ navigation, route: { params: { email } } }) => {
   const { t } = useTranslation('confirmEmailPage');
   const container = useContainerDimensions();
-  const { getUser, sendEmailConfirmation } = useStrapi();
-  const currentUser = getUser();
+  const { sendEmailConfirmation } = useStrapi();
 
-  const handleConfirm = () => {
-    // TODO confirm
+  // TODO actually, it is not possible to resend mail if the user leave this page after register.
+  const handleEmailNotReceived = () => sendEmailConfirmation({ email });
 
-    navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage');
-  };
+  const handleConfirm = () => navigation.navigate('LoginPage');
 
-  const handleEmailNotReceived = () => sendEmailConfirmation({ email: currentUser.email });
+  const handleBack = () => navigation.navigate('WelcomePage');
 
   return (
     <Layout
       type="tiltedOval"
       hideNavbar
-      backButton
+      backButton={handleBack}
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
         <Header subtitle={t('subtitle')} margin />
@@ -52,22 +49,13 @@ const ConfirmEmail = ({ navigation }) => {
             {t('confirmYourEmail')}
           </TitleText>
           <HelperText style={styles.helper}>
-            {t('explanations', { email: currentUser.email })}
+            {t('explanations', { email })}
           </HelperText>
-          <CustomInput
-            placeholder={t('common:placeholder.password')}
-            type="password"
-            label={t('verificationCode')}
-            autoCapitalize="none"
-            autoCompleteType="password"
-            textContentType="password"
-            keyboardType="default"
-          />
-          <TextButton onPress={handleEmailNotReceived} style={{ marginBottom: 70 }}>
-            {t('noReceivedCode')}
+          <TextButton onPress={handleEmailNotReceived} style={{ marginBottom: 120 }}>
+            {t('noReceivedEmail')}
           </TextButton>
           <CustomButton onPress={handleConfirm}>
-            {t('common:continue')}
+            {t('continue')}
           </CustomButton>
         </View>
       </View>

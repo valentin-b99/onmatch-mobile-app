@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import axios from 'axios';
 import join from 'url-join';
 import { useDispatch } from 'react-redux';
@@ -31,14 +30,6 @@ export const useStrapi = () => {
 
   const currentUserData = useCurrentUserData();
   const currentUserToken = useCurrentUserToken();
-
-  useEffect(() => {
-    if (!currentUserToken) {
-      setUser(null);
-    } else {
-      fetchUser();
-    }
-  }, [currentUserToken]);
 
   const getFileUrl = (fileObj, type = 'avatar') => {
     if (fileObj?.url) {
@@ -109,11 +100,11 @@ export const useStrapi = () => {
    *
    * @param  {string} email - Email of the new user
    * @param  {string} password - Password of the new user
+   * @param  {string} type - Type of the new user: "job_seeker" or "recruiter"
    * @returns Promise
    */
-  const register = async ({ email, password, type }) => {
-    await removeToken();
-    const { user, jwt } = await request('post', '/auth/local/register', {
+  const register = ({ email, password, type }) =>
+    request('post', '/auth/local/register', {
       data: {
         email,
         password,
@@ -121,10 +112,6 @@ export const useStrapi = () => {
         confirmed: false,
       },
     });
-    await setToken(jwt);
-    await setUser(user);
-    return { user, jwt };
-  };
 
   /**
    * Send an email to a user in order to reset his password
@@ -239,6 +226,7 @@ export const useStrapi = () => {
   const fetchUser = async () => {
     try {
       const user = await request('get', '/users/me');
+      console.error('FETCH USER ok');
       await setUser(user);
       return user;
     } catch (e) {

@@ -74,14 +74,19 @@ const Home = ({ navigation }) => {
   const cardHeight = useMemo(() => container.heightFull - 10 - 5 - 54 - 45 - 5, [container.heightFull]);
   // topBar.marginTop - topBar.marginBottom - Avatar size - RoundedIconButton size - buttonsBar.marginTop
 
+  /**
+   * This useEffect is used in order to check if the user (connected) profile is completed or not
+   * and redirect this user to the good page.
+   * Because in the Navigation component we only check if the user is connected or not.
+   */
   useEffect(() => {
     if (!currentUser.userInformation) {
       navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage');
     }
-  }, [currentUser.userInformation]);
+  }, [currentUser]);
 
   const getOffers = async limit => {
-    if (!currentUser) return;
+    if (!currentUser.userInformation) return;
 
     if (currentUser.type === 'job_seeker') {
       try {
@@ -248,7 +253,7 @@ const Home = ({ navigation }) => {
   if (!currentUser) return null;
 
   return (
-    <Layout type="centeredOval">
+    <Layout type="centeredOval" loading={!currentUser.userInformation}>
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
           <CustomAvatar
