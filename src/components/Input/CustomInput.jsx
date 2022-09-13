@@ -106,7 +106,7 @@ const CustomInput = ({
           keyboardType={keyboardType}
         />
       </View>
-      {reqError && <Text style={inputStyles.errorInput}>{t('common:thisFieldIsRequired')}</Text>}
+      {!error && reqError && <Text style={inputStyles.errorInput}>{t('common:thisFieldIsRequired')}</Text>}
       {error && <Text style={inputStyles.errorInput}>{error}</Text>}
     </View>
   );

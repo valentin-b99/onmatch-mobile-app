@@ -1,0 +1,251 @@
+import React, { useState, useEffect } from 'react';
+import { View, StyleSheet, Text } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import * as DocumentPicker from 'expo-document-picker';
+import DateTimePicker from '@react-native-community/datetimepicker';
+
+import WINDOW from 'constants/window';
+import COLORS from 'constants/colors';
+
+import { useStrapi } from 'hooks/strapi';
+import { useContainerDimensions } from 'hooks/container';
+
+import Layout from 'components/Layout/Layout';
+import Header from 'components/Header/Header';
+import HelperText from 'components/Text/HelperText';
+import RequiredFields from 'components/Text/RequiredFields';
+import CustomInput from 'components/Input/CustomInput';
+import CustomButton from 'components/Button/CustomButton';
+import CustomAvatar from 'components/Avatar/CustomAvatar';
+
+const styles = StyleSheet.create({
+  container: {
+    marginTop: WINDOW.height * 0.18,
+  },
+  nameAndAvatarContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  input: {
+    marginTop: 15,
+  },
+  inputMargin: {
+    marginRight: 15,
+  },
+});
+
+const DEFAULT_AVATAR = 'https://onmatch.s3.eu-west-3.amazonaws.com/default-avatar.png';
+
+const USER_INFORMATION = [
+  'lastName',
+  'firstName',
+  'city',
+  'country',
+  'phoneNumber',
+  'title',
+  'description',
+];
+
+const UserInformation = ({ navigation }) => {
+  const { t } = useTranslation('userInformationPage');
+  const container = useContainerDimensions();
+
+  const { find, uploadMedia, update, getUser } = useStrapi();
+  const currentUser = getUser();
+
+  const [userInformation, setUserInformation] = useState({
+    lastName: '',
+    firstName: '',
+    city: '',
+    country: '',
+  });
+  const [userInformationError, setUserInformationError] = useState([]);
+  const [avatarFile, setAvatarFile] = useState(null);
+  const [birthDate, setBirthDate] = useState(new Date());
+  const [displayBirthDate, setDisplayBirthDate] = useState(false);
+
+  useEffect(async () => {
+    const res = await find('/users/me');
+    res?.birthDate && setBirthDate(new Date(res?.birthDate));
+    setUserInformation({
+      ...userInformation,
+      city: res?.city ?? '',
+      country: res?.country ?? '',
+      description: res?.description ?? '',
+      firstName: res?.firstName ?? '',
+      lastName: res?.lastName ?? '',
+      phoneNumber: res?.phone ?? '',
+      title: res?.title ?? '',
+      avatar: res?.avatar?.[0]?.id,
+      birthDate: new Date(res?.birthDate),
+    });
+  }, []);
+
+  const handleOnChangeBirthDate = (_event, selectedDate) => {
+    setDisplayBirthDate(false);
+    if (selectedDate) {
+      setBirthDate(selectedDate);
+      setUserInformation({
+        ...userInformation,
+        birthDate: selectedDate,
+      });
+    }
+  };
+
+  const handleOnChange = key => e => {
+    setUserInformation({ ...userInformation, [key]: e.nativeEvent.text });
+    setUserInformationError(userInformationError.filter(uie => uie !== key));
+  };
+
+  const handleUpdateAvatarFile = async () => {
+    const result = await DocumentPicker.getDocumentAsync();
+    setAvatarFile(result);
+  };
+
+  const handleSubmit = async () => {
+    try {
+      const hasError = USER_INFORMATION.filter(ui => {
+        if (!userInformation[ui]) {
+          setUserInformationError(uie => [...uie, ui]);
+          return true;
+        }
+        return false;
+      });
+
+      if (hasError.length) return;
+
+      let avatarFileUploaded;
+      if (avatarFile?.uri) {
+        avatarFileUploaded = await uploadMedia(avatarFile?.uri, avatarFile?.mimeType, avatarFile?.name);
+      }
+
+      await update('/users/informations/me', {
+        ...userInformation,
+        ...(avatarFileUploaded?.[0]?.id && {
+          avatar: avatarFileUploaded[0].id,
+        }),
+      });
+      if (currentUser.type === 'recruiter') {
+        navigation.navigate('Recruiter/CreateCompany');
+      } else {
+        navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage');
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  return (
+    <Layout
+      type="wave"
+      hideNavbar
+      scrollable
+    >
+      <View>
+        <Header subtitle={t(`header.${currentUser.type}.subtitle`)} helper={t(`header.${currentUser.type}.helper`)} />
+        <View style={styles.container}>
+          <RequiredFields t={t} />
+          <View style={styles.nameAndAvatarContainer}>
+            <CustomInput
+              t={t}
+              placeholder={t('placeholder.lastName')}
+              label={t('lastName')}
+              value={userInformation.lastName}
+              onChange={handleOnChange('lastName')}
+              required
+              style={[styles.inputMargin, { width: container.width - 54 - 40 - 30 }]}
+              error={userInformationError.some(uie => uie === 'lastName') && t('common:thisFieldIsRequired')}
+            />
+            <CustomAvatar
+              editable
+              size="large"
+              style={{ backgroundColor: COLORS.GREY_LIGHT_08, marginBottom: 10, alignSelf: 'center' }}
+              uri={avatarFile?.uri ?? DEFAULT_AVATAR}
+              onPress={handleUpdateAvatarFile}
+            />
+          </View>
+          <CustomInput
+            t={t}
+            placeholder={t('placeholder.firstName')}
+            label={t('firstName')}
+            value={userInformation.firstName}
+            onChange={handleOnChange('firstName')}
+            required
+            error={userInformationError.some(uie => uie === 'firstName') && t('common:thisFieldIsRequired')}
+          />
+          <CustomInput
+            t={t}
+            placeholder={t('placeholder.city')}
+            label={t('city')}
+            value={userInformation.city}
+            onChange={handleOnChange('city')}
+            required
+            style={styles.input}
+            error={userInformationError.some(uie => uie === 'city') && t('common:thisFieldIsRequired')}
+          />
+          <CustomInput
+            t={t}
+            placeholder={t('placeholder.country')}
+            label={t('country')}
+            value={userInformation.country}
+            onChange={handleOnChange('country')}
+            required
+            style={styles.input}
+            error={userInformationError.some(uie => uie === 'country') && t('common:thisFieldIsRequired')}
+          />
+          <HelperText grey style={{ marginTop: 5 }}>
+            {t(`cityHelper.${currentUser.type}`)}
+          </HelperText>
+          <CustomInput
+            placeholder={t('placeholder.phoneNumber')}
+            label={t('phoneNumber')}
+            value={userInformation.phoneNumber}
+            onChange={handleOnChange('phoneNumber')}
+            style={styles.input}
+            error={userInformationError.some(uie => uie === 'phoneNumber') && t('common:thisFieldIsRequired')}
+          />
+          <CustomButton
+            style={styles.input}
+            onPress={() => setDisplayBirthDate(!displayBirthDate)}
+            squared
+          >
+            {t('birthDate')}
+          </CustomButton>
+          {displayBirthDate && (
+            <DateTimePicker
+              value={birthDate}
+              onChange={handleOnChangeBirthDate}
+            />
+          )}
+          <Text>{birthDate?.toLocaleString()}</Text>
+          <CustomInput
+            t={t}
+            placeholder={t('placeholder.title')}
+            label={t('title')}
+            value={userInformation.title}
+            required
+            onChange={handleOnChange('title')}
+            style={styles.input}
+            error={userInformationError.some(uie => uie === 'title') && t('common:thisFieldIsRequired')}
+          />
+          <CustomInput
+            t={t}
+            placeholder={t('placeholder.description')}
+            label={t('description')}
+            value={userInformation.description}
+            onChange={handleOnChange('description')}
+            multiline
+            style={styles.input}
+            error={userInformationError.some(uie => uie === 'description') && t('common:thisFieldIsRequired')}
+          />
+          <CustomButton onPress={handleSubmit} style={{ marginTop: 20 }}>
+            {t('common:next')}
+          </CustomButton>
+        </View>
+      </View>
+    </Layout>
+  );
+};
+
+export default UserInformation;

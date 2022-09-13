@@ -193,19 +193,23 @@ export const useStrapi = () => {
    * @returns Promise
    */
   const create = (endpoint, data, params = {}) =>
-    request('post', join('/', endpoint), { data: { data }, params });
+    request('post', join('/', endpoint), { data, params });
 
   /**
    * Update a specific entry
    *
    * @param  {string} endpoint - Endpoint
-   * @param  {string|number} id - ID of entry to be updated
-   * @param  {AxiosRequestConfig['data']} data - New entry data
+   * @param  {string|number|object} idOrData - ID of entry to be updated or new data entry
+   * @param  {AxiosRequestConfig['data']} dataOrParams - New entry data or Filter and order queries
    * @param  {AxiosRequestConfig['params']} params? - Filter and order queries
    * @returns Promise
    */
-  const update = (endpoint, id = '', data, params = {}) =>
-    request('patch', join('/', endpoint, id.toString()), { data: { data }, params });
+  const update = (endpoint, idOrData = '', dataOrParams = {}, params = {}) => {
+    if (typeof idOrData === 'object') {
+      return request('patch', join('/', endpoint), { data: idOrData, params: dataOrParams });
+    }
+    return request('patch', join('/', endpoint, idOrData.toString()), { data: dataOrParams, params });
+  };
 
   /**
    * Delete en entry
@@ -226,7 +230,6 @@ export const useStrapi = () => {
   const fetchUser = async () => {
     try {
       const user = await request('get', '/users/me');
-      console.error('FETCH USER ok');
       await setUser(user);
       return user;
     } catch (e) {

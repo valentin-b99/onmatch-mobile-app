@@ -148,20 +148,29 @@ export default {
     createCv: 'Créer un CV',
     skipStep: 'Passer cette étape',
   },
-  createCvMandatoryInfoPage: {
-    subtitle_js: 'Créer un CV',
-    helper_js: 'Informations nécessaires',
-    subtitle_rec: 'Qui êtes-vous?',
-    helper_rec: 'Informations nécessaires',
+  userInformationPage: {
+    header: {
+      recruiter: {
+        subtitle: 'Qui êtes-vous ?',
+        helper: 'Informations nécessaires',
+      },
+      job_seeker: {
+        subtitle: 'Créer votre CV',
+        helper: 'Informations nécessaires',
+      },
+    },
     firstName: 'Prénom',
     lastName: 'Nom',
     country: 'Pays',
     city: 'Ville',
-    cityHelper: 'Indiquer une position géographique précise permet a OnMatch de vous suggérer un emploi correspondant à votre profil.',
+    cityHelper: {
+      recruiter: 'Indiquer une position géographique précise permet a OnMatch de vous suggérer des profiles correspondant à votre société.',
+      job_seeker: 'Indiquer une position géographique précise permet a OnMatch de vous suggérer un emploi correspondant à votre profil.',
+    },
+    birthDate: 'Date de naissance',
     phoneNumber: 'Numéro de téléphone',
     title: 'Profession',
     description: 'Description',
-    persoInfo: 'Personaliser votre CV en vous décrivant un peu.',
     placeholder: {
       firstName: 'Julien',
       lastName: 'Leclerc',

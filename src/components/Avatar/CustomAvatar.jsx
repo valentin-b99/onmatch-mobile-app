@@ -20,7 +20,9 @@ const styles = StyleSheet.create({
   },
   editableBadge: {
     position: 'absolute',
-    backgroundColor: COLORS.WHITE,
+    backgroundColor: COLORS.GREY_EXTRA_LIGHT,
+    borderColor: COLORS.WHITE,
+    borderWidth: 1,
     borderRadius: 50,
     right: -5,
     justifyContent: 'center',
@@ -101,11 +103,13 @@ const CustomAvatar = ({
       containerStyle={[styles.avatar, style]}
     >
       {status && <Avatar.Accessory size={currentSize.statusSize} style={STATUS_MAPPING[status]} name={null} />}
-      {editable && <Badge
-        value={<MaterialCommunityIcons name="pencil" color={COLORS.BLUE} size={currentSize.editSize} />}
-        status={null}
-        containerStyle={[styles.editableBadge, currentSize.editStyle]}
-      />}
+      {editable && (
+        <Badge
+          value={<MaterialCommunityIcons name="pencil" color={COLORS.BLUE} size={currentSize.editSize} />}
+          status={null}
+          containerStyle={[styles.editableBadge, currentSize.editStyle]}
+        />
+      )}
     </Avatar>
   );
 };

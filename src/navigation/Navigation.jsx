@@ -13,8 +13,6 @@ import TermsOfUse from 'containers/Register/TermsOfUse';
 import ConfirmEmail from 'containers/Register/ConfirmEmail';
 import MandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/MandatoryInfo';
 import CreateCvChoice from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvChoice';
-import CreateCvMandatoryInfo from
-  'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvMandatoryInfo';
 import CreateCvEducationsInfo from
   'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvEducationsInfo';
 import CreateCvExperiencesInfo from
@@ -35,6 +33,7 @@ import NewOffer from 'containers/Offers/NewOffer';
 import ContactTake from 'containers/Record/ContactTake';
 import CreateCompany from 'containers/Register/JobSeeker/AccountInformations/CreateCompany';
 import JobSeekerApplications from 'containers/Offers/JobSeekerApplications';
+import UserInformation from 'containers/Register/UserInformation';
 
 const Stack = createNativeStackNavigator();
 
@@ -101,13 +100,12 @@ const Navigation = () => {
 
             <Stack.Screen name="ContactTakePage" component={ContactTake} />
 
+            <Stack.Screen name="UserInformationPage" component={UserInformation} />
+
             {currentUser.type === 'job_seeker' ? (
               <>
                 <Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />
-                <Stack.Screen
-                  name="JobSeeker/AccountInformations/CreateCV/MandatoryInfoPage"
-                  component={CreateCvMandatoryInfo}
-                />
+
                 <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice} />
                 <Stack.Screen
                   name="JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage"
@@ -124,10 +122,6 @@ const Navigation = () => {
               </>
             ) : (
               <>
-                <Stack.Screen
-                  name="JobSeeker/AccountInformations/CreateCV/MandatoryInfoPage"
-                  component={CreateCvMandatoryInfo}
-                />
                 <Stack.Screen name="Recruiter/CreateCompany" component={CreateCompany} />
               </>
             )}

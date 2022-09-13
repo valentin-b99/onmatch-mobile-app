@@ -81,7 +81,7 @@ const Home = ({ navigation }) => {
    */
   useEffect(() => {
     if (!currentUser.userInformation) {
-      navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage');
+      navigation.navigate('UserInformationPage');
     }
   }, [currentUser]);
 
