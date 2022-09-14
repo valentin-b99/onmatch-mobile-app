@@ -114,7 +114,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
   const handleSubmit = async () => {
     try {
       Promise.all(save?.map(async info => await update('/job-seekers/experiences', { info })));
-      navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfoPage');
+      navigation.navigate('JobSeeker/CreateCV/CreateCvSkillsInfoPage');
     } catch (e) {
       console.error(e);
     }

@@ -1,70 +1,88 @@
-import React from 'react';
-import { StyleSheet, View } from 'react-native';
-import { Picker } from '@react-native-picker/picker';
+import React, { useState } from 'react';
+import { StyleSheet } from 'react-native';
+import DropDownPicker from 'react-native-dropdown-picker';
+import { Entypo, Feather } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
 const styles = StyleSheet.create({
   picker: {
     backgroundColor: COLORS.GREY_EXTRA_LIGHT,
-    borderRadius: 4,
+    borderBottomLeftRadius: 0,
+    borderBottomRightRadius: 0,
+    borderColor: COLORS.BLUE_GREY,
+    borderWidth: 0,
+    borderBottomWidth: 2,
+
     shadowColor: COLORS.BLACK,
     shadowOffset: {
       width: 0,
       height: 1,
     },
-    shadowOpacity: 0.20,
-    shadowRadius: 1.41,
-    elevation: 2,
-    marginTop: 10,
-    marginBottom: 10,
+    shadowOpacity: 0.18,
+    shadowRadius: 1.00,
+
+    elevation: 1,
+  },
+  placeholder: {
+    color: COLORS.DARK_GREY,
+  },
+  dropDownContainer: {
+    borderColor: COLORS.BLUE_GREY,
+  },
+  searchContainer: {
+    borderBottomWidth: 0,
+  },
+  searchTextInput: {
+    paddingHorizontal: 5,
+    paddingVertical: 7,
+    backgroundColor: COLORS.GREY_EXTRA_LIGHT,
+    borderBottomLeftRadius: 0,
+    borderBottomRightRadius: 0,
+    borderColor: COLORS.BLUE_GREY,
+    borderWidth: 0,
+    borderBottomWidth: 2,
   },
 });
+
+const ArrowDownIconComponent = () => (
+  <Entypo name="chevron-small-down" size={24} color={COLORS.DARK_GREY} />
+);
+const ArrowUpIconComponent = () => (
+  <Entypo name="chevron-small-up" size={24} color={COLORS.DARK_GREY} />
+);
+
+const TickIconComponent = () => (
+  <Feather name="check" size={24} color={COLORS.DARK_GREY} />
+);
 
 /**
  * This is our custom picker (single value) with all style needed.
  *
- * @param {string} selectedValue - Define the selected value of the picker.
- * @param {Function} onValueChange - Define the action when the selected value change.
- * @param {object[]} options - Define all options list.
- *                             Data structure: {
- *                              value: "technical value of the option / should be unique and not null! / required",
- *                              label: "Text displayed for this option / required"
- *                              disabled: false / true, (default false, disable the option, the user cannot select it)
- *                             }
- * @param {string} placeholder - Define the text (not selectable) display before the list of options.
  * @param {object} style - Define more style if needed.
+ * @param {object} rest - Define all params of the DropDownPicker component
+ * For DropDownPicker params, check this doc: https://hossein-zare.github.io/react-native-dropdown-picker-website/
  */
 const CustomPicker = ({
-  selectedValue,
-  onValueChange,
-  options = [],
-  placeholder,
   style,
+  ...rest
 }) => {
-  const handleValueChange = value => {
-    if (value === null) return;
-
-    const itemSelected = options.find(i => i.value === value);
-    if (itemSelected && itemSelected.disabled) return;
-
-    if (onValueChange) onValueChange(value);
-  };
+  const [open, setOpen] = useState(false);
 
   return (
-    <View style={[styles.picker, style]}>
-      <Picker selectedValue={selectedValue} onValueChange={handleValueChange}>
-        {placeholder && <Picker.Item label={placeholder} value={null} color={COLORS.GREY_MIDDLE} />}
-        {options.map(item => (
-          <Picker.Item
-            key={item.value}
-            label={item.label}
-            value={item.value}
-            color={item.disabled ? COLORS.GREY_LIGHT_SHADE : item.color ?? COLORS.DARK_GREY}
-          />
-        ))}
-      </Picker>
-    </View>
+    <DropDownPicker
+      style={[styles.picker, style]}
+      placeholderStyle={styles.placeholder}
+      dropDownContainerStyle={styles.dropDownContainer}
+      searchContainerStyle={styles.searchContainer}
+      searchTextInputStyle={styles.searchTextInput}
+      ArrowUpIconComponent={ArrowUpIconComponent}
+      ArrowDownIconComponent={ArrowDownIconComponent}
+      TickIconComponent={TickIconComponent}
+      open={open}
+      setOpen={setOpen}
+      {...rest}
+    />
   );
 };
 

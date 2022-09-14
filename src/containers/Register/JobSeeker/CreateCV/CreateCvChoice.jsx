@@ -19,13 +19,8 @@ const styles = StyleSheet.create({
     marginTop: 40,
     marginBottom: 40,
   },
-  skip: {
-    marginTop: 20,
-    alignSelf: 'center',
-  },
 });
 
-// TODO: add api for login
 const CreateCvChoice = ({ navigation }) => {
   const { t } = useTranslation('createCvChoicePage');
   const container = useContainerDimensions();
@@ -61,16 +56,11 @@ const CreateCvChoice = ({ navigation }) => {
                 </Text>
               </Text>
             </CustomButton>
-            <CustomButton
-              onPress={() => navigation.navigate('JobSeeker/AccountInformations/CreateCV/MandatoryInfoPage')}
-            >
+            <CustomButton onPress={() => navigation.navigate('UserInformationPage')}>
               {t('createCv')}
             </CustomButton>
           </View>
         </View>
-        <TextButton style={styles.skip}>
-          {t('skipStep')}
-        </TextButton>
       </View>
     </Layout>
   );

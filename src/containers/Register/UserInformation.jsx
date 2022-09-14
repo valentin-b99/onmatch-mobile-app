@@ -59,6 +59,9 @@ const UserInformation = ({ navigation }) => {
     firstName: '',
     city: '',
     country: '',
+    phoneNumber: '',
+    title: '',
+    description: '',
   });
   const [userInformationError, setUserInformationError] = useState([]);
   const [avatarFile, setAvatarFile] = useState(null);
@@ -66,20 +69,17 @@ const UserInformation = ({ navigation }) => {
   const [displayBirthDate, setDisplayBirthDate] = useState(false);
 
   useEffect(async () => {
-    const res = await find('/users/me');
-    res?.birthDate && setBirthDate(new Date(res?.birthDate));
+    const user = await find('/users/me');
+
+    if (!user?.userInformation) return;
+
     setUserInformation({
       ...userInformation,
-      city: res?.city ?? '',
-      country: res?.country ?? '',
-      description: res?.description ?? '',
-      firstName: res?.firstName ?? '',
-      lastName: res?.lastName ?? '',
-      phoneNumber: res?.phone ?? '',
-      title: res?.title ?? '',
-      avatar: res?.avatar?.[0]?.id,
-      birthDate: new Date(res?.birthDate),
+      ...user.userInformation,
+      avatar: user.userInformation.avatar?.id,
+      birthDate: new Date(user.userInformation.birthDate),
     });
+    user?.birthDate && setBirthDate(new Date(user.userInformation.birthDate));
   }, []);
 
   const handleOnChangeBirthDate = (_event, selectedDate) => {
@@ -129,7 +129,7 @@ const UserInformation = ({ navigation }) => {
       if (currentUser.type === 'recruiter') {
         navigation.navigate('Recruiter/CreateCompany');
       } else {
-        navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage');
+        navigation.navigate('JobSeeker/CreateCV/EducationsPage');
       }
     } catch (e) {
       console.error(e);

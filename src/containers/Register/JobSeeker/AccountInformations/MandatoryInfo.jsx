@@ -93,7 +93,7 @@ const MandatoryInfo = ({ navigation }) => {
           await create('user-has-job-work-hours', { jobWorkHoursId: workHour[1][1] });
       });
       await create('job-seeker-informations', { user: currentUser.id });
-      navigation.navigate('JobSeeker/AccountInformations/CreateCV/ChoicePage');
+      navigation.navigate('JobSeeker/CreateCV/ChoicePage');
     } catch (e) {
       console.error(e);
     }

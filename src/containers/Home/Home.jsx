@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
 const Home = ({ navigation }) => {
   const { t } = useTranslation('homePage');
   const container = useContainerDimensions();
-  const { getUser, find, create, getFileUrl, update } = useStrapi();
+  const { getUser, find, create, getFileUrl, update, setUser } = useStrapi();
   const currentUser = getUser();
 
   const [cards, setCards] = useState([]);
@@ -81,7 +81,22 @@ const Home = ({ navigation }) => {
    */
   useEffect(() => {
     if (!currentUser.userInformation) {
-      navigation.navigate('UserInformationPage');
+      navigation.navigate(currentUser.type === 'recruiter' ? 'UserInformationPage' : 'JobSeeker/CreateCV/ChoicePage');
+    } else if (currentUser.type === 'job_seeker') {
+      if (!currentUser.educations) {
+        find('/job-seekers/educations')
+          .then(educations => {
+            setUser({
+              ...currentUser,
+              educations,
+            });
+          })
+          .catch(console.error);
+      } else if (!currentUser.educations.length) {
+        navigation.navigate('JobSeeker/CreateCV/EducationsListPage');
+      }
+    } else if (currentUser.type === 'recruiter') {
+      // TODO
     }
   }, [currentUser]);
 

@@ -12,12 +12,12 @@ import Register from 'containers/Register/Register';
 import TermsOfUse from 'containers/Register/TermsOfUse';
 import ConfirmEmail from 'containers/Register/ConfirmEmail';
 import MandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/MandatoryInfo';
-import CreateCvChoice from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvChoice';
-import CreateCvEducationsInfo from
-  'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvEducationsInfo';
+import CreateCvChoice from 'containers/Register/JobSeeker/CreateCV/CreateCvChoice';
+import CreateCvEducationsList from 'containers/Register/JobSeeker/CreateCV/Educations/EducationsList';
+import CreateCvCreateEducation from 'containers/Register/JobSeeker/CreateCV/Educations/CreateEducation';
 import CreateCvExperiencesInfo from
-  'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfo';
-import CreateCvSkillsInfo from 'containers/Register/JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfo';
+  'containers/Register/JobSeeker/CreateCV/CreateCvExperiencesInfo';
+import CreateCvSkillsInfo from 'containers/Register/JobSeeker/CreateCV/CreateCvSkillsInfo';
 import Home from 'containers/Home/Home';
 import Profile from 'containers/Profile/Profile';
 import ApplicationList from 'containers/Offers/ApplicationList';
@@ -31,7 +31,7 @@ import Record from 'containers/Record/Record';
 import Settings from 'containers/Settings/Settings';
 import NewOffer from 'containers/Offers/NewOffer';
 import ContactTake from 'containers/Record/ContactTake';
-import CreateCompany from 'containers/Register/JobSeeker/AccountInformations/CreateCompany';
+import CreateCompany from 'containers/Register/Recruiter/CreateCompany';
 import JobSeekerApplications from 'containers/Offers/JobSeekerApplications';
 import UserInformation from 'containers/Register/UserInformation';
 
@@ -104,21 +104,16 @@ const Navigation = () => {
 
             {currentUser.type === 'job_seeker' ? (
               <>
-                <Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />
+                <Stack.Screen name="JobSeeker/CreateCV/ChoicePage" component={CreateCvChoice} />
+                <Stack.Screen name="JobSeeker/CreateCV/EducationsListPage" component={CreateCvEducationsList} />
+                <Stack.Screen name="JobSeeker/CreateCV/CreateEducationPage" component={CreateCvCreateEducation} />
 
-                <Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice} />
+                <Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />
                 <Stack.Screen
-                  name="JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage"
-                  component={CreateCvEducationsInfo}
-                />
-                <Stack.Screen
-                  name="JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfoPage"
+                  name="JobSeeker/CreateCV/CreateCvExperiencesInfoPage"
                   component={CreateCvExperiencesInfo}
                 />
-                <Stack.Screen
-                  name="JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfoPage"
-                  component={CreateCvSkillsInfo}
-                />
+                <Stack.Screen name="JobSeeker/CreateCV/CreateCvSkillsInfoPage" component={CreateCvSkillsInfo} />
               </>
             ) : (
               <>
