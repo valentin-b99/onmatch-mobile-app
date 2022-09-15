@@ -32,16 +32,12 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
   const [remoteStream, setRemoteStream] = useState(null);
   const [video] = useState(true);
 
-  useEffect(async () => {
+  useEffect(() => {
     startLocalStream();
-  }, []);
-
-  useEffect(async () => {
     socket.on('endCall', () => {
       closeStreams();
     });
-    startCall();
-  }, [localStream]);
+  }, []);
 
   useEffect(() => {
     connectionStatus == 'disconnected' && closeStreams();
@@ -81,9 +77,10 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
     };
     const newStream = await mediaDevices.getUserMedia(constraints);
     setLocalStream(newStream);
+    startCall(newStream);
   };
 
-  const startCall = async () => {
+  const startCall = async stream => {
     let newOfferIceCandidate = [];
     let newOfferLocalDescription = null;
     const configuration = {
@@ -94,9 +91,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
       ],
     };
     const localPC = new RTCPeerConnection(configuration);
-    console.log('localstream', localStream);
-    console.log('remotestream', remoteStream);
-    localPC.addStream(localStream);
+    localPC.addStream(stream);
     localPC.onaddstream = e => {
       if (e.stream && remoteStream !== e.stream) {
         setRemoteStream(e.stream);
@@ -113,17 +108,21 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
       }
     };
 
-    newOfferLocalDescription = await localPC.createOffer();
-    await localPC.setLocalDescription(newOfferLocalDescription);
-    setofferDescription(newOfferLocalDescription);
-    socket.on('answerLocalDescription', async data => {
-      console.log('answerLocalDescription', data.data.answerLocalDescription);
-      localPC.setRemoteDescription(data.data.answerLocalDescription);
-    });
-    socket.on('answerIceCandiate', async data => {
-      console.log('answerIceCandiate', data.data.offerIceCandidate);
-      localPC.addIceCandidate(data.data.offerIceCandidate);
-    });
+    try{
+      newOfferLocalDescription = await localPC.createOffer();
+      await localPC.setLocalDescription(newOfferLocalDescription);
+      setofferDescription(newOfferLocalDescription);
+      socket.on('answerLocalDescription', async data => {
+        console.log('answerLocalDescription', data.data.answerLocalDescription);
+        localPC.setRemoteDescription(data.data.answerLocalDescription);
+      });
+      socket.on('answerIceCandiate', async data => {
+        console.log('answerIceCandiate', data.data.offerIceCandidate);
+        localPC.addIceCandidate(data.data.offerIceCandidate);
+      });
+    }catch(err){
+      console.log(err);
+    }
     localPC.onconnectionstatechange = e => {
       //console.log('state', e.target);
       console.log('connectionStatus', connectionStatus);
@@ -195,7 +194,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
           </View>
         </View>
       )}
-      <View style={[styles.buttons, connectionStatus === 'connected' && { position: 'absolute'}]}>
+      <View style={[styles.buttons, connectionStatus === 'connected' && { position: 'absolute' }]}>
         {connectionStatus !== 'connected' && <View style={styles.firstRowButtons}>
           <RoundedIconButton
             name={isMuted ? 'microphone-off' : 'microphone'}
