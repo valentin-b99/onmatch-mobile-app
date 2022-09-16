@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   badgeStyleDisplayIconOnBadge: {
     paddingTop: 2,
     paddingBottom: 2,
-  }
+  },
 });
 
 const ArrowDownIconComponent = () => (
