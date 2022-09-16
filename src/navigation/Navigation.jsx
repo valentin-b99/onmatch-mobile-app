@@ -18,6 +18,7 @@ import CreateCvExperiencesList from 'containers/Register/JobSeeker/CreateCV/Expe
 import CreateCvCreateExperience from 'containers/Register/JobSeeker/CreateCV/Experiences/CreateExperience';
 import CreateCvSkills from 'containers/Register/JobSeeker/CreateCV/CreateCvSkills';
 import JobResearchInformation from 'containers/Register/JobSeeker/JobResearchInformation';
+import CreateCompany from 'containers/Register/Recruiter/CreateCompany';
 import Home from 'containers/Home/Home';
 import Profile from 'containers/Profile/Profile';
 import ApplicationList from 'containers/Offers/ApplicationList';
@@ -31,7 +32,6 @@ import Record from 'containers/Record/Record';
 import Settings from 'containers/Settings/Settings';
 import NewOffer from 'containers/Offers/NewOffer';
 import ContactTake from 'containers/Record/ContactTake';
-import CreateCompany from 'containers/Register/Recruiter/CreateCompany';
 import JobSeekerApplications from 'containers/Offers/JobSeekerApplications';
 import UserInformation from 'containers/Register/UserInformation';
 
@@ -118,7 +118,7 @@ const Navigation = () => {
               </>
             ) : (
               <>
-                <Stack.Screen name="Recruiter/CreateCompany" component={CreateCompany} />
+                <Stack.Screen name="Recruiter/CreateCompanyPage" component={CreateCompany} />
               </>
             )}
           </>

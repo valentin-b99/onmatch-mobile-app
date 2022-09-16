@@ -126,7 +126,21 @@ const Home = ({ navigation }) => {
         }
       }
     } else if (currentUser.type === 'recruiter') {
-      // TODO
+      if (currentUser.recruiterCompany === undefined) {
+        setLoading(true);
+        const user = await find('/recruiters/me')
+          .catch(console.error);
+        if (user) {
+          await updateUser({
+            recruiterCompany: user.recruiterCompany,
+          });
+        }
+        setLoading(false);
+      } else if (route.name === 'HomePage') {
+        if (!currentUser.recruiterCompany) {
+          navigation.navigate('Recruiter/CreateCompanyPage');
+        }
+      }
     }
   }, [currentUser]);
 
@@ -134,6 +148,16 @@ const Home = ({ navigation }) => {
     if (!currentUser.userInformation) return;
 
     if (currentUser.type === 'job_seeker') {
+      if (
+        !currentUser.userInformation.createCvEducationCompleted
+        || !currentUser.userInformation.createCvExperienceCompleted
+        || !currentUser.userSkills.length
+        || !currentUser.jobContracts.length
+        || !currentUser.jobWorkHours.length
+        || !currentUser.jobSeekerSalary
+      ) {
+        return;
+      }
       try {
         const offersResult = await find('/job-seekers/job-offers', { limit });
         setCards([...offersResult.reverse(), ...cards]);
@@ -142,6 +166,9 @@ const Home = ({ navigation }) => {
         alert('An error occured!'); // TODO translate
       }
     } else {
+      if (!currentUser.recruiterCompany) {
+        return;
+      }
       try {
         const offersResult = await find('/recruiters/job-seekers', { limit });
         setCards([...offersResult.reverse(), ...cards]);

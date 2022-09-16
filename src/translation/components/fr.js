@@ -429,14 +429,14 @@ export default {
       description: 'Description',
     },
   },
-  createCompany: {
-    subtitle: 'Créer une Société',
+  createCompanyPage: {
+    subtitle: 'Votre une entreprise',
     helper: 'Informations nécessaires',
-    name: 'Société',
+    name: 'Nom de votre entreprise',
     city: 'Ville',
     country: 'Pays',
     placeholder: {
-      name: 'IBM, Thales, etc...',
+      name: 'Thales',
       city: 'Marseille (13)',
       country: 'France',
     },

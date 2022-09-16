@@ -240,19 +240,19 @@ export const useStrapi = () => {
   };
 
   const uploadMedia = async (file, type, name) => {
-    let data = new FormData();
+    const data = new FormData();
     data.append('files', {
       uri: file,
       type: type,
       name: name,
     });
 
-    const myHeaders = new Headers();
-    myHeaders.append('Authorization', `Bearer ${currentUserToken}`);
+    const headers = new Headers();
+    headers.append('Authorization', `Bearer ${currentUserToken}`);
 
     const requestOptions = {
       method: 'POST',
-      headers: myHeaders,
+      headers: headers,
       body: data,
     };
 

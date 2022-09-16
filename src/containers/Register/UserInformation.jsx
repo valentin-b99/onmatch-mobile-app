@@ -33,6 +33,11 @@ const styles = StyleSheet.create({
   inputMargin: {
     marginRight: 15,
   },
+  avatar: {
+    backgroundColor: COLORS.GREY_LIGHT_08,
+    marginBottom: 10,
+    alignSelf: 'center',
+  },
 });
 
 const DEFAULT_AVATAR = 'https://onmatch.s3.eu-west-3.amazonaws.com/default-avatar.png';
@@ -54,12 +59,13 @@ const UserInformation = ({ navigation }) => {
   const { find, uploadMedia, update, getUser } = useStrapi();
   const currentUser = getUser();
 
+  const [loading, setLoading] = useState(true);
   const [userInformation, setUserInformation] = useState({
     lastName: '',
     firstName: '',
     city: '',
     country: '',
-    phoneNumber: '',
+    phone: '',
     title: '',
     description: '',
   });
@@ -69,6 +75,7 @@ const UserInformation = ({ navigation }) => {
   const [displayBirthDate, setDisplayBirthDate] = useState(false);
 
   useEffect(async () => {
+    setLoading(true);
     const user = await find('/users/me');
 
     if (!user?.userInformation) return;
@@ -80,6 +87,7 @@ const UserInformation = ({ navigation }) => {
       birthDate: new Date(user.userInformation.birthDate),
     });
     user?.birthDate && setBirthDate(new Date(user.userInformation.birthDate));
+    setLoading(false);
   }, []);
 
   const handleOnChangeBirthDate = (_event, selectedDate) => {
@@ -104,6 +112,7 @@ const UserInformation = ({ navigation }) => {
   };
 
   const handleSubmit = async () => {
+    setLoading(true);
     try {
       const hasError = USER_INFORMATION.filter(ui => {
         if (!userInformation[ui]) {
@@ -117,7 +126,7 @@ const UserInformation = ({ navigation }) => {
 
       let avatarFileUploaded;
       if (avatarFile?.uri) {
-        avatarFileUploaded = await uploadMedia(avatarFile?.uri, avatarFile?.mimeType, avatarFile?.name);
+        avatarFileUploaded = await uploadMedia(avatarFile?.uri, avatarFile?.mimeType, `avatar-${currentUser.email}`);
       }
 
       await update('/users/informations/me', {
@@ -127,13 +136,14 @@ const UserInformation = ({ navigation }) => {
         }),
       });
       if (currentUser.type === 'recruiter') {
-        navigation.navigate('Recruiter/CreateCompany');
+        navigation.navigate('Recruiter/CreateCompanyPage');
       } else {
         navigation.navigate('JobSeeker/CreateCV/EducationsListPage');
       }
     } catch (e) {
       console.error(e);
     }
+    setLoading(false);
   };
 
   return (
@@ -141,6 +151,7 @@ const UserInformation = ({ navigation }) => {
       type="wave"
       hideNavbar
       scrollable
+      loading={loading}
     >
       <View>
         <Header subtitle={t(`header.${currentUser.type}.subtitle`)} helper={t(`header.${currentUser.type}.helper`)} />
@@ -160,7 +171,7 @@ const UserInformation = ({ navigation }) => {
             <CustomAvatar
               editable
               size="large"
-              style={{ backgroundColor: COLORS.GREY_LIGHT_08, marginBottom: 10, alignSelf: 'center' }}
+              style={styles.avatar}
               uri={avatarFile?.uri ?? DEFAULT_AVATAR}
               onPress={handleUpdateAvatarFile}
             />
@@ -200,10 +211,10 @@ const UserInformation = ({ navigation }) => {
           <CustomInput
             placeholder={t('placeholder.phoneNumber')}
             label={t('phoneNumber')}
-            value={userInformation.phoneNumber}
-            onChange={handleOnChange('phoneNumber')}
+            value={userInformation.phone}
+            onChange={handleOnChange('phone')}
             style={styles.input}
-            error={userInformationError.some(uie => uie === 'phoneNumber') && t('common:thisFieldIsRequired')}
+            error={userInformationError.some(uie => uie === 'phone') && t('common:thisFieldIsRequired')}
           />
           <CustomButton
             style={styles.input}
