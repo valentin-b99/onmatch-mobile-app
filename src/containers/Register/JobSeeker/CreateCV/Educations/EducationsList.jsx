@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -10,7 +10,7 @@ import { useContainerDimensions } from 'hooks/container';
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
 import CustomButton from 'components/Button/CustomButton';
-import EducationCard from 'components/Card/ExperienceCard';
+import EducationCard from 'components/Card/EducationCard';
 
 const styles = StyleSheet.create({
   container: {
@@ -23,16 +23,29 @@ const styles = StyleSheet.create({
   },
 });
 
-const CreateCvEducations = ({ navigation }) => {
+const EducationsList = ({ navigation }) => {
   const { t } = useTranslation('educationsListPage');
-  const { getUser } = useStrapi();
+  const { getUser, delete: del, updateUser, update } = useStrapi();
   const currentUser = getUser();
   const container = useContainerDimensions();
 
+  const [loading, setLoading] = useState(false);
+
   const handleAddEducation = () => navigation.navigate('JobSeeker/CreateCV/CreateEducationPage');
 
-  const handleDeleteEducation = educations => () => {
-    // TODO
+  const handleDeleteEducation = education => async () => {
+    setLoading(true);
+    await del('/job-seekers/educations', education.id);
+    const educations = await find('/job-seekers/educations');
+    await updateUser({ educations });
+    setLoading(false);
+  };
+
+  const handleNext = async () => {
+    setLoading(true);
+    await update('/users/informations/me', { createCvEducationCompleted: true });
+    setLoading(false);
+    navigation.navigate('JobSeeker/CreateCV/ExperiencesListPage');
   };
 
   return (
@@ -42,6 +55,7 @@ const CreateCvEducations = ({ navigation }) => {
       hideNavbar
       backButton
       scrollable
+      loading={loading}
     >
       <View>
         <Header subtitle={t('subtitle')} helper={t('helper')} />
@@ -73,7 +87,7 @@ const CreateCvEducations = ({ navigation }) => {
               {t('addEducation')}
             </CustomButton>
           </View>
-          <CustomButton invertColor style={styles.button}>
+          <CustomButton onPress={handleNext} invertColor style={styles.button}>
             {t('common:next')}
           </CustomButton>
         </View>
@@ -82,4 +96,4 @@ const CreateCvEducations = ({ navigation }) => {
   );
 };
 
-export default CreateCvEducations;
+export default EducationsList;

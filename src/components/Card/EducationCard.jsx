@@ -10,11 +10,6 @@ const styles = StyleSheet.create({
   cardMarginTop: {
     marginTop: 15,
   },
-  topLine: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    alignItems: 'center',
-  },
   title: {
     fontSize: 16,
     fontWeight: 'bold',
@@ -31,7 +26,7 @@ const styles = StyleSheet.create({
 });
 
 /**
- * This is the card of details experiences for job seeker
+ * This is the card of details educations for job seeker
  *
  * @param {Function} t - Define the translate method.
  * @param {Function} onPress - Define the action of the card when it press.
@@ -66,17 +61,18 @@ const EducationCard = ({
   fromDate,
   toDate,
 }) => (
-  <CustomCard
-    t={t}
-    onPress={onPress}
-    longPressBottomModalProps={longPressBottomModalProps}
-    style={styles.cardMarginTop}
-  >
-    <View style={styles.topLine}>
+  <View style={styles.cardMarginTop}>
+    <CustomCard
+      t={t}
+      onPress={onPress}
+      longPressBottomModalProps={longPressBottomModalProps}
+      longPressBottomModalIcon="trash"
+    >
       <Text style={styles.title}>
         {title}
         {isCurrent && (
           <Text style={styles.small}>
+            &nbsp;
             {t('common:parenthesis', { text: t('actual') })}
           </Text>
         )}
@@ -93,8 +89,8 @@ const EducationCard = ({
           toDate: moment(toDate).format(t('common:dateFormat.shortDateOnly')),
         })}
       </Text>
-    </View>
-  </CustomCard>
+    </CustomCard>
+  </View>
 );
 
 export default EducationCard;

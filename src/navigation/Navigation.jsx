@@ -15,9 +15,9 @@ import MandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/Man
 import CreateCvChoice from 'containers/Register/JobSeeker/CreateCV/CreateCvChoice';
 import CreateCvEducationsList from 'containers/Register/JobSeeker/CreateCV/Educations/EducationsList';
 import CreateCvCreateEducation from 'containers/Register/JobSeeker/CreateCV/Educations/CreateEducation';
-import CreateCvExperiencesInfo from
-  'containers/Register/JobSeeker/CreateCV/CreateCvExperiencesInfo';
-import CreateCvSkillsInfo from 'containers/Register/JobSeeker/CreateCV/CreateCvSkillsInfo';
+import CreateCvExperiencesList from 'containers/Register/JobSeeker/CreateCV/Experiences/ExperiencesList';
+import CreateCvCreateExperience from 'containers/Register/JobSeeker/CreateCV/Experiences/CreateExperience';
+import CreateCvSkills from 'containers/Register/JobSeeker/CreateCV/CreateCvSkills';
 import Home from 'containers/Home/Home';
 import Profile from 'containers/Profile/Profile';
 import ApplicationList from 'containers/Offers/ApplicationList';
@@ -105,15 +105,16 @@ const Navigation = () => {
             {currentUser.type === 'job_seeker' ? (
               <>
                 <Stack.Screen name="JobSeeker/CreateCV/ChoicePage" component={CreateCvChoice} />
+
                 <Stack.Screen name="JobSeeker/CreateCV/EducationsListPage" component={CreateCvEducationsList} />
                 <Stack.Screen name="JobSeeker/CreateCV/CreateEducationPage" component={CreateCvCreateEducation} />
 
+                <Stack.Screen name="JobSeeker/CreateCV/ExperiencesListPage" component={CreateCvExperiencesList} />
+                <Stack.Screen name="JobSeeker/CreateCV/CreateExperiencePage" component={CreateCvCreateExperience} />
+
+                <Stack.Screen name="JobSeeker/CreateCV/CreateCvSkillsPage" component={CreateCvSkills} />
+
                 <Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />
-                <Stack.Screen
-                  name="JobSeeker/CreateCV/CreateCvExperiencesInfoPage"
-                  component={CreateCvExperiencesInfo}
-                />
-                <Stack.Screen name="JobSeeker/CreateCV/CreateCvSkillsInfoPage" component={CreateCvSkillsInfo} />
               </>
             ) : (
               <>

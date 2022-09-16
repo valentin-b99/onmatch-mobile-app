@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, StyleSheet, Text, Animated, PanResponder } from 'react-native';
+import { useRoute } from '@react-navigation/native';
 import { FontAwesome, Fontisto } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
@@ -62,10 +63,12 @@ const styles = StyleSheet.create({
 
 const Home = ({ navigation }) => {
   const { t } = useTranslation('homePage');
+  const route = useRoute();
   const container = useContainerDimensions();
-  const { getUser, find, create, getFileUrl, update, setUser } = useStrapi();
+  const { getUser, find, create, getFileUrl, update, updateUser } = useStrapi();
   const currentUser = getUser();
 
+  const [loading, setLoading] = useState(true);
   const [cards, setCards] = useState([]);
 
   const swipe = useRef(new Animated.ValueXY()).current;
@@ -79,21 +82,42 @@ const Home = ({ navigation }) => {
    * and redirect this user to the good page.
    * Because in the Navigation component we only check if the user is connected or not.
    */
-  useEffect(() => {
+  useEffect(async () => {
     if (!currentUser.userInformation) {
       navigation.navigate(currentUser.type === 'recruiter' ? 'UserInformationPage' : 'JobSeeker/CreateCV/ChoicePage');
     } else if (currentUser.type === 'job_seeker') {
-      if (!currentUser.educations) {
-        find('/job-seekers/educations')
-          .then(educations => {
-            setUser({
-              ...currentUser,
-              educations,
-            });
-          })
+      if (
+        currentUser.userSkills === undefined
+        || currentUser.educations === undefined
+        || currentUser.experiences === undefined
+        || currentUser.jobSeekerApplications === undefined
+        || currentUser.jobContracts === undefined
+        || currentUser.jobWorkHours === undefined
+        || currentUser.jobSeekerSalary === undefined
+      ) {
+        setLoading(true);
+        const user = await find('/job-seekers/me')
           .catch(console.error);
-      } else if (!currentUser.educations.length) {
-        navigation.navigate('JobSeeker/CreateCV/EducationsListPage');
+        if (user) {
+          await updateUser({
+            userSkills: user.userSkills,
+            educations: user.educations,
+            experiences: user.experiences,
+            jobSeekerApplications: user.jobSeekerApplications,
+            jobContracts: user.jobContracts,
+            jobWorkHours: user.jobWorkHours,
+            jobSeekerSalary: user.jobSeekerSalary,
+          });
+        }
+        setLoading(false);
+      } else if (route.name === 'HomePage') {
+        if (!currentUser.userInformation.createCvEducationCompleted) {
+          navigation.navigate('JobSeeker/CreateCV/EducationsListPage');
+        } else if (!currentUser.userInformation.createCvExperienceCompleted) {
+          navigation.navigate('JobSeeker/CreateCV/ExperiencesListPage');
+        } else if (!currentUser.userSkills.length) {
+          navigation.navigate('JobSeeker/CreateCV/CreateCvSkillsPage');
+        }
       }
     } else if (currentUser.type === 'recruiter') {
       // TODO
@@ -268,7 +292,7 @@ const Home = ({ navigation }) => {
   if (!currentUser) return null;
 
   return (
-    <Layout type="centeredOval" loading={!currentUser.userInformation}>
+    <Layout type="centeredOval" loading={loading}>
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
           <CustomAvatar

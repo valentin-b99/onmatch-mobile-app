@@ -9,11 +9,10 @@ import Header from 'components/Header/Header';
 import CustomButton from 'components/Button/CustomButton';
 import TitleText from 'components/Text/TitleText';
 import HelperText from 'components/Text/HelperText';
-import TextButton from 'components/Button/TextButton';
 
 const styles = StyleSheet.create({
   container: {
-    justifyContent: 'space-between',
+    justifyContent: 'space-around',
   },
   content: {
     marginTop: 40,
@@ -34,7 +33,6 @@ const CreateCvChoice = ({ navigation }) => {
     <Layout
       type="tiltedOval"
       hideNavbar
-      backButton
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
         <Header subtitle={t('subtitle')} margin />

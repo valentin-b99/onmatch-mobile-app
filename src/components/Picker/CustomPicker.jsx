@@ -5,6 +5,8 @@ import { Entypo, Feather } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
+import Badge from './components/Badge';
+
 const styles = StyleSheet.create({
   picker: {
     backgroundColor: COLORS.GREY_EXTRA_LIGHT,
@@ -43,6 +45,10 @@ const styles = StyleSheet.create({
     borderWidth: 0,
     borderBottomWidth: 2,
   },
+  badgeStyleDisplayIconOnBadge: {
+    paddingTop: 2,
+    paddingBottom: 2,
+  }
 });
 
 const ArrowDownIconComponent = () => (
@@ -60,11 +66,13 @@ const TickIconComponent = () => (
  * This is our custom picker (single value) with all style needed.
  *
  * @param {object} style - Define more style if needed.
+ * @param {boolean} displayIconOnBadge - Define if badge should display item icon.
  * @param {object} rest - Define all params of the DropDownPicker component
  * For DropDownPicker params, check this doc: https://hossein-zare.github.io/react-native-dropdown-picker-website/
  */
 const CustomPicker = ({
   style,
+  displayIconOnBadge,
   ...rest
 }) => {
   const [open, setOpen] = useState(false);
@@ -79,6 +87,8 @@ const CustomPicker = ({
       ArrowUpIconComponent={ArrowUpIconComponent}
       ArrowDownIconComponent={ArrowDownIconComponent}
       TickIconComponent={TickIconComponent}
+      renderBadgeItem={props => <Badge {...props} displayIconOnBadge={displayIconOnBadge} />}
+      badgeStyle={displayIconOnBadge && styles.badgeStyleDisplayIconOnBadge}
       open={open}
       setOpen={setOpen}
       {...rest}

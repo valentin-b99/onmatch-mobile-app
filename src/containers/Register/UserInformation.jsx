@@ -129,7 +129,7 @@ const UserInformation = ({ navigation }) => {
       if (currentUser.type === 'recruiter') {
         navigation.navigate('Recruiter/CreateCompany');
       } else {
-        navigation.navigate('JobSeeker/CreateCV/EducationsPage');
+        navigation.navigate('JobSeeker/CreateCV/EducationsListPage');
       }
     } catch (e) {
       console.error(e);

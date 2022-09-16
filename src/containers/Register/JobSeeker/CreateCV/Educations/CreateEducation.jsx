@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { View, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -42,8 +42,7 @@ const TEXT_INPUTS = [
 
 const CreateEducation = ({ navigation }) => {
   const { t } = useTranslation('createCvCreateEducationPage');
-  const { find, create, getUser, setUser } = useStrapi();
-  const currentUser = getUser();
+  const { find, create, updateUser } = useStrapi();
 
   const [loading, setLoading] = useState(false);
   const [education, setEducation] = useState({
@@ -79,12 +78,12 @@ const CreateEducation = ({ navigation }) => {
     setLoading(true);
     await create('/job-seekers/educations', education);
     const educations = await find('/job-seekers/educations');
-    await setUser({ ...currentUser, educations });
+    await updateUser({ educations });
     setLoading(false);
-    navigation.navigate('JobSeeker/CreateCV/EducationsListPage');
+    navigation.goBack();
   };
 
-  const handleCancel = () => navigation.navigate('JobSeeker/CreateCV/EducationsListPage');
+  const handleCancel = () => navigation.goBack();
 
   return (
     <Layout
