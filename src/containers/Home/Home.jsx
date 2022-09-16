@@ -127,8 +127,6 @@ const Home = ({ navigation }) => {
   }, [swipe]);
 
   const handleLike = direction => async () => {
-    // eslint-disable-next-line no-unused-vars
-    // todo
     let isDislike = direction < 0;
     const card = cards[cards.length - 1];
 

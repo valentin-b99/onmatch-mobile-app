@@ -61,7 +61,6 @@ const Register = ({ navigation }) => {
   const handleRegister = async () => {
     try {
       await register({ email, password, type: isRecruiter ? 'recruiter' : 'job_seeker' });
-      // await sendEmailConfirmation({ email });
       if (isRecruiter)
         navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage');
       else

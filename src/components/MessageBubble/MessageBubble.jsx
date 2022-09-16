@@ -1,27 +1,9 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import COLORS from 'constants/colors';
-import Avatar from '../Avatar/CustomAvatar';
 
-const MessageBubble = ({ message, isMe, status, uri }) => {
-  return (
-    <View style={styles.messageBubble}>
-      <View style={!isMe ? styles.messageBubbleAvatarOther : styles.DisplayNone}>
-        <Avatar uri={uri} status={status} size="small" />
-      </View>
-      <View style={isMe ? styles.messageBubbleMe : styles.messageBubbleOther}>
-        <View>
-          <Text style={isMe ? styles.messageBubbleMessageContentMe : styles.messageBubbleMessageContent}>
-            {message}
-          </Text>
-        </View>
-      </View>
-      <View style={isMe ? styles.messageBubbleAvatarMe : styles.DisplayNone}>
-        <Avatar uri={uri} size="small" />
-      </View>
-    </View>
-  );
-};
+import COLORS from 'constants/colors';
+
+import Avatar from 'components/Avatar/CustomAvatar';
 
 const styles = StyleSheet.create({
   messageBubble: {
@@ -44,7 +26,7 @@ const styles = StyleSheet.create({
     marginLeft: 'auto',
   },
   messageBubbleOther: {
-    backgroundColor: '#EEEEEE',
+    backgroundColor: COLORS.GREY,
     borderTopLeftRadius: 18,
     borderTopRightRadius: 18,
     borderBottomRightRadius: 18,
@@ -72,7 +54,7 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     fontSize: 14,
     lineHeight: 21,
-    color: COLORS.DARK,
+    color: COLORS.BLACK,
   },
   messageBubbleMessageContentMe: {
     fontStyle: 'normal',
@@ -85,5 +67,24 @@ const styles = StyleSheet.create({
     display: 'none',
   },
 });
+
+
+const MessageBubble = ({ message, isMe, status, uri }) => (
+  <View style={styles.messageBubble}>
+    <View style={!isMe ? styles.messageBubbleAvatarOther : styles.DisplayNone}>
+      <Avatar uri={uri} status={status} size="small" />
+    </View>
+    <View style={isMe ? styles.messageBubbleMe : styles.messageBubbleOther}>
+      <View>
+        <Text style={isMe ? styles.messageBubbleMessageContentMe : styles.messageBubbleMessageContent}>
+          {message}
+        </Text>
+      </View>
+    </View>
+    <View style={isMe ? styles.messageBubbleAvatarMe : styles.DisplayNone}>
+      <Avatar uri={uri} size="small" />
+    </View>
+  </View>
+);
 
 export default MessageBubble;

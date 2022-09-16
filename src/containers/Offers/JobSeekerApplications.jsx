@@ -10,7 +10,7 @@ import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
-import CVCard from 'containers/CvTheque/components/CVCard';
+import CVCard from 'components/Card/CVCard';
 import CustomButton from 'components/Button/CustomButton';
 
 const styles = StyleSheet.create({
@@ -94,7 +94,6 @@ const JobSeekerApplications = ({ navigation }) => {
           {jobSeekers && jobSeekers.map(value => (
             <CVCard
               key={value.id}
-              t={t}
               firstName={value.user.firstName}
               lastName={value.user.lastName}
               avatar={value.user.avatar}

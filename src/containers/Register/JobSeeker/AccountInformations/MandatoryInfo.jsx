@@ -81,10 +81,12 @@ const MandatoryInfo = ({ navigation }) => {
     try {
       await del('/user-has-job-work-hours');
       await del('/user-has-job-contracts');
+      //@todo improve this if
       Object.entries(info.jobContracts).map(async contract => {
         if (contract[0] !== 'undefined' && contract[1][0] === true)
           await create('user-has-job-contracts', { jobContractsId: contract[1][1] });
       });
+      //@todo improve this if
       Object.entries(info.jobWorkHours).map(async workHour => {
         if (workHour[0] !== 'undefined' && workHour[1][0] === true)
           await create('user-has-job-work-hours', { jobWorkHoursId: workHour[1][1] });

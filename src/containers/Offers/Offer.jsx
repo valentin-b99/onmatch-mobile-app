@@ -5,10 +5,11 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
+import { useStrapi } from 'hooks/strapi';
+import { abbreviateNumber } from 'utils/formatTools';
+import jobSeekerConnected from 'mockData/jobSeekerConnected';
 
 import Layout from 'components/Layout/Layout';
-
-import jobSeekerConnected from 'mockData/jobSeekerConnected';
 import { STATUS_MAPPING } from 'components/Card/OfferCard';
 import TitleText from 'components/Text/TitleText';
 import { dateFromNow, LONG_DATE_HOUR } from 'components/Text/DateFromNowText';
@@ -16,9 +17,7 @@ import HelperText from 'components/Text/HelperText';
 import Label from 'components/Text/Label';
 import SkillCard from 'components/Card/SkillCard';
 import QuestionCardApplication from 'components/Card/QuestionCard/QuestionCardApplication';
-import { useStrapi } from '../../hooks/strapi';
-import { abbreviateNumber } from '../../utils/formatTools';
-import Header from '../../components/Header/Header';
+import Header from 'components/Header/Header';
 
 const styles = StyleSheet.create({
   container: {
@@ -102,13 +101,12 @@ const styles = StyleSheet.create({
 
 const Offer = ({ navigation, route: { params: { id } } }) => {
   const { t } = useTranslation('offerPage');
-  const [offer, setOffer] = useState(null);
-  const [loading, setLoading] = useState(false);
   const { findOne, getUrl, getUser } = useStrapi();
   const currentUser = getUser();
 
+  const [offer, setOffer] = useState(null);
+  const [loading, setLoading] = useState(false);
 
-  // const offer = jobSeekerConnected.offersAvailable.find(oa => oa.id === id);
   const offerApplication = jobSeekerConnected.applications.find(a => a.offer_id === id);
 
   const questionPressed = (step, question, applicationId) => {
@@ -151,11 +149,12 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
     }
   };
 
-  useEffect(() => {
-    if (currentUser?.type === 'job_seeker')
-      getOneApplication();
-    else
-      getOneOffer();
+  useEffect(async () => {
+    if (currentUser?.type === 'job_seeker') {
+      await getOneApplication();
+    } else {
+      await getOneOffer();
+    }
   }, []);
 
   return (
@@ -203,13 +202,12 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
               <Text style={styles.companyCity}>
                 <MaterialCommunityIcons name="map-marker-outline" size={12} color={COLORS.DARK_GREY} />
                 ~
-                {/*{offer && offer.company.distanceFromLocation}*/}
               </Text>
             </View>
           </View>
-          <TitleText style={styles.title}>Description du poste</TitleText>
+          <TitleText style={styles.title}>{t('jobDescription')}</TitleText>
           <HelperText>{offer?.description}</HelperText>
-          <TitleText style={styles.title}>Détails du poste</TitleText>
+          <TitleText style={styles.title}>{t('jobDetails')}</TitleText>
 
           {offer && Object.entries(offer?.details).slice(0, 3).map(([key, values]) => (
             <View key={values.id} style={styles.detail}>
@@ -226,7 +224,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
               ))}
             </View>
           ))}
-          <TitleText style={styles.title}>Compétences</TitleText>
+          <TitleText style={styles.title}>{t('jobSkills')}</TitleText>
           <View style={styles.skills}>
             {offer?.job_skills.map(skill => (
               <SkillCard
@@ -238,7 +236,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
               />
             ))}
           </View>
-          <TitleText style={styles.title}>Pré-entretien</TitleText>
+          <TitleText style={styles.title}>{t('preInterview')}</TitleText>
           {offer?.questions.map(({ id, text }, i) => (
             <QuestionCardApplication
               key={id}

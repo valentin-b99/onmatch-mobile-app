@@ -84,10 +84,12 @@ const Navbar = () => {
     };
   }, []);
 
-  const isRecruiter = useMemo(() => false, []); // TODO check redux
-
-  const tabs = useMemo(() => currentUser?.type === 'recruiter'
-    ? NAVBAR_RECRUITER_TABS : NAVBAR_JOB_SEEKER_TABS, [isRecruiter]);
+  const tabs = useMemo(
+    () => currentUser?.type === 'recruiter'
+      ? NAVBAR_RECRUITER_TABS
+      : NAVBAR_JOB_SEEKER_TABS,
+    [currentUser?.type]
+  );
 
   if (!navbarDisplay) return null;
 

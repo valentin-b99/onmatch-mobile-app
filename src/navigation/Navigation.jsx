@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { useTranslation } from 'react-i18next';
 
 import { useStrapi } from 'hooks/strapi';
 
@@ -38,6 +39,7 @@ import JobSeekerApplications from 'containers/Offers/JobSeekerApplications';
 const Stack = createNativeStackNavigator();
 
 const Navigation = () => {
+  const { t } = useTranslation('headers');
   const { getUser } = useStrapi();
   const currentUser = getUser();
 
@@ -77,7 +79,6 @@ const Navigation = () => {
             </>
           ) : (
             <>
-              {/*<Stack.Screen name="ConfirmEmailPage" component={ConfirmEmail}/>*/}
               <Stack.Screen
                 name="JobSeeker/AccountInformations/CreateCV/MandatoryInfoPage"
                 component={CreateCvMandatoryInfo}
@@ -88,22 +89,16 @@ const Navigation = () => {
         ) : (
           <>
             <Stack.Screen name="HomePage" component={Home} />
-            {/*<Stack.Screen name="HomePage" component={ContactTake}/>*/}
-
-            {/*<Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />*/}
-            {/*<Stack.Screen name="JobSeeker/AccountInformations/CreateCV/ChoicePage" component={CreateCvChoice} />*/}
-
             <Stack.Screen name="ProfilePage" component={Profile} />
             <Stack.Screen name="CvThequePage" component={CvTheque} />
             <Stack.Screen name="CvPage" component={Cv} />
             <Stack.Screen name="ApplicationListPage" component={ApplicationList} />
             <Stack.Screen name="OfferPage" component={Offer} />
             <Stack.Screen name="JobSeekerApplications" component={JobSeekerApplications} />
-            {/* todo translate the headerTitle */}
             <Stack.Screen
               name="SettingsPage"
               component={Settings}
-              options={{ headerShown: true, headerTitle: 'Paramètres', headerBackTitle: '' }}
+              options={{ headerShown: true, headerTitle: t('settings'), headerBackTitle: '' }}
             />
             <Stack.Screen name="NewOfferPage" component={NewOffer} />
             <Stack.Screen name="MessageListPage" component={MessageList} />
