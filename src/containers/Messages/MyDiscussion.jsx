@@ -13,7 +13,6 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Entypo, MaterialCommunityIcons } from '@expo/vector-icons';
-import io from 'socket.io-client';
 import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
@@ -23,8 +22,9 @@ import { useStrapi } from 'hooks/strapi';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import MessageBubble from 'components/MessageBubble/MessageBubble';
+import DateFromNowText from 'components/Text/DateFromNowText';
 
-import Config from '../../../config';
+import { socket } from '../../utils/socket';
 
 
 const styles = StyleSheet.create({
@@ -106,8 +106,6 @@ const styles = StyleSheet.create({
   messages: {},
 });
 
-const socket = io(Config.api.url);
-
 const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
   const { t } = useTranslation('myDiscussionPage');
   const { findOne, getUser, getUrl } = useStrapi();
@@ -116,6 +114,8 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
 
   const [text, setText] = useState('');
   const [messages, setMessages] = useState([]);
+  const [recipientUserStatus, setRecipientUserStatus] = useState('Inconnu');
+  const [activeTime, setActiveTime] = useState('Inconnu');
 
   const handleBack = () => navigation.goBack();
 
@@ -148,11 +148,19 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
   };
 
 
+  const getStatusUser = async () => {
+    try {
+      const user = await findOne('user-statuses', recipient.id.toString());
+      setRecipientUserStatus(user.status);
+      //console.log(user.updated_at);
+      user.status === 'connected' ? setActiveTime('En ligne') : setActiveTime(user.updated_at.toString());
+    } catch (error) {
+      return 'offline';
+    }
+  };
   useEffect(() => {
     getMessageRoom();
-    socket.emit('join', {
-      roomId: messageRoomId,
-    });
+    getStatusUser();
     socket.on('newMessage', message => {
       const newMessage = {
         id: message.id,
@@ -195,8 +203,11 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
                 <Text style={styles.title}>
                   {t('common:fullName', recipient)}
                 </Text>
-                {/* TODO Will do it later */}
-                <Text style={styles.activeTime}>{t('activeTwoHoursAgo')}</Text>
+                <Text style={styles.activeTime}>
+                  {
+                    recipientUserStatus === 'connected' ? 'En ligne' : <DateFromNowText date={activeTime} />
+                  }
+                </Text>
               </View>
             </View>
             <View style={styles.bandeau} />
@@ -214,7 +225,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
                       key={message.id}
                       message={message.msg}
                       isMe={message.userId === currentUser.user.id}
-                      status="disconnected" // TODO
+                      status={recipientUserStatus.toString()}
                       uri={message.userId === currentUser.user.id
                         ? getUrl(currentUser.avatar[0].url)
                         : recipient.avatar

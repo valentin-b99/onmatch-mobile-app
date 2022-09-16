@@ -33,7 +33,7 @@ const ApplicationList = ({ navigation }) => {
   const { find, delete: del, getUrl, getUser } = useStrapi();
 
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(' ');
   const [refreshing, setRefreshing] = useState(false);
   const [offers, setOffers] = useState(null);
   const currentUser = getUser();

@@ -8,6 +8,7 @@ import WINDOW from 'constants/window';
 
 import { useContainerDimensions } from 'hooks/container';
 import { useStrapi } from 'hooks/strapi';
+import { socket } from 'utils/socket';
 
 import Layout from 'components/Layout/Layout';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
@@ -75,19 +76,58 @@ const Home = ({ navigation }) => {
   // topBar.marginTop - topBar.marginBottom - Avatar size - RoundedIconButton size - buttonsBar.marginTop
 
 
+  const handleStatusChange = async newStatus => {
+    try {
+      await update('user-statuses', currentUser.id, { status: newStatus });
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+
+  const getMessageRoom = () => {
+    try {
+      return find('message-rooms');
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const getMyRooms = listOfRooms => {
+    let Myrooms = [];
+    listOfRooms.forEach(room => {
+      if (room.users.forEach(user => {
+        if (user.id === currentUser.user.id) {
+          Myrooms.push(room);
+        }
+      }));
+    });
+    return Myrooms;
+  };
+
+  useEffect(async () => {
+    socket.emit('setUserId', currentUser.user.id);
+    const listOfRooms = await getMessageRoom();
+    const Myrooms = getMyRooms(listOfRooms);
+    Myrooms.forEach(room => {
+      socket.emit('join', {
+        roomId: room.id,
+      });
+    });
+
+  }, []);
   useEffect(() => {
-    console.log('Home.jsx: useEffect');
+    handleStatusChange('connected');
     const handleAppStateChange = nextAppState => {
       if (nextAppState === 'active') {
-        console.log('App is in the foreground!');
+        handleStatusChange('connected');
       }
       if (nextAppState === 'background') {
-        console.log('App is in the background!');
+        handleStatusChange('idle');
       }
     };
     AppState.addEventListener('change', handleAppStateChange);
     return () => {
-      console.log('App is closing!');
       handleAppStateChange.remove();
     };
   }, []);

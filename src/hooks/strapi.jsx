@@ -210,7 +210,7 @@ export const useStrapi = () => {
    * @returns Promise
    */
   const update = (endpoint, id = '', data, params = {}) =>
-    request('patch', join('/', endpoint, id.toString()), { data: { data }, params });
+    request('put', join('/', endpoint, id.toString()), { data: { data }, params });
 
   /**
    * Delete en entry
