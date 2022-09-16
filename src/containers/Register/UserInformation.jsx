@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import * as DocumentPicker from 'expo-document-picker';
+import * as ImagePicker from 'expo-image-picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
 
 import WINDOW from 'constants/window';
@@ -40,8 +40,6 @@ const styles = StyleSheet.create({
   },
 });
 
-const DEFAULT_AVATAR = 'https://onmatch.s3.eu-west-3.amazonaws.com/default-avatar.png';
-
 const USER_INFORMATION = [
   'lastName',
   'firstName',
@@ -56,7 +54,7 @@ const UserInformation = ({ navigation }) => {
   const { t } = useTranslation('userInformationPage');
   const container = useContainerDimensions();
 
-  const { find, uploadMedia, update, getUser } = useStrapi();
+  const { find, uploadMedia, update, getUser, getFileUrl } = useStrapi();
   const currentUser = getUser();
 
   const [loading, setLoading] = useState(true);
@@ -107,7 +105,11 @@ const UserInformation = ({ navigation }) => {
   };
 
   const handleUpdateAvatarFile = async () => {
-    const result = await DocumentPicker.getDocumentAsync();
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      quality: 1,
+      allowsEditing: true,
+    });
     setAvatarFile(result);
   };
 
@@ -126,7 +128,11 @@ const UserInformation = ({ navigation }) => {
 
       let avatarFileUploaded;
       if (avatarFile?.uri) {
-        avatarFileUploaded = await uploadMedia(avatarFile?.uri, avatarFile?.mimeType, `avatar-${currentUser.email}`);
+        avatarFileUploaded = await uploadMedia(
+          avatarFile?.uri,
+          `image/${avatarFile.uri.split('.').pop()}`,
+          `avatar/${currentUser.email}`
+        );
       }
 
       await update('/users/informations/me', {
@@ -172,7 +178,7 @@ const UserInformation = ({ navigation }) => {
               editable
               size="large"
               style={styles.avatar}
-              uri={avatarFile?.uri ?? DEFAULT_AVATAR}
+              uri={avatarFile?.uri ?? getFileUrl(currentUser.userInformation?.avatar, 'avatar')}
               onPress={handleUpdateAvatarFile}
             />
           </View>

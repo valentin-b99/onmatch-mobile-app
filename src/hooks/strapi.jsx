@@ -256,7 +256,7 @@ export const useStrapi = () => {
       body: data,
     };
 
-    const response = await fetch(join(axiosDefaultOptions.url, 'upload'), requestOptions);
+    const response = await fetch(join(axiosDefaultOptions.url, axiosDefaultOptions.prefix, '/upload'), requestOptions);
     return response.json();
   };
 

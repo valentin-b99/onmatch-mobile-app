@@ -1,19 +1,20 @@
 import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import * as DocumentPicker from 'expo-document-picker';
+import * as ImagePicker from 'expo-image-picker';
+
+import WINDOW from 'constants/window';
+import COLORS from 'constants/colors';
 
 import { useStrapi } from 'hooks/strapi';
+import { useContainerDimensions } from 'hooks/container';
 
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
 import CustomInput from 'components/Input/CustomInput';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import CustomButton from 'components/Button/CustomButton';
-import RequiredFields from '../../../components/Text/RequiredFields';
-import COLORS from '../../../constants/colors';
-import { useContainerDimensions } from '../../../hooks/container';
-import WINDOW from '../../../constants/window';
+import RequiredFields from 'components/Text/RequiredFields';
 
 const styles = StyleSheet.create({
   container: {
@@ -37,8 +38,6 @@ const styles = StyleSheet.create({
   },
 });
 
-const DEFAULT_LOGO = 'https://onmatch.s3.eu-west-3.amazonaws.com/default-company.png';
-
 const COMPANY_INFORMATION = [
   'name',
   'city',
@@ -47,7 +46,7 @@ const COMPANY_INFORMATION = [
 
 const CreateCompany = ({ navigation }) => {
   const { t } = useTranslation('createCompanyPage');
-  const { uploadMedia, getUser, update, updateUser } = useStrapi();
+  const { uploadMedia, getUser, update, updateUser, getFileUrl } = useStrapi();
   const container = useContainerDimensions();
   const currentUser = getUser();
 
@@ -66,7 +65,11 @@ const CreateCompany = ({ navigation }) => {
   };
 
   const handleUpdateLogoFile = async () => {
-    const result = await DocumentPicker.getDocumentAsync({ type: 'image/*' });
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      quality: 1,
+      allowsEditing: true,
+    });
     setLogoFile(result);
   };
 
@@ -85,7 +88,11 @@ const CreateCompany = ({ navigation }) => {
 
       let logoFileUploaded;
       if (logoFile?.uri) {
-        logoFileUploaded = await uploadMedia(logoFile?.uri, logoFile?.mimeType, `company-${company.name}`);
+        logoFileUploaded = await uploadMedia(
+          logoFile.uri,
+          `image/${logoFile.uri.split('.').pop()}`,
+          `company/${company.name}`
+        );
       }
 
       const recruiterCompany = await update('/recruiters/companies', {
@@ -135,7 +142,7 @@ const CreateCompany = ({ navigation }) => {
             editable
             size="large"
             style={styles.avatar}
-            uri={logoFile?.uri ?? DEFAULT_LOGO}
+            uri={logoFile?.uri ?? getFileUrl(currentUser.recruiterCompany?.logo, 'company')}
             onPress={handleUpdateLogoFile}
           />
         </View>
