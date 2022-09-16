@@ -67,6 +67,8 @@ export default {
       dayWork: 'Travail en journée',
       nightWork: 'Travail de nuit',
       flexibleHours: 'Horaires aménageables',
+      summerSeason: 'Saisonnier été',
+      winterSeason: 'Saisonnier hiver',
     },
     skills: {
       backend: 'Backend',
@@ -174,17 +176,6 @@ export default {
     noReceivedEmail: 'Vous n\'avez pas reçu notre email de vérification ?',
     continue: 'J\'ai validé mon email',
   },
-  accountMandatoryInfoPage: {
-    subtitle: 'Informations nécessaires',
-    helper: 'Que recherchez vous ?',
-    contractsDesired: 'Types d\'emploi souhaités',
-    workHoursDesired: 'Horaires de travail souhaiteés',
-    hoursPeriod: 'Périodes',
-    hoursOther: 'Autres',
-    hoursRolling: 'Roulements',
-    salaryDesired: 'Salaire annuel souhaités',
-    salaryDetails: 'Brut en Euro ($t(common:moneySymbol))',
-  },
   createCvChoicePage: {
     subtitle: 'Créer un CV',
     createCvForCandidate: 'Créer un CV pour postuler',
@@ -278,9 +269,22 @@ export default {
   createCvSkillsPage: {
     subtitle: 'Créer un CV',
     helper: 'Vos compétences',
-    whatDoYouWant: 'Voulez-vous supprimer ?',
+    whatDoYouWant: 'Que souhaitez-vous faire avec la compétence "{{ skill }}" ?',
     addSkill: 'Ajouter une compétence',
     onSkillNeededAtLeast: 'Vous devez sélectionner au moins une compétence.',
+  },
+  jobResearchInformationPage: {
+    subtitle: 'Informations',
+    helper: 'Que recherchez vous ?',
+    contractsDesired: 'Types d\'emploi souhaités',
+    workHoursDesired: 'Horaires de travail souhaitées',
+    workHoursDesiredCategories: {
+      period: 'Périodes',
+      other: 'Autres',
+      rolling: 'Roulements',
+    },
+    salaryDesired: 'Salaire annuel souhaités',
+    salaryDetails: 'Brut en Euro ($t(common:moneySymbol))',
   },
   homePage: {
     offerContent: {

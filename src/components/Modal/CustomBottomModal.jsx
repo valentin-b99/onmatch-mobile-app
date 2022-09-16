@@ -58,7 +58,7 @@ const CustomBottomModal = ({
     containerStyle={{ marginBottom: Platform.OS === 'ios' ? -70 : 0 }}
   >
     <View style={styles.container}>
-      <Text style={{ marginBottom: 20 }}>{title}</Text>
+      <Text style={{ marginBottom: 20, textAlign: 'center' }}>{title}</Text>
       {buttons.map(value => (
         <CustomButton
           key={value.key}

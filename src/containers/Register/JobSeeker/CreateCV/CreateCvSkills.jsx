@@ -32,8 +32,9 @@ const styles = StyleSheet.create({
 
 const CreateCvSkills = ({ navigation }) => {
   const { t } = useTranslation('createCvSkillsPage');
-  const { find, getFileUrl, update, updateUser } = useStrapi();
+  const { find, getFileUrl, update, updateUser, getUser } = useStrapi();
   const container = useContainerDimensions();
+  const currentUser = getUser();
 
   const [loading, setLoading] = useState(true);
   const [skills, setSkills] = useState([]);
@@ -44,8 +45,7 @@ const CreateCvSkills = ({ navigation }) => {
     setLoading(true);
     const _skills = await find('/skills');
     setSkills(_skills);
-    const _userSkills = await find('/job-seekers/skills');
-    setUserSkills(_userSkills.map(us => us.skill));
+    setUserSkills(currentUser.userSkills.map(us => us.skill));
     setLoading(false);
   }, []);
 
@@ -75,6 +75,7 @@ const CreateCvSkills = ({ navigation }) => {
     });
     await updateUser({ userSkills: newUserSkills });
     setLoading(false);
+    navigation.navigate('JobSeeker/JobResearchInformationPage');
   };
 
   return (
@@ -119,7 +120,7 @@ const CreateCvSkills = ({ navigation }) => {
           </View>
           <CustomBottomModal
             t={t}
-            title={t('whatDoYouWant')}
+            title={t('whatDoYouWant', { skill: t(`common:skills.${userSkillEdition?.name}`).replace('skills.', '') })}
             buttons={[
               {
                 text: t('common:delete'),

@@ -117,6 +117,12 @@ const Home = ({ navigation }) => {
           navigation.navigate('JobSeeker/CreateCV/ExperiencesListPage');
         } else if (!currentUser.userSkills.length) {
           navigation.navigate('JobSeeker/CreateCV/CreateCvSkillsPage');
+        } else if (
+          !currentUser.jobContracts.length
+          || !currentUser.jobWorkHours.length
+          || !currentUser.jobSeekerSalary
+        ) {
+          navigation.navigate('JobSeeker/JobResearchInformationPage');
         }
       }
     } else if (currentUser.type === 'recruiter') {
@@ -296,13 +302,13 @@ const Home = ({ navigation }) => {
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
           <CustomAvatar
-            uri={getFileUrl(currentUser?.avatar, 'avatar')}
+            uri={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
             onPress={() => navigation.navigate('ProfilePage')}
           />
           <View style={styles.topBarText}>
             <TextLogo height={20} />
             <Text style={styles.username}>
-              {t('common:fullName', { firstName: currentUser?.firstName, lastName: currentUser?.lastName })}
+              {t('common:fullName', currentUser?.userInformation)}
             </Text>
           </View>
         </View>

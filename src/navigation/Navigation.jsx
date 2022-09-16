@@ -11,13 +11,13 @@ import ForgotPassword from 'containers/Login/ForgotPassword';
 import Register from 'containers/Register/Register';
 import TermsOfUse from 'containers/Register/TermsOfUse';
 import ConfirmEmail from 'containers/Register/ConfirmEmail';
-import MandatoryInfo from 'containers/Register/JobSeeker/AccountInformations/MandatoryInfo';
 import CreateCvChoice from 'containers/Register/JobSeeker/CreateCV/CreateCvChoice';
 import CreateCvEducationsList from 'containers/Register/JobSeeker/CreateCV/Educations/EducationsList';
 import CreateCvCreateEducation from 'containers/Register/JobSeeker/CreateCV/Educations/CreateEducation';
 import CreateCvExperiencesList from 'containers/Register/JobSeeker/CreateCV/Experiences/ExperiencesList';
 import CreateCvCreateExperience from 'containers/Register/JobSeeker/CreateCV/Experiences/CreateExperience';
 import CreateCvSkills from 'containers/Register/JobSeeker/CreateCV/CreateCvSkills';
+import JobResearchInformation from 'containers/Register/JobSeeker/JobResearchInformation';
 import Home from 'containers/Home/Home';
 import Profile from 'containers/Profile/Profile';
 import ApplicationList from 'containers/Offers/ApplicationList';
@@ -114,7 +114,7 @@ const Navigation = () => {
 
                 <Stack.Screen name="JobSeeker/CreateCV/CreateCvSkillsPage" component={CreateCvSkills} />
 
-                <Stack.Screen name="JobSeeker/AccountInformations/MandatoryInfoPage" component={MandatoryInfo} />
+                <Stack.Screen name="JobSeeker/JobResearchInformationPage" component={JobResearchInformation} />
               </>
             ) : (
               <>
