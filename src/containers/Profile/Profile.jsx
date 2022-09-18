@@ -1,15 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Text, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Entypo, FontAwesome } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
+import * as ImagePicker from 'expo-image-picker';
 import moment from 'moment';
 
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
 
 import { useContainerDimensions } from 'hooks/container';
-import JobSeekerConnected from 'mockData/jobSeekerConnected';
 import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
@@ -17,6 +16,7 @@ import CustomAvatar from 'components/Avatar/CustomAvatar';
 import OfferCard from 'components/Card/OfferCard';
 import MessageCard from 'components/Card/MessageCard';
 import ProfileIconButton from 'components/Profile/ProfileIconButton';
+import HelperText from 'components/Text/HelperText';
 
 const styles = StyleSheet.create({
   container: {
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   },
   buttonBox: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-around',
     alignItems: 'center',
     width: '100%',
     marginBottom: 10,
@@ -69,40 +69,57 @@ const styles = StyleSheet.create({
   },
 });
 
-const Profile = () => {
-  const navigation = useNavigation();
-  const container = useContainerDimensions();
+const Profile = ({ navigation }) => {
   const { t } = useTranslation('profilePage');
-  const { getFileUrl, findOne, getUser } = useStrapi();
-  const { type } = getUser();
+  const container = useContainerDimensions();
+  const { getFileUrl, find, getUser, updateUser, uploadMedia, update } = useStrapi();
+  const currentUser = getUser();
 
-  const [info, setInfo] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  const getInfoProfile = () => {
-    if (type && type === 'job_seeker') {
-      try {
-        setLoading(true);
-        return findOne('/job-seeker', 'me');
-      } catch (e) {
-        console.error(e);
-      }
+  useEffect(async () => {
+    setLoading(true);
+    const messageRooms = await find('/messages/rooms');
+    await updateUser({ messageRooms });
+    if (currentUser.type === 'job_seeker') {
+      const jobSeekerApplications = await find('/job-seekers/job-offers/applications');
+      await updateUser({ jobSeekerApplications });
     } else {
-      try {
-        setLoading(true);
-        return findOne('/job-seeker', 'me');
-      } catch (e) {
-        console.error(e);
+      const recruiterJobOffers = await find('/recruiters/job-offers');
+      await updateUser({ recruiterJobOffers });
+    }
+    setLoading(false);
+  }, []);
+
+  const handleUpdateAvatarFile = async () => {
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      quality: 1,
+      allowsEditing: true,
+    });
+    if (result?.uri) {
+      const avatarFileUploaded = await uploadMedia(
+        result?.uri,
+        `image/${result.uri.split('.').pop()}`,
+        `avatar/${currentUser.email}`
+      );
+      if (avatarFileUploaded?.[0]?.id) {
+        const userInformation = await update('/users/informations/me', {
+          avatar: avatarFileUploaded[0].id,
+        });
+        await updateUser({ userInformation });
       }
     }
   };
 
-  useEffect(async () => {
-    const res = await getInfoProfile();
-    setInfo(res);
-    setLoading(false);
-  }, []);
-
+  const lastMessage = useMemo(() =>
+    currentUser.messageRooms?.length && currentUser.messageRooms[currentUser.messageRooms.length - 1],
+  [currentUser.messageRooms]
+  );
+  const lastMessageReceiver = useMemo(() =>
+    lastMessage?.users?.find(u => u.id !== currentUser.id),
+  [lastMessage]
+  );
 
   return (
     <Layout type="wave" large scrollable loading={loading}>
@@ -113,29 +130,29 @@ const Profile = () => {
           </Text>
           <View style={{ alignItems: 'center' }}>
             <CustomAvatar
-              uri={getFileUrl(info?.avatar, 'avatar')}
+              uri={getFileUrl(currentUser.userInformation?.avatar, 'avatar')}
               editable
-              size="large"
-              onPress={() => alert('coming soon')}
+              size="extraLarge"
+              onPress={handleUpdateAvatarFile}
             />
             <Text style={styles.name}>
-              {t('common:fullName', { firstName: info?.firstName, lastName: info?.lastName })}
+              {t('common:fullName', currentUser.userInformation)}
             </Text>
             <Text style={styles.sub}>
               {t('ageAndTitle', {
-                count: moment().diff(info?.age, 'years'),
-                title: info?.title,
+                count: moment().diff(currentUser.userInformation?.birthDate, 'years'),
+                title: currentUser.userInformation?.title,
               })}
             </Text>
           </View>
           <View style={styles.buttonBox}>
             <ProfileIconButton icon="gear" Library={FontAwesome} label={t('settings')} navigateTo="SettingsPage" />
-            {type === 'job_seeker' && (
+            {currentUser.type === 'job_seeker' && (
               <ProfileIconButton
                 icon="eye"
                 label={t('cv')}
                 navigateTo="CvPage"
-                navigationParams={{ id: 1, me: true }}
+                navigationParams={{ id: 'TODO', me: true }} // TODO
               />
             )}
             <ProfileIconButton icon="shield" label={t('subscription')} navigateTo="TODO" />
@@ -144,7 +161,7 @@ const Profile = () => {
         <View style={styles.bottomContainer}>
           <View style={styles.bottomTextWrapper}>
             <Text style={styles.bottomText}>
-              {t(type !== 'job_seeker' ? 'lastApplications' : 'lastOffers')}
+              {t(currentUser.type === 'job_seeker' ? 'lastApplications' : 'lastOffers')}
             </Text>
             <Entypo
               name="arrow-long-right"
@@ -153,20 +170,32 @@ const Profile = () => {
               onPress={() => navigation.navigate('ApplicationListPage')}
             />
           </View>
-          {info && Object.keys(info?.lastOffer).length !== 0 ? (
-            <OfferCard
-              t={t}
-              title={info?.lastOffer.title}
-              logo={getFileUrl(info?.lastOffer.logo, 'offer')}
-              date={info?.lastOffer.updated_at}
-              isRecruiter={type !== 'job_seeker'}
-              status={info?.lastOffer.status}
-              onPress={() => alert('coming soon')}
-            />
-          ) : type === 'job_seeker' ? (
-            <Text style={{ marginTop: 8 }}>{t('noJobOffers')}</Text>
+          {currentUser.type === 'job_seeker' ? (
+            currentUser.jobSeekerApplications?.length ? (
+              <OfferCard
+                t={t}
+                title={currentUser.jobSeekerApplications[0].jobOffer.title}
+                logo={getFileUrl(currentUser.jobSeekerApplications[0].jobOffer.company.logo, 'offer')}
+                date={currentUser.jobSeekerApplications[0].updatedAt}
+                status={currentUser.jobSeekerApplications[0].status}
+                onPress={() => alert('coming soon')} // TODO
+              />
+            ) : (
+              <HelperText grey style={{ marginTop: 8 }}>{t('noApplications')}</HelperText>
+            )
           ) : (
-            <Text style={{ marginTop: 8 }}>{t('noApplications')}</Text>
+            currentUser.recruiterJobOffers?.length ? (
+              <OfferCard
+                t={t}
+                title={currentUser.recruiterJobOffers[0].title}
+                logo={getFileUrl(currentUser.recruiterJobOffers[0].company.logo, 'offer')}
+                date={currentUser.recruiterJobOffers[0].createdAt}
+                isRecruiter
+                onPress={() => alert('coming soon')} // TODO
+              />
+            ) : (
+              <HelperText grey style={{ marginTop: 8 }}>{t('noJobOffers')}</HelperText>
+            )
           )}
           <View style={styles.bottomTextWrapper}>
             <Text style={styles.bottomText}>
@@ -179,19 +208,19 @@ const Profile = () => {
               onPress={() => navigation.navigate('MessageListPage')}
             />
           </View>
-          {info && Object.keys(info?.lastMessage).length !== 0 ? (
+          {lastMessage ? (
             <MessageCard
               t={t}
-              firstName="Louis"
-              lastName="Finel"
-              avatarStatus="idle"
-              avatar={JobSeekerConnected.avatar}
-              lastMessageContent={t('thanks')}
-              lastMessageDate="2022-03-17"
-              onPress={() => alert('coming soon')}
+              firstName={lastMessageReceiver.firstName}
+              lastName={lastMessageReceiver.lastName}
+              avatarStatus="connected" // TODO
+              avatar={getFileUrl(lastMessageReceiver.avatar, 'avatar')}
+              lastMessageContent={lastMessage.messages[0].content}
+              lastMessageDate={lastMessage.messages[0].createdAt}
+              onPress={() => alert('coming soon')} // TODO
             />
           ) : (
-            <Text style={{ marginTop: 8 }}>{t('noMessage')}</Text>
+            <HelperText grey style={{ marginTop: 8 }}>{t('noMessage')}</HelperText>
           )}
         </View>
       </View>

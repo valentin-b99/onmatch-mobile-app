@@ -370,9 +370,9 @@ export default {
     lastApplications: 'Dernières candaditures',
     lastOffers: 'Dernières offres d\'emploi',
     lastMessages: 'Derniers messages',
-    noJobOffers: 'Vous n\'avez pas de dernières offres d\'emploi',
-    noApplications: 'Vous n\'avez pas de dernières candidatures',
-    noMessage: 'Vous n\'avez pas de derniers messages',
+    noJobOffers: 'Vous n\'avez pas d\'offre d\'emploi',
+    noApplications: 'Vous n\'avez pas de candidature',
+    noMessage: 'Vous n\'avez pas de message',
     thanks: 'Merci beaucoup',
   },
   recordPage: {

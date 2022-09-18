@@ -69,7 +69,7 @@ export const STATUS_MAPPING = {
  * This is the card of offers used in the offers list for job seeker & recruiter
  *
  * @param {Function} t - Define the translate method.
- * @param {boolean} isRecruiter - Define if the style mode of the card is for the recruiter of not.
+ * @param {boolean} isRecruiter - Define if the style mode of the card is for the recruiter or not.
  *                                Default: false
  * @param {string} title - Define the title of the offer.
  * @param {string} logo - Define the uri of the logo image of the company.

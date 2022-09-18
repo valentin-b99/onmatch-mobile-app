@@ -43,6 +43,11 @@ const styles = StyleSheet.create({
     width: 24,
     top: 5,
   },
+  editableExtraLarge: {
+    height: 30,
+    width: 30,
+    top: 5,
+  },
 });
 
 const SIZE_MAPPING = {
@@ -64,6 +69,12 @@ const SIZE_MAPPING = {
     editSize: 18,
     editStyle: styles.editableLarge,
   },
+  extraLarge: {
+    avatarSize: 100,
+    statusSize: 20,
+    editSize: 20,
+    editStyle: styles.editableExtraLarge,
+  },
 };
 
 const STATUS_MAPPING = {
@@ -73,13 +84,13 @@ const STATUS_MAPPING = {
 };
 
 /**
- * This our custom avatar with all style needed. If you want to add an avatar, use this one!
+ * This is our custom avatar with all style needed. If you want to add an avatar, use this one!
  *
  * @param {string} uri - Define the uri of the avatar image.
  * @param {string} status - Define the status badge of the user.
  *                          Choices: connected / disconected / idle
  * @param {string} size - Define the size of the avatar.
- *                        Choices: normal (default) / small / large
+ *                        Choices: normal (default) / small / large / extraLarge
  * @param {boolean} editable - Define if you want to display the pencil icon.
  * @param {Function} onPress - Define the action when the user click on the avatar.
  * @param {object} style - Define more style on the avatar component if needed.
