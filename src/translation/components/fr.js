@@ -383,11 +383,23 @@ export default {
     uploading: 'Envoie de votre vidéo',
   },
   newOfferPage: {
-    type: 'Types d\'emploi voulu',
-    salary: 'Salaire',
+    subtitle: 'Offre d\'emploi',
+    helper: 'Poster une offre d\'emploi',
     title: 'Nom de l\'annonce',
-    descriptionPlaceholder: 'Description...',
     description: 'Description',
+    educationsRequired: 'Études requis',
+    experiencesRequired: 'Expériences requis',
+    jobContracts: 'Types de contrats',
+    jobPositionTakings: 'Prise de poste',
+    salary: 'Salaire',
+
+    placeholders: {
+      title: 'Développeur Full Stack (H/F)',
+      description: '...',
+      educationsRequired: 'BAC',
+      experiencesRequired: 'Aucune',
+    },
+
     competencesPlaceholder: 'Excel, javascript...',
     competences: 'Compétences',
     question1: 'Question 1',
@@ -397,9 +409,6 @@ export default {
     question3: 'Question 3',
     question3Placeholder: 'Pourquoi vous ?',
     button: 'Valider',
-    jobOffer: 'Offre d\'emploi',
-    postJobOffer: 'Poster une offre d\'emploi',
-    preInterView: 'Pré-entretien',
   },
   filterPage: {
     what: 'Quoi:',

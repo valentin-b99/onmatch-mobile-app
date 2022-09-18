@@ -14,156 +14,151 @@ import CustomMultiSlider from 'components/Slider/CustomSlider';
 import CustomButton from 'components/Button/CustomButton';
 import CustomPickerMultiple from 'components/Picker/CustomPickerMultiple';
 import RequiredFields from '../../components/Text/RequiredFields';
+import WINDOW from '../../constants/window';
+import TitleText from '../../components/Text/TitleText';
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: 80,
-    paddingBottom: 50,
-  },
-  mandatoryFields: {
-    flexDirection: 'row',
-    marginBottom: 25,
-  },
-  title: {
-    fontWeight: 'bold',
-    marginTop: 25,
+    marginTop: WINDOW.height * 0.18,
   },
 });
 
+// TODO Finish
 const NewOffer = ({ navigation }) => {
   const { t } = useTranslation('newOfferPage');
   const { getUser, getFileUrl, find, findOne, create } = useStrapi();
-  const [contractsDesired, setContractsDesired] = useState([]);
   const container = useContainerDimensions();
-  const [skills, setSkills] = useState(null);
-  const [mySkills, setMySkills] = useState([]);
   const currentUser = getUser();
 
-  useEffect(async () => {
-    try {
-      const jobContracts = await find('/jobs/contracts');
-      const jobSeeker = await findOne('/job-seekers/me');
-      const skills = jobSeeker.userSkills;
-      let tabSkills = [];
-      skills.map(skill => {
-        tabSkills.push({
-          id: skill.id,
-          item: skill.name,
-        });
-      });
-      setSkills(tabSkills);
-      setContractsDesired(jobContracts);
-    } catch (e) {
-      console.error(e);
-      alert('An error occured.');
-    }
-  }, []);
-
-
-  const [info, setInfo] = useState({
-    ...contractsDesired?.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
+  const [loading, setLoading] = useState(true);
+  const [jobOffer, setJobOffer] = useState({
     title: '',
     description: '',
-    questions1: '',
-    questions2: '',
-    questions3: '',
+    educationsRequired: '',
+    experiencesRequired: '',
+    jobContracts: [],
+    jobPositionTakings: [],
+    jobSalary: [15000, 30000],
     skills: [],
-    salary: [15000, 30000],
+    jobOfferQuestions: [],
+  });
+  const [jobOfferError, setJobOfferError] = useState([]);
+  const [jobContracts, setJobContracts] = useState([]);
+  const [jobPositionTakings, setJobPositionTakings] = useState([]);
+  const [skills, setSkills] = useState([]);
+
+  useEffect(async () => {
+    setLoading(true);
+    const _jobContracts = await find('/jobs/contracts');
+    setJobContracts(_jobContracts);
+    const _jobPositionTakings = await find('/jobs/position-takings');
+    setJobPositionTakings(_jobPositionTakings);
+    const _skills = await find('/skills');
+    setSkills(_skills);
+    setLoading(false);
+  }, []);
+
+  const handleOnChange = key => e => {
+    setJobOffer({ ...jobOffer, [key]: e.nativeEvent.text });
+    setJobOfferError(jobOfferError.filter(joe => joe !== key));
+  };
+
+  const handleChangeCheckbox = (key, item) => () => {
+    setJobOffer({
+      ...jobOffer,
+      [key]: jobOffer[key].some(jok => jok.id === item.id)
+        ? jobOffer[key].filter(jok => jok.id !== item.id)
+        : [...jobOffer[key], item],
+    });
+  };
+
+  const handleChangeSalary = values => setJobOffer({
+    ...jobOffer,
+    jobSalary: values,
   });
 
-  const handleChangeCheckbox = key => () => {
-    setInfo({
-      ...info,
-      [key]: !info[key],
-    });
-  };
-
-  const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
-  const handleOnSkillChange = key => {
-    setMySkills(key);
-    setInfo({ ...info, skills: Object.values(key) });
-  };
-
-  const handleChangeSlider = key => values => {
-    setInfo({
-      ...info,
-      [key]: values,
-    });
-  };
-
-  const handleSubmit = async () => {
-    const req = {
-      job_offer: {
-        title: info.title,
-        description: info.description,
-        educations_required: '',
-        experiences_required: '',
-      },
-      jobContracts: [
-        {
-          jobContract: 1, //@TODO WTF ????
-        },
-      ],
-      positionTakings: [],
-      jobSalaries: [],
-      skills: info.skills,
-      questions: [
-        {
-          text: info?.questions1 || 'Présentez-vous',
-        },
-        {
-          text: info?.questions2 || 'Quels sont vos atouts ?',
-        },
-        {
-          text: info?.questions3 || 'Pourquoi nous ?',
-        },
-        //@todo add as many as question that user want with a limit
-      ],
-    };
-
-    try {
-      await create('/recruiters/job-offers', req);
-      navigation.navigate('HomePage');
-    } catch (e) {
-      console.error(e);
-      alert('An error occured.');
-    }
-  };
-
   return (
-    <Layout type="wave" medium backButton avatar={getFileUrl(currentUser?.avatar, 'avatar')} scrollable>
-      <Header subtitle="Offre d'emploi" helper="Poster une offre d'emploi" />
-      {/* @todo remove this height */}
-      <View style={[styles.container, { height: 1350 }]} onLayout={container.handleOnLayout}>
-        <View style={styles.mandatoryFields}>
-          <RequiredFields t={t} />
-        </View>
+    <Layout
+      type="wave"
+      medium
+      backButton
+      avatar={getFileUrl(currentUser?.avatar, 'avatar')}
+      onPressAvatar={() => navigation.navigate('ProfilePage')}
+      scrollable
+      loading={loading}
+    >
+      <Header subtitle={t('subtitle')} helper={t('helper')} />
+      <View
+        style={[styles.container, { height: container.height }]}
+        onLayout={container.handleOnLayout}
+      >
+        <RequiredFields t={t} />
         <CustomInput
           type="text"
           label={t('title')}
-          placeholder={t('title')}
-          value={info.title}
+          placeholder={t('placeholders.title')}
+          value={jobOffer.title}
           onChange={handleOnChange('title')}
           required
           t={t}
+          error={jobOfferError.some(joe => joe === 'title') && t('common:thisFieldIsRequired')}
         />
-        <View style={[styles.mandatoryFields, styles.title]}>
-          <Text>{t('type')}</Text>
-          <Text style={{ color: Colors.RED }}>*</Text>
-        </View>
-        {contractsDesired?.map(value => (
+        <CustomInput
+          type="text"
+          label={t('description')}
+          placeholder={t('placeholders.description')}
+          value={jobOffer.description}
+          onChange={handleOnChange('description')}
+          required
+          t={t}
+          error={jobOfferError.some(joe => joe === 'description') && t('common:thisFieldIsRequired')}
+        />
+        <CustomInput
+          type="text"
+          label={t('educationsRequired')}
+          placeholder={t('placeholders.educationsRequired')}
+          value={jobOffer.educationsRequired}
+          onChange={handleOnChange('educationsRequired')}
+          required
+          t={t}
+        />
+        <CustomInput
+          type="text"
+          label={t('experiencesRequired')}
+          placeholder={t('placeholders.experiencesRequired')}
+          value={jobOffer.educationsRequired}
+          onChange={handleOnChange('experiencesRequired')}
+          required
+          t={t}
+        />
+        <TitleText>{t('jobContracts')}</TitleText>
+        {jobContracts.map(jobContract => (
           <CustomCheckbox
-            key={value?.id}
-            title={t(`common:contracts.${value?.name}`)}
-            checked={info[value?.name]}
-            onPress={handleChangeCheckbox(value?.name)}
+            key={jobContract.id}
+            title={t(`common:contracts.${jobContract.name}`)}
+            checked={jobOffer.jobContracts.some(jc => jc.id === jobContract.id)}
+            onPress={handleChangeCheckbox('jobContracts', jobContract)}
           />
         ))}
-        <View style={[styles.mandatoryFields, styles.title]}>
-          <Text>{t('salary')}</Text>
-          <Text style={{ color: Colors.RED }}>*</Text>
-        </View>
-        <CustomMultiSlider values={info.salary} onChange={handleChangeSlider} minValue={15000} maxValue={30000} />
+        <TitleText>{t('jobPositionTakings')}</TitleText>
+        {jobPositionTakings.map(jobPositionTaking => (
+          <CustomCheckbox
+            key={jobPositionTaking.id}
+            title={t(`common:positionTakings.${jobPositionTaking.name}`)}
+            checked={jobOffer.jobPositionTakings.some(jpt => jpt.id === jobPositionTaking.id)}
+            onPress={handleChangeCheckbox('jobPositionTakings', jobPositionTaking)}
+          />
+        ))}
+        <TitleText>{t('salary')}</TitleText>
+        <CustomMultiSlider
+          onChange={handleChangeSalary}
+          values={jobOffer.jobSalary}
+          minValue={4000}
+          maxValue={100000}
+          displayValues
+          displayValuesFormat="abbreviateNumber"
+          displaySuffixValues={t('common:moneySymbol')}
+        />
         {skills && <CustomPickerMultiple
           t={t}
           label={t('competences')}
