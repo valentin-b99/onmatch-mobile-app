@@ -45,7 +45,7 @@ const USER_INFORMATION = [
   'firstName',
   'city',
   'country',
-  'phoneNumber',
+  'phone',
   'title',
   'description',
 ];
@@ -76,7 +76,10 @@ const UserInformation = ({ navigation }) => {
     setLoading(true);
     const user = await find('/users/me');
 
-    if (!user?.userInformation) return;
+    if (!user?.userInformation) {
+      setLoading(false);
+      return;
+    }
 
     setUserInformation({
       ...userInformation,
@@ -124,7 +127,10 @@ const UserInformation = ({ navigation }) => {
         return false;
       });
 
-      if (hasError.length) return;
+      if (hasError.length) {
+        setLoading(false);
+        return;
+      }
 
       let avatarFileUploaded;
       if (avatarFile?.uri) {
