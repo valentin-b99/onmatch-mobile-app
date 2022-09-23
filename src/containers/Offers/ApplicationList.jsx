@@ -82,8 +82,9 @@ const ApplicationList = ({ navigation }) => {
     } else {
       result = await getJobOffers();
     }
-    result.reverse((a, b) => new Date(a.updated_at) - new Date(b.updated_at));
-    setOffers(result);
+    if (result) {
+      setOffers(result);
+    }
     setLoading(false);
   }, []);
 
@@ -95,7 +96,6 @@ const ApplicationList = ({ navigation }) => {
     } else {
       result = await getJobOffers();
     }
-    result.reverse((a, b) => new Date(a.updated_at) - new Date(b.updated_at));
     setOffers(result);
     setRefreshing(false);
   }, [search]);

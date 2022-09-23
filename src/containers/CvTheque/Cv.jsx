@@ -152,9 +152,9 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
 
   useEffect(async () => {
     if (me) {
-      await getInfoCv('job-seeker', 'me');
+      await getInfoCv('job-seekers', 'me');
     } else {
-      await getInfoCv('recruiter/cvs', id);
+      await getInfoCv('recruiters/cvs', id);
     }
   }, []);
 
@@ -181,7 +181,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
         </View>
         <View>
           <TitleText style={styles.title}>{t('educations')}</TitleText>
-          {cvInformations?.cv.educations.map(education => (
+          {cvInformations?.educations.map(education => (
             <CustomCard key={education.id}>
               {Object.entries(education).map(([key, value]) => (
                 <View key={key} style={styles.detail}>
@@ -200,7 +200,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
             </CustomCard>
           ))}
           <TitleText style={styles.title}>{t('experiences')}</TitleText>
-          {cvInformations?.cv.experiences.map(experience => (
+          {cvInformations?.experiences.map(experience => (
             <CustomCard key={experience.id}>
               {Object.entries(experience).map(([key, value]) => (
                 <View key={key} style={styles.detail}>
@@ -231,7 +231,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
           ))}
           <TitleText style={styles.title}>{t('skills')}</TitleText>
           <View style={styles.skills}>
-            {cvInformations?.cv.skills.map(skill => (
+            {cvInformations?.userSkills.map(skill => (
               <SkillCard
                 key={skill.id}
                 img={getFileUrl(skill.logo, 'skill')}

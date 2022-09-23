@@ -3,9 +3,12 @@ import { View, StyleSheet, Text, Animated, PanResponder } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import { FontAwesome, Fontisto } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
 
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
+
+import { show as setShowNavbar } from 'redux/navbar/actions';
 
 import { useContainerDimensions } from 'hooks/container';
 import { useStrapi } from 'hooks/strapi';
@@ -64,6 +67,7 @@ const styles = StyleSheet.create({
 const Home = ({ navigation }) => {
   const { t } = useTranslation('homePage');
   const route = useRoute();
+  const dispatch = useDispatch();
   const container = useContainerDimensions();
   const { getUser, find, create, getFileUrl, update, updateUser } = useStrapi();
   const currentUser = getUser();
@@ -117,12 +121,13 @@ const Home = ({ navigation }) => {
           navigation.navigate('JobSeeker/CreateCV/ExperiencesListPage');
         } else if (!currentUser.userSkills.length) {
           navigation.navigate('JobSeeker/CreateCV/CreateCvSkillsPage');
-        } else if (
-          !currentUser.jobContracts.length
-          || !currentUser.jobWorkHours.length
-          || !currentUser.jobSeekerSalary
+        } else if (0 === currentUser.jobContracts.length
+          || 0 === currentUser.jobWorkHours.length
+          || false === currentUser.jobSeekerSalary
         ) {
           navigation.navigate('JobSeeker/JobResearchInformationPage');
+        } else {
+          await dispatch(setShowNavbar());
         }
       }
     } else if (currentUser.type === 'recruiter') {
@@ -139,6 +144,8 @@ const Home = ({ navigation }) => {
       } else if (route.name === 'HomePage') {
         if (!currentUser.recruiterCompany) {
           navigation.navigate('Recruiter/CreateCompanyPage');
+        } else {
+          await dispatch(setShowNavbar());
         }
       }
     }
@@ -184,7 +191,7 @@ const Home = ({ navigation }) => {
       return;
     }
     await getOffers(50);
-  }, [cards.length]);
+  }, [cards.length, currentUser]);
 
   const removeTopCard = useCallback(() => {
     setCards(prevState => prevState.slice(0, -1));

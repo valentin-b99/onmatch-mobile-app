@@ -101,7 +101,7 @@ const CreateCompany = ({ navigation }) => {
           logo: logoFileUploaded[0].id,
         }),
       });
-      await updateUser({ recruiterCompany: recruiterCompany });
+      await updateUser({ recruiterCompany });
       navigation.navigate('HomePage');
     } catch (e) {
       console.error(e);
@@ -166,10 +166,10 @@ const CreateCompany = ({ navigation }) => {
           style={styles.input}
           error={companyError.some(ce => ce === 'country') && t('common:thisFieldIsRequired')}
         />
+        <CustomButton onPress={handleSubmit}>
+          {t('common:save')}
+        </CustomButton>
       </View>
-      <CustomButton onPress={handleSubmit}>
-        {t('common:save')}
-      </CustomButton>
     </Layout>
   );
 };

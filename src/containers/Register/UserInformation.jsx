@@ -54,7 +54,7 @@ const UserInformation = ({ navigation }) => {
   const { t } = useTranslation('userInformationPage');
   const container = useContainerDimensions();
 
-  const { find, uploadMedia, update, getUser, getFileUrl } = useStrapi();
+  const { find, uploadMedia, update, getUser, getFileUrl, updateUser } = useStrapi();
   const currentUser = getUser();
 
   const [loading, setLoading] = useState(true);
@@ -141,12 +141,14 @@ const UserInformation = ({ navigation }) => {
         );
       }
 
-      await update('/users/informations/me', {
+      const userInfo = await update('/users/informations/me', {
         ...userInformation,
         ...(avatarFileUploaded?.[0]?.id && {
           avatar: avatarFileUploaded[0].id,
         }),
       });
+      await updateUser({ userInformation: userInfo });
+
       if (currentUser.type === 'recruiter') {
         navigation.navigate('Recruiter/CreateCompanyPage');
       } else {
