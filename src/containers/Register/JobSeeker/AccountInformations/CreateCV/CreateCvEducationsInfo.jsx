@@ -16,6 +16,7 @@ import CustomButton from 'components/Button/CustomButton';
 import CustomSwitch from 'components/Checkbox/CustomSwitch';
 import CustomPicker from 'components/Picker/CustomPicker';
 import EducationCard from 'components/Card/ExperienceCard';
+import ErrorModal from '../../../../../components/Modal/ErrorModal';
 
 //@todo put it in the database and do an endpoint to add a diploma
 const DIPLOMAS = [
@@ -96,6 +97,7 @@ const CreateCvEducationsInfo = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
   const [fromDate, setFromDate] = useState(new Date());
   const [toDate, setToDate] = useState(new Date());
+  const [error, setError] = useState([{}, false]);
   const [displayToDate, setDisplayToDate] = useState(false);
   const [displayFromDate, setDisplayFromDate] = useState(false);
   const [info, setInfo] = useState({
@@ -156,7 +158,7 @@ const CreateCvEducationsInfo = ({ navigation }) => {
       Promise.all(save?.map(async info => await create('educations/addEducation', { info })));
       navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvExperiencesInfoPage');
     } catch (e) {
-      console.error(e);
+      setError(e);
     }
   };
 
@@ -194,6 +196,7 @@ const CreateCvEducationsInfo = ({ navigation }) => {
       loading={loading}
     >
       <View>
+        <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <RequiredFields t={t} />
         <View style={styles.container}>

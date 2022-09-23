@@ -12,6 +12,7 @@ import CustomButton from 'components/Button/CustomButton';
 import TitleText from 'components/Text/TitleText';
 import HelperText from 'components/Text/HelperText';
 import TextButton from 'components/Button/TextButton';
+import ErrorModal from '../../components/Modal/ErrorModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -30,6 +31,7 @@ const ForgotPassword = ({ navigation }) => {
   const { t } = useTranslation('forgotPasswordPage');
   const container = useContainerDimensions();
   const { forgotPassword } = useStrapi();
+  const [error, setError] = useState([{}, false]);
 
   const [email, setEmail] = useState('');
 
@@ -39,8 +41,7 @@ const ForgotPassword = ({ navigation }) => {
     try {
       await forgotPassword({ email });
     } catch(e) {
-      console.error(e); // TODO sentry
-      alert('An error occured!'); // TODO translate
+      setError(e);
     }
   };
 
@@ -50,6 +51,7 @@ const ForgotPassword = ({ navigation }) => {
       hideNavbar
       backButton
     >
+      <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
         <Header subtitle={t('subtitle')} margin />
         <View>

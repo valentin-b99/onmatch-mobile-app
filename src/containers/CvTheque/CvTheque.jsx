@@ -14,6 +14,7 @@ import { useContainerDimensions } from 'hooks/container';
 import COLORS from 'constants/colors';
 
 import { useStrapi } from 'hooks/strapi';
+import ErrorModal from '../../components/Modal/ErrorModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -57,6 +58,7 @@ const CvTheque = ({ navigation }) => {
 
   const container = useContainerDimensions();
   const { find, getUrl, getUser } = useStrapi();
+  const [error, setError] = useState([{}, false]);
   const currentUser = getUser();
 
   const getCvs = async () => {
@@ -64,8 +66,7 @@ const CvTheque = ({ navigation }) => {
       const result = await find('/recruiter/cvs', { search });
       setCvInformations(result);
     } catch (e) {
-      console.error(e);
-      alert('An error occured');
+      setError(e);
     }
   };
 
@@ -97,6 +98,7 @@ const CvTheque = ({ navigation }) => {
 
   return (
     <Layout large avatar={getUrl(currentUser?.avatar[0]?.url)} scrollable loading={loading}>
+      <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
       {visible && <FilterOverlay onExit={setVisible} />}
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>

@@ -18,6 +18,7 @@ import Label from 'components/Text/Label';
 import SkillCard from 'components/Card/SkillCard';
 import QuestionCardApplication from 'components/Card/QuestionCard/QuestionCardApplication';
 import Header from 'components/Header/Header';
+import ErrorModal from '../../components/Modal/ErrorModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -106,6 +107,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
 
   const [offer, setOffer] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState([{}, false]);
 
   const offerApplication = jobSeekerConnected.applications.find(a => a.offer_id === id);
 
@@ -132,8 +134,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
       setOffer(offer);
       setLoading(false);
     } catch (e) {
-      console.error(e);
-      alert('An error occured');
+      setError(e);
     }
   };
 
@@ -144,8 +145,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
       setOffer(offer);
       setLoading(false);
     } catch (e) {
-      console.error(e);
-      alert('An error occured');
+      setError(e);
     }
   };
 
@@ -167,6 +167,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
       scrollable
       loading={loading}
     >
+      <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
       <Header
         subtitle={offer?.title}
         logoAsTitle={false}

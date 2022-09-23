@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Text, StyleSheet, View, TouchableOpacity } from 'react-native';
 
 import COLORS from 'constants/colors';
 
 import { useStrapi } from 'hooks/strapi';
 import { useTranslation } from 'react-i18next';
+import ErrorModal from '../../components/Modal/ErrorModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -40,20 +41,20 @@ const styles = StyleSheet.create({
 const Settings = () => {
   const { t } = useTranslation('settingsPage');
   const { logout } = useStrapi();
+  const [error, setError] = useState([{}, false]);
 
   const handleLogout = async () => {
     try {
       await logout();
     } catch(e) {
-      console.error(e); // TODO sentry
-      alert('An error occured!'); // TODO translate
+      setError(e);
     }
   };
 
   //@todo translate all messages
   return (
     <View style={styles.container} >
-
+      <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
       <View style={styles.options}>
         <Text style={styles.title}>
           {t('contactUs')}

@@ -12,6 +12,7 @@ import { useStrapi } from 'hooks/strapi';
 import QuestionCardPreInterview from 'components/Card/QuestionCard/QuestionCardPreInterview';
 import CustomButton from 'components/Button/CustomButton';
 import TextButton from 'components/Button/TextButton';
+import ErrorModal from '../../components/Modal/ErrorModal';
 
 const styles = StyleSheet.create({
   fixedRatio: {
@@ -96,6 +97,7 @@ const Record = ({ route, navigation }) => {
   const [camera, setCamera] = useState(null);
   const [record, setRecord] = useState(null);
   const [mediaId, setMediaId] = useState(null);
+  const [error, setError] = useState([{}, false]);
   const [uploading, setUploading] = useState(false);
   const [recruiterVideo, setRecruiterVideo] = useState(null);
   const type = Camera.Constants.Type.front;
@@ -156,8 +158,7 @@ const Record = ({ route, navigation }) => {
       });
       navigation.navigate('ContactTakePage');
     } catch (e) {
-      console.error(e);
-      alert('An error occured');
+      setError(e);
     }
   };
 
@@ -176,6 +177,7 @@ const Record = ({ route, navigation }) => {
     return (
       <View style={{ flex: 1 }}>
         {uploading && <View style={styles.upload}>
+          <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
           <Text style={styles.textUpload}>{t('uploading')}</Text>
         </View>}
         {<Video
@@ -201,7 +203,7 @@ const Record = ({ route, navigation }) => {
               try {
                 await del('upload/files', mediaId);
               } catch (e) {
-                console.error(e);
+                setError(e);
               }
             }}
           >
@@ -218,6 +220,7 @@ const Record = ({ route, navigation }) => {
         type={type}
         ratio="16:9"
       >
+        <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
         <View style={styles.backPosition}>
           <TouchableOpacity style={styles.back} onPress={() => backPressed()}>
             <Entypo name="chevron-thin-left" size={32} color={COLORS.WHITE} />

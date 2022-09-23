@@ -12,6 +12,7 @@ import Layout from 'components/Layout/Layout';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
 import CVCard from 'components/Card/CVCard';
 import CustomButton from 'components/Button/CustomButton';
+import ErrorModal from '../../components/Modal/ErrorModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -46,6 +47,7 @@ const JobSeekerApplications = ({ navigation }) => {
 
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [error, setError] = useState([{}, false]);
   //TODO
   // eslint-disable-next-line no-unused-vars
   const [jobSeekers, setJobSeekers] = useState([]);
@@ -58,7 +60,7 @@ const JobSeekerApplications = ({ navigation }) => {
         setJobSeekers(response);
       })
       .catch(e => {
-        console.error(e);
+        setError(e);
       })
       .finally(() => {
         setLoading(false);
@@ -77,6 +79,7 @@ const JobSeekerApplications = ({ navigation }) => {
       loading={loading}
       onPressAvatar={() => navigation.navigate('ProfilePage')}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
+        <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
         <View>
           <Text style={styles.title}>
             {params.title}

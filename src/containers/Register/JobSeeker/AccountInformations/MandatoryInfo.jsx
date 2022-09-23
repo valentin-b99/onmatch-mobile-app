@@ -11,6 +11,7 @@ import Header from 'components/Header/Header';
 import CustomCheckbox from 'components/Checkbox/CustomCheckbox';
 import CustomButton from 'components/Button/CustomButton';
 import CustomMultiSlider from 'components/Slider/CustomSlider';
+import ErrorModal from '../../../../components/Modal/ErrorModal';
 
 
 const styles = StyleSheet.create({
@@ -35,6 +36,7 @@ const MandatoryInfo = ({ navigation }) => {
   const { t } = useTranslation('accountMandatoryInfoPage');
   const [contractsDesired, setContractsDesired] = useState([]);
   const [hours, setHours] = useState([]);
+  const [error, setError] = useState([{}, false]);
   const [info, setInfo] = useState({
     jobWorkHours: {},
     jobContracts: {},
@@ -58,7 +60,7 @@ const MandatoryInfo = ({ navigation }) => {
       setContractsDesired(jobContractsList);
       setHours(jobWorkHourList);
     } catch (e) {
-      console.error(e);
+      setError(e);
     }
   }, []);
 
@@ -94,7 +96,7 @@ const MandatoryInfo = ({ navigation }) => {
       await create('job-seeker-informations', { user: currentUser.id });
       navigation.navigate('JobSeeker/AccountInformations/CreateCV/ChoicePage');
     } catch (e) {
-      console.error(e);
+      setError(e);
     }
 
   };
@@ -105,6 +107,7 @@ const MandatoryInfo = ({ navigation }) => {
       hideNavbar
       scrollable
     >
+      <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
       <Header subtitle={t('subtitle')} helper={t('helper')} margin />
       <View style={styles.container}>
         <View>

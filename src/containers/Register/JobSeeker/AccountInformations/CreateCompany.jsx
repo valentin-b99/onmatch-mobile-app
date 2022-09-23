@@ -10,6 +10,7 @@ import Header from 'components/Header/Header';
 import CustomInput from 'components/Input/CustomInput';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import CustomButton from 'components/Button/CustomButton';
+import ErrorModal from '../../../../components/Modal/ErrorModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -41,6 +42,7 @@ const CreateCompany = () => {
   });
   const [avatar, setAvatar] = useState(null); // id par défaut (vraiment pas dingue)
   const currentUser = getUser();
+  const [error, setError] = useState([{}, false]);
 
   const handleAvatar = async () => {
     const result = await DocumentPicker.getDocumentAsync();
@@ -69,13 +71,14 @@ const CreateCompany = () => {
       await update('/user-informations', 'confirmUser', { confirmed: true });
       fetchUser();
     } catch (e) {
-      console.error(e);
+      setError(e);
     }
   };
   const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
 
   return (
     <Layout type="wave" hideNavbar containerStyle={styles.container}>
+      <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
       <Header subtitle={t('subtitle')} helper={t('helper')} />
       <View>
         <CustomAvatar

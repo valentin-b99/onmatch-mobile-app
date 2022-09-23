@@ -9,6 +9,11 @@ export default {
       email: 'julien.exemple@hotmail.com',
       password: '************',
     },
+    error: {
+      error: 'Erreur',
+      messageDetails: 'Veuillez essayé plus tard. Si l\'erreur persiste, contactez le support',
+      wentWrong: 'Quelque chose s\'est mal passé',
+    },
     continue: 'Continuer',
     next: 'Suivant',
     cancel: 'Annuler',

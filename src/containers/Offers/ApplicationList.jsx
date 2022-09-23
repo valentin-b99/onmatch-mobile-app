@@ -10,6 +10,7 @@ import Layout from 'components/Layout/Layout';
 import OfferCard from 'components/Card/OfferCard';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
 import CustomScrollView from 'components/ScrollView/CustomScrollView';
+import ErrorModal from '../../components/Modal/ErrorModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -36,14 +37,14 @@ const ApplicationList = ({ navigation }) => {
   const [search, setSearch] = useState('');
   const [refreshing, setRefreshing] = useState(false);
   const [offers, setOffers] = useState(null);
+  const [error, setError] = useState([{}, false]);
   const currentUser = getUser();
 
   const getApplications = () => {
     try {
       return find('/job-seeker/applications', { search });
     } catch (e) {
-      console.error(e);
-      alert('An error occured');
+      setError(e);
     }
   };
 
@@ -51,8 +52,7 @@ const ApplicationList = ({ navigation }) => {
     try {
       return find('/recruiter/job-offers', { search });
     } catch (e) {
-      console.error(e);
-      alert('An error occured');
+      setError(e);
     }
   };
 
@@ -60,8 +60,7 @@ const ApplicationList = ({ navigation }) => {
     try {
       return await del('/job-seeker/applications', id);
     } catch (e) {
-      console.error(e);
-      alert('An error occured');
+      setError(e);
     }
   };
 
@@ -69,8 +68,7 @@ const ApplicationList = ({ navigation }) => {
     try {
       return await del('/recruiter/job-offers', id);
     } catch (e) {
-      console.error(e);
-      alert('An error occured');
+      setError(e);
     }
   };
 
@@ -124,6 +122,7 @@ const ApplicationList = ({ navigation }) => {
       loading={loading}
       onPressAvatar={() => navigation.navigate('ProfilePage')}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
+        <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
         <Text style={styles.title}>
           {t(currentUser?.type === 'job_seeker' ? 'titleJobSeeker' : 'titleRecruiter')}
         </Text>

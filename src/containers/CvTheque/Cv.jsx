@@ -15,6 +15,7 @@ import QuestionCardApplication from 'components/Card/QuestionCard/QuestionCardAp
 import CustomButton from 'components/Button/CustomButton';
 
 import { useStrapi } from 'hooks/strapi';
+import ErrorModal from '../../components/Modal/ErrorModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -102,6 +103,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
   const [cvInformations, setCvInformations] = useState(null);
   const [loading, setLoading] = useState(false);
   const [questions, setQuestions] = useState([false, null]);
+  const [error, setError] = useState([{}, false]);
 
   const { getUrl, getUser, create, findOne } = useStrapi();
 
@@ -123,7 +125,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
       setCvInformations(result);
       setLoading(false);
     } catch (e) {
-      console.error(e);
+      setError(e);
     }
   };
 
@@ -167,6 +169,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
       scrollable
       loading={loading}
     >
+      <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
       <View style={styles.container}>
         <View style={styles.header}>
           <CustomAvatar

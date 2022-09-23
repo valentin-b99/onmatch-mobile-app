@@ -10,6 +10,7 @@ import Header from 'components/Header/Header';
 import RequiredFields from 'components/Text/RequiredFields';
 import CustomButton from 'components/Button/CustomButton';
 import CustomPickerMultiple from 'components/Picker/CustomPickerMultiple';
+import ErrorModal from '../../../../../components/Modal/ErrorModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -23,6 +24,7 @@ const CreateCvSkillsInfo = () => {
 
   const [skills, setSkills] = useState(null);
   const [mySkills, setMySkills] = useState([]);
+  const [error, setError] = useState([{}, false]);
 
   useEffect(async () => {
     const res = await find('/skills');
@@ -47,7 +49,7 @@ const CreateCvSkillsInfo = () => {
       await update('/user-informations', 'confirmUser', { confirmed: true });
       fetchUser();
     } catch (e) {
-      console.error(e);
+      setError(e);
     }
   };
 
@@ -60,6 +62,7 @@ const CreateCvSkillsInfo = () => {
       scrollable
     >
       <View>
+        <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>
           <RequiredFields t={t} />

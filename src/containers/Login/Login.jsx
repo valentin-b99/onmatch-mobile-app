@@ -10,6 +10,7 @@ import Header from 'components/Header/Header';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import TextButton from 'components/Button/TextButton';
+import ErrorModal from '../../components/Modal/ErrorModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -27,6 +28,7 @@ const Login = ({ navigation }) => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState([{}, false]);
 
   const handleChange = method => ({ nativeEvent: { text } }) => method(text);
 
@@ -34,8 +36,7 @@ const Login = ({ navigation }) => {
     try {
       await login({ identifier: email, password });
     } catch(e) {
-      console.error(e); // TODO sentry
-      alert('An error occured!'); // TODO translate
+      setError(e);
     }
   };
 
@@ -45,6 +46,7 @@ const Login = ({ navigation }) => {
       hideNavbar
       backButton
     >
+      <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
         <Header subtitle={t('subtitle')} margin />
         <KeyboardAvoidingView

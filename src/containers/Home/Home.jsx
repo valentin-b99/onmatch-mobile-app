@@ -18,6 +18,7 @@ import CustomCard from 'components/Card/CustomCard';
 import SwipableCard from './components/SwipableCard';
 import JobSeekerOfferContent from './components/JobSeekerOfferContent';
 import RecruiterOfferContent from './components/RecruiterOfferContent';
+import ErrorModal from '../../components/Modal/ErrorModal';
 
 
 const styles = StyleSheet.create({
@@ -67,6 +68,7 @@ const Home = ({ navigation }) => {
   const currentUser = getUser();
 
   const [cards, setCards] = useState([]);
+  const [error, setError] = useState([{}, false]);
 
   const swipe = useRef(new Animated.ValueXY()).current;
   const tiltSign = useRef(new Animated.Value(1)).current;
@@ -82,16 +84,14 @@ const Home = ({ navigation }) => {
         const offersResult = await find('/job-seeker/job-offers', { limit });
         setCards([...offersResult.reverse(), ...cards]);
       } catch (e) {
-        console.error(e); // TODO sentry
-        alert('An error occured!'); // TODO translate
+        setError(e);
       }
     } else {
       try {
         const offersResult = await find('/recruiter/job-seekers', { limit });
         setCards([...offersResult.reverse(), ...cards]);
       } catch (e) {
-        console.error(e); // TODO sentry
-        alert('An error occured!'); // TODO translate
+        setError(e);
       }
     }
   };
@@ -128,8 +128,7 @@ const Home = ({ navigation }) => {
         }
         removeTopCard();
       } catch (e) {
-        console.error(e);
-        alert('An error occured');
+        setError(e);
       }
 
       return;
@@ -154,8 +153,7 @@ const Home = ({ navigation }) => {
       }
       removeTopCard();
     } catch (e) {
-      console.error(e);
-      alert('An error occured');
+      setError(e);
     }
   };
 
@@ -176,8 +174,7 @@ const Home = ({ navigation }) => {
       }
       removeTopCard();
     } catch (e) {
-      console.error(e);
-      alert('An error occured');
+      setError(e);
     }
 
     removeTopCard();
@@ -246,6 +243,7 @@ const Home = ({ navigation }) => {
 
   return (
     <Layout type="centeredOval">
+      <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
           <CustomAvatar

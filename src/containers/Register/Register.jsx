@@ -14,6 +14,7 @@ import CustomButton from 'components/Button/CustomButton';
 import CustomSwitch from 'components/Checkbox/CustomSwitch';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import TextButton from 'components/Button/TextButton';
+import ErrorModal from '../../components/Modal/ErrorModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -55,6 +56,7 @@ const Register = ({ navigation }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isRecruiter, setIsRecruiter] = useState(false);
+  const [error, setError] = useState([{}, false]);
 
   const handleChange = method => ({ nativeEvent: { text } }) => method(text);
 
@@ -66,7 +68,7 @@ const Register = ({ navigation }) => {
       else
         navigation.navigate('Recruiter/CreateCompany');
     } catch(e) {
-      console.error(e); // TODO sentry
+      setError(e); // TODO sentry
       alert('An error occured!'); // TODO translate
     }
   };
@@ -78,6 +80,7 @@ const Register = ({ navigation }) => {
       scrollable
       backButton
     >
+      <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Header subtitle={t('subtitle')} margin />
         <KeyboardAvoidingView

@@ -13,6 +13,7 @@ import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import ExperienceCard from 'components/Card/ExperienceCard';
+import ErrorModal from '../../../../../components/Modal/ErrorModal';
 
 const EXPERIENCES_INFO = [
   'titleOfFormation',
@@ -42,6 +43,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
   const [displayFromDate, setDisplayFromDate] = useState(false);
   const [displayToDate, setDisplayToDate] = useState(false);
   const [fromDate, setFromDate] = useState(new Date());
+  const [error, setError] = useState([{}, false]);
   const [toDate, setToDate] = useState(new Date());
   const [info, setInfo] = useState({
     description: '',
@@ -115,7 +117,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
       Promise.all(save?.map(async info => await create('experiences/addExperience', { info })));
       navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvSkillsInfoPage');
     } catch (e) {
-      console.error(e);
+      setError(e);
     }
   };
 
@@ -127,6 +129,7 @@ const CreateCvExperiencesInfo = ({ navigation }) => {
       backButton
       scrollable
     >
+      <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
       <View>
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View style={styles.container}>

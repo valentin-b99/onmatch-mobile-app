@@ -15,6 +15,7 @@ import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
+import ErrorModal from '../../../../../components/Modal/ErrorModal';
 
 const MANDATORY_INFO = [
   'firstName',
@@ -36,6 +37,7 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
   const { t } = useTranslation('createCvMandatoryInfoPage');
   const [image, setImage] = useState(null);
   const [date, setDate] = useState(new Date());
+  const [error, setError] = useState([{}, false]);
   const [displayDate, setDisplayDate] = useState(false);
   const { find, uploadMedia, create, getUser } = useStrapi();
   const currentUser = getUser();
@@ -97,7 +99,7 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
       else
         navigation.navigate('JobSeeker/AccountInformations/CreateCV/CreateCvEducationInfoPage');
     } catch (e) {
-      console.error(e);
+      setError(e);
     }
   };
 
@@ -110,6 +112,7 @@ const CreateCvMandatoryInfo = ({ navigation }) => {
       scrollable
     >
       <View>
+        <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
         {currentUser.type === 'recruiter' && <Header subtitle={t('subtitle_rec')} helper={t('helper_rec')} />}
         {currentUser.type === 'job_seeker' && <Header subtitle={t('subtitle_js')} helper={t('helper_js')} />}
         <View style={styles.container}>

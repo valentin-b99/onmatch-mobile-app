@@ -14,6 +14,7 @@ import CustomMultiSlider from 'components/Slider/CustomSlider';
 import CustomButton from 'components/Button/CustomButton';
 import CustomPickerMultiple from 'components/Picker/CustomPickerMultiple';
 import RequiredFields from '../../components/Text/RequiredFields';
+import ErrorModal from '../../components/Modal/ErrorModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -36,6 +37,7 @@ const NewOffer = ({ navigation }) => {
   const [contractsDesired, setContractsDesired] = useState([]);
   const container = useContainerDimensions();
   const [skills, setSkills] = useState(null);
+  const [error, setError] = useState([{}, false]);
   const [mySkills, setMySkills] = useState([]);
   const currentUser = getUser();
 
@@ -53,8 +55,7 @@ const NewOffer = ({ navigation }) => {
       setSkills(tabSkills);
       setContractsDesired(jobContracts);
     } catch (e) {
-      console.error(e);
-      alert('An error occured.');
+      setError(e);
     }
   }, []);
 
@@ -124,13 +125,13 @@ const NewOffer = ({ navigation }) => {
       await create('/recruiter/job-offers', req);
       navigation.navigate('HomePage');
     } catch (e) {
-      console.error(e);
-      alert('An error occured.');
+      setError(e);
     }
   };
 
   return (
     <Layout type="wave" medium backButton avatar={getUrl(currentUser?.avatar?.[0]?.url)} scrollable>
+      <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
       <Header subtitle={t('jobOffer')} helper={t('postJobOffer')} />
       {/* @todo remove this height */}
       <View style={[styles.container, { height: 1350 }]} onLayout={container.handleOnLayout}>

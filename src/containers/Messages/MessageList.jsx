@@ -7,6 +7,7 @@ import COLORS from 'constants/colors';
 import Layout from 'components/Layout/Layout';
 import MessageCard from 'components/Card/MessageCard';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
+import ErrorModal from '../../components/Modal/ErrorModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -35,6 +36,7 @@ const MessageList = ({ navigation }) => {
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [blur, setBlur] = useState(false);
+  const [error, setError] = useState([{}, false]);
 
   // eslint-disable-next-line no-unused-vars
   const handleDeleteMessage = id => () => {
@@ -58,7 +60,7 @@ const MessageList = ({ navigation }) => {
     try {
       return find('message-rooms');
     } catch (error) {
-      console.error(error);
+      setError(error);
     }
   };
 
@@ -78,7 +80,7 @@ const MessageList = ({ navigation }) => {
     try {
       return findOne('user-informations', id);
     } catch (error) {
-      console.error(error);
+      setError(error);
     }
   };
 
@@ -136,6 +138,7 @@ const MessageList = ({ navigation }) => {
 
   return (
     <Layout large avatar={getUrl(currentUser?.avatar?.[0]?.url)} backButton scrollable loading={loading}>
+      <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t('title')}

@@ -17,6 +17,7 @@ import CustomAvatar from 'components/Avatar/CustomAvatar';
 import OfferCard from 'components/Card/OfferCard';
 import MessageCard from 'components/Card/MessageCard';
 import ProfileIconButton from 'components/Profile/ProfileIconButton';
+import ErrorModal from '../../components/Modal/ErrorModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -78,6 +79,7 @@ const Profile = () => {
 
   const [info, setInfo] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState([{}, false]);
 
   const getInfoProfile = () => {
     if (type && type === 'job_seeker') {
@@ -85,14 +87,14 @@ const Profile = () => {
         setLoading(true);
         return findOne('/job-seeker', 'me');
       } catch (e) {
-        console.error(e);
+        setError(e);
       }
     } else {
       try {
         setLoading(true);
         return findOne('/job-seeker', 'me');
       } catch (e) {
-        console.error(e);
+        setError(e);
       }
     }
   };
@@ -106,6 +108,7 @@ const Profile = () => {
 
   return (
     <Layout type="wave" large scrollable loading={loading}>
+      <ErrorModal t={t} error={error} isVisible={error[1]} onCancelPress={() => setError(['', false])} />
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <View style={styles.header}>
           <Text style={styles.text}>
