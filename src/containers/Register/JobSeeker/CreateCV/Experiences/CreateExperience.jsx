@@ -80,7 +80,7 @@ const CreateExperience = ({ navigation }) => {
     const experiences = await find('/job-seekers/experiences');
     await updateUser({ experiences });
     setLoading(false);
-    navigation.goBack();
+    navigation.navigate('JobSeeker/CreateCV/ExperiencesListPage');
   };
 
   const handleCancel = () => navigation.goBack();

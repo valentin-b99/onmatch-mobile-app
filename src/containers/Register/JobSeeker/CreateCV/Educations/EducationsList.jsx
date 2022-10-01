@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
 
 const EducationsList = ({ navigation }) => {
   const { t } = useTranslation('educationsListPage');
-  const { getUser, delete: del, updateUser, update } = useStrapi();
+  const { getUser, delete: del, updateUser, update, find } = useStrapi();
   const currentUser = getUser();
   const container = useContainerDimensions();
 
@@ -53,7 +53,7 @@ const EducationsList = ({ navigation }) => {
       type="wave"
       medium
       hideNavbar
-      backButton
+      backButton={() => navigation.navigate('UserInformationPage')}
       scrollable
       loading={loading}
     >

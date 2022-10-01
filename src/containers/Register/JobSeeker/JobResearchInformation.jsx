@@ -100,7 +100,7 @@ const JobResearchInformation = ({ navigation }) => {
       type="wave"
       medium
       hideNavbar
-      backButton
+      backButton={() => navigation.navigate('JobSeeker/CreateCV/CreateCvSkillsPage')}
       scrollable
       loading={loading}
     >
@@ -115,7 +115,7 @@ const JobResearchInformation = ({ navigation }) => {
           {jobContracts.map(jobContract => (
             <CustomCheckbox
               key={jobContract.id}
-              title={t(`common:contracts.${jobContract.name}`)}
+              title={jobContract.name}
               checked={userJobContracts.some(jc => jc.id === jobContract.id)}
               onPress={handleChangeJobContract(jobContract)}
             />
@@ -134,7 +134,7 @@ const JobResearchInformation = ({ navigation }) => {
               {jobWorkHours.filter(jwh => jwh.category === jobWorkHoursCategory).map(jobWorkHour => (
                 <CustomCheckbox
                   key={jobWorkHour.id}
-                  title={t(`common:workHours.${jobWorkHour.name}`)}
+                  title={jobWorkHour.name}
                   checked={userJobWorkHours.some(jc => jc.id === jobWorkHour.id)}
                   onPress={handleChangeJobWorkHour(jobWorkHour)}
                 />

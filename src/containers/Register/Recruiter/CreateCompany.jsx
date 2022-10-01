@@ -114,7 +114,7 @@ const CreateCompany = ({ navigation }) => {
       type="wave"
       medium
       hideNavbar
-      backButton
+      backButton={() => navigation.navigate('UserInformationPage')}
       loading={loading}
     >
       <Header subtitle={t('subtitle')} helper={t('helper')} />

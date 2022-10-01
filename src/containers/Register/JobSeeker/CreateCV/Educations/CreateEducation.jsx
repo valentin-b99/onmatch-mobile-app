@@ -80,7 +80,7 @@ const CreateEducation = ({ navigation }) => {
     const educations = await find('/job-seekers/educations');
     await updateUser({ educations });
     setLoading(false);
-    navigation.goBack();
+    navigation.navigate('JobSeeker/CreateCV/EducationsListPage');
   };
 
   const handleCancel = () => navigation.goBack();

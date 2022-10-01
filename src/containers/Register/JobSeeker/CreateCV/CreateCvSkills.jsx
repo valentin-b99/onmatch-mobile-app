@@ -83,7 +83,7 @@ const CreateCvSkills = ({ navigation }) => {
       type="wave"
       medium
       hideNavbar
-      backButton
+      backButton={() => navigation.navigate('JobSeeker/CreateCV/ExperiencesListPage')}
       scrollable
       loading={loading}
     >

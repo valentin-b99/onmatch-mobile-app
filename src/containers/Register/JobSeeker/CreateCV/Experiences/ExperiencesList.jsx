@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
 
 const ExperiencesList = ({ navigation }) => {
   const { t } = useTranslation('experiencesListPage');
-  const { getUser, delete: del, updateUser, update } = useStrapi();
+  const { getUser, delete: del, updateUser, update, find } = useStrapi();
   const currentUser = getUser();
   const container = useContainerDimensions();
 
@@ -45,7 +45,7 @@ const ExperiencesList = ({ navigation }) => {
     setLoading(true);
     await update('/users/informations/me', { createCvExperienceCompleted: true });
     setLoading(false);
-    navigation.navigate('JobSeeker/CreateCV/CreateCvSkillsInfoPage');
+    navigation.navigate('JobSeeker/CreateCV/CreateCvSkillsPage');
   };
 
   return (
@@ -53,7 +53,7 @@ const ExperiencesList = ({ navigation }) => {
       type="wave"
       medium
       hideNavbar
-      backButton
+      backButton={() => navigation.navigate('JobSeeker/CreateCV/EducationsListPage')}
       scrollable
       loading={loading}
     >
