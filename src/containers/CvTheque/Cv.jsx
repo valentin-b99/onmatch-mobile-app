@@ -157,6 +157,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
       await getInfoCv('recruiters/cvs', id);
     }
   }, []);
+  console.log(cvInformations)
 
   return (
     <Layout
@@ -169,15 +170,13 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
       <View style={styles.container}>
         <View style={styles.header}>
           <CustomAvatar
-            uri={getFileUrl(cvInformations?.avatar, 'avatar')}
+            uri={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
             size="large"
-            editable={me}
-            onPress={() => alert('coming soon')}
           />
           <Text style={styles.headerTitle}>
-            {t('common:fullName', { firstName: cvInformations?.firstName, lastName: cvInformations?.lastName })}
+            {t('common:fullName', { firstName: cvInformations?.userInformation.firstName, lastName: cvInformations?.userInformation.lastName })}
           </Text>
-          <Text style={styles.headerCompany}>{`${cvInformations?.title}, ${cvInformations?.city}`}</Text>
+          <Text style={styles.headerCompany}>{`${cvInformations?.userInformation.title}, ${cvInformations?.userInformation.city}`}</Text>
         </View>
         <View>
           <TitleText style={styles.title}>{t('educations')}</TitleText>
