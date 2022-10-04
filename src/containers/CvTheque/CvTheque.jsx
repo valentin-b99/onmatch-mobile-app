@@ -60,7 +60,7 @@ const CvTheque = ({ navigation }) => {
 
   const getCvs = async () => {
     try {
-      const result = await find('/recruiter/cvs', { search });
+      const result = await find('/recruiters/cvs', { search });
       setCvInformations(result);
     } catch (e) {
       console.error(e);
@@ -78,25 +78,11 @@ const CvTheque = ({ navigation }) => {
     setLoading(false);
   }, [search]);
 
-  // eslint-disable-next-line no-unused-vars
-  const handleDeleteMessage = id => () => {
-    // TODO
-
-    alert('coming soon');
-  };
-
-  // eslint-disable-next-line no-unused-vars
-  const handleDeleteAndReportMessage = id => () => {
-    // TODO
-
-    alert('coming soon');
-  };
-
-  const handleOnChangeSelect = key => selectedValues => setInfo({ ...info, [key]: selectedValues });
+  // const handleOnChangeSelect = key => selectedValues => setInfo({ ...info, [key]: selectedValues });
 
   return (
     <Layout large avatar={getFileUrl(currentUser?.avatar, 'avatar')} scrollable loading={loading}>
-      {visible && <FilterOverlay onExit={setVisible} />}
+      {visible && <FilterOverlay onExit={() => setVisible(false)} exit={visible} />}
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t('title')}
@@ -112,7 +98,7 @@ const CvTheque = ({ navigation }) => {
           <CustomButton style={{ height: 50 }} onPress={() => setVisible(true)} invertColor>
             {t('filter')}
           </CustomButton>
-          <CustomPicker
+          {/* <CustomPicker
             placeholder={t('filterBy')}
             value={info.toMonthFinish}
             options={FILTERS.map(filter => ({
@@ -122,7 +108,7 @@ const CvTheque = ({ navigation }) => {
             selectedValue={info.monthsFinish}
             onValueChange={handleOnChangeSelect('monthsFinish')}
             style={{ width: 260 }}
-          />
+          /> */}
         </View>
         <CustomScrollView refreshControl={
           <RefreshControl
@@ -132,31 +118,13 @@ const CvTheque = ({ navigation }) => {
         }>
           {cvInformations.map(cvInformation => (
             <CVCard
-              key={cvInformation.id}
-              firstName={cvInformation.firstName}
-              lastName={cvInformation.lastName}
-              avatar={cvInformation.avatar}
-              profession={cvInformation.title}
-              skills={cvInformation.skills}
+              key={cvInformation.userInformation.id}
+              firstName={cvInformation.userInformation.firstName}
+              lastName={cvInformation.userInformation.lastName}
+              avatar={cvInformation.userInformation.avatar}
+              profession={cvInformation.userInformation.title}
+              skills={cvInformation.userSkills}
               onPress={() => navigation.navigate('CvPage', { id: cvInformation.id, me: false })}
-              longPressBottomModalProps={{
-                title: t('bottomModalTitle'),
-                buttons: [
-                  {
-                    key: 'delete',
-                    text: t('bottomModalDeleteButton'),
-                    squared: true,
-                    onPress: handleDeleteMessage(cvInformation.id),
-                  },
-                  {
-                    key: 'delete-and-report',
-                    text: t('bottomModalDeleteAndReportButton'),
-                    squared: true,
-                    invertColor: true,
-                    onPress: handleDeleteAndReportMessage(cvInformation.id),
-                  },
-                ],
-              }}
             />
           ))}
         </CustomScrollView>

@@ -25,7 +25,7 @@ const Login = ({ navigation }) => {
   const container = useContainerDimensions();
   const { login } = useStrapi();
 
-  const [email, setEmail] = useState('elodie.v@gmail.com');
+  const [email, setEmail] = useState('emilie.r@cmacgm.fr');
   const [password, setPassword] = useState('123456789');
 
   const handleChange = method => ({ nativeEvent: { text } }) => method(text);

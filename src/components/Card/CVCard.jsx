@@ -117,6 +117,7 @@ const CVCard = ({
 
   return (
     <CustomCard
+      t={t}
       onPress={onPress}
       longPressBottomModalProps={longPressBottomModalProps}
     >
