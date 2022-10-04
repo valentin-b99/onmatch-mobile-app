@@ -53,8 +53,9 @@ const JobSeekerApplications = ({ navigation }) => {
 
   const getAllApplications = async () => {
     setLoading(true);
-    await findOne(`/recruiter/job-offers/${params.id}/applications/`)
+    await findOne(`/recruiters/job-offers/${params.id}/applications/`)
       .then(response => {
+        console.log(response)
         setJobSeekers(response);
       })
       .catch(e => {
@@ -93,15 +94,15 @@ const JobSeekerApplications = ({ navigation }) => {
           />
           {jobSeekers && jobSeekers.map(value => (
             <CVCard
-              key={value.id}
-              firstName={value.user.firstName}
-              lastName={value.user.lastName}
-              avatar={value.user.avatar}
-              profession={value.user.title}
-              skills={value.user.skills}
-              status={value.status}
+              key={value.user.userInformation.id}
+              firstName={value.user.userInformation.firstName}
+              lastName={value.user.userInformation.lastName}
+              avatar={value.user.userInformation.avatar}
+              profession={value.user.userInformation.title}
+              skills={value.user.userSkills}
+              status={value.user.status}
               onPress={() => navigation.navigate('CvPage', {
-                id: value.user.id,
+                id: value.user.userInformation.id,
                 me: false,
                 jobApplication: true,
                 jobApplicationId: params.id,

@@ -15,6 +15,7 @@ import QuestionCardApplication from 'components/Card/QuestionCard/QuestionCardAp
 import CustomButton from 'components/Button/CustomButton';
 
 import { useStrapi } from 'hooks/strapi';
+import { updateData } from 'redux/user/actions';
 
 const styles = StyleSheet.create({
   container: {
@@ -101,7 +102,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
   const [cvInformations, setCvInformations] = useState(null);
   const [loading, setLoading] = useState(false);
   const [questions, setQuestions] = useState([false, null]);
-  const { getFileUrl, getUser, create, findOne } = useStrapi();
+  const { getFileUrl, getUser, create, findOne, update } = useStrapi();
   const currentUser = getUser(); //TODO pas bon
 
   useEffect(() => {
@@ -136,17 +137,29 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
 
   const handleSendTo = async () => {
     try {
-      await create('message-rooms', {
-        uuid: id.toString() + '-' + currentUser.user.id.toString(),
+      await create('/messages/rooms', {
+        uuid: id.toString() + '-' + currentUser.userInformation.id.toString(),
         users: [
           id,
-          currentUser.user.id,
+          currentUser.userInformation.id.toString(),
         ],
       }).then(() => {
         navigation.navigate('MessageListPage');
       });
     } catch (e) {
-      navigation.navigate('MessageListPage');
+      alert("Error while creating a message room")
+    }
+  };
+
+  const handleRefuse = async () => {
+    try {
+      // console.log(jobApplicationId)
+      // await update('/recruiters/job-offers/applications', jobApplicationId, {
+      //   status: 'refused',
+      // });
+      // navigation.navigate('HomePage');
+    } catch (e) {
+      alert("Error while refusing");
     }
   };
 
@@ -256,12 +269,12 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
             ))}
             <CustomButton
               onPress={handleSendTo}>
-              {t('sendMessageTo', { name: cvInformations?.firstName })}
+              {t('sendMessageTo', { name: cvInformations?.userInformation.firstName })}
             </CustomButton>
             <CustomButton
               invertColor
-              onPress={() => null}>
-              {t('refuse', { name: cvInformations?.firstName })}
+              onPress={handleRefuse}>
+              {t('refuse', { name: cvInformations?.userInformation.firstName })}
             </CustomButton>
           </View>}
         </View>
