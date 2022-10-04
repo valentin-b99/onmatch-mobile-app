@@ -154,7 +154,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
     if (me) {
       await getInfoCv('job-seekers', 'me');
     } else {
-      await getInfoCv('job-seekers', id);
+      await getInfoCv('/recruiters/cvs/', id);
     }
   }, []);
 

@@ -69,13 +69,13 @@ const FilterOverlay = ({ onExit }) => {
         </View>
         <View style={{ paddingHorizontal: 15, marginBottom: 15 }}>
           <Text style={{ marginBottom: 15, fontWeight: 'bold' }}>{t('distance')}</Text>
-          <CustomPicker
+          {/* <CustomPicker
             placeholder={t('lessThanThreeKm')}
             options={WORK_DISTANCES.map(workDistance => ({
               label: t(`workDistances:${workDistance}`),
               value: workDistance,
             }))}
-          />
+          /> */}
         </View>
         <FilterButton
           title={t('experienceYears')}
