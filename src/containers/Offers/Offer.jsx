@@ -163,7 +163,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   return (
     <Layout
       type="wave"
-      avatar={getFileUrl(currentUser?.avatar, 'avatar')}
+      avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       onPressAvatar={() => alert('coming soon')}
       backButton
       medium
@@ -212,12 +212,11 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
           <HelperText>{offer?.description}</HelperText>
           <TitleText style={styles.title}>{t('jobDetails')}</TitleText>
 
-          {offer && Object.entries(offer?.details).slice(0, 3).map(([key, values]) => (
+          {/* {offer.details && Object.entries(offer?.details).slice(0, 3).map(([key, values]) => (
             <View key={values.id} style={styles.detail}>
               <Text style={styles.detailName}>
                 {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.${key}`) })}
               </Text>
-              {/* TODO translate */}
               {values.map(value => value.name ? (
                 <Label key={value}>{value.name}</Label>
               ) : (
@@ -226,10 +225,10 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
                 </Label>
               ))}
             </View>
-          ))}
+          ))} */}
           <TitleText style={styles.title}>{t('jobSkills')}</TitleText>
           <View style={styles.skills}>
-            {offer?.job_skills.map(skill => (
+            {offer?.skills.map(skill => (
               <SkillCard
                 key={skill.id}
                 img={getFileUrl(skill.icon, 'skill')}
@@ -240,7 +239,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
             ))}
           </View>
           <TitleText style={styles.title}>{t('preInterview')}</TitleText>
-          {offer?.questions.map(({ id, text }, i) => (
+          {offer?.jobOfferQuestions.map(({ id, text }, i) => (
             <QuestionCardApplication
               key={id}
               t={t}

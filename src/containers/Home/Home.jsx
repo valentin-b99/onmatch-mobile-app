@@ -177,8 +177,16 @@ const Home = ({ navigation }) => {
         return;
       }
       try {
-        const offersResult = await find('/recruiters/job-seekers', { limit });
-        setCards([...offersResult.reverse(), ...cards]);
+        const jobOffersResult = await find('/recruiters/job-offers', { limit });
+        var result = []
+
+        const jobApplications = await Promise.all(jobOffersResult.map(async element => {
+          return await find(`/recruiters/job-offers/${element.id}/applications`, { limit });
+        }));
+
+        jobApplications.forEach(v => v.forEach(e => result.push(e)));
+
+        setCards([...result.reverse(), ...cards]);
       } catch (e) {
         console.error(e); // TODO sentry
         alert('An error occured!'); // TODO translate
@@ -209,16 +217,14 @@ const Home = ({ navigation }) => {
             status: 'unlike',
           });
         } else {
-          await update(`/recruiters/job-offers/${card.job_seeker_application_id}/applications`, '', {
-            data: {
-              status: 'refused',
-            },
+          await update('/recruiters/job-offers/applications', card.id, {
+            status: 'refused',
           });
         }
         removeTopCard();
       } catch (e) {
         console.error(e);
-        alert('An error occured');
+        alert('Error with dislike');
       }
 
       return;
@@ -234,16 +240,14 @@ const Home = ({ navigation }) => {
           title: card.title,
         });
       } else {
-        await update(`/recruiters/job-offers/${card.job_seeker_application_id}/applications`, '', {
-          data: {
-            status: 'liked',
-          },
+        await update('/recruiters/job-offers/applications', card.id, {
+          status: 'accepted',
         });
       }
       removeTopCard();
     } catch (e) {
       console.error(e);
-      alert('An error occured');
+      alert('Error with like');
     }
   };
 
@@ -253,18 +257,22 @@ const Home = ({ navigation }) => {
     try {
       if (currentUser?.type !== 'recruiter') {
         await create(`/job-seekers/job-offers/${card.id}/status`, {
-          status: 'favourite',
+          status: 'super_like',
         });
         navigation.navigate('PreEntretienPage', {
           offerId: card.id,
           companyName: card.company.name,
           title: card.title,
         });
+      } else {
+        await update('/recruiters/job-offers/applications', card.id, {
+          status: 'accepted',
+        });
       }
       removeTopCard();
     } catch (e) {
       console.error(e);
-      alert('An error occured');
+      alert('Error with superlike');
     }
 
     removeTopCard();
@@ -378,7 +386,7 @@ const Home = ({ navigation }) => {
             name="thumbs-down"
             Library={FontAwesome}
             backgroundColor={COLORS.RED}
-            onPress={handleButtonLike(-1)}
+            onPress={handleLike(-1)}
             buttonSize={45}
             iconSize={22}
             style={{ transform: [{ scaleX: -1 }] }}

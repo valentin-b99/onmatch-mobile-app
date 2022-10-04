@@ -49,7 +49,13 @@ const NewOffer = ({ navigation }) => {
     jobContracts: [],
     jobPositionTakings: [],
     jobSalary: [15000, 30000],
-    jobOfferQuestions: [],
+    jobOfferQuestions: [{
+      text: "Présentez-vous"
+    }, {
+      text: "Quels sont vos atouts ?"
+    }, {
+      text: "Pourquoi vous ?"
+    }],
   });
   const [jobOfferError, setJobOfferError] = useState([]);
   const [jobContracts, setJobContracts] = useState([]);
@@ -119,7 +125,13 @@ const NewOffer = ({ navigation }) => {
         experiencesRequired: jobOffer.experiencesRequired,
       },
       jobSalary: jobOffer.jobSalary,
-      jobOfferQuestions: [jobOffer.jobOfferQuestions], //@todo put question 1 2 3
+      jobOfferQuestions: [{
+        text: "Présentez-vous"
+      }, {
+        text: "Quels sont vos atouts ?"
+      }, {
+        text: "Pourquoi vous ?"
+      }], //@todo put question 1 2 3
       jobContracts: jobOffer.jobContracts,
       jobPositionTakings: jobOffer.jobPositionTakings,
       skills: userSkills,
@@ -294,4 +306,4 @@ const NewOffer = ({ navigation }) => {
   );
 };
 
-export default NewOffer;
+export default NewOffer;  

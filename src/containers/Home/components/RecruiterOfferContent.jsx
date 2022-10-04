@@ -141,7 +141,7 @@ const JobSeekerOfferContent = ({ data }) => {
   };
 
   const handleOpenDetails = id => () => {
-    navigation.navigate('CvPage', { id });
+    navigation.navigate('CvPage', { id: id, me: false });
   };
 
   return (
@@ -149,20 +149,20 @@ const JobSeekerOfferContent = ({ data }) => {
       <View style={styles.headerWrapper}>
         <View style={styles.header}>
           <View style={[styles.userAvatarWrapper, isSmall && styles.userAvatarWrapperSmall]}>
-            <Image source={{ uri: getFileUrl(data.avatar, 'avatar') }} style={styles.userAvatar} />
+            <Image source={{ uri: getFileUrl(data?.user?.avatar, 'avatar') }} style={styles.userAvatar} />
           </View>
           <View>
             <Text style={[styles.userName, isSmall && styles.userNameSmall]}>
-              {t('common:fullName', { firstName: data.firstName, lastName: data.lastName })}
+              {t('common:fullName', { firstName: data.user.userInformation.firstName, lastName: data.user.userInformation.lastName })}
             </Text>
             <View style={isSmall && { flexDirection: 'row' }}>
               <Text style={[styles.userCity, isSmall && styles.userCitySmall]}>
-                {data.city}
+                {data.user.userInformation.city}
               </Text>
-              <Text style={styles.userCity}>
+              {/* <Text style={styles.userCity}>
                 <MaterialCommunityIcons name="map-marker-outline" size={10} color={COLORS.GREY_MIDDLE} />
                 {t('offerContent.distanceFromLocation', { distance: data.distanceFromLocation })}
-              </Text>
+              </Text> */}
             </View>
           </View>
         </View>
@@ -170,30 +170,30 @@ const JobSeekerOfferContent = ({ data }) => {
       </View>
       <View>
         <Text numberOfLines={2} ellipsizeMode="tail" style={styles.title}>
-          {data.title}
+          {data.user.userInformation.title}
         </Text>
         <Text numberOfLines={isSmall ? 5 : 6} ellipsizeMode="tail" style={styles.description}>
-          {data.description}
+          {data.user.userInformation.description}
         </Text>
       </View>
       <View style={styles.info}>
-        {data.education && (
+        {data.user.educations.length > 0 && (
           <View style={[styles.detail, { maxWidth: container.width - 130 }]}>
             <Text style={styles.detailName}>
               {t('offerContent.actualSchool')}
             </Text>
             <Label>
-              {t('offerContent.schoolTitle', data.education)}
+              {t('offerContent.schoolTitle', data.user.educations[0].title)}
             </Label>
           </View>
         )}
-        {data.experience && (
+        {data.user.experiences.length > 0 && (
           <View style={[styles.detail, { maxWidth: container.width - 130 }]}>
             <Text style={styles.detailName}>
               {t('offerContent.actualCompany')}
             </Text>
             <Label>
-              {t('offerContent.experienceTitle', data.experience)}
+              {t('offerContent.experienceTitle', data.user.experiences[0].title)}
             </Label>
           </View>
         )}
@@ -201,15 +201,15 @@ const JobSeekerOfferContent = ({ data }) => {
           <Text style={styles.detailName}>
             {t('offerContent.applyToOffer')}
           </Text>
-          <Label>{data.job_offer?.title}</Label>
+          <Label>{data.jobOffer.title}</Label>
         </View>
       </View>
       <View style={styles.footer}>
         <Text style={styles.skillsTitle}>
-          {t('offerContent.skillsOfUser', { firstName: data.firstName, lastName: data.lastName })}
+          {t('offerContent.skillsOfUser', { firstName: data.user.userInformation.firstName, lastName: data.user.userInformation.lastName })}
         </Text>
-        <View style={[styles.skills, data.skills.length >= 6 && styles.skillsSpaceBetween]}>
-          {data.skills.slice(0, 6).map(skill => (
+        <View style={[styles.skills, data.user.userSkills.length >= 6 && styles.skillsSpaceBetween]}>
+          {data.user.userSkills.slice(0, 6).map(skill => (
             <SkillCard
               key={skill.id}
               img={getFileUrl(skill.logo, 'skill')}
@@ -219,9 +219,9 @@ const JobSeekerOfferContent = ({ data }) => {
             />
           ))}
         </View>
-        {data.skills.length > 6 && (
-          <View style={[styles.skills, data.skills.length > 10 && styles.skillsSpaceBetween]}>
-            {data.skills.slice(6, 10).map(skill => (
+        {data.user.userSkills.length > 6 && (
+          <View style={[styles.skills, data.user.userSkills.length > 10 && styles.skillsSpaceBetween]}>
+            {data.user.userSkills.slice(6, 10).map(skill => (
               <SkillCard
                 key={skill.id}
                 img={getFileUrl(skill.logo, 'skill')}
@@ -230,12 +230,12 @@ const JobSeekerOfferContent = ({ data }) => {
                 size={isSmall ? 'small' : 'normal'}
               />
             ))}
-            {data.skills.length > 10 && (
+            {data.user.userSkills.length > 10 && (
               <CustomTouchableOpacity onPress={handleOpenDetails(data.id)}>
                 {isSmall ? (
-                  <SkillCard title={`+${data.skills.length - 10}`} size="small" />
+                  <SkillCard title={`+${data.user.userSkills.length - 10}`} size="small" />
                 ) : (
-                  <SkillCard content={`+${data.skills.length - 10}`} />
+                  <SkillCard content={`+${data.user.userSkills.length - 10}`} />
                 )}
               </CustomTouchableOpacity>
             )}
@@ -245,7 +245,7 @@ const JobSeekerOfferContent = ({ data }) => {
           <CustomButton
             style={styles.buttonStyle}
             textStyle={styles.buttonTextStyle}
-            onPress={handleOpenDetails(data.id)}
+            onPress={handleOpenDetails(data.user.id)}
           >
             {t('offerContent.viewCv')}
           </CustomButton>

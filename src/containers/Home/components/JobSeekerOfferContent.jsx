@@ -148,19 +148,19 @@ const JobSeekerOfferContent = ({ data }) => {
       <View style={styles.headerWrapper}>
         <View style={styles.header}>
           <View style={[styles.companyLogoWrapper, isSmall && styles.companyLogoWrapperSmall]}>
-            <Image source={{ uri: getFileUrl(data.company.logo, 'company') }} style={styles.companyLogo} />
+            <Image source={{ uri: getFileUrl(data?.company.logo, 'company') }} style={styles.companyLogo} />
           </View>
           <View>
             <Text style={[styles.companyName, isSmall && styles.companyNameSmall]}>
-              {data.company.name}
+              {data?.company.name}
             </Text>
             <View style={isSmall && { flexDirection: 'row' }}>
               <Text style={[styles.companyCity, isSmall && styles.companyCitySmall]}>
-                {data.company.city}
+                {data?.company.city}
               </Text>
               <Text style={styles.companyCity}>
                 <MaterialCommunityIcons name="map-marker-outline" size={10} color={COLORS.GREY_MIDDLE} />
-                {t('offerContent.distanceFromLocation', { distance: data.company.distanceFromLocation })}
+                {t('offerContent.distanceFromLocation', { distance: 'data?.distanceFromLocation' })}
               </Text>
             </View>
           </View>
@@ -180,15 +180,15 @@ const JobSeekerOfferContent = ({ data }) => {
           <Text style={styles.detailName}>
             {t('offerContent.detailName', { name: t('offerContent.detailsNameList.educations') })}
           </Text>
-          <Label>{data.educations_required}</Label>
+          <Label>{data.educationsRequired}</Label>
         </View>
         <View style={styles.detail}>
           <Text style={styles.detailName}>
             {t('offerContent.detailName', { name: t('offerContent.detailsNameList.experiences') })}
           </Text>
-          <Label>{data.experiences_required}</Label>
+          <Label>{data.experiencesRequired}</Label>
         </View>
-        {Object.entries(data.details).slice(0, isSmall ? 1 : 3).map(([key, values]) => (
+        {data.details && Object.entries(data.details).slice(0, isSmall ? 1 : 3).map(([key, values]) => (
           <View key={key} style={styles.detail}>
             <Text style={styles.detailName}>
               {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.${key}`) })}
@@ -209,7 +209,7 @@ const JobSeekerOfferContent = ({ data }) => {
             )}
           </View>
         ))}
-        {Object.keys(data.details).length > (isSmall ? 1 : 3) && (
+        {data.details && Object.keys(data.details).length > (isSmall ? 1 : 3) && (
           <CustomTouchableOpacity onPress={handleOpenDetails(data.id)}>
             <Text style={[styles.detailName, { marginTop: 5 }]}>
               {t('offerContent.detailsMore', { number: Object.keys(data.details).length - (isSmall ? 1 : 3) })}
@@ -221,8 +221,8 @@ const JobSeekerOfferContent = ({ data }) => {
         <Text style={styles.skillsTitle}>
           {t('offerContent.skillsRequired')}
         </Text>
-        <View style={[styles.skills, data.job_skills.length > 5 && styles.skillsSpaceBetween]}>
-          {data.job_skills.slice(0, 5).map(skill => (
+        <View style={[styles.skills, data.skills.length > 5 && styles.skillsSpaceBetween]}>
+          {data.skills.slice(0, 5).map(skill => (
             <SkillCard
               key={skill.id}
               img={getFileUrl(skill.icon, 'skill')}
@@ -231,7 +231,7 @@ const JobSeekerOfferContent = ({ data }) => {
               size={isSmall ? 'small' : 'normal'}
             />
           ))}
-          {data.job_skills.length > 5 && (
+          {data.skills.length > 5 && (
             <CustomTouchableOpacity onPress={handleOpenDetails(data.id)}>
               {isSmall ? (
                 <SkillCard title={`+${data.job_skills.length - 5}`} size="small" />

@@ -154,10 +154,9 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
     if (me) {
       await getInfoCv('job-seekers', 'me');
     } else {
-      await getInfoCv('recruiters/cvs', id);
+      await getInfoCv('job-seekers', id);
     }
   }, []);
-  console.log(cvInformations)
 
   return (
     <Layout

@@ -25,15 +25,15 @@ const Login = ({ navigation }) => {
   const container = useContainerDimensions();
   const { login } = useStrapi();
 
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('elodie.v@gmail.com');
+  const [password, setPassword] = useState('123456789');
 
   const handleChange = method => ({ nativeEvent: { text } }) => method(text);
 
   const handleConnect = async () => {
     try {
       await login({ identifier: email, password });
-    } catch(e) {
+    } catch (e) {
       console.error(e); // TODO sentry
       alert('An error occured!'); // TODO translate
     }
