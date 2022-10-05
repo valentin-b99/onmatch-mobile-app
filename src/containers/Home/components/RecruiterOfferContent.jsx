@@ -3,7 +3,7 @@ import { Image, View, StyleSheet, Text } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { Divider } from 'react-native-elements';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+// import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 import { useContainerDimensions } from 'hooks/container';
@@ -149,20 +149,22 @@ const JobSeekerOfferContent = ({ data }) => {
       <View style={styles.headerWrapper}>
         <View style={styles.header}>
           <View style={[styles.userAvatarWrapper, isSmall && styles.userAvatarWrapperSmall]}>
-            <Image source={{ uri: getFileUrl(data?.user?.avatar, 'avatar') }} style={styles.userAvatar} />
+            <Image source={{ uri: getFileUrl(data.user.avatar, 'avatar') }} style={styles.userAvatar} />
           </View>
           <View>
             <Text style={[styles.userName, isSmall && styles.userNameSmall]}>
-              {t('common:fullName', { firstName: data.user.userInformation.firstName, lastName: data.user.userInformation.lastName })}
+              {t('common:fullName', data.user.userInformation)}
             </Text>
             <View style={isSmall && { flexDirection: 'row' }}>
               <Text style={[styles.userCity, isSmall && styles.userCitySmall]}>
                 {data.user.userInformation.city}
               </Text>
-              {/* <Text style={styles.userCity}>
+              {/* TODO
+              <Text style={styles.userCity}>
                 <MaterialCommunityIcons name="map-marker-outline" size={10} color={COLORS.GREY_MIDDLE} />
                 {t('offerContent.distanceFromLocation', { distance: data.distanceFromLocation })}
-              </Text> */}
+              </Text>
+              */}
             </View>
           </View>
         </View>
@@ -177,56 +179,93 @@ const JobSeekerOfferContent = ({ data }) => {
         </Text>
       </View>
       <View style={styles.info}>
-        {data.user.educations.length > 0 && (
-          <View style={[styles.detail, { maxWidth: container.width - 130 }]}>
-            <Text style={styles.detailName}>
-              {t('offerContent.actualSchool')}
-            </Text>
-            <Label>
-              {t('offerContent.schoolTitle', data.user.educations[0].title)}
-            </Label>
-          </View>
-        )}
-        {data.user.experiences.length > 0 && (
-          <View style={[styles.detail, { maxWidth: container.width - 130 }]}>
-            <Text style={styles.detailName}>
-              {t('offerContent.actualCompany')}
-            </Text>
-            <Label>
-              {t('offerContent.experienceTitle', data.user.experiences[0].title)}
-            </Label>
-          </View>
-        )}
-        <View style={[styles.detail, { maxWidth: container.width - 130 }]}>
+        <View style={[styles.detail, { maxWidth: container.width - 140 }]}>
           <Text style={styles.detailName}>
             {t('offerContent.applyToOffer')}
           </Text>
           <Label>{data.jobOffer.title}</Label>
         </View>
+        {data.user.educations.some(e => e.isCurrent) && (
+          <View style={[styles.detail, { maxWidth: container.width - 140 }]}>
+            <Text style={styles.detailName}>
+              {t('offerContent.actualEducation')}
+            </Text>
+            <Label>
+              {t('offerContent.schoolTitle', data.user.educations.find(e => e.isCurrent).title)}
+            </Label>
+          </View>
+        )}
+        {data.user.educations.some(e => !e.isCurrent) && (
+          <View style={[styles.detail, { maxWidth: container.width - 140 }]}>
+            <Text style={styles.detailName}>
+              {t('offerContent.educations')}
+            </Text>
+            {data.user.educations.filter(e => !e.isCurrent).slice(0, isSmall ? 2 : 3).map(education => (
+              <Label key={education.id}>
+                {t('offerContent.schoolTitle', education.title)}
+              </Label>
+            ))}
+            {data.user.educations.filter(e => !e.isCurrent).length > (isSmall ? 2 : 3) && (
+              <Label>
+                +
+                {data.user.educations.filter(e => !e.isCurrent).length - (isSmall ? 2 : 3)}
+              </Label>
+            )}
+          </View>
+        )}
+
+        {data.user.experiences.some(e => e.isCurrent) && (
+          <View style={[styles.detail, { maxWidth: container.width - 140 }]}>
+            <Text style={styles.detailName}>
+              {t('offerContent.actualExperience')}
+            </Text>
+            <Label>
+              {data.user.experiences.find(e => e.isCurrent).title}
+            </Label>
+          </View>
+        )}
+        {data.user.experiences.some(e => !e.isCurrent) && (
+          <View style={[styles.detail, { maxWidth: container.width - 140 }]}>
+            <Text style={styles.detailName}>
+              {t('offerContent.experiences')}
+            </Text>
+            {data.user.experiences.filter(e => !e.isCurrent).slice(0, isSmall ? 2 : 3).map(experience => (
+              <Label key={experience.id}>
+                {experience.title}
+              </Label>
+            ))}
+            {data.user.experiences.filter(e => !e.isCurrent).length > (isSmall ? 2 : 3) && (
+              <Label>
+                +
+                {data.user.experiences.filter(e => !e.isCurrent).length - (isSmall ? 2 : 3)}
+              </Label>
+            )}
+          </View>
+        )}
       </View>
       <View style={styles.footer}>
         <Text style={styles.skillsTitle}>
-          {t('offerContent.skillsOfUser', { firstName: data.user.userInformation.firstName, lastName: data.user.userInformation.lastName })}
+          {t('offerContent.skillsOfUser', data.user.userInformation)}
         </Text>
         <View style={[styles.skills, data.user.userSkills.length >= 6 && styles.skillsSpaceBetween]}>
-          {data.user.userSkills.slice(0, 6).map(skill => (
+          {data.user.userSkills.slice(0, 6).map(userSkill => (
             <SkillCard
-              key={skill.id}
-              img={getFileUrl(skill.logo, 'skill')}
-              title={t(`common:skills.${skill.name}`).replace('skills.', '')}
-              subtitle={skill.detail && t(`common:skills.details.${skill.detail}`).replace('skills.details.', '')}
+              key={userSkill.id}
+              img={getFileUrl(userSkill.skill.icon, 'skill')}
+              title={t(`common:skills.${userSkill.skill.name}`).replace('skills.', '')}
+              subtitle={userSkill.isCommon && t('common:commonSkill')}
               size={isSmall ? 'small' : 'normal'}
             />
           ))}
         </View>
         {data.user.userSkills.length > 6 && (
           <View style={[styles.skills, data.user.userSkills.length > 10 && styles.skillsSpaceBetween]}>
-            {data.user.userSkills.slice(6, 10).map(skill => (
+            {data.user.userSkills.slice(6, 10).map(userSkill => (
               <SkillCard
-                key={skill.id}
-                img={getFileUrl(skill.logo, 'skill')}
-                title={t(`common:skills.${skill.name}`).replace('skills.', '')}
-                subtitle={skill.detail && t(`common:skills.details.${skill.detail}`).replace('skills.details.', '')}
+                key={userSkill.id}
+                img={getFileUrl(userSkill.skill.icon, 'skill')}
+                title={t(`common:skills.${userSkill.skill.name}`).replace('skills.', '')}
+                subtitle={userSkill.isCommon && t('common:commonSkill')}
                 size={isSmall ? 'small' : 'normal'}
               />
             ))}

@@ -177,16 +177,8 @@ const Home = ({ navigation }) => {
         return;
       }
       try {
-        const jobOffersResult = await find('/recruiters/job-offers', { limit });
-        var result = []
-
-        const jobApplications = await Promise.all(jobOffersResult.map(async element => {
-          return await find(`/recruiters/job-offers/${element.id}/applications`, { limit });
-        }));
-
-        jobApplications.forEach(v => v.forEach(e => result.push(e)));
-
-        setCards([...result.reverse(), ...cards]);
+        const jobSeekersResult = await find('/recruiters/job-seekers', { limit });
+        setCards([...jobSeekersResult.reverse(), ...cards]);
       } catch (e) {
         console.error(e); // TODO sentry
         alert('An error occured!'); // TODO translate

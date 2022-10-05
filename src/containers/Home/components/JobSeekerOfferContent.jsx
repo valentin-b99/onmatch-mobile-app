@@ -148,20 +148,20 @@ const JobSeekerOfferContent = ({ data }) => {
       <View style={styles.headerWrapper}>
         <View style={styles.header}>
           <View style={[styles.companyLogoWrapper, isSmall && styles.companyLogoWrapperSmall]}>
-            <Image source={{ uri: getFileUrl(data?.company.logo, 'company') }} style={styles.companyLogo} />
+            <Image source={{ uri: getFileUrl(data.company.logo, 'company') }} style={styles.companyLogo} />
           </View>
           <View>
             <Text style={[styles.companyName, isSmall && styles.companyNameSmall]}>
-              {data?.company.name}
+              {data.company.name}
             </Text>
             <View style={isSmall && { flexDirection: 'row' }}>
               <Text style={[styles.companyCity, isSmall && styles.companyCitySmall]}>
-                {data?.company.city}
+                {data.company.city}
               </Text>
               {/* TODO
               <Text style={styles.companyCity}>
                 <MaterialCommunityIcons name="map-marker-outline" size={10} color={COLORS.GREY_MIDDLE} />
-                {t('offerContent.distanceFromLocation', { distance: data?.distanceFromLocation })}
+                {t('offerContent.distanceFromLocation', { distance: data.distanceFromLocation })}
               </Text>
               */}
             </View>
