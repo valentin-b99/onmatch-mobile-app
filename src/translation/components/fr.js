@@ -55,6 +55,15 @@ export default {
       alternant: 'Alternance',
       internship: 'Stage',
     },
+    jobPositionTakings: {
+      now: 'Immédiate',
+      lessThanOneMonth: "Dans moins d'un mois",
+      betweenOneAndTwoMonths: 'Dans 1 à 2 mois',
+      betweenTwoAndThreeMonths: 'Dans 2 à 3 mois',
+      betweenThreeAndSixMonths: 'Dans 3 à 6 mois',
+      moreThanSixMonths: 'Dans plus de 6 mois',
+      unknown: 'Non défini',
+    },
     workHours: {
       mondayToFriday: 'Du Lundi au Vendredi',
       weekendAvailable: 'Disponible le weekend',
@@ -293,9 +302,9 @@ export default {
       detailsNameList: {
         jobContracts: 'Type de contract',
         jobPositionTakings: 'Prise de poste',
-        educations: 'Formation',
-        experiences: 'Expérience',
-        job_salaries: 'Salaire (en euros)',
+        educations: 'Formation demandée',
+        experiences: 'Expérience demandée',
+        jobSalary: 'Salaire',
       },
       detailsMore: 'Et {{ number }} autres...',
       skillsRequired: 'Compétences requises :',
