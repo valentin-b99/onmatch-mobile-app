@@ -191,7 +191,7 @@ const JobSeekerOfferContent = ({ data }) => {
               {t('offerContent.actualEducation')}
             </Text>
             <Label>
-              {t('offerContent.schoolTitle', data.user.educations.find(e => e.isCurrent).title)}
+              {data.user.educations.find(e => e.isCurrent).title}
             </Label>
           </View>
         )}
@@ -202,7 +202,7 @@ const JobSeekerOfferContent = ({ data }) => {
             </Text>
             {data.user.educations.filter(e => !e.isCurrent).slice(0, isSmall ? 2 : 3).map(education => (
               <Label key={education.id}>
-                {t('offerContent.schoolTitle', education.title)}
+                {education.title}
               </Label>
             ))}
             {data.user.educations.filter(e => !e.isCurrent).length > (isSmall ? 2 : 3) && (
