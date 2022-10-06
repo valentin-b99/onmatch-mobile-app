@@ -125,7 +125,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId, recipient } 
     }
 
     socket.emit('sendMessage', {
-      userId: currentUser.user.id,
+      userId: currentUser.id,
       message: text,
       roomId: messageRoomId,
     });
@@ -133,14 +133,14 @@ const Discussion = ({ navigation, route: { params: { messageRoomId, recipient } 
   };
 
   const getMessageRoom = () => {
-    findOne('message-rooms', messageRoomId).then(res => {
+    findOne('messages/rooms', messageRoomId).then(res => {
       setMessages(res.messages.map(message => ({
         id: message.id,
         msg: message.content,
-        userId: message.user,
+        userId: message.user.id,
         updated_at: message.updated_at,
       })));
-    }).catch(() => alert('an error occured'));
+    }).catch(() => alert('getMessageRoom error'));
   };
 
   const handleOnChangeText = txt => {
@@ -189,11 +189,11 @@ const Discussion = ({ navigation, route: { params: { messageRoomId, recipient } 
               <CustomAvatar
                 style={styles.avatar}
                 size="medium"
-                uri={recipient.avatar}
+                uri={recipient.userInformation.avatar}
               />
               <View style={styles.titleDate}>
                 <Text style={styles.title}>
-                  {t('common:fullName', recipient)}
+                  {t('common:fullName', recipient.userInformation)}
                 </Text>
                 {/* TODO Will do it later */}
                 <Text style={styles.activeTime}>{t('activeTwoHoursAgo')}</Text>
@@ -213,11 +213,11 @@ const Discussion = ({ navigation, route: { params: { messageRoomId, recipient } 
                     <MessageBubble
                       key={message.id}
                       message={message.msg}
-                      isMe={message.userId === currentUser.user.id}
+                      isMe={message.userId === currentUser.id}
                       status="disconnected" // TODO
-                      uri={message.userId === currentUser.user.id
+                      uri={message.userId === currentUser.id
                         ? getFileUrl(currentUser.avatar, 'avatar')
-                        : recipient.avatar
+                        : recipient.userInformation.avatar
                       }
                     />
                   ))}

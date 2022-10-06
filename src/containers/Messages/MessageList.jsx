@@ -55,10 +55,10 @@ const MessageList = ({ navigation }) => {
     alert('coming soon');
   };
 
-  const handleOpenMessage = messageRoomId => () => {
-    navigation.navigate('DiscussionPage', { messageRoomId: messageRoomId });
+  const handleOpenMessage = (messageRoomId, recipient) => () => {
+    navigation.navigate('DiscussionPage', { messageRoomId: messageRoomId, recipient: recipient });
   };
-
+  // [ messarooms: [messages: [] ] ]
   return (
     <Layout
       large
@@ -79,22 +79,25 @@ const MessageList = ({ navigation }) => {
           style={styles.searchBar}
         />
         {currentUser.messageRooms?.map(messageRoom => {
-          const lastMessage = currentUser.messageRooms?.length
-            && currentUser.messageRooms[currentUser.messageRooms.length - 1];
-          const lastMessageReceiver = lastMessage?.users.find(u => u.id !== currentUser.id);
+
+          const lastMessage = messageRoom.messages.length
+            && messageRoom.messages[messageRoom.messages.length - 1];
+
+          const lastMessageReceiver = lastMessage.user;
+          const recipient = messageRoom.users.find(u => u.id !== currentUser.id)
 
           return (
             <MessageCard
               key={messageRoom.id}
               t={t}
-              firstName={lastMessageReceiver.firstName}
-              lastName={lastMessageReceiver.lastName}
-              avatar={lastMessageReceiver.avatar}
+              firstName={recipient.userInformation.firstName}
+              lastName={recipient.userInformation.lastName}
+              avatar={recipient.userInformation.avatar}
               lastMessageContent={lastMessage.content}
               lastMessageDate={lastMessage.createdAt}
-              lastMessageSentByYou={lastMessage.user.id === currentUser.id}
+              lastMessageSentByYou={lastMessage && lastMessageReceiver.id === currentUser.id}
               // lastMessageUnread={!lastMessage.readedAt} TODO
-              onPress={handleOpenMessage(messageRoom.id)}
+              onPress={handleOpenMessage(messageRoom.id, recipient)}
               longPressBottomModalProps={{
                 title: t('bottomModalTitle'),
                 buttons: [

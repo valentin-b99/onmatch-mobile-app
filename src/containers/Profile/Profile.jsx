@@ -82,7 +82,7 @@ const Profile = ({ navigation }) => {
     const messageRooms = await find('/messages/rooms');
     await updateUser({ messageRooms });
     if (currentUser.type === 'job_seeker') {
-      const jobSeekerApplications = await find('/job-seekers/job-offers/applications');
+      const jobSeekerApplications = await find('/job-seeker/job-offers/applications');
       await updateUser({ jobSeekerApplications });
     } else {
       const recruiterJobOffers = await find('/recruiters/job-offers');
@@ -114,11 +114,11 @@ const Profile = ({ navigation }) => {
 
   const lastMessage = useMemo(() =>
     currentUser.messageRooms?.length && currentUser.messageRooms[currentUser.messageRooms.length - 1],
-  [currentUser.messageRooms]
+    [currentUser.messageRooms]
   );
   const lastMessageReceiver = useMemo(() =>
     lastMessage?.users?.find(u => u.id !== currentUser.id),
-  [lastMessage]
+    [lastMessage]
   );
 
   return (
@@ -170,12 +170,13 @@ const Profile = ({ navigation }) => {
               onPress={() => navigation.navigate('ApplicationListPage')}
             />
           </View>
+
           {currentUser.type === 'job_seeker' ? (
-            currentUser.jobSeekerApplications?.length ? (
+            typeof currentUser.jobSeekerApplications === "array" && currentUser.jobSeekerApplications?.length ? (
               <OfferCard
                 t={t}
-                title={currentUser.jobSeekerApplications[0].jobOffer.title}
-                logo={getFileUrl(currentUser.jobSeekerApplications[0].jobOffer.company.logo, 'offer')}
+                title={"currentUser.jobSeekerApplications[0].jobOffer.title"}
+                logo={"getFileUrl(currentUser.jobSeekerApplications[0].jobOffer.company.logo, 'offer')"}
                 date={currentUser.jobSeekerApplications[0].updatedAt}
                 status={currentUser.jobSeekerApplications[0].status}
                 onPress={() => alert('coming soon')} // TODO
@@ -208,15 +209,15 @@ const Profile = ({ navigation }) => {
               onPress={() => navigation.navigate('MessageListPage')}
             />
           </View>
-          {lastMessage ? (
+          {lastMessage && lastMessage.messages.length ? (
             <MessageCard
               t={t}
-              firstName={lastMessageReceiver.firstName}
-              lastName={lastMessageReceiver.lastName}
-              avatarStatus="connected" // TODO
-              avatar={getFileUrl(lastMessageReceiver.avatar, 'avatar')}
-              lastMessageContent={lastMessage.messages[0].content}
-              lastMessageDate={lastMessage.messages[0].createdAt}
+              firstName={lastMessageReceiver.userInformation.firstName}
+              lastName={lastMessageReceiver.userInformation.lastName}
+              avatar={getFileUrl(lastMessageReceiver.userInformation.avatar, 'avatar')}
+              lastMessageSentByYou={lastMessage && lastMessage.messages[lastMessage.messages.length - 1].user.id === currentUser.id}
+              lastMessageContent={lastMessage.messages[lastMessage.messages.length - 1].content}
+              lastMessageDate={lastMessage.messages[lastMessage.messages.length - 1].createdAt}
               onPress={() => alert('coming soon')} // TODO
             />
           ) : (

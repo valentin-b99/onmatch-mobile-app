@@ -40,7 +40,7 @@ const ApplicationList = ({ navigation }) => {
 
   const getApplications = () => {
     try {
-      return find('/job-seekers/job-offers/applications', { search });
+      return find('/job-seeker/job-offers/applications', { search });
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -82,9 +82,7 @@ const ApplicationList = ({ navigation }) => {
     } else {
       result = await getJobOffers();
     }
-    if (result) {
-      setOffers(result);
-    }
+    setOffers(result);
     setLoading(false);
   }, []);
 
@@ -144,13 +142,13 @@ const ApplicationList = ({ navigation }) => {
             <OfferCard
               key={value.id}
               t={t}
-              title={currentUser?.type === 'job_seeker' ? value.job_offer.title : value.title}
-              logo={getFileUrl(value.company.logo, 'company')}
+              title={currentUser?.type === 'job_seeker' ? value.jobOffer.title : value.title}
+              logo={getFileUrl('value.company.logo', 'company')}
               status={currentUser?.type === 'job_seeker' ? value.status : 'none'}
               date={value.updated_at}
               onPress={() =>
                 currentUser?.type === 'job_seeker'
-                  ? navigation.navigate('OfferPage', { id: value.job_offer.id })
+                  ? navigation.navigate('OfferPage', { id: value.jobOffer.id })
                   : navigation.navigate('JobSeekerApplications', value)}
               longPressBottomModalProps={{
                 title: t('bottomModalTitle'),
@@ -160,7 +158,7 @@ const ApplicationList = ({ navigation }) => {
                     text: t('bottomModalDeleteButton'),
                     squared: true,
                     onPress: handleDeleteApplication(
-                      currentUser?.type === 'job_seeker' ? value.job_offer.id : value.id),
+                      currentUser?.type === 'job_seeker' ? value.jobOffer.id : value.id),
                   },
                   {
                     key: 'delete-and-report',
@@ -168,7 +166,7 @@ const ApplicationList = ({ navigation }) => {
                     squared: true,
                     invertColor: true,
                     onPress: handleDeleteAndReportApplication(
-                      currentUser?.type === 'job_seeker' ? value.job_offer.id : value.id),
+                      currentUser?.type === 'job_seeker' ? value.jobOffer.id : value.id),
                   },
                 ],
               }}
