@@ -349,7 +349,7 @@ export default {
         jobPositionTakings: 'Prise de poste',
         educations: 'Formation',
         experiences: 'Expérience',
-        job_salaries: 'Salaire (en euros)',
+        jobSalary: 'Salaire (en euros)',
       },
       detailsMore: 'Et {{ number }} autres...',
       skillsRequired: 'Compétences requises :',

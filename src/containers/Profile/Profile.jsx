@@ -172,25 +172,25 @@ const Profile = ({ navigation }) => {
           </View>
 
           {currentUser.type === 'job_seeker' ? (
-            typeof currentUser.jobSeekerApplications === "array" && currentUser.jobSeekerApplications?.length ? (
+            currentUser?.jobSeekerApplications && currentUser.jobSeekerApplications.length ? (
               <OfferCard
                 t={t}
-                title={"currentUser.jobSeekerApplications[0].jobOffer.title"}
-                logo={"getFileUrl(currentUser.jobSeekerApplications[0].jobOffer.company.logo, 'offer')"}
-                date={currentUser.jobSeekerApplications[0].updatedAt}
-                status={currentUser.jobSeekerApplications[0].status}
+                title={currentUser.jobSeekerApplications[currentUser.jobSeekerApplications.length - 1]?.jobOffer?.title}
+                logo={getFileUrl(currentUser.jobSeekerApplications[currentUser.jobSeekerApplications.length - 1]?.jobOffer?.company?.logo, 'offer')}
+                date={currentUser.jobSeekerApplications[currentUser.jobSeekerApplications.length - 1].updatedAt}
+                status={currentUser.jobSeekerApplications[currentUser.jobSeekerApplications.length - 1].status}
                 onPress={() => alert('coming soon')} // TODO
               />
             ) : (
               <HelperText grey style={{ marginTop: 8 }}>{t('noApplications')}</HelperText>
             )
           ) : (
-            currentUser.recruiterJobOffers?.length ? (
+            currentUser?.recruiterJobOffers && currentUser.recruiterJobOffers?.length ? (
               <OfferCard
                 t={t}
-                title={currentUser.recruiterJobOffers[0].title}
-                logo={getFileUrl(currentUser.recruiterJobOffers[0].company.logo, 'offer')}
-                date={currentUser.recruiterJobOffers[0].createdAt}
+                title={currentUser.recruiterJobOffers[currentUser.recruiterJobOffers.length - 1].title}
+                logo={getFileUrl(currentUser.recruiterJobOffers[currentUser.recruiterJobOffers.length - 1]?.company?.logo, 'offer')}
+                date={currentUser.recruiterJobOffers[currentUser.recruiterJobOffers.length - 1].createdAt}
                 isRecruiter
                 onPress={() => alert('coming soon')} // TODO
               />

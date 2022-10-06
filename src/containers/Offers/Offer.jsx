@@ -183,10 +183,10 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
       </Text>
       <View style={styles.container}>
         <View>
-          {offer?.updated_at ? (
+          {offer?.updatedAt ? (
             <Text style={styles.recruiterStatus}>
               {t('recruiterStatusViewedAt', {
-                date: dateFromNow(offer?.updated_at, t, LONG_DATE_HOUR, true),
+                date: dateFromNow(offer?.updatedAt, t, LONG_DATE_HOUR, true),
               })}
             </Text>
           ) : offerApplication && (
@@ -208,24 +208,39 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
               </Text>
             </View>
           </View>
-          <TitleText style={styles.title}>{t('jobDescription')}</TitleText>
-          <HelperText>{offer?.description}</HelperText>
           <TitleText style={styles.title}>{t('jobDetails')}</TitleText>
-
-          {/* {offer.details && Object.entries(offer?.details).slice(0, 3).map(([key, values]) => (
-            <View key={values.id} style={styles.detail}>
-              <Text style={styles.detailName}>
-                {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.${key}`) })}
-              </Text>
-              {values.map(value => value.name ? (
-                <Label key={value}>{value.name}</Label>
-              ) : (
-                <Label key={value}>
-                  {t('common:salary', { min: abbreviateNumber(value.min), max: abbreviateNumber(value.max) })}
-                </Label>
-              ))}
-            </View>
-          ))} */}
+          {offer?.jobSalary && <View style={styles.detail}>
+            <Text style={styles.detailName}>
+              {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.jobSalary`) })}
+            </Text>
+            <Label>
+              {t('common:salary', { min: abbreviateNumber(offer.jobSalary.min), max: abbreviateNumber(offer.jobSalary.max) })}
+            </Label>
+          </View>}
+          {offer?.jobContracts && <View style={styles.detail}>
+            <Text style={styles.detailName}>
+              {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.jobContracts`) })}
+            </Text>
+            {offer && offer.jobContracts.map(contract => <Label key={contract.id}>{contract.name}</Label>)}
+          </View>}
+          {offer?.jobPositionTakings && <View style={styles.detail}>
+            <Text style={styles.detailName}>
+              {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.jobPositionTakings`) })}
+            </Text>
+            {offer && offer.jobPositionTakings.map(jobPositionTaking => <Label key={jobPositionTaking.id}>{jobPositionTaking.name}</Label>)}
+          </View>}
+          {offer?.experiencesRequired && <View style={styles.detail}>
+            <Text style={styles.detailName}>
+              {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.experiences`) })}
+            </Text>
+            {<Label>{offer.experiencesRequired}</Label>}
+          </View>}
+          {offer?.educationsRequired && <View style={styles.detail}>
+            <Text style={styles.detailName}>
+              {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.educations`) })}
+            </Text>
+            {<Label>{offer.educationsRequired}</Label>}
+          </View>}
           <TitleText style={styles.title}>{t('jobSkills')}</TitleText>
           <View style={styles.skills}>
             {offer?.skills.map(skill => (
@@ -238,6 +253,8 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
               />
             ))}
           </View>
+          <TitleText style={styles.title}>{t('jobDescription')}</TitleText>
+          <HelperText>{offer?.description}</HelperText>
           <TitleText style={styles.title}>{t('preInterview')}</TitleText>
           {offer?.jobOfferQuestions.map(({ id, text }, i) => (
             <QuestionCardApplication
@@ -245,7 +262,9 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
               t={t}
               number={i + 1}
               onPress={() => {
-                questionPressed(i + 1, { id, text }, offer.id);
+                currentUser?.type === 'job_seeker' ?
+                  questionPressed(i + 1, { id, text }, offer.id)
+                  : () => null;
               }}
             >
               {text}
