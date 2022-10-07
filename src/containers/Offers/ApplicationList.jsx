@@ -148,7 +148,7 @@ const ApplicationList = ({ navigation }) => {
               date={value.updated_at}
               onPress={() =>
                 currentUser?.type === 'job_seeker'
-                  ? navigation.navigate('OfferPage', { id: value.jobOffer.id })
+                  ? navigation.navigate('OfferPage', { id: value.id })
                   : navigation.navigate('JobSeekerApplications', value)}
               longPressBottomModalProps={{
                 title: t('bottomModalTitle'),
@@ -158,7 +158,7 @@ const ApplicationList = ({ navigation }) => {
                     text: t('bottomModalDeleteButton'),
                     squared: true,
                     onPress: handleDeleteApplication(
-                      currentUser?.type === 'job_seeker' ? value.jobOffer.id : value.id),
+                      currentUser?.type === 'job_seeker' ? value.id : value.id),
                   },
                   {
                     key: 'delete-and-report',
@@ -166,7 +166,7 @@ const ApplicationList = ({ navigation }) => {
                     squared: true,
                     invertColor: true,
                     onPress: handleDeleteAndReportApplication(
-                      currentUser?.type === 'job_seeker' ? value.jobOffer.id : value.id),
+                      currentUser?.type === 'job_seeker' ? value.id : value.id),
                   },
                 ],
               }}

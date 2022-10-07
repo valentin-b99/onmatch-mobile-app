@@ -116,7 +116,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
     navigation.navigate('RecordPage', {
       step: step,
       question: question,
-      applicationId: applicationId,
+      applicationId: id,
     });
   };
 
@@ -130,9 +130,9 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const getOneApplication = async () => {
     try {
       setLoading(true);
-      const offer = await findOne('/job-seekers/job-offers', id);
+      const offer = await findOne(`job-seeker/job-offers/${id}/applications`);
 
-      setOffer(offer);
+      setOffer(offer.jobOffer);
       setLoading(false);
     } catch (e) {
       console.error(e);

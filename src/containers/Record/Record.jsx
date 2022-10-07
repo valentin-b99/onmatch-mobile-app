@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
 const Record = ({ route, navigation }) => {
   const { step, question, applicationId } = route.params;
   const { t } = useTranslation('recordPage');
-  const { findOne, create, delete: del, uploadMedia, getUser, getFileUrl } = useStrapi();
+  const { findOne, create, delete: del, uploadMedia, getUser } = useStrapi();
 
   const [hasAudioPermission, setHasAudioPermission] = useState(null);
   const [hasCameraPermission, setHasCameraPermission] = useState(null);
@@ -106,16 +106,15 @@ const Record = ({ route, navigation }) => {
   useEffect(async () => {
     if (currentUser?.type === 'recruiter' && recruiterVideo === null) {
       setUploading(true);
-      const question = await findOne('/recruiter/job-offer-answers/', route.params.question?.id);
-      const { url } = await findOne('/upload/files/', question[question.length - 1]?.video?.id);
-      setRecruiterVideo(getFileUrl(url));
+      const question = await findOne(`/recruiters/job-offers/questions/${route.params.question?.id}/answers`);
+      setRecruiterVideo(question[question.length - 1].video.url);
       setUploading(false);
     }
   }, []);
 
   useEffect(() => {
     (async () => {
-      const cameraStatus = await Camera.requestPermissionsAsync();
+      const cameraStatus = await Camera.requestCameraPermissionsAsync();
       setHasCameraPermission(cameraStatus.status === 'granted');
 
       const audioStatus = await Camera.requestMicrophonePermissionsAsync();
@@ -150,7 +149,7 @@ const Record = ({ route, navigation }) => {
   const sendVideo = async () => {
     try {
       await create(`/job-seekers/job-offers/questions/${question.id}/answers`, {
-        job_seeker_application: applicationId,
+        jobSeekerApplication: applicationId,
         video: mediaId,
       });
       navigation.navigate('ContactTakePage');
@@ -175,19 +174,19 @@ const Record = ({ route, navigation }) => {
     return (
       <View style={{ flex: 1 }}>
         {uploading && <View style={styles.upload}>
-          <Text style={styles.textUpload}>{t('uploading')}</Text>
+          <Text style={styles.textUpload}>{currentUser.type !== 'recruiter' ? t('uploading') : t('downloading')}</Text>
         </View>}
-        {<Video
+        <Video
           ref={video}
           style={styles.video}
           source={{
-            uri: currentUser?.type !== 'recruiter' ? record : recruiterVideo,
+            uri: currentUser.type !== 'recruiter' ? record : recruiterVideo,
           }}
           useNativeControls
           resizeMode="contain"
           isLooping={currentUser?.type !== 'recruiter'}
-        />}
-        {(currentUser?.type !== 'recruiter') && <View style={{ alignItems: 'center' }}>
+        />
+        {(currentUser?.type !== 'recruiter') ? <View style={{ alignItems: 'center' }}>
           <CustomButton
             onPress={() => sendVideo()}
           >
@@ -206,7 +205,13 @@ const Record = ({ route, navigation }) => {
           >
             {t('retakeVideo')}
           </TextButton>
-        </View>}
+        </View> : (
+          <View style={{ alignItems: 'center' }}>
+            <CustomButton onPress={() => navigation.goBack()}>
+              {t('goBack')}
+            </CustomButton>
+          </View>
+        )}
       </View>
     );
   } else {

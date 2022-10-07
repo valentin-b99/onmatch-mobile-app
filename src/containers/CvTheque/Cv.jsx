@@ -117,7 +117,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
       setLoading(true);
       const result = await findOne(endpoint, id);
       if (jobApplication) {
-        const { questions } = await findOne('/job-seekers/job-offers/', jobApplicationId);
+        const { jobOfferQuestions: questions } = await findOne('/job-seekers/job-offers/', jobApplicationId);
         setQuestions([true, questions]);
       }
       setCvInformations(result);

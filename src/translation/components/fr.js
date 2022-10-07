@@ -391,7 +391,9 @@ export default {
     retakeVideo: 'Reprendre la vidéo',
     sendVideo: 'Envoyer la vidéo',
     noCameraAccess: 'Pas d\'accès à la caméra',
-    uploading: 'Envoie de votre vidéo',
+    uploading: 'Envoi de votre vidéo',
+    downloading: 'Téléchargement de la vidéo',
+    goBack: "Revenir aux questions",
   },
   newOfferPage: {
     subtitle: 'Offre d\'emploi',
