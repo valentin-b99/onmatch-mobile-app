@@ -114,11 +114,11 @@ const Profile = ({ navigation }) => {
 
   const lastMessage = useMemo(() =>
     currentUser.messageRooms?.length && currentUser.messageRooms[currentUser.messageRooms.length - 1],
-    [currentUser.messageRooms]
+  [currentUser.messageRooms]
   );
   const lastMessageReceiver = useMemo(() =>
     lastMessage?.users?.find(u => u.id !== currentUser.id),
-    [lastMessage]
+  [lastMessage]
   );
 
   return (

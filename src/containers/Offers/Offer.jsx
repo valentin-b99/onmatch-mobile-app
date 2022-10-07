@@ -214,7 +214,10 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
               {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.jobSalary`) })}
             </Text>
             <Label>
-              {t('common:salary', { min: abbreviateNumber(offer.jobSalary.min), max: abbreviateNumber(offer.jobSalary.max) })}
+              {t('common:salary', {
+                min: abbreviateNumber(offer.jobSalary.min),
+                max: abbreviateNumber(offer.jobSalary.max),
+              })}
             </Label>
           </View>}
           {offer?.jobContracts && <View style={styles.detail}>
@@ -227,7 +230,9 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
             <Text style={styles.detailName}>
               {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.jobPositionTakings`) })}
             </Text>
-            {offer && offer.jobPositionTakings.map(jobPositionTaking => <Label key={jobPositionTaking.id}>{jobPositionTaking.name}</Label>)}
+            {offer?.jobPositionTakings.map(jobPositionTaking => (
+              <Label key={jobPositionTaking.id}>{jobPositionTaking.name}</Label>
+            ))}
           </View>}
           {offer?.experiencesRequired && <View style={styles.detail}>
             <Text style={styles.detailName}>
@@ -262,8 +267,8 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
               t={t}
               number={i + 1}
               onPress={() => {
-                currentUser?.type === 'job_seeker' ?
-                  questionPressed(i + 1, { id, text }, offer.id)
+                currentUser?.type === 'job_seeker'
+                  ? questionPressed(i + 1, { id, text }, offer.id)
                   : () => null;
               }}
             >

@@ -393,7 +393,7 @@ export default {
     noCameraAccess: 'Pas d\'accès à la caméra',
     uploading: 'Envoi de votre vidéo',
     downloading: 'Téléchargement de la vidéo',
-    goBack: "Revenir aux questions",
+    goBack: 'Revenir aux questions',
   },
   newOfferPage: {
     subtitle: 'Offre d\'emploi',

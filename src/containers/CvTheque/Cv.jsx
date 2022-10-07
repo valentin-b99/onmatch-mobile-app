@@ -147,7 +147,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
         navigation.navigate('MessageListPage');
       });
     } catch (e) {
-      alert("Error while creating a message room")
+      alert('Error while creating a message room');
     }
   };
 
@@ -159,7 +159,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
       // });
       // navigation.navigate('HomePage');
     } catch (e) {
-      alert("Error while refusing");
+      alert('Error while refusing');
     }
   };
 

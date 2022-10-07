@@ -84,7 +84,7 @@ const MessageList = ({ navigation }) => {
             && messageRoom.messages[messageRoom.messages.length - 1];
 
           const lastMessageReceiver = lastMessage.user;
-          const recipient = messageRoom.users.find(u => u.id !== currentUser.id)
+          const recipient = messageRoom.users.find(u => u.id !== currentUser.id);
 
           return (
             <MessageCard
