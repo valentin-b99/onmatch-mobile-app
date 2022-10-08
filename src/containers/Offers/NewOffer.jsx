@@ -50,11 +50,11 @@ const NewOffer = ({ navigation }) => {
     jobPositionTakings: [],
     jobSalary: [15000, 30000],
     jobOfferQuestions: [{
-      text: "Présentez-vous"
+      text: 'Présentez-vous',
     }, {
-      text: "Quels sont vos atouts ?"
+      text: 'Quels sont vos atouts ?',
     }, {
-      text: "Pourquoi vous ?"
+      text: 'Pourquoi vous ?',
     }],
   });
   const [jobOfferError, setJobOfferError] = useState([]);
@@ -126,11 +126,11 @@ const NewOffer = ({ navigation }) => {
       },
       jobSalary: jobOffer.jobSalary,
       jobOfferQuestions: [{
-        text: "Présentez-vous"
+        text: 'Présentez-vous',
       }, {
-        text: "Quels sont vos atouts ?"
+        text: 'Quels sont vos atouts ?',
       }, {
-        text: "Pourquoi vous ?"
+        text: 'Pourquoi vous ?',
       }], //@todo put question 1 2 3
       jobContracts: jobOffer.jobContracts,
       jobPositionTakings: jobOffer.jobPositionTakings,
