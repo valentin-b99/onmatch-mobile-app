@@ -130,9 +130,9 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const getOneApplication = async () => {
     try {
       setLoading(true);
-      const offer = await findOne(`job-seeker/job-offers/${id}/applications`);
+      const offer = await findOne(`/job-seekers/job-offers/${id}`);
 
-      setOffer(offer.jobOffer);
+      setOffer(offer);
       setLoading(false);
     } catch (e) {
       console.error(e);
