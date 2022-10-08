@@ -245,7 +245,7 @@ const NewOffer = ({ navigation }) => {
         {jobPositionTakings.map(jobPositionTaking => (
           <CustomCheckbox
             key={jobPositionTaking.id}
-            title={t(`common:positionTakings.${jobPositionTaking.name}`)}
+            title={t(`common:jobPositionTakings.${jobPositionTaking.name}`)}
             checked={jobOffer.jobPositionTakings.some(jpt => jpt.id === jobPositionTaking.id)}
             onPress={handleChangeCheckbox('jobPositionTakings', jobPositionTaking)}
           />
@@ -306,4 +306,4 @@ const NewOffer = ({ navigation }) => {
   );
 };
 
-export default NewOffer;  
+export default NewOffer;

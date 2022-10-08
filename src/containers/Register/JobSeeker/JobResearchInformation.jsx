@@ -115,7 +115,7 @@ const JobResearchInformation = ({ navigation }) => {
           {jobContracts.map(jobContract => (
             <CustomCheckbox
               key={jobContract.id}
-              title={jobContract.name}
+              title={t(`common:contracts.${jobContract.name}`)}
               checked={userJobContracts.some(jc => jc.id === jobContract.id)}
               onPress={handleChangeJobContract(jobContract)}
             />
@@ -134,7 +134,7 @@ const JobResearchInformation = ({ navigation }) => {
               {jobWorkHours.filter(jwh => jwh.category === jobWorkHoursCategory).map(jobWorkHour => (
                 <CustomCheckbox
                   key={jobWorkHour.id}
-                  title={jobWorkHour.name}
+                  title={t(`common:workHours.${jobWorkHour.name}`)}
                   checked={userJobWorkHours.some(jc => jc.id === jobWorkHour.id)}
                   onPress={handleChangeJobWorkHour(jobWorkHour)}
                 />
