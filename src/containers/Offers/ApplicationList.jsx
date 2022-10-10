@@ -145,7 +145,7 @@ const ApplicationList = ({ navigation }) => {
               title={currentUser?.type === 'job_seeker' ? value.jobOffer.title : value.title}
               logo={getFileUrl('value.company.logo', 'company')}
               status={currentUser?.type === 'job_seeker' ? value.status : 'none'}
-              date={value.updated_at}
+              date={value.updatedAt}
               onPress={() =>
                 currentUser?.type === 'job_seeker'
                   ? navigation.navigate('OfferPage', { id: value.jobOffer.id })

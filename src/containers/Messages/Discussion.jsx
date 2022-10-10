@@ -138,7 +138,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId, recipient } 
         id: message.id,
         msg: message.content,
         userId: message.user.id,
-        updated_at: message.updated_at,
+        updatedAt: message.updatedAt,
       })));
     }).catch(() => alert('getMessageRoom error'));
   };
@@ -158,7 +158,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId, recipient } 
         id: message.id,
         msg: message.message,
         userId: message.user,
-        updated_at: message.updated_at,
+        updatedAt: message.updatedAt,
       };
       setMessages(messages => [...messages, newMessage]);
     });
