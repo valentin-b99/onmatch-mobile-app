@@ -40,7 +40,7 @@ const ApplicationList = ({ navigation }) => {
 
   const getApplications = () => {
     try {
-      return find('/job-seeker/job-offers/applications', { search });
+      return find('/job-seekers/job-offers/applications', { search });
     } catch (e) {
       console.error(e);
       alert('An error occured');

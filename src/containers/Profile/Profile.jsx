@@ -82,7 +82,7 @@ const Profile = ({ navigation }) => {
     const messageRooms = await find('/messages/rooms');
     await updateUser({ messageRooms });
     if (currentUser.type === 'job_seeker') {
-      const jobSeekerApplications = await find('/job-seeker/job-offers/applications');
+      const jobSeekerApplications = await find('/job-seekers/job-offers/applications');
       await updateUser({ jobSeekerApplications });
     } else {
       const recruiterJobOffers = await find('/recruiters/job-offers');
