@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { v4 as uuidv4 } from 'uuid';
 
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
@@ -117,7 +118,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
       setLoading(true);
       const result = await findOne(endpoint, id);
       if (jobApplication) {
-        const { jobOfferQuestions: questions } = await findOne('/job-seekers/job-offers/', jobApplicationId);
+        const { jobOfferQuestions: questions } = await findOne('/job-seekers/job-offers', jobApplicationId);
         setQuestions([true, questions]);
       }
       setCvInformations(result);
@@ -138,10 +139,10 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
   const handleSendTo = async () => {
     try {
       await create('/messages/rooms', {
-        uuid: id.toString() + '-' + currentUser.userInformation.id.toString(),
+        uuid: uuidv4(),
         users: [
           id,
-          currentUser.userInformation.id.toString(),
+          currentUser.userInformation.id,
         ],
       }).then(() => {
         navigation.navigate('MessageListPage');
@@ -167,7 +168,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
     if (me) {
       await getInfoCv('job-seekers', 'me');
     } else {
-      await getInfoCv('/recruiters/cvs/', id);
+      await getInfoCv('/recruiters/cvs', id);
     }
   }, []);
 
