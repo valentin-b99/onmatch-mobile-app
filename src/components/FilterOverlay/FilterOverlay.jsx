@@ -7,7 +7,7 @@ import COLORS from 'constants/colors';
 import CustomScrollView from 'components/ScrollView/CustomScrollView';
 import IconButton from 'components/Button/IconButton';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
-import CustomPicker from 'components/Picker/CustomPicker';
+// import CustomPicker from 'components/Picker/CustomPicker';
 import CustomButton from 'components/Button/CustomButton';
 import FilterButton from './FilterButton';
 
@@ -37,6 +37,7 @@ const EXPERIENCES_DURATIONS = [
   'moreThanTenYears',
 ];
 
+/* TODO
 const WORK_DISTANCES = [
   5,
   15,
@@ -44,7 +45,7 @@ const WORK_DISTANCES = [
   50,
   100,
   'france',
-];
+]; */
 
 const FilterOverlay = ({ onExit }) => {
   const window = useWindowDimensions();
@@ -69,7 +70,8 @@ const FilterOverlay = ({ onExit }) => {
         </View>
         <View style={{ paddingHorizontal: 15, marginBottom: 15 }}>
           <Text style={{ marginBottom: 15, fontWeight: 'bold' }}>{t('distance')}</Text>
-          {/* <CustomPicker
+          {/* TODO
+          <CustomPicker
             placeholder={t('lessThanThreeKm')}
             options={WORK_DISTANCES.map(workDistance => ({
               label: t(`workDistances:${workDistance}`),
