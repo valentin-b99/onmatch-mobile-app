@@ -15,11 +15,11 @@ import CustomCheckbox from 'components/Checkbox/CustomCheckbox';
 import CustomMultiSlider from 'components/Slider/CustomSlider';
 import CustomButton from 'components/Button/CustomButton';
 import RequiredFields from 'components/Text/RequiredFields';
-import CustomTouchableOpacity from '../../components/TouchableOpacity/CustomTouchableOpacity';
-import SkillCard from '../../components/Card/SkillCard';
-import HelperText from '../../components/Text/HelperText';
-import CustomPicker from '../../components/Picker/CustomPicker';
-import CustomBottomModal from '../../components/Modal/CustomBottomModal';
+import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
+import SkillCard from 'components/Card/SkillCard';
+import HelperText from 'components/Text/HelperText';
+import CustomPicker from 'components/Picker/CustomPicker';
+import CustomBottomModal from 'components/Modal/CustomBottomModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -33,7 +33,6 @@ const styles = StyleSheet.create({
   },
 });
 
-// TODO Finish
 const NewOffer = ({ navigation }) => {
   const { t } = useTranslation('newOfferPage');
   const { getUser, getFileUrl, find, create } = useStrapi();
@@ -220,7 +219,9 @@ const NewOffer = ({ navigation }) => {
           </View>
           <CustomBottomModal
             t={t}
-            title={t('createCvSkillsPage:whatDoYouWant', { skill: t(`common:skills.${userSkillEdition?.name}`).replace('skills.', '') })}
+            title={t('createCvSkillsPage:whatDoYouWant', {
+              skill: t(`common:skills.${userSkillEdition?.name}`).replace('skills.', ''),
+            })}
             buttons={[
               {
                 text: t('common:delete'),
