@@ -16,7 +16,6 @@ import QuestionCardApplication from 'components/Card/QuestionCard/QuestionCardAp
 import CustomButton from 'components/Button/CustomButton';
 
 import { useStrapi } from 'hooks/strapi';
-import { updateData } from 'redux/user/actions';
 
 const styles = StyleSheet.create({
   container: {
@@ -187,9 +186,11 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
             size="large"
           />
           <Text style={styles.headerTitle}>
-            {t('common:fullName', { firstName: cvInformations?.userInformation.firstName, lastName: cvInformations?.userInformation.lastName })}
+            {t('common:fullName', cvInformations?.userInformation)}
           </Text>
-          <Text style={styles.headerCompany}>{`${cvInformations?.userInformation.title}, ${cvInformations?.userInformation.city}`}</Text>
+          <Text style={styles.headerCompany}>
+            {`${cvInformations?.userInformation.title}, ${cvInformations?.userInformation.city}`}
+          </Text>
         </View>
         <View>
           <TitleText style={styles.title}>{t('educations')}</TitleText>
