@@ -112,13 +112,29 @@ const Profile = ({ navigation }) => {
     }
   };
 
-  const lastMessage = useMemo(() =>
-    currentUser.messageRooms?.length && currentUser.messageRooms[currentUser.messageRooms.length - 1],
-  [currentUser.messageRooms]
+  const lastJobSeekerApplications = useMemo(() =>
+    currentUser?.jobSeekerApplications?.length
+      && currentUser.jobSeekerApplications[currentUser.jobSeekerApplications.length - 1]
+  , [currentUser?.jobSeekerApplications]);
+
+  const lastRecruiterJobOffers = useMemo(() =>
+    currentUser?.recruiterJobOffers?.length
+      && currentUser.recruiterJobOffers[currentUser.recruiterJobOffers.length - 1]
+  , [currentUser?.recruiterJobOffers]);
+
+  const lastMessageRoom = useMemo(() =>
+    currentUser?.messageRooms?.length
+      && currentUser.messageRooms[currentUser.messageRooms.length - 1],
+  [currentUser?.messageRooms]
   );
-  const lastMessageReceiver = useMemo(() =>
-    lastMessage?.users?.find(u => u.id !== currentUser.id),
-  [lastMessage]
+  const lastMessage = useMemo(() =>
+    lastMessageRoom?.messages?.length
+      && lastMessageRoom.messages[lastMessageRoom.messages.length - 1],
+  [lastMessageRoom]
+  );
+  const lastMessageRoomReceiver = useMemo(() =>
+    lastMessageRoom?.users?.find(u => u.id !== currentUser.id),
+  [lastMessageRoom]
   );
 
   return (
@@ -172,25 +188,25 @@ const Profile = ({ navigation }) => {
           </View>
 
           {currentUser.type === 'job_seeker' ? (
-            currentUser?.jobSeekerApplications && currentUser.jobSeekerApplications.length ? (
+            lastJobSeekerApplications ? (
               <OfferCard
                 t={t}
-                title={currentUser.jobSeekerApplications[currentUser.jobSeekerApplications.length - 1]?.jobOffer?.title}
-                logo={getFileUrl(currentUser.jobSeekerApplications[currentUser.jobSeekerApplications.length - 1]?.jobOffer?.company?.logo, 'offer')}
-                date={currentUser.jobSeekerApplications[currentUser.jobSeekerApplications.length - 1].updatedAt}
-                status={currentUser.jobSeekerApplications[currentUser.jobSeekerApplications.length - 1].status}
+                title={lastJobSeekerApplications.jobOffer.title}
+                logo={getFileUrl(lastJobSeekerApplications.jobOffer.company.logo, 'offer')}
+                date={lastJobSeekerApplications.updatedAt}
+                status={lastJobSeekerApplications.status}
                 onPress={() => alert('coming soon')} // TODO
               />
             ) : (
               <HelperText grey style={{ marginTop: 8 }}>{t('noApplications')}</HelperText>
             )
           ) : (
-            currentUser?.recruiterJobOffers && currentUser.recruiterJobOffers?.length ? (
+            lastRecruiterJobOffers ? (
               <OfferCard
                 t={t}
-                title={currentUser.recruiterJobOffers[currentUser.recruiterJobOffers.length - 1].title}
-                logo={getFileUrl(currentUser.recruiterJobOffers[currentUser.recruiterJobOffers.length - 1]?.company?.logo, 'offer')}
-                date={currentUser.recruiterJobOffers[currentUser.recruiterJobOffers.length - 1].createdAt}
+                title={lastRecruiterJobOffers.title}
+                logo={getFileUrl(lastRecruiterJobOffers.company.logo, 'offer')}
+                date={lastRecruiterJobOffers.createdAt}
                 isRecruiter
                 onPress={() => alert('coming soon')} // TODO
               />
@@ -209,15 +225,15 @@ const Profile = ({ navigation }) => {
               onPress={() => navigation.navigate('MessageListPage')}
             />
           </View>
-          {lastMessage && lastMessage.messages.length ? (
+          {lastMessageRoomReceiver && lastMessage ? (
             <MessageCard
               t={t}
-              firstName={lastMessageReceiver.userInformation.firstName}
-              lastName={lastMessageReceiver.userInformation.lastName}
-              avatar={getFileUrl(lastMessageReceiver.userInformation.avatar, 'avatar')}
-              lastMessageSentByYou={lastMessage && lastMessage.messages[lastMessage.messages.length - 1].user.id === currentUser.id}
-              lastMessageContent={lastMessage.messages[lastMessage.messages.length - 1].content}
-              lastMessageDate={lastMessage.messages[lastMessage.messages.length - 1].createdAt}
+              firstName={lastMessageRoomReceiver.userInformation.firstName}
+              lastName={lastMessageRoomReceiver.userInformation.lastName}
+              avatar={getFileUrl(lastMessageRoomReceiver.userInformation.avatar, 'avatar')}
+              lastMessageSentByYou={lastMessage.user.id === currentUser.id}
+              lastMessageContent={lastMessage.content}
+              lastMessageDate={lastMessage.createdAt}
               onPress={() => alert('coming soon')} // TODO
             />
           ) : (
