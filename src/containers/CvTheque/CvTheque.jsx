@@ -94,12 +94,7 @@ const CvTheque = ({ navigation }) => {
               avatar={cvInformation.userInformation.avatar}
               profession={cvInformation.userInformation.title}
               skills={cvInformation.userSkills.map(us => us.skill)}
-              onPress={() => navigation.navigate('CvPage', {
-                id: cvInformation.id,
-                me: false,
-                jobApplication: false,
-                jobApplicationId: null,
-              })}
+              onPress={() => navigation.navigate('CvPage', { userId: cvInformation.id })}
             />
           ))}
         </CustomScrollView>

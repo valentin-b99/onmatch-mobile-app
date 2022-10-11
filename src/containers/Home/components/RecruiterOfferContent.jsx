@@ -141,12 +141,7 @@ const JobSeekerOfferContent = ({ data }) => {
   };
 
   const handleOpenDetails = id => () => {
-    navigation.navigate('CvPage', {
-      id: id,
-      me: false,
-      jobApplication: false,
-      jobApplicationId: null,
-    });
+    navigation.navigate('CvPage', { userId: id });
   };
 
   return (

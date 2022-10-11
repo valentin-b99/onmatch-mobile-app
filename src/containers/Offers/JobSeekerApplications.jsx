@@ -38,25 +38,26 @@ const styles = StyleSheet.create({
   },
 });
 
-const JobSeekerApplications = ({ navigation }) => {
+const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
   const { t } = useTranslation('jobSeekerApplications');
   const container = useContainerDimensions();
-  const { params } = useRoute();
   const { findOne, getFileUrl, getUser } = useStrapi();
 
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
-  const [jobSeekers, setJobSeekers] = useState([]);
+  const [jobOffer, setJobOffer] = useState(null);
+  const [jobSeekerApplications, setJobSeekerApplications] = useState([]);
   const currentUser = getUser();
 
   const getAllApplications = async () => {
     setLoading(true);
-    await findOne(`/recruiters/job-offers/${params.id}/applications`)
-      .then(setJobSeekers)
-      .catch(console.error)
-      .finally(() => {
-        setLoading(false);
-      });
+    await findOne('/recruiters/job-offers', id)
+      .then(setJobOffer)
+      .catch(console.error);
+    await findOne(`/recruiters/job-offers/${id}/applications`)
+      .then(setJobSeekerApplications)
+      .catch(console.error);
+    setLoading(false);
   };
 
   useEffect(async () => {
@@ -73,19 +74,18 @@ const JobSeekerApplications = ({ navigation }) => {
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <View>
           <Text style={styles.title}>
-            {params.title}
+            {jobOffer?.title}
           </Text>
           <Text style={styles.subtitle}>
-            {params.company.name}
+            {jobOffer?.company.name}
           </Text>
           <CustomRoundInput
             placeholder={t('search')}
             value={search}
             onChangeText={setSearch}
-            // onBlur={onRefresh}
             style={styles.searchBar}
           />
-          {jobSeekers && jobSeekers.map(value => (
+          {jobSeekerApplications?.map(value => (
             <CVCard
               key={value.user.userInformation.id}
               firstName={value.user.userInformation.firstName}
@@ -95,10 +95,8 @@ const JobSeekerApplications = ({ navigation }) => {
               skills={value.user.userSkills}
               status={value.user.status}
               onPress={() => navigation.navigate('CvPage', {
-                id: value.user.userInformation.id,
-                me: false,
-                jobApplication: true,
-                jobApplicationId: params.id,
+                userId: value.user.userInformation.id,
+                jobOfferId: id,
               })}
               longPressBottomModalProps={{
                 title: t('bottomModalTitle'),
@@ -121,7 +119,7 @@ const JobSeekerApplications = ({ navigation }) => {
             />
           ))}
         </View>
-        <CustomButton style={styles.button} onPress={() => navigation.navigate('OfferPage', { id: params.id })}>
+        <CustomButton style={styles.button} onPress={() => navigation.navigate('OfferPage', { id })}>
           {t('common:viewOffer')}
         </CustomButton>
       </View>

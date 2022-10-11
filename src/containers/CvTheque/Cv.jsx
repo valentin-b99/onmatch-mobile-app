@@ -96,28 +96,31 @@ const styles = StyleSheet.create({
   },
 });
 
-const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicationId } } }) => {
+const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
   const { t } = useTranslation('cv');
+  const { getFileUrl, getUser, create, findOne, update } = useStrapi();
+  const currentUser = getUser();
 
   const [cvInformations, setCvInformations] = useState(null);
   const [loading, setLoading] = useState(false);
   const [questions, setQuestions] = useState([]);
-  const { getFileUrl, getUser, create, findOne, update } = useStrapi();
-  const currentUser = getUser();
 
   useEffect(() => {
-    if (id) return;
+    if (userId) return;
 
     alert(t('errorNoId'));
     navigation.navigate('HomePage');
-  }, [id]);
+  }, [userId]);
 
   const getInfoCv = async (endpoint, id) => {
     try {
       setLoading(true);
       const result = await findOne(endpoint, id);
-      if (jobApplication) {
-        const { jobOfferQuestions } = await findOne('/job-seekers/job-offers', jobApplicationId);
+      if (jobOfferId) {
+        const { jobOfferQuestions } = await findOne(
+          `/${me ? 'job-seekers' : 'recruiters'}/job-offers`,
+          jobOfferId
+        );
         setQuestions(jobOfferQuestions);
       }
       setCvInformations(result);
@@ -129,9 +132,9 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
 
   const questionPressed = (step, question, applicationId) => {
     navigation.navigate('RecordPage', {
-      step: step,
-      question: question,
-      applicationId: applicationId,
+      step,
+      question,
+      applicationId,
     });
   };
 
@@ -140,7 +143,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
       await create('/messages/rooms', {
         uuid: uuidv4(),
         users: [
-          id,
+          userId,
           currentUser.userInformation.id,
         ],
       }).then(() => {
@@ -153,9 +156,11 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
 
   const handleRefuse = async () => {
     try {
-      await update('/recruiters/job-offers/applications', jobApplicationId, {
-        status: 'refused',
-      });
+      await update(
+        '/recruiters/job-offers/applications',
+        cvInformations?.jobSeekerApplications.find(jsa => jsa.jobOffer.id === jobOfferId)?.id
+        , { status: 'refused' }
+      );
       navigation.navigate('HomePage');
     } catch (e) {
       alert('Error while refusing');
@@ -166,7 +171,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
     if (me) {
       await getInfoCv('/job-seekers', 'me');
     } else {
-      await getInfoCv('/recruiters/cvs', id);
+      await getInfoCv('/recruiters/cvs', userId);
     }
   }, []);
 
@@ -232,11 +237,9 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
                           <Text style={styles.detailName}>Description:</Text>
                           <Text>{value}</Text>
                         </View>
-                      )
-                      }
+                      )}
                     </>
-                  )
-                  }
+                  )}
                 </View>
               ))}
             </CustomCard>
