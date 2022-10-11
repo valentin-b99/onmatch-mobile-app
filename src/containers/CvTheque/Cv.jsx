@@ -187,7 +187,7 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
       <View style={styles.container}>
         <View style={styles.header}>
           <CustomAvatar
-            uri={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
+            uri={getFileUrl(cvInformations?.userInformation?.avatar, 'avatar')}
             size="large"
           />
           <Text style={styles.headerTitle}>
