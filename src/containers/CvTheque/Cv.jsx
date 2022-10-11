@@ -164,7 +164,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
 
   useEffect(async () => {
     if (me) {
-      await getInfoCv('job-seekers', 'me');
+      await getInfoCv('/job-seekers', 'me');
     } else {
       await getInfoCv('/recruiters/cvs', id);
     }
