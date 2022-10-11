@@ -251,7 +251,7 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
               <SkillCard
                 key={userSkill.id}
                 img={getFileUrl(userSkill.skill.icon, 'skill')}
-                title={userSkill.skill.name}
+                title={t(`common:skills.${userSkill.skill.name}`).replace('skills.', '')}
                 subtitle={userSkill.isCommon && t('common:commonSkill')}
                 size="normal"
                 style={styles.skill}

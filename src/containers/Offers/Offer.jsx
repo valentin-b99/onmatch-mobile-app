@@ -250,7 +250,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
               <SkillCard
                 key={skill.id}
                 img={getFileUrl(skill.icon, 'skill')}
-                title={skill.name}
+                title={t(`common:skills.${skill.name}`).replace('skills.', '')}
                 size="normal"
                 style={styles.skill}
               />
