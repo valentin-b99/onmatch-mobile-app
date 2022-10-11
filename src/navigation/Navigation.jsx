@@ -85,7 +85,7 @@ const Navigation = () => {
 
             <Stack.Screen name="ApplicationListPage" component={ApplicationList} />
             <Stack.Screen name="OfferPage" component={Offer} />
-            <Stack.Screen name="JobSeekerApplications" component={JobSeekerApplications} />
+            <Stack.Screen name="JobSeekerApplicationsPage" component={JobSeekerApplications} />
             <Stack.Screen name="NewOfferPage" component={NewOffer} />
             <Stack.Screen name="PreEntretienPage" component={PreEntretien} />
 
