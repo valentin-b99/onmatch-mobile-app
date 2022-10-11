@@ -191,11 +191,11 @@ const Profile = ({ navigation }) => {
             lastJobSeekerApplication ? (
               <OfferCard
                 t={t}
-                title={lastJobSeekerApplication.jobOffer.title}
-                logo={getFileUrl(lastJobSeekerApplication.jobOffer.company.logo, 'offer')}
+                title={lastJobSeekerApplication.jobOffer?.title}
+                logo={getFileUrl(lastJobSeekerApplication.jobOffer?.company.logo, 'offer')}
                 date={lastJobSeekerApplication.updatedAt}
                 status={lastJobSeekerApplication.status}
-                onPress={() => navigation.navigate('OfferPage', { id: lastJobSeekerApplication.jobOffer.id })}
+                onPress={() => navigation.navigate('OfferPage', { id: lastJobSeekerApplication.jobOffer?.id })}
               />
             ) : (
               <HelperText grey style={{ marginTop: 8 }}>{t('noApplications')}</HelperText>
