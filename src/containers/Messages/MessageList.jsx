@@ -58,7 +58,7 @@ const MessageList = ({ navigation }) => {
   const handleOpenMessage = (messageRoomId, recipient) => () => {
     navigation.navigate('DiscussionPage', { messageRoomId: messageRoomId, recipient: recipient });
   };
-  // [ messarooms: [messages: [] ] ]
+
   return (
     <Layout
       large
