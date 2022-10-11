@@ -103,7 +103,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
   const [loading, setLoading] = useState(false);
   const [questions, setQuestions] = useState([]);
   const { getFileUrl, getUser, create, findOne, update } = useStrapi();
-  const currentUser = getUser(); //TODO pas bon
+  const currentUser = getUser();
 
   useEffect(() => {
     if (id) return;
