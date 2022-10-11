@@ -46,21 +46,14 @@ const JobSeekerApplications = ({ navigation }) => {
 
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
-  //TODO
-  // eslint-disable-next-line no-unused-vars
   const [jobSeekers, setJobSeekers] = useState([]);
   const currentUser = getUser();
 
   const getAllApplications = async () => {
     setLoading(true);
     await findOne(`/recruiters/job-offers/${params.id}/applications`)
-      .then(response => {
-        console.log(response);
-        setJobSeekers(response);
-      })
-      .catch(e => {
-        console.error(e);
-      })
+      .then(setJobSeekers)
+      .catch(console.error)
       .finally(() => {
         setLoading(false);
       });
