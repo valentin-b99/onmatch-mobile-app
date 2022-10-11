@@ -149,7 +149,7 @@ const ApplicationList = ({ navigation }) => {
               onPress={() =>
                 currentUser?.type === 'job_seeker'
                   ? navigation.navigate('OfferPage', { id: value.jobOffer.id })
-                  : navigation.navigate('JobSeekerApplicationsPage', value.id)}
+                  : navigation.navigate('JobSeekerApplicationsPage', { id: value.id })}
               longPressBottomModalProps={{
                 title: t('bottomModalTitle'),
                 buttons: [

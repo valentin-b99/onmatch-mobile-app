@@ -76,7 +76,7 @@ const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
             {jobOffer?.title}
           </Text>
           <Text style={styles.subtitle}>
-            {jobOffer?.company.name}
+            {jobOffer?.company?.name}
           </Text>
           <CustomRoundInput
             placeholder={t('search')}
@@ -91,7 +91,7 @@ const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
               lastName={value.user.userInformation.lastName}
               avatar={value.user.userInformation.avatar}
               profession={value.user.userInformation.title}
-              skills={value.user.userSkills}
+              skills={value.user.userSkills.map(us => us.skill)}
               status={value.user.status}
               onPress={() => navigation.navigate('CvPage', {
                 userId: value.user.userInformation.id,
