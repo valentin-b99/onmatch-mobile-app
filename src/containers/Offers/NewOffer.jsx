@@ -145,7 +145,7 @@ const NewOffer = ({ navigation }) => {
       type="wave"
       medium
       backButton
-      avatar={getFileUrl(currentUser?.avatar, 'avatar')}
+      avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       onPressAvatar={() => navigation.navigate('ProfilePage')}
       scrollable
       loading={loading}

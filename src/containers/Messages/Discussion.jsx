@@ -216,7 +216,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId, recipient } 
                       isMe={message.userId === currentUser.id}
                       status="disconnected" // TODO
                       uri={message.userId === currentUser.id
-                        ? getFileUrl(currentUser.avatar, 'avatar')
+                        ? getFileUrl(currentUser.userInformation.avatar, 'avatar')
                         : recipient.userInformation.avatar
                       }
                     />

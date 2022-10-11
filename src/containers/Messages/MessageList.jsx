@@ -62,7 +62,7 @@ const MessageList = ({ navigation }) => {
   return (
     <Layout
       large
-      avatar={getFileUrl(currentUser?.avatar, 'avatar')}
+      avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       onPressAvatar={() => navigation.navigate('ProfilePage')}
       backButton
       scrollable

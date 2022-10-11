@@ -370,7 +370,6 @@ export default {
     asc: 'Ordre croissant',
     desc: 'Ordre décroissant',
     filter: 'Filtre',
-    filterBy: 'Filtrer par',
   },
   profilePage: {
     welcomeOnYourProfile: 'Bienvenue sur ton profil !',

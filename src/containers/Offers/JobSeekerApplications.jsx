@@ -67,7 +67,7 @@ const JobSeekerApplications = ({ navigation }) => {
     <Layout
       backButton
       large
-      avatar={getFileUrl(currentUser?.avatar, 'avatar')}
+      avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       loading={loading}
       onPressAvatar={() => navigation.navigate('ProfilePage')}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>

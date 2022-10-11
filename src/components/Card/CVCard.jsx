@@ -141,7 +141,7 @@ const CVCard = ({
             {skills.slice(0, 5).map(skill => (
               <SkillCard
                 key={skill.id}
-                img={getFileUrl(skill.logo, 'skill')}
+                img={getFileUrl(skill.icon, 'skill')}
                 size="small"
               />
             ))}

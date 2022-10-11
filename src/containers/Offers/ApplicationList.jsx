@@ -118,7 +118,7 @@ const ApplicationList = ({ navigation }) => {
   return (
     <Layout
       large
-      avatar={getFileUrl(currentUser?.avatar, 'avatar')}
+      avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       loading={loading}
       onPressAvatar={() => navigation.navigate('ProfilePage')}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
@@ -143,7 +143,7 @@ const ApplicationList = ({ navigation }) => {
               key={value.id}
               t={t}
               title={currentUser?.type === 'job_seeker' ? value.jobOffer.title : value.title}
-              logo={getFileUrl('value.company.logo', 'company')}
+              logo={getFileUrl(value.jobOffer?.company?.logo ?? value.company?.logo, 'company')}
               status={currentUser?.type === 'job_seeker' ? value.status : 'none'}
               date={value.updatedAt}
               onPress={() =>
