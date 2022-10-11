@@ -149,7 +149,7 @@ const JobSeekerOfferContent = ({ data }) => {
       <View style={styles.headerWrapper}>
         <View style={styles.header}>
           <View style={[styles.userAvatarWrapper, isSmall && styles.userAvatarWrapperSmall]}>
-            <Image source={{ uri: getFileUrl(data.user.avatar, 'avatar') }} style={styles.userAvatar} />
+            <Image source={{ uri: getFileUrl(data.user.userInformation.avatar, 'avatar') }} style={styles.userAvatar} />
           </View>
           <View>
             <Text style={[styles.userName, isSmall && styles.userNameSmall]}>
