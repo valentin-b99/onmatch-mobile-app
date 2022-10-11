@@ -106,13 +106,6 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
   const [loading, setLoading] = useState(false);
   const [questions, setQuestions] = useState([]);
 
-  useEffect(() => {
-    if (userId) return;
-
-    alert(t('errorNoId'));
-    navigation.navigate('HomePage');
-  }, [userId]);
-
   const getInfoCv = async (endpoint, id) => {
     try {
       setLoading(true);
@@ -171,6 +164,9 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
   useEffect(async () => {
     if (me) {
       await getInfoCv('/job-seekers', 'me');
+    } else if (!userId) {
+      alert(t('errorNoId'));
+      navigation.navigate('HomePage');
     } else {
       await getInfoCv('/recruiters/cvs', userId);
     }

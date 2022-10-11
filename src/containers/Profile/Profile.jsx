@@ -168,7 +168,7 @@ const Profile = ({ navigation }) => {
                 icon="eye"
                 label={t('cv')}
                 navigateTo="CvPage"
-                navigationParams={{ me: true, userId: currentUser.id }}
+                navigationParams={{ me: true }}
               />
             )}
             <ProfileIconButton icon="shield" label={t('subscription')} navigateTo="TODO" />
