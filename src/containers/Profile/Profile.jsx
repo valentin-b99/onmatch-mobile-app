@@ -112,12 +112,12 @@ const Profile = ({ navigation }) => {
     }
   };
 
-  const lastJobSeekerApplications = useMemo(() =>
+  const lastJobSeekerApplication = useMemo(() =>
     currentUser?.jobSeekerApplications?.length
       && currentUser.jobSeekerApplications[currentUser.jobSeekerApplications.length - 1]
   , [currentUser?.jobSeekerApplications]);
 
-  const lastRecruiterJobOffers = useMemo(() =>
+  const lastRecruiterJobOffer = useMemo(() =>
     currentUser?.recruiterJobOffers?.length
       && currentUser.recruiterJobOffers[currentUser.recruiterJobOffers.length - 1]
   , [currentUser?.recruiterJobOffers]);
@@ -188,27 +188,27 @@ const Profile = ({ navigation }) => {
           </View>
 
           {currentUser.type === 'job_seeker' ? (
-            lastJobSeekerApplications ? (
+            lastJobSeekerApplication ? (
               <OfferCard
                 t={t}
-                title={lastJobSeekerApplications.jobOffer.title}
-                logo={getFileUrl(lastJobSeekerApplications.jobOffer.company.logo, 'offer')}
-                date={lastJobSeekerApplications.updatedAt}
-                status={lastJobSeekerApplications.status}
-                onPress={() => alert('coming soon')} // TODO
+                title={lastJobSeekerApplication.jobOffer.title}
+                logo={getFileUrl(lastJobSeekerApplication.jobOffer.company.logo, 'offer')}
+                date={lastJobSeekerApplication.updatedAt}
+                status={lastJobSeekerApplication.status}
+                onPress={() => navigation.navigate('OfferPage', { id: lastJobSeekerApplication.jobOffer.id })}
               />
             ) : (
               <HelperText grey style={{ marginTop: 8 }}>{t('noApplications')}</HelperText>
             )
           ) : (
-            lastRecruiterJobOffers ? (
+            lastRecruiterJobOffer ? (
               <OfferCard
                 t={t}
-                title={lastRecruiterJobOffers.title}
-                logo={getFileUrl(lastRecruiterJobOffers.company.logo, 'offer')}
-                date={lastRecruiterJobOffers.createdAt}
+                title={lastRecruiterJobOffer.title}
+                logo={getFileUrl(lastRecruiterJobOffer.company.logo, 'offer')}
+                date={lastRecruiterJobOffer.createdAt}
                 isRecruiter
-                onPress={() => alert('coming soon')} // TODO
+                onPress={() => navigation.navigate('OfferPage', { id: lastRecruiterJobOffer.id })}
               />
             ) : (
               <HelperText grey style={{ marginTop: 8 }}>{t('noJobOffers')}</HelperText>
@@ -234,7 +234,7 @@ const Profile = ({ navigation }) => {
               lastMessageSentByYou={lastMessage.user.id === currentUser.id}
               lastMessageContent={lastMessage.content}
               lastMessageDate={lastMessage.createdAt}
-              onPress={() => alert('coming soon')} // TODO
+              onPress={() => navigation.navigate('DiscussionPage', { messageRoomId: lastMessageRoom.id })}
             />
           ) : (
             <HelperText grey style={{ marginTop: 8 }}>{t('noMessage')}</HelperText>

@@ -10,8 +10,6 @@ import { useStrapi } from 'hooks/strapi';
 
 import { abbreviateNumber } from 'utils/formatTools';
 
-import jobSeekerConnected from 'mockData/jobSeekerConnected';
-
 import Layout from 'components/Layout/Layout';
 import { STATUS_MAPPING } from 'components/Card/OfferCard';
 import TitleText from 'components/Text/TitleText';
@@ -110,8 +108,6 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const [offer, setOffer] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const offerApplication = jobSeekerConnected.applications.find(a => a.offer_id === id);
-
   const questionPressed = (step, question) => {
     navigation.navigate('RecordPage', {
       step: step,
@@ -130,7 +126,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const getOneApplication = async () => {
     try {
       setLoading(true);
-      const offer = await findOne(`/job-seekers/job-offers/${id}`);
+      const offer = await findOne('/job-seekers/job-offers', id);
 
       setOffer(offer);
       setLoading(false);
@@ -178,18 +174,20 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
         style={{ alignItems: 'center' }}
         subtitleStyle={{ textAlign: 'center' }}
       />
-      <Text style={[styles.headerStatus, STATUS_MAPPING[offer?.status]]}>
-        {offer?.status && t(`common:applicationStatus.${offer?.status}`)}
-      </Text>
+      {offer?.jobSeekerApplications?.[0] && (
+        <Text style={[styles.headerStatus, STATUS_MAPPING[offer.jobSeekerApplications[0].status]]}>
+          {t(`common:applicationStatus.${offer.jobSeekerApplications[0].status}`)}
+        </Text>
+      )}
       <View style={styles.container}>
         <View>
-          {offer?.updatedAt ? (
+          {offer?.jobSeekerApplications?.[0]?.status === 'pre_interview_viewed' ? (
             <Text style={styles.recruiterStatus}>
               {t('recruiterStatusViewedAt', {
                 date: dateFromNow(offer?.updatedAt, t, LONG_DATE_HOUR, true),
               })}
             </Text>
-          ) : offerApplication && (
+          ) : offer?.jobSeekerApplications?.[0] && (
             <Text style={styles.recruiterStatus}>
               {t('recruiterStatusNoViewed')}
             </Text>

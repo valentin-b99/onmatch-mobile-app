@@ -108,13 +108,14 @@ const styles = StyleSheet.create({
 
 const socket = io(Config.api.url);
 
-const Discussion = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
+const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
   const { t } = useTranslation('discussionPage');
   const { findOne, getUser, getFileUrl } = useStrapi();
   const currentUser = getUser();
 
   const [text, setText] = useState('');
   const [messages, setMessages] = useState([]);
+  const [recipient, setRecipient] = useState(null);
   const scrollViewRef = useRef();
 
   const handleBack = () => navigation.goBack();
@@ -134,6 +135,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId, recipient } 
 
   const getMessageRoom = () => {
     findOne('/messages/rooms', messageRoomId).then(res => {
+      setRecipient(res.users.find(u => u.id !== currentUser.id));
       setMessages(res.messages.map(message => ({
         id: message.id,
         msg: message.content,
@@ -189,11 +191,11 @@ const Discussion = ({ navigation, route: { params: { messageRoomId, recipient } 
               <CustomAvatar
                 style={styles.avatar}
                 size="medium"
-                uri={recipient.userInformation.avatar}
+                uri={recipient?.userInformation.avatar}
               />
               <View style={styles.titleDate}>
                 <Text style={styles.title}>
-                  {t('common:fullName', recipient.userInformation)}
+                  {t('common:fullName', recipient?.userInformation)}
                 </Text>
                 {/* TODO Will do it later */}
                 <Text style={styles.activeTime}>{t('activeTwoHoursAgo')}</Text>
@@ -217,7 +219,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId, recipient } 
                       status="disconnected" // TODO
                       uri={message.userId === currentUser.id
                         ? getFileUrl(currentUser.userInformation.avatar, 'avatar')
-                        : recipient.userInformation.avatar
+                        : recipient?.userInformation.avatar
                       }
                     />
                   ))}

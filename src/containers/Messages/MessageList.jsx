@@ -55,9 +55,7 @@ const MessageList = ({ navigation }) => {
     alert('coming soon');
   };
 
-  const handleOpenMessage = (messageRoomId, recipient) => () => {
-    navigation.navigate('DiscussionPage', { messageRoomId: messageRoomId, recipient: recipient });
-  };
+  const handleOpenMessage = messageRoomId => () => navigation.navigate('DiscussionPage', { messageRoomId });
 
   return (
     <Layout
@@ -97,7 +95,7 @@ const MessageList = ({ navigation }) => {
               lastMessageDate={lastMessage.createdAt}
               lastMessageSentByYou={lastMessage && lastMessageReceiver.id === currentUser.id}
               // lastMessageUnread={!lastMessage.readedAt} TODO
-              onPress={handleOpenMessage(messageRoom.id, recipient)}
+              onPress={handleOpenMessage(messageRoom.id)}
               longPressBottomModalProps={{
                 title: t('bottomModalTitle'),
                 buttons: [
