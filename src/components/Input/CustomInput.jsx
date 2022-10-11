@@ -35,12 +35,15 @@ const INPUT_COMPONENT_MAPPING = {
  *                              Available only with the type "text".
  * @param {number} numberOfLines - Define the number of lines of the input.
  *                                 Default: 4
- *                                 Avalable only with the type "text" and multiline "true"
+ *                                 Available only with the type "text" and multiline "true"
  * @param {Function} t - Define the translate method.
  * @param {string} autoCapitalize - Define if you want auto capitalize on the text input
  * @param {string} autoCompleteType - Define if you want auto completeType on the text input
  * @param {string} textContentType - Define the text content type of the text input
  * @param {string} keyboardType - Define the keyboard type of the text input
+ * @param {string} actionIconName - Used for the text type; Define the icon name
+ * @param {string} actionIconColor - Used for the text type; Define the icon color
+ * @param {string} handleOnPressActionIcon - Used for the text type; Define the action of the icon button
  */
 const CustomInput = ({
   type = 'text',
@@ -58,7 +61,9 @@ const CustomInput = ({
   autoCompleteType = 'off',
   textContentType = 'none',
   keyboardType = 'default',
-
+  actionIconName,
+  actionIconColor,
+  handleOnPressActionIcon,
 }) => {
   const [selected, setSelected] = useState(false);
   const [reqError, setReqError] = useState(false);
@@ -104,6 +109,9 @@ const CustomInput = ({
           autoCompleteType={autoCompleteType}
           textContentType={textContentType}
           keyboardType={keyboardType}
+          actionIconName={actionIconName}
+          actionIconColor={actionIconColor}
+          handleOnPressActionIcon={handleOnPressActionIcon}
         />
       </View>
       {!error && reqError && <Text style={inputStyles.errorInput}>{t('common:thisFieldIsRequired')}</Text>}

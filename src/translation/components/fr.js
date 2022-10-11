@@ -413,23 +413,19 @@ export default {
     jobContracts: 'Types de contrats',
     jobPositionTakings: 'Prise de poste',
     salary: 'Salaire',
-
     placeholders: {
       title: 'Développeur Full Stack (H/F)',
       description: '...',
       educationsRequired: 'BAC',
       experiencesRequired: 'Aucune',
     },
-
-    competencesPlaceholder: 'Excel, javascript...',
-    competences: 'Compétences',
-    question1: 'Question 1',
-    question1Placeholder: 'Présentez-vous.',
-    question2: 'Question 2',
-    question2Placeholder: 'Quels sont vos atouts ?',
-    question3: 'Question 3',
-    question3Placeholder: 'Pourquoi vous ?',
-    button: 'Valider',
+    defaultQuestion: {
+      1: 'Présentez-vous.',
+      2: 'Quels sont vos atouts ?',
+      3: 'Pourquoi vous ?',
+    },
+    validate: 'Valider',
+    addQuestion: 'Ajouter une question',
   },
   cv: {
     educations: 'Études',

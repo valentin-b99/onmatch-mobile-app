@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Text, View, StyleSheet, Image } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import 'react-native-get-random-values';
+import { v4 as uuidv4 } from 'uuid';
 
 import { useStrapi } from 'hooks/strapi';
 import { useContainerDimensions } from 'hooks/container';
@@ -48,13 +51,11 @@ const NewOffer = ({ navigation }) => {
     jobContracts: [],
     jobPositionTakings: [],
     jobSalary: [15000, 30000],
-    jobOfferQuestions: [{
-      text: 'Présentez-vous',
-    }, {
-      text: 'Quels sont vos atouts ?',
-    }, {
-      text: 'Pourquoi vous ?',
-    }],
+    jobOfferQuestions: [
+      { uuid: uuidv4(), text: t('defaultQuestion.1') },
+      { uuid: uuidv4(), text: t('defaultQuestion.2') },
+      { uuid: uuidv4(), text: t('defaultQuestion.3') },
+    ],
   });
   const [jobOfferError, setJobOfferError] = useState([]);
   const [jobContracts, setJobContracts] = useState([]);
@@ -77,8 +78,18 @@ const NewOffer = ({ navigation }) => {
     setLoading(false);
   }, []);
 
-  const handleOnChange = key => e => {
-    setJobOffer({ ...jobOffer, [key]: e.nativeEvent.text });
+  const handleOnChange = (key, index = null) => e => {
+    if (index !== null) {
+      const keyArrayCopy = [...jobOffer[key]];
+      keyArrayCopy[index] = { text: e.nativeEvent.text };
+
+      setJobOffer({
+        ...jobOffer,
+        [key]: keyArrayCopy,
+      });
+    } else {
+      setJobOffer({ ...jobOffer, [key]: e.nativeEvent.text });
+    }
     setJobOfferError(jobOfferError.filter(joe => joe !== key));
   };
 
@@ -124,20 +135,29 @@ const NewOffer = ({ navigation }) => {
         experiencesRequired: jobOffer.experiencesRequired,
       },
       jobSalary: jobOffer.jobSalary,
-      jobOfferQuestions: [{
-        text: 'Présentez-vous',
-      }, {
-        text: 'Quels sont vos atouts ?',
-      }, {
-        text: 'Pourquoi vous ?',
-      }], //@todo put question 1 2 3
+      jobOfferQuestions: jobOffer.jobOfferQuestions,
       jobContracts: jobOffer.jobContracts,
       jobPositionTakings: jobOffer.jobPositionTakings,
       skills: userSkills,
     })
-      .then(() => {
-        navigation.navigate('HomePage');
-      });
+      .then(() => navigation.navigate('HomePage'));
+  };
+
+  const handleAddQuestion = () => {
+    setJobOffer({
+      ...jobOffer,
+      jobOfferQuestions: [
+        ...jobOffer.jobOfferQuestions,
+        { uuid: uuidv4(), text: '' },
+      ],
+    });
+  };
+
+  const handleRemoveQuestion = uuid => () => {
+    setJobOffer({
+      ...jobOffer,
+      jobOfferQuestions: jobOffer.jobOfferQuestions.filter(joq => joq.uuid !== uuid),
+    });
   };
 
   return (
@@ -268,39 +288,29 @@ const NewOffer = ({ navigation }) => {
           </Text>
           <Text style={{ color: COLORS.RED }}>*</Text>
         </View>
-        <CustomInput
-          type="text"
-          label={t('question1')}
-          placeholder={t('question1Placeholder')}
-          value={jobOffer.questions1}
-          onChange={handleOnChange('jobOfferQuestions')}
-          required
-          t={t}
-        />
-        <CustomInput
-          type="text"
-          label={t('question2')}
-          placeholder={t('question2Placeholder')}
-          style={{ marginTop: 25 }}
-          value={jobOffer.questions2}
-          onChange={handleOnChange('questions2')}
-          required
-          t={t}
-        />
-        <CustomInput
-          type="text"
-          label={t('question3')}
-          placeholder={t('question3Placeholder')}
-          style={{ marginTop: 25, marginBottom: 25 }}
-          value={jobOffer.questions3}
-          onChange={handleOnChange('questions3')}
-          required
-          t={t}
-        />
-        <CustomButton
-          // TODO: ameliorer le margin
-          onPress={handleSubmit}>
-          {t('button')}
+        {jobOffer.jobOfferQuestions.map((jobOfferQuestion, index) => (
+          <CustomInput
+            key={jobOfferQuestion.uuid}
+            type="text"
+            label={t('common:questionNumber', { number: index + 1 })}
+            value={jobOfferQuestion.text}
+            onChange={handleOnChange('jobOfferQuestions', index)}
+            required
+            t={t}
+            actionIconName="trash-can"
+            handleOnPressActionIcon={handleRemoveQuestion(jobOfferQuestion.uuid)}
+          />
+        ))}
+        <CustomButton invertColor onPress={handleAddQuestion}>
+          <MaterialCommunityIcons
+            name="plus"
+            color={COLORS.BLUE}
+            size={20}
+          />
+          {t('addQuestion')}
+        </CustomButton>
+        <CustomButton onPress={handleSubmit}>
+          {t('validate')}
         </CustomButton>
       </View>
     </Layout>

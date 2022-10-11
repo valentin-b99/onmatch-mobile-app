@@ -1,9 +1,11 @@
 import React from 'react';
-import { TextInput } from 'react-native';
+import { TextInput, View } from 'react-native';
 
 import COLORS from 'constants/colors';
 
 import inputStyles from '../inputStyles';
+import CustomTouchableOpacity from '../../TouchableOpacity/CustomTouchableOpacity';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 const NormalInput = ({
   value,
@@ -17,22 +19,36 @@ const NormalInput = ({
   autoCompleteType = 'off',
   textContentType = 'none',
   keyboardType = 'default',
+  actionIconName,
+  actionIconColor = COLORS.DARK_GREY,
+  handleOnPressActionIcon,
 }) => (
-  <TextInput
-    style={inputStyles.inputInput}
-    value={value}
-    onChange={onChange}
-    placeholder={placeholder}
-    onFocus={handleFocus}
-    onBlur={handleBlur}
-    selectionColor={COLORS.BLUE_LIGHT}
-    multiline={multiline}
-    numberOfLines={multiline ? numberOfLines : 1}
-    autoCapitalize={autoCapitalize}
-    autoCompleteType={autoCompleteType}
-    textContentType={textContentType}
-    keyboardType={keyboardType}
-  />
+  <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+    <TextInput
+      style={inputStyles.inputInput}
+      value={value}
+      onChange={onChange}
+      placeholder={placeholder}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
+      selectionColor={COLORS.BLUE_LIGHT}
+      multiline={multiline}
+      numberOfLines={multiline ? numberOfLines : 1}
+      autoCapitalize={autoCapitalize}
+      autoCompleteType={autoCompleteType}
+      textContentType={textContentType}
+      keyboardType={keyboardType}
+    />
+    {actionIconName && handleOnPressActionIcon && (
+      <CustomTouchableOpacity onPress={handleOnPressActionIcon}>
+        <MaterialCommunityIcons
+          name={actionIconName}
+          color={actionIconColor}
+          size={20}
+        />
+      </CustomTouchableOpacity>
+    )}
+  </View>
 );
 
 export default NormalInput;

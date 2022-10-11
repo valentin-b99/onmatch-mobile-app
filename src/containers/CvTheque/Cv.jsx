@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import 'react-native-get-random-values';
 import { v4 as uuidv4 } from 'uuid';
 
 import COLORS from 'constants/colors';
