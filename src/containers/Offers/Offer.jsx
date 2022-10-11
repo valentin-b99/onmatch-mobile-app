@@ -112,7 +112,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
 
   const offerApplication = jobSeekerConnected.applications.find(a => a.offer_id === id);
 
-  const questionPressed = (step, question, applicationId) => {
+  const questionPressed = (step, question) => {
     navigation.navigate('RecordPage', {
       step: step,
       question: question,
@@ -268,7 +268,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
               number={i + 1}
               onPress={() => {
                 currentUser?.type === 'job_seeker'
-                  ? questionPressed(i + 1, { id, text }, offer.id)
+                  ? questionPressed(i + 1, { id, text })
                   : () => null;
               }}
             >
