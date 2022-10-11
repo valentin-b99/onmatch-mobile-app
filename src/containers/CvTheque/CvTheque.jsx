@@ -63,7 +63,7 @@ const CvTheque = ({ navigation }) => {
 
   return (
     <Layout large avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')} scrollable loading={loading}>
-      {visible && <FilterOverlay onExit={() => setVisible(false)} exit={visible} />}
+      {visible && <FilterOverlay onExit={() => setVisible(false)} />}
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t('title')}

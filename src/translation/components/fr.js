@@ -370,6 +370,15 @@ export default {
     asc: 'Ordre croissant',
     desc: 'Ordre décroissant',
     filter: 'Filtre',
+    job: 'Poste',
+    city: 'Ville',
+    placeHolder: {
+      job: 'Commercial, développeur...',
+      city: 'Marseille, Montpellier...',
+    },
+    distance: 'Distance:',
+    experienceYears: 'Année d\'expérience professionelle',
+    showResult: 'Afficher les résultats',
   },
   profilePage: {
     welcomeOnYourProfile: 'Bienvenue sur ton profil !',
@@ -421,16 +430,6 @@ export default {
     question3: 'Question 3',
     question3Placeholder: 'Pourquoi vous ?',
     button: 'Valider',
-  },
-  filterPage: {
-    what: 'Quoi:',
-    showResult: 'Afficher les résultats',
-    where: 'Où:',
-    distance: 'Distance:',
-    experienceYears: 'Année d\'expérience professionelle',
-    lessThanThreeKm: 'À moins de 3km',
-    citiesPlaceholder: 'Marseille, Montpellier, etc..',
-    jobPlaceHolder: 'Commercial, développeur, etc..',
   },
   cv: {
     educations: 'Études',
