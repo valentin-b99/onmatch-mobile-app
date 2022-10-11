@@ -1,11 +1,11 @@
 import React from 'react';
 import { TextInput, View } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 
 import inputStyles from '../inputStyles';
 import CustomTouchableOpacity from '../../TouchableOpacity/CustomTouchableOpacity';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 const NormalInput = ({
   value,
