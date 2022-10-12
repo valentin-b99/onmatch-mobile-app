@@ -9,23 +9,17 @@ import Header from 'components/Header/Header';
 import CustomButton from 'components/Button/CustomButton';
 import TitleText from 'components/Text/TitleText';
 import HelperText from 'components/Text/HelperText';
-import TextButton from 'components/Button/TextButton';
 
 const styles = StyleSheet.create({
   container: {
-    justifyContent: 'space-between',
+    justifyContent: 'space-around',
   },
   content: {
     marginTop: 40,
     marginBottom: 40,
   },
-  skip: {
-    marginTop: 20,
-    alignSelf: 'center',
-  },
 });
 
-// TODO: add api for login
 const CreateCvChoice = ({ navigation }) => {
   const { t } = useTranslation('createCvChoicePage');
   const container = useContainerDimensions();
@@ -39,7 +33,6 @@ const CreateCvChoice = ({ navigation }) => {
     <Layout
       type="tiltedOval"
       hideNavbar
-      backButton
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
         <Header subtitle={t('subtitle')} margin />
@@ -61,16 +54,11 @@ const CreateCvChoice = ({ navigation }) => {
                 </Text>
               </Text>
             </CustomButton>
-            <CustomButton
-              onPress={() => navigation.navigate('JobSeeker/AccountInformations/CreateCV/MandatoryInfoPage')}
-            >
+            <CustomButton onPress={() => navigation.navigate('UserInformationPage')}>
               {t('createCv')}
             </CustomButton>
           </View>
         </View>
-        <TextButton style={styles.skip}>
-          {t('skipStep')}
-        </TextButton>
       </View>
     </Layout>
   );

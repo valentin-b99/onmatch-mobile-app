@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
-import { useRoute } from '@react-navigation/native';
 
 import COLORS from 'constants/colors';
 
@@ -38,31 +37,26 @@ const styles = StyleSheet.create({
   },
 });
 
-const JobSeekerApplications = ({ navigation }) => {
+const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
   const { t } = useTranslation('jobSeekerApplications');
   const container = useContainerDimensions();
-  const { params } = useRoute();
-  const { findOne, getUrl, getUser } = useStrapi();
+  const { findOne, getFileUrl, getUser } = useStrapi();
 
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
-  //TODO
-  // eslint-disable-next-line no-unused-vars
-  const [jobSeekers, setJobSeekers] = useState([]);
+  const [jobOffer, setJobOffer] = useState(null);
+  const [jobSeekerApplications, setJobSeekerApplications] = useState([]);
   const currentUser = getUser();
 
   const getAllApplications = async () => {
     setLoading(true);
-    await findOne('/recruiter/job-offers/applications/', params.id)
-      .then(response => {
-        setJobSeekers(response);
-      })
-      .catch(e => {
-        console.error(e);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+    await findOne('/recruiters/job-offers', id)
+      .then(setJobOffer)
+      .catch(console.error);
+    await findOne(`/recruiters/job-offers/${id}/applications`)
+      .then(setJobSeekerApplications)
+      .catch(console.error);
+    setLoading(false);
   };
 
   useEffect(async () => {
@@ -73,38 +67,35 @@ const JobSeekerApplications = ({ navigation }) => {
     <Layout
       backButton
       large
-      avatar={getUrl(currentUser?.avatar?.[0]?.url)}
+      avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       loading={loading}
       onPressAvatar={() => navigation.navigate('ProfilePage')}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <View>
           <Text style={styles.title}>
-            {params.title}
+            {jobOffer?.title}
           </Text>
           <Text style={styles.subtitle}>
-            {params.company.name}
+            {jobOffer?.company?.name}
           </Text>
           <CustomRoundInput
             placeholder={t('search')}
             value={search}
             onChangeText={setSearch}
-            // onBlur={onRefresh}
             style={styles.searchBar}
           />
-          {jobSeekers && jobSeekers.map(value => (
+          {jobSeekerApplications?.map(value => (
             <CVCard
-              key={value.id}
-              firstName={value.user.firstName}
-              lastName={value.user.lastName}
-              avatar={value.user.avatar}
-              profession={value.user.title}
-              skills={value.user.skills}
-              status={value.status}
+              key={value.user.userInformation.id}
+              firstName={value.user.userInformation.firstName}
+              lastName={value.user.userInformation.lastName}
+              avatar={value.user.userInformation.avatar}
+              profession={value.user.userInformation.title}
+              skills={value.user.userSkills.map(us => us.skill)}
+              status={value.user.status}
               onPress={() => navigation.navigate('CvPage', {
-                id: value.user.id,
-                me: false,
-                jobApplication: true,
-                jobApplicationId: params.id,
+                userId: value.user.userInformation.id,
+                jobOfferId: id,
               })}
               longPressBottomModalProps={{
                 title: t('bottomModalTitle'),
@@ -127,8 +118,8 @@ const JobSeekerApplications = ({ navigation }) => {
             />
           ))}
         </View>
-        <CustomButton style={styles.button}>
-          {t('modify')}
+        <CustomButton style={styles.button} onPress={() => navigation.navigate('OfferPage', { id })}>
+          {t('common:viewOffer')}
         </CustomButton>
       </View>
     </Layout>

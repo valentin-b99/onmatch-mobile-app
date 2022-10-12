@@ -1,9 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import 'react-native-get-random-values';
+import { v4 as uuidv4 } from 'uuid';
 
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
+
+import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import TitleText from 'components/Text/TitleText';
@@ -13,8 +17,6 @@ import CustomAvatar from 'components/Avatar/CustomAvatar';
 import CustomCard from 'components/Card/CustomCard';
 import QuestionCardApplication from 'components/Card/QuestionCard/QuestionCardApplication';
 import CustomButton from 'components/Button/CustomButton';
-
-import { useStrapi } from 'hooks/strapi';
 
 const styles = StyleSheet.create({
   container: {
@@ -95,30 +97,25 @@ const styles = StyleSheet.create({
   },
 });
 
-const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicationId } } }) => {
+const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
   const { t } = useTranslation('cv');
+  const { getFileUrl, getUser, create, findOne, update } = useStrapi();
   const currentUser = getUser();
 
   const [cvInformations, setCvInformations] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [questions, setQuestions] = useState([false, null]);
-
-  const { getUrl, getUser, create, findOne } = useStrapi();
-
-  useEffect(() => {
-    if (id) return;
-
-    alert(t('errorNoId'));
-    navigation.navigate('HomePage');
-  }, [id]);
+  const [questions, setQuestions] = useState([]);
 
   const getInfoCv = async (endpoint, id) => {
     try {
       setLoading(true);
       const result = await findOne(endpoint, id);
-      if (jobApplication) {
-        const { questions } = await findOne('/job-seeker/job-offers/', jobApplicationId);
-        setQuestions([true, questions]);
+      if (jobOfferId) {
+        const { jobOfferQuestions } = await findOne(
+          `/${me ? 'job-seekers' : 'recruiters'}/job-offers`,
+          jobOfferId
+        );
+        setQuestions(jobOfferQuestions);
       }
       setCvInformations(result);
       setLoading(false);
@@ -129,33 +126,49 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
 
   const questionPressed = (step, question, applicationId) => {
     navigation.navigate('RecordPage', {
-      step: step,
-      question: question,
-      applicationId: applicationId,
+      step,
+      question,
+      applicationId,
     });
   };
 
   const handleSendTo = async () => {
     try {
-      await create('message-rooms', {
-        uuid: id.toString() + '-' + currentUser.user.id.toString(),
+      await create('/messages/rooms', {
+        uuid: uuidv4(),
         users: [
-          id,
-          currentUser.user.id,
+          userId,
+          currentUser.userInformation.id,
         ],
       }).then(() => {
         navigation.navigate('MessageListPage');
       });
     } catch (e) {
-      navigation.navigate('MessageListPage');
+      alert('Error while creating a message room');
+    }
+  };
+
+  const handleRefuse = async () => {
+    try {
+      await update(
+        '/recruiters/job-offers/applications',
+        cvInformations?.jobSeekerApplications.find(jsa => jsa.jobOffer.id === jobOfferId)?.id
+        , { status: 'refused' }
+      );
+      navigation.navigate('HomePage');
+    } catch (e) {
+      alert('Error while refusing');
     }
   };
 
   useEffect(async () => {
     if (me) {
-      await getInfoCv('job-seeker', 'me');
+      await getInfoCv('/job-seekers', 'me');
+    } else if (!userId) {
+      alert(t('errorNoId'));
+      navigation.navigate('HomePage');
     } else {
-      await getInfoCv('recruiter/cvs', id);
+      await getInfoCv('/recruiters/cvs', userId);
     }
   }, []);
 
@@ -170,19 +183,19 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
       <View style={styles.container}>
         <View style={styles.header}>
           <CustomAvatar
-            uri={getUrl(cvInformations?.avatar)}
+            uri={getFileUrl(cvInformations?.userInformation?.avatar, 'avatar')}
             size="large"
-            editable={me}
-            onPress={() => alert('coming soon')}
           />
           <Text style={styles.headerTitle}>
-            {t('common:fullName', { firstName: cvInformations?.firstName, lastName: cvInformations?.lastName })}
+            {t('common:fullName', cvInformations?.userInformation)}
           </Text>
-          <Text style={styles.headerCompany}>{`${cvInformations?.title}, ${cvInformations?.city}`}</Text>
+          <Text style={styles.headerCompany}>
+            {`${cvInformations?.userInformation.title}, ${cvInformations?.userInformation.city}`}
+          </Text>
         </View>
         <View>
           <TitleText style={styles.title}>{t('educations')}</TitleText>
-          {cvInformations?.cv.educations.map(education => (
+          {cvInformations?.educations.map(education => (
             <CustomCard key={education.id}>
               {Object.entries(education).map(([key, value]) => (
                 <View key={key} style={styles.detail}>
@@ -201,7 +214,7 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
             </CustomCard>
           ))}
           <TitleText style={styles.title}>{t('experiences')}</TitleText>
-          {cvInformations?.cv.experiences.map(experience => (
+          {cvInformations?.experiences.map(experience => (
             <CustomCard key={experience.id}>
               {Object.entries(experience).map(([key, value]) => (
                 <View key={key} style={styles.detail}>
@@ -221,52 +234,49 @@ const Cv = ({ navigation, route: { params: { id, me, jobApplication, jobApplicat
                           <Text style={styles.detailName}>Description:</Text>
                           <Text>{value}</Text>
                         </View>
-                      )
-                      }
+                      )}
                     </>
-                  )
-                  }
+                  )}
                 </View>
               ))}
             </CustomCard>
           ))}
           <TitleText style={styles.title}>{t('skills')}</TitleText>
           <View style={styles.skills}>
-            {cvInformations?.cv.skills.map(skill => (
+            {cvInformations?.userSkills.map(userSkill => (
               <SkillCard
-                key={skill.id}
-                img={getUrl(skill.logo)}
-                title={skill.name}
-                subtitle={skill.detail}
+                key={userSkill.id}
+                img={getFileUrl(userSkill.skill.icon, 'skill')}
+                title={t(`common:skills.${userSkill.skill.name}`).replace('skills.', '')}
+                subtitle={userSkill.isCommon && t('common:commonSkill')}
                 size="normal"
                 style={styles.skill}
               />
             ))}
           </View>
-          {questions[0] && <View style={{ marginBottom: 70 }}>
-            <TitleText style={styles.title}>Pré-entretien</TitleText>
-            {questions[1]?.map(({ id, text }, i) => (
-              <QuestionCardApplication
-                key={id}
-                t={t}
-                number={i + 1}
-                onPress={() => {
-                  questionPressed(i + 1, { id, text }, id);
-                }}
-              >
-                {text}
-              </QuestionCardApplication>
-            ))}
-            <CustomButton
-              onPress={handleSendTo}>
-              {t('sendMessageTo', { name: cvInformations?.firstName })}
-            </CustomButton>
-            <CustomButton
-              invertColor
-              onPress={() => null}>
-              {t('refuse', { name: cvInformations?.firstName })}
-            </CustomButton>
-          </View>}
+          {!!questions.length && (
+            <View style={{ marginBottom: 70 }}>
+              <TitleText style={styles.title}>Pré-entretien</TitleText>
+              {questions.map(({ id, text }, i) => (
+                <QuestionCardApplication
+                  key={id}
+                  t={t}
+                  number={i + 1}
+                  onPress={() => {
+                    questionPressed(i + 1, { id, text }, id);
+                  }}
+                >
+                  {text}
+                </QuestionCardApplication>
+              ))}
+              <CustomButton onPress={handleSendTo}>
+                {t('sendMessageTo', { name: cvInformations?.userInformation.firstName })}
+              </CustomButton>
+              <CustomButton invertColor onPress={handleRefuse}>
+                {t('refuse', { name: cvInformations?.userInformation.firstName })}
+              </CustomButton>
+            </View>
+          )}
         </View>
       </View>
     </Layout>

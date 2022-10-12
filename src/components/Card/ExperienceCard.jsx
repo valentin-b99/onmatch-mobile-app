@@ -1,30 +1,27 @@
 import React from 'react';
+import moment from 'moment';
 import { StyleSheet, Text, View } from 'react-native';
 
 import COLORS from 'constants/colors';
 
-import CustomAvatar from 'components/Avatar/CustomAvatar';
 import CustomCard from './CustomCard';
 
 const styles = StyleSheet.create({
-  topLine: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    alignItems: 'center',
+  cardMarginTop: {
+    marginTop: 15,
   },
-  details: {
-    marginLeft: 14,
-    flex: 1,
-  },
-  name: {
+  title: {
     fontSize: 16,
     fontWeight: 'bold',
     color: COLORS.DARK_GREY,
     marginBottom: 3,
   },
-  titleAndDetails: {
+  details: {
     fontSize: 12,
     color: COLORS.BLACK,
+  },
+  small: {
+    fontSize: 9,
   },
 });
 
@@ -32,10 +29,6 @@ const styles = StyleSheet.create({
  * This is the card of details experiences for job seeker
  *
  * @param {Function} t - Define the translate method.
- * @param {string} company - Define if the name of the enterprise.
- * @param {string} avatar - Define the avatar'sof the enterprise.
- * @param {string} title - Define the content text of the experience.
- * @param {string} city - Define the date of when the last message was sent.
  * @param {Function} onPress - Define the action of the card when it press.
  * @param {object} longPressBottomModalProps - Define if long time press display a bottom modal and
  *                                             define also the props of the modal. (Same as Custom Card props)
@@ -46,33 +39,61 @@ const styles = StyleSheet.create({
  *                                                onPress: this method get one param: "handleClose" to close the modal
  *                                              ]
  *                                             }
+ * @param {string} title - Define the title of the experience.
+ * @param {string} description - Define the description of the experience.
+ * @param {string} company - Define the company of the experience.
+ * @param {string} isCurrent - Define if the experience is the current one.
+ * @param {string} city - Define the city of the school experience.
+ * @param {string} country - Define the country of the school experience.
+ * @param {string} fromDate - Define the start date of the experience.
+ * @param {string} toDate - Define the end date of the experience.
  */
 const ExperienceCard = ({
   t,
-  company,
-  avatar,
-  title,
-  city,
   onPress,
-  education = false,
   longPressBottomModalProps,
+  title,
+  description,
+  company,
+  isCurrent,
+  city,
+  country,
+  fromDate,
+  toDate,
 }) => (
-  <CustomCard t={t} onPress={onPress} longPressBottomModalProps={longPressBottomModalProps}>
-    <View style={styles.topLine}>
-      {!education && <CustomAvatar uri={avatar} />}
-      <View style={styles.details}>
-        <Text style={styles.name}>
-          {company}
-        </Text>
-        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.titleAndDetails}>
-          {title}
-        </Text>
-        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.titleAndDetails}>
-          {city}
-        </Text>
-      </View>
-    </View>
-  </CustomCard>
+  <View style={styles.cardMarginTop}>
+    <CustomCard
+      t={t}
+      onPress={onPress}
+      longPressBottomModalProps={longPressBottomModalProps}
+      longPressBottomModalIcon="trash"
+    >
+      <Text style={styles.title}>
+        {title}
+        {isCurrent && (
+          <Text style={styles.small}>
+            &nbsp;
+            {t('common:parenthesis', { text: t('actual') })}
+          </Text>
+        )}
+      </Text>
+      <Text ellipsizeMode="tail" style={styles.details}>
+        {company}
+      </Text>
+      <Text numberOfLines={1} ellipsizeMode="tail" style={styles.details}>
+        {description}
+      </Text>
+      <Text numberOfLines={1} ellipsizeMode="tail" style={styles.details}>
+        {t('common:address', { city, country })}
+      </Text>
+      <Text ellipsizeMode="tail" style={styles.details}>
+        {t('common:fromDateToDate', {
+          fromDate: moment(fromDate).format(t('common:dateFormat.shortDateOnly')),
+          toDate: moment(toDate).format(t('common:dateFormat.shortDateOnly')),
+        })}
+      </Text>
+    </CustomCard>
+  </View>
 );
 
 export default ExperienceCard;

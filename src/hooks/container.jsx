@@ -40,11 +40,12 @@ export const useContainerDimensions = () => {
 
   const [viewHeight, setViewHeight] = useState('auto');
 
-  const height = WINDOW.height
-    - insets.top
-    - insets.bottom
-    - CONTAINER_MARGIN_BOTTOM
-    - (navbarDisplay ? NAVBAR_HEIGHT : 0);
+  const insetsAddition = insets.top
+    + insets.bottom
+    + CONTAINER_MARGIN_BOTTOM
+    + (navbarDisplay ? NAVBAR_HEIGHT : 0);
+
+  const height = WINDOW.height - insetsAddition;
   const heightWithTopElements = height - TOP_ELEMENTS_HEIGHT - TOP_ELEMENTS_MARGIN_TOP - TOP_ELEMENTS_MARGIN_BOTTOM;
 
   return {
@@ -52,13 +53,14 @@ export const useContainerDimensions = () => {
     heightFull: height,
     heightWithTopElements,
     height: viewHeight,
-    handleOnLayout: (e, force = false) => {
-      if (viewHeight !== 'auto' && !force) return;
+    insets: insetsAddition,
+    handleOnLayout: e => {
+      if (viewHeight !== 'auto') return;
 
       if (heightWithTopElements > e.nativeEvent.layout.height) {
         setViewHeight(heightWithTopElements);
       } else {
-        setViewHeight(e.nativeEvent.layout.height + (navbarDisplay && !force ? NAVBAR_HEIGHT : 0));
+        setViewHeight(e.nativeEvent.layout.height + (navbarDisplay ? NAVBAR_HEIGHT : 0));
       }
     },
   };

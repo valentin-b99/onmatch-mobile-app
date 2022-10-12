@@ -96,7 +96,7 @@ const CVCard = ({
   longPressBottomModalProps,
 }) => {
   const { t } = useTranslation('common');
-  const { getUrl } = useStrapi();
+  const { getFileUrl } = useStrapi();
 
   const getStatusIcon = status => {
     switch (status) {
@@ -117,11 +117,12 @@ const CVCard = ({
 
   return (
     <CustomCard
+      t={t}
       onPress={onPress}
       longPressBottomModalProps={longPressBottomModalProps}
     >
       <View style={styles.topLine}>
-        <CustomAvatar uri={getUrl(avatar)} />
+        <CustomAvatar uri={getFileUrl(avatar, 'avatar')} />
         <View style={styles.details}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <View style={{ flexDirection: 'column' }}>
@@ -140,7 +141,7 @@ const CVCard = ({
             {skills.slice(0, 5).map(skill => (
               <SkillCard
                 key={skill.id}
-                img={getUrl(skill.logo)}
+                img={getFileUrl(skill.icon, 'skill')}
                 size="small"
               />
             ))}

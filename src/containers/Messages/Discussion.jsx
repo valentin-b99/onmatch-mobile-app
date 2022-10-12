@@ -108,14 +108,15 @@ const styles = StyleSheet.create({
 
 const socket = io(Config.api.url);
 
-const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
-  const { t } = useTranslation('myDiscussionPage');
-  const { findOne, getUser, getUrl } = useStrapi();
+const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
+  const { t } = useTranslation('discussionPage');
+  const { findOne, getUser, getFileUrl } = useStrapi();
   const currentUser = getUser();
-  const scrollViewRef = useRef();
 
   const [text, setText] = useState('');
   const [messages, setMessages] = useState([]);
+  const [recipient, setRecipient] = useState(null);
+  const scrollViewRef = useRef();
 
   const handleBack = () => navigation.goBack();
 
@@ -125,7 +126,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
     }
 
     socket.emit('sendMessage', {
-      userId: currentUser.user.id,
+      userId: currentUser.id,
       message: text,
       roomId: messageRoomId,
     });
@@ -133,14 +134,15 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
   };
 
   const getMessageRoom = () => {
-    findOne('message-rooms', messageRoomId).then(res => {
+    findOne('/messages/rooms', messageRoomId).then(res => {
+      setRecipient(res.users.find(u => u.id !== currentUser.id));
       setMessages(res.messages.map(message => ({
         id: message.id,
         msg: message.content,
-        userId: message.user,
-        updated_at: message.updated_at,
+        userId: message.user.id,
+        updatedAt: message.updatedAt,
       })));
-    }).catch(() => alert('an error occured'));
+    }).catch(() => alert('getMessageRoom error'));
   };
 
   const handleOnChangeText = txt => {
@@ -158,7 +160,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
         id: message.id,
         msg: message.message,
         userId: message.user,
-        updated_at: message.updated_at,
+        updatedAt: message.updatedAt,
       };
       setMessages(messages => [...messages, newMessage]);
     });
@@ -189,11 +191,11 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
               <CustomAvatar
                 style={styles.avatar}
                 size="medium"
-                uri={recipient.avatar}
+                uri={recipient?.userInformation.avatar}
               />
               <View style={styles.titleDate}>
                 <Text style={styles.title}>
-                  {t('common:fullName', recipient)}
+                  {t('common:fullName', recipient?.userInformation)}
                 </Text>
                 {/* TODO Will do it later */}
                 <Text style={styles.activeTime}>{t('activeTwoHoursAgo')}</Text>
@@ -213,11 +215,11 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
                     <MessageBubble
                       key={message.id}
                       message={message.msg}
-                      isMe={message.userId === currentUser.user.id}
+                      isMe={message.userId === currentUser.id}
                       status="disconnected" // TODO
-                      uri={message.userId === currentUser.user.id
-                        ? getUrl(currentUser.avatar[0].url)
-                        : recipient.avatar
+                      uri={message.userId === currentUser.id
+                        ? getFileUrl(currentUser.userInformation.avatar, 'avatar')
+                        : recipient?.userInformation.avatar
                       }
                     />
                   ))}
@@ -253,4 +255,4 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
   );
 };
 
-export default Mydiscussion;
+export default Discussion;

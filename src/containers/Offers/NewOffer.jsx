@@ -1,226 +1,316 @@
 import React, { useState, useEffect } from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import { Text, View, StyleSheet, Image } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import 'react-native-get-random-values';
+import { v4 as uuidv4 } from 'uuid';
 
 import { useStrapi } from 'hooks/strapi';
 import { useContainerDimensions } from 'hooks/container';
-import Colors from 'constants/colors';
+import COLORS from 'constants/colors';
+import WINDOW from 'constants/window';
 
+import TitleText from 'components/Text/TitleText';
 import Layout from 'components/Layout/Layout';
 import Header from 'components/Header/Header';
 import CustomInput from 'components/Input/CustomInput';
 import CustomCheckbox from 'components/Checkbox/CustomCheckbox';
 import CustomMultiSlider from 'components/Slider/CustomSlider';
 import CustomButton from 'components/Button/CustomButton';
-import CustomPickerMultiple from 'components/Picker/CustomPickerMultiple';
-import RequiredFields from '../../components/Text/RequiredFields';
+import RequiredFields from 'components/Text/RequiredFields';
+import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
+import SkillCard from 'components/Card/SkillCard';
+import HelperText from 'components/Text/HelperText';
+import CustomPicker from 'components/Picker/CustomPicker';
+import CustomBottomModal from 'components/Modal/CustomBottomModal';
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: 80,
-    paddingBottom: 50,
+    marginTop: WINDOW.height * 0.18,
   },
-  mandatoryFields: {
+  skills: {
     flexDirection: 'row',
-    marginBottom: 25,
-  },
-  title: {
-    fontWeight: 'bold',
-    marginTop: 25,
+    flexWrap: 'wrap',
+    justifyContent: 'space-evenly',
+    marginTop: 20,
   },
 });
 
 const NewOffer = ({ navigation }) => {
   const { t } = useTranslation('newOfferPage');
-  const { getUser, getUrl, find, create } = useStrapi();
-  const [contractsDesired, setContractsDesired] = useState([]);
+  const { getUser, getFileUrl, find, create } = useStrapi();
   const container = useContainerDimensions();
-  const [skills, setSkills] = useState(null);
-  const [mySkills, setMySkills] = useState([]);
   const currentUser = getUser();
 
-  useEffect(async () => {
-    try {
-      const jobContracts = await find('/job-contracts');
-      const skills = await find('/skills');
-      let tabSkills = [];
-      skills.map(skill => {
-        tabSkills.push({
-          id: skill.id,
-          item: skill.name,
-        });
-      });
-      setSkills(tabSkills);
-      setContractsDesired(jobContracts);
-    } catch (e) {
-      console.error(e);
-      alert('An error occured.');
-    }
-  }, []);
-
-
-  const [info, setInfo] = useState({
-    ...contractsDesired?.reduce((acc, k) => ({ ...acc, [k]: false }), {}),
+  const [loading, setLoading] = useState(true);
+  const [jobOffer, setJobOffer] = useState({
     title: '',
     description: '',
-    questions1: '',
-    questions2: '',
-    questions3: '',
-    skills: [],
-    salary: [15000, 30000],
+    educationsRequired: '',
+    experiencesRequired: '',
+    jobContracts: [],
+    jobPositionTakings: [],
+    jobSalary: [15000, 30000],
+    jobOfferQuestions: [
+      { uuid: uuidv4(), text: t('defaultQuestion.1') },
+      { uuid: uuidv4(), text: t('defaultQuestion.2') },
+      { uuid: uuidv4(), text: t('defaultQuestion.3') },
+    ],
+  });
+  const [jobOfferError, setJobOfferError] = useState([]);
+  const [jobContracts, setJobContracts] = useState([]);
+  const [jobPositionTakings, setJobPositionTakings] = useState([]);
+  const [skills, setSkills] = useState([]);
+  const [userSkills, setUserSkills] = useState([]);
+  const [userSkillEdition, setUserSkillEdition] = useState(null);
+
+  useEffect(async () => {
+    setLoading(true);
+
+    const _jobContracts = await find('/jobs/contracts');
+    setJobContracts(_jobContracts);
+
+    const _jobPositionTakings = await find('/jobs/position-takings');
+    setJobPositionTakings(_jobPositionTakings);
+
+    const _skills = await find('/skills');
+    setSkills(_skills);
+    setLoading(false);
+  }, []);
+
+  const handleOnChange = (key, index = null) => e => {
+    if (index !== null) {
+      const keyArrayCopy = [...jobOffer[key]];
+      keyArrayCopy[index] = { text: e.nativeEvent.text };
+
+      setJobOffer({
+        ...jobOffer,
+        [key]: keyArrayCopy,
+      });
+    } else {
+      setJobOffer({ ...jobOffer, [key]: e.nativeEvent.text });
+    }
+    setJobOfferError(jobOfferError.filter(joe => joe !== key));
+  };
+
+  const handleChangeCheckbox = (key, item) => () => {
+    setJobOffer({
+      ...jobOffer,
+      [key]: jobOffer[key].some(jok => jok.id === item.id)
+        ? jobOffer[key].filter(jok => jok.id !== item.id)
+        : [...jobOffer[key], item],
+    });
+  };
+
+  const handleChangeSalary = values => setJobOffer({
+    ...jobOffer,
+    jobSalary: values,
   });
 
-  const handleChangeCheckbox = key => () => {
-    setInfo({
-      ...info,
-      [key]: !info[key],
-    });
-  };
+  const pickerItems = skills
+    .filter(skill => !userSkills.some(us => us.id === skill.id))
+    .map(skill => ({
+      label: t(`common:skills.${skill.name}`).replace('skills.', ''),
+      value: skill.id,
+      icon: () => <Image source={{ uri: getFileUrl(skill.icon, 'skill') }} style={{ width: 30, height: 30 }} />,
+    }));
 
-  const handleOnChange = key => e => setInfo({ ...info, [key]: e.nativeEvent.text });
-  const handleOnSkillChange = key => {
-    setMySkills(key);
-    setInfo({ ...info, skills: Object.values(key) });
-  };
+  const handleOnSelectSkill = item => setUserSkills([...userSkills, skills.find(skill => skill.id === item.value)]);
 
-  const handleChangeSlider = key => values => {
-    setInfo({
-      ...info,
-      [key]: values,
-    });
+  const handleEditSkill = skill => () => setUserSkillEdition(skill);
+
+  const handleCloseBottomModal = () => setUserSkillEdition(null);
+
+  const handleDeleteUserSkill = () => {
+    setUserSkills(userSkills.filter(us => us.id !== userSkillEdition.id));
+    setUserSkillEdition(null);
   };
 
   const handleSubmit = async () => {
-    const req = {
-      job_offer: {
-        title: info.title,
-        description: info.description,
-        educations_required: '',
-        experiences_required: '',
+    create('/recruiters/job-offers', {
+      jobOffer: {
+        description: jobOffer.description,
+        title: jobOffer.title,
+        educationsRequired: jobOffer.educationsRequired,
+        experiencesRequired: jobOffer.experiencesRequired,
       },
-      job_contracts: [
-        {
-          job_contract: 1, //@TODO WTF ????
-        },
-      ],
-      position_takings: [],
-      job_salaries: [],
-      skills: info.skills,
-      questions: [
-        {
-          text: info?.questions1 || 'Présentez-vous',
-        },
-        {
-          text: info?.questions2 || 'Quels sont vos atouts ?',
-        },
-        {
-          text: info?.questions3 || 'Pourquoi nous ?',
-        },
-        //@todo add as many as question that user want with a limit
-      ],
-    };
+      jobSalary: jobOffer.jobSalary,
+      jobOfferQuestions: jobOffer.jobOfferQuestions,
+      jobContracts: jobOffer.jobContracts,
+      jobPositionTakings: jobOffer.jobPositionTakings,
+      skills: userSkills,
+    })
+      .then(() => navigation.navigate('HomePage'));
+  };
 
-    try {
-      await create('/recruiter/job-offers', req);
-      navigation.navigate('HomePage');
-    } catch (e) {
-      console.error(e);
-      alert('An error occured.');
-    }
+  const handleAddQuestion = () => {
+    setJobOffer({
+      ...jobOffer,
+      jobOfferQuestions: [
+        ...jobOffer.jobOfferQuestions,
+        { uuid: uuidv4(), text: '' },
+      ],
+    });
+  };
+
+  const handleRemoveQuestion = uuid => () => {
+    setJobOffer({
+      ...jobOffer,
+      jobOfferQuestions: jobOffer.jobOfferQuestions.filter(joq => joq.uuid !== uuid),
+    });
   };
 
   return (
-    <Layout type="wave" medium backButton avatar={getUrl(currentUser?.avatar?.[0]?.url)} scrollable>
-      <Header subtitle={t('jobOffer')} helper={t('postJobOffer')} />
-      {/* @todo remove this height */}
-      <View style={[styles.container, { height: 1350 }]} onLayout={container.handleOnLayout}>
-        <View style={styles.mandatoryFields}>
-          <RequiredFields t={t} />
-        </View>
+    <Layout
+      type="wave"
+      medium
+      backButton
+      avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
+      onPressAvatar={() => navigation.navigate('ProfilePage')}
+      scrollable
+      loading={loading}
+    >
+      <Header subtitle={t('subtitle')} helper={t('helper')} />
+      <View
+        style={[styles.container, { height: '100%', marginBottom: 70 }]}
+        onLayout={container.handleOnLayout}
+      >
+        <RequiredFields t={t} />
         <CustomInput
           type="text"
           label={t('title')}
-          placeholder={t('title')}
-          value={info.title}
+          placeholder={t('placeholders.title')}
+          value={jobOffer.title}
           onChange={handleOnChange('title')}
           required
           t={t}
+          error={jobOfferError.some(joe => joe === 'title') && t('common:thisFieldIsRequired')}
         />
-        <View style={[styles.mandatoryFields, styles.title]}>
-          <Text>{t('type')}</Text>
-          <Text style={{ color: Colors.RED }}>*</Text>
-        </View>
-        {contractsDesired?.map(value => (
-          <CustomCheckbox
-            key={value?.id}
-            title={t(`common:contracts.${value?.name}`)}
-            checked={info[value?.name]}
-            onPress={handleChangeCheckbox(value?.name)}
-          />
-        ))}
-        <View style={[styles.mandatoryFields, styles.title]}>
-          <Text>{t('salary')}</Text>
-          <Text style={{ color: Colors.RED }}>*</Text>
-        </View>
-        <CustomMultiSlider values={info.salary} onChange={handleChangeSlider} minValue={15000} maxValue={30000} />
-        {skills && <CustomPickerMultiple
-          t={t}
-          label={t('competences')}
-          options={skills}
-          selectedValues={mySkills}
-          onValueChange={handleOnSkillChange}
-        />}
         <CustomInput
           type="text"
-          style={{ marginTop: 25 }}
           label={t('description')}
-          placeholder={t('descriptionPlaceholder')}
-          multiline
-          t={t}
-          value={info.description}
+          placeholder={t('placeholders.description')}
+          value={jobOffer.description}
           onChange={handleOnChange('description')}
           required
+          t={t}
+          error={jobOfferError.some(joe => joe === 'description') && t('common:thisFieldIsRequired')}
+        />
+        <CustomInput
+          type="text"
+          label={t('educationsRequired')}
+          placeholder={t('placeholders.educationsRequired')}
+          value={jobOffer.educationsRequired}
+          onChange={handleOnChange('educationsRequired')}
+          required
+          t={t}
+        />
+        <CustomInput
+          type="text"
+          label={t('experiencesRequired')}
+          placeholder={t('placeholders.experiencesRequired')}
+          value={jobOffer.experiencesRequired}
+          onChange={handleOnChange('experiencesRequired')}
+          required
+          t={t}
+        />
+        <View style={{ marginBottom: 20 }}>
+          <View>
+            <View style={styles.skills}>
+              {userSkills.map(skill => (
+                <CustomTouchableOpacity key={skill.id} onPress={handleEditSkill(skill)}>
+                  <SkillCard
+                    img={getFileUrl(skill.icon, 'skill')}
+                    title={t(`common:skills.${skill.name}`).replace('skills.', '')}
+                  />
+                </CustomTouchableOpacity>
+              ))}
+            </View>
+            {!userSkills.length && (
+              <HelperText grey style={{ marginBottom: 20 }}>{t('createCvSkillsPage:onSkillNeededAtLeast')}</HelperText>
+            )}
+            <CustomPicker
+              placeholder={t('createCvSkillsPage:addSkill')}
+              items={pickerItems}
+              onSelectItem={handleOnSelectSkill}
+              searchable
+              dropDownContainerStyle={{ backgroundColor: '#fff' }}
+            />
+          </View>
+          <CustomBottomModal
+            t={t}
+            title={t('createCvSkillsPage:whatDoYouWant', {
+              skill: t(`common:skills.${userSkillEdition?.name}`).replace('skills.', ''),
+            })}
+            buttons={[
+              {
+                text: t('common:delete'),
+                squared: true,
+                onPress: handleDeleteUserSkill,
+              },
+            ]}
+            onCancelPress={handleCloseBottomModal}
+            isVisible={!!userSkillEdition}
+          />
+        </View>
+        <TitleText>{t('jobContracts')}</TitleText>
+        {jobContracts.map(jobContract => (
+          <CustomCheckbox
+            key={jobContract.id}
+            title={t(`common:contracts.${jobContract.name}`)}
+            checked={jobOffer.jobContracts.some(jc => jc.id === jobContract.id)}
+            onPress={handleChangeCheckbox('jobContracts', jobContract)}
+          />
+        ))}
+        <TitleText>{t('jobPositionTakings')}</TitleText>
+        {jobPositionTakings.map(jobPositionTaking => (
+          <CustomCheckbox
+            key={jobPositionTaking.id}
+            title={t(`common:jobPositionTakings.${jobPositionTaking.name}`)}
+            checked={jobOffer.jobPositionTakings.some(jpt => jpt.id === jobPositionTaking.id)}
+            onPress={handleChangeCheckbox('jobPositionTakings', jobPositionTaking)}
+          />
+        ))}
+        <TitleText>{t('salary')}</TitleText>
+        <CustomMultiSlider
+          onChange={handleChangeSalary}
+          values={jobOffer.jobSalary}
+          minValue={4000}
+          maxValue={100000}
+          displayValues
+          displayValuesFormat="abbreviateNumber"
+          displaySuffixValues={t('common:moneySymbol')}
         />
         <View style={[styles.mandatoryFields, styles.title]}>
           <Text>
             {t('preInterView')}
             {' '}
           </Text>
-          <Text style={{ color: Colors.RED }}>*</Text>
+          <Text style={{ color: COLORS.RED }}>*</Text>
         </View>
-        <CustomInput
-          type="text"
-          label={t('question1')}
-          placeholder={t('question1Placeholder')}
-          value={info.questions1}
-          onChange={handleOnChange('questions1')}
-          required
-          t={t}
-        />
-        <CustomInput
-          type="text"
-          label={t('question2')}
-          placeholder={t('question2Placeholder')}
-          style={{ marginTop: 25 }}
-          value={info.questions2}
-          onChange={handleOnChange('questions2')}
-          required
-          t={t}
-        />
-        <CustomInput
-          type="text"
-          label={t('question3')}
-          placeholder={t('question3Placeholder')}
-          style={{ marginTop: 25, marginBottom: 25 }}
-          value={info.questions3}
-          onChange={handleOnChange('questions3')}
-          required
-          t={t}
-        />
-        <CustomButton
-          // TODO: ameliorer le margin
-          onPress={handleSubmit}>
-          {t('button')}
+        {jobOffer.jobOfferQuestions.map((jobOfferQuestion, index) => (
+          <CustomInput
+            key={jobOfferQuestion.uuid}
+            type="text"
+            label={t('common:questionNumber', { number: index + 1 })}
+            value={jobOfferQuestion.text}
+            onChange={handleOnChange('jobOfferQuestions', index)}
+            required
+            t={t}
+            actionIconName="trash-can"
+            handleOnPressActionIcon={handleRemoveQuestion(jobOfferQuestion.uuid)}
+          />
+        ))}
+        <CustomButton invertColor onPress={handleAddQuestion}>
+          <MaterialCommunityIcons
+            name="plus"
+            color={COLORS.BLUE}
+            size={20}
+          />
+          {t('addQuestion')}
+        </CustomButton>
+        <CustomButton onPress={handleSubmit}>
+          {t('validate')}
         </CustomButton>
       </View>
     </Layout>

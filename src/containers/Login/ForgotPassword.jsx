@@ -25,7 +25,6 @@ const styles = StyleSheet.create({
   },
 });
 
-// TODO: add api for login
 const ForgotPassword = ({ navigation }) => {
   const { t } = useTranslation('forgotPasswordPage');
   const container = useContainerDimensions();

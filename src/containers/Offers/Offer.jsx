@@ -5,9 +5,10 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
+
 import { useStrapi } from 'hooks/strapi';
+
 import { abbreviateNumber } from 'utils/formatTools';
-import jobSeekerConnected from 'mockData/jobSeekerConnected';
 
 import Layout from 'components/Layout/Layout';
 import { STATUS_MAPPING } from 'components/Card/OfferCard';
@@ -101,19 +102,17 @@ const styles = StyleSheet.create({
 
 const Offer = ({ navigation, route: { params: { id } } }) => {
   const { t } = useTranslation('offerPage');
-  const { findOne, getUrl, getUser } = useStrapi();
+  const { findOne, getFileUrl, getUser } = useStrapi();
   const currentUser = getUser();
 
   const [offer, setOffer] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const offerApplication = jobSeekerConnected.applications.find(a => a.offer_id === id);
-
-  const questionPressed = (step, question, applicationId) => {
+  const questionPressed = (step, question) => {
     navigation.navigate('RecordPage', {
       step: step,
       question: question,
-      applicationId: applicationId,
+      applicationId: id,
     });
   };
 
@@ -127,7 +126,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const getOneApplication = async () => {
     try {
       setLoading(true);
-      const offer = await findOne('/job-seeker/job-offers', id);
+      const offer = await findOne('/job-seekers/job-offers', id);
 
       setOffer(offer);
       setLoading(false);
@@ -140,7 +139,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   const getOneOffer = async () => {
     try {
       setLoading(true);
-      const offer = await findOne('/recruiter/job-offers', id);
+      const offer = await findOne('/recruiters/job-offers', id);
       setOffer(offer);
       setLoading(false);
     } catch (e) {
@@ -160,7 +159,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
   return (
     <Layout
       type="wave"
-      avatar={getUrl(currentUser?.avatar?.[0]?.url)}
+      avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       onPressAvatar={() => alert('coming soon')}
       backButton
       medium
@@ -175,25 +174,27 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
         style={{ alignItems: 'center' }}
         subtitleStyle={{ textAlign: 'center' }}
       />
-      <Text style={[styles.headerStatus, STATUS_MAPPING[offer?.status]]}>
-        {offer?.status && t(`common:applicationStatus.${offer?.status}`)}
-      </Text>
+      {offer?.jobSeekerApplications?.[0] && (
+        <Text style={[styles.headerStatus, STATUS_MAPPING[offer.jobSeekerApplications[0].status]]}>
+          {t(`common:applicationStatus.${offer.jobSeekerApplications[0].status}`)}
+        </Text>
+      )}
       <View style={styles.container}>
         <View>
-          {offer?.updated_at ? (
+          {offer?.jobSeekerApplications?.[0]?.status === 'pre_interview_viewed' ? (
             <Text style={styles.recruiterStatus}>
               {t('recruiterStatusViewedAt', {
-                date: dateFromNow(offer?.updated_at, t, LONG_DATE_HOUR, true),
+                date: dateFromNow(offer?.updatedAt, t, LONG_DATE_HOUR, true),
               })}
             </Text>
-          ) : offerApplication && (
+          ) : offer?.jobSeekerApplications?.[0] && (
             <Text style={styles.recruiterStatus}>
               {t('recruiterStatusNoViewed')}
             </Text>
           )}
           <View style={styles.companyInfo}>
             <View style={styles.companyLogoWrapper}>
-              <Image source={{ uri: getUrl(offer?.company?.logo?.url) }} style={styles.companyLogo} />
+              <Image source={{ uri: getFileUrl(offer?.company?.logo, 'company') }} style={styles.companyLogo} />
             </View>
             <View style={{ flex: 1, justifyContent: 'center' }}>
               <Text style={styles.companyCity}>
@@ -205,45 +206,68 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
               </Text>
             </View>
           </View>
-          <TitleText style={styles.title}>{t('jobDescription')}</TitleText>
-          <HelperText>{offer?.description}</HelperText>
           <TitleText style={styles.title}>{t('jobDetails')}</TitleText>
-
-          {offer && Object.entries(offer?.details).slice(0, 3).map(([key, values]) => (
-            <View key={values.id} style={styles.detail}>
-              <Text style={styles.detailName}>
-                {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.${key}`) })}
-              </Text>
-              {/* TODO translate */}
-              {values.map(value => value.name ? (
-                <Label key={value}>{value.name}</Label>
-              ) : (
-                <Label key={value}>
-                  {t('common:salary', { min: abbreviateNumber(value.min), max: abbreviateNumber(value.max) })}
-                </Label>
-              ))}
-            </View>
-          ))}
+          {offer?.jobSalary && <View style={styles.detail}>
+            <Text style={styles.detailName}>
+              {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.jobSalary`) })}
+            </Text>
+            <Label>
+              {t('common:salary', {
+                min: abbreviateNumber(offer.jobSalary.min),
+                max: abbreviateNumber(offer.jobSalary.max),
+              })}
+            </Label>
+          </View>}
+          {offer?.jobContracts && <View style={styles.detail}>
+            <Text style={styles.detailName}>
+              {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.jobContracts`) })}
+            </Text>
+            {offer && offer.jobContracts.map(contract => <Label key={contract.id}>{contract.name}</Label>)}
+          </View>}
+          {offer?.jobPositionTakings && <View style={styles.detail}>
+            <Text style={styles.detailName}>
+              {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.jobPositionTakings`) })}
+            </Text>
+            {offer?.jobPositionTakings.map(jobPositionTaking => (
+              <Label key={jobPositionTaking.id}>{jobPositionTaking.name}</Label>
+            ))}
+          </View>}
+          {offer?.experiencesRequired && <View style={styles.detail}>
+            <Text style={styles.detailName}>
+              {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.experiences`) })}
+            </Text>
+            {<Label>{offer.experiencesRequired}</Label>}
+          </View>}
+          {offer?.educationsRequired && <View style={styles.detail}>
+            <Text style={styles.detailName}>
+              {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.educations`) })}
+            </Text>
+            {<Label>{offer.educationsRequired}</Label>}
+          </View>}
           <TitleText style={styles.title}>{t('jobSkills')}</TitleText>
           <View style={styles.skills}>
-            {offer?.job_skills.map(skill => (
+            {offer?.skills.map(skill => (
               <SkillCard
                 key={skill.id}
-                img={getUrl(skill.icon.url)}
-                title={skill.name}
+                img={getFileUrl(skill.icon, 'skill')}
+                title={t(`common:skills.${skill.name}`).replace('skills.', '')}
                 size="normal"
                 style={styles.skill}
               />
             ))}
           </View>
+          <TitleText style={styles.title}>{t('jobDescription')}</TitleText>
+          <HelperText>{offer?.description}</HelperText>
           <TitleText style={styles.title}>{t('preInterview')}</TitleText>
-          {offer?.questions.map(({ id, text }, i) => (
+          {offer?.jobOfferQuestions.map(({ id, text }, i) => (
             <QuestionCardApplication
               key={id}
               t={t}
               number={i + 1}
               onPress={() => {
-                questionPressed(i + 1, { id, text }, offer.id);
+                currentUser?.type === 'job_seeker'
+                  ? questionPressed(i + 1, { id, text })
+                  : () => null;
               }}
             >
               {text}

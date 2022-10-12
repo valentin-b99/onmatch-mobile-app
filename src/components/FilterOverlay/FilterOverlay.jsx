@@ -7,7 +7,6 @@ import COLORS from 'constants/colors';
 import CustomScrollView from 'components/ScrollView/CustomScrollView';
 import IconButton from 'components/Button/IconButton';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
-import CustomPicker from 'components/Picker/CustomPicker';
 import CustomButton from 'components/Button/CustomButton';
 import FilterButton from './FilterButton';
 
@@ -48,7 +47,7 @@ const WORK_DISTANCES = [
 
 const FilterOverlay = ({ onExit }) => {
   const window = useWindowDimensions();
-  const { t } = useTranslation('filterPage');
+  const { t } = useTranslation('cvThequePage');
 
   return (
     <View style={[styles.container, { height: window.height, width: window.width }]}>
@@ -60,21 +59,17 @@ const FilterOverlay = ({ onExit }) => {
       </View>
       <CustomScrollView>
         <View style={{ paddingHorizontal: 15, marginBottom: 15 }}>
-          <Text style={{ marginBottom: 15, fontWeight: 'bold' }}>{t('what')}</Text>
-          <CustomRoundInput placeholder={t('jobPlaceholder')} />
+          <Text style={{ marginBottom: 15, fontWeight: 'bold' }}>{t('job')}</Text>
+          <CustomRoundInput placeholder={t('placeholder.job')} />
         </View>
         <View style={{ paddingHorizontal: 15, marginBottom: 15 }}>
-          <Text style={{ marginBottom: 15, fontWeight: 'bold' }}>{t('where')}</Text>
-          <CustomRoundInput placeholder={t('citiesPlaceholder')} />
+          <Text style={{ marginBottom: 15, fontWeight: 'bold' }}>{t('city')}</Text>
+          <CustomRoundInput placeholder={t('placeholder.city')} />
         </View>
         <View style={{ paddingHorizontal: 15, marginBottom: 15 }}>
-          <Text style={{ marginBottom: 15, fontWeight: 'bold' }}>{t('distance')}</Text>
-          <CustomPicker
-            placeholder={t('lessThanThreeKm')}
-            options={WORK_DISTANCES.map(workDistance => ({
-              label: t(`workDistances:${workDistance}`),
-              value: workDistance,
-            }))}
+          <FilterButton
+            title={t('distance')}
+            options={WORK_DISTANCES.map(workDistance => t(`workDistances:${workDistance}`))}
           />
         </View>
         <FilterButton
