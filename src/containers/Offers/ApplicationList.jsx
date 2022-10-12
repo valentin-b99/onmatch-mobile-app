@@ -75,7 +75,6 @@ const ApplicationList = ({ navigation }) => {
   };
 
   useEffect(async () => {
-    setLoading(true);
     let result;
     if (currentUser.type === 'job_seeker') {
       result = await getApplications();
@@ -84,7 +83,7 @@ const ApplicationList = ({ navigation }) => {
     }
     setOffers(result);
     setLoading(false);
-  }, []);
+  }, [search]);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -120,13 +119,17 @@ const ApplicationList = ({ navigation }) => {
       large
       avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       loading={loading}
-      onPressAvatar={() => navigation.navigate('ProfilePage')}>
+      onPressAvatar={() => navigation.navigate('ProfilePage')}
+    >
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t(currentUser?.type === 'job_seeker' ? 'titleJobSeeker' : 'titleRecruiter')}
         </Text>
         <CustomRoundInput
-          placeholder={t(currentUser?.type === 'job_seeker' ? 'titleJobSeeker' : 'titleRecruiter')}
+          placeholder={t(currentUser?.type === 'job_seeker'
+            ? 'jobSeekerSearchPlaceholder'
+            : 'recruiterSearchPlaceholder')
+          }
           value={search}
           onChangeText={setSearch}
           onBlur={onRefresh}

@@ -49,6 +49,8 @@ const FilterOverlay = ({ onExit }) => {
   const window = useWindowDimensions();
   const { t } = useTranslation('cvThequePage');
 
+  // TODO filter in api
+
   return (
     <View style={[styles.container, { height: window.height, width: window.width }]}>
       <View style={styles.topBar}>

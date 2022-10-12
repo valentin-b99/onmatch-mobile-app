@@ -320,7 +320,7 @@ export default {
   },
   messageListPage: {
     title: 'Mes messages',
-    searchPlaceholder: 'Rechercher un message',
+    searchPlaceholder: 'Rechercher une personne',
     bottomModalTitle: 'Que voulez-vous faire ?',
     bottomModalDeleteButton: 'Seulement supprimer ce message',
     bottomModalDeleteAndReportButton: 'Supprimer et signaler ce message',
@@ -335,6 +335,8 @@ export default {
     bottomModalTitle: 'Que voulez-vous faire ?',
     bottomModalDeleteButton: 'Seulement supprimer cette candidature',
     bottomModalDeleteAndReportButton: 'Supprimer et signaler cette candidature',
+    jobSeekerSearchPlaceholder: 'Rechercher une candidature',
+    recruiterSearchPlaceholder: 'Rechercher une offre d\'emplois',
   },
   offerPage: {
     jobDescription: 'Description du poste',
