@@ -38,6 +38,7 @@ const CvTheque = ({ navigation }) => {
 
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [search, setSearch] = useState('');
   const [cvInformations, setCvInformations] = useState([]);
 
@@ -51,12 +52,13 @@ const CvTheque = ({ navigation }) => {
     }
   };
 
-  useEffect(() => {
-    onRefresh();
-  }, []);
-
   const onRefresh = useCallback(async () => {
-    setLoading(true);
+    setRefreshing(true);
+    await getCvs();
+    setRefreshing(false);
+  }, [search]);
+
+  useEffect(async () => {
     await getCvs();
     setLoading(false);
   }, [search]);
@@ -82,7 +84,7 @@ const CvTheque = ({ navigation }) => {
         </View>
         <CustomScrollView refreshControl={
           <RefreshControl
-            refreshing={loading}
+            refreshing={refreshing}
             onRefresh={onRefresh}
           />
         }>

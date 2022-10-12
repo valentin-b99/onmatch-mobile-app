@@ -214,7 +214,7 @@ const NewOffer = ({ navigation }) => {
           required
           t={t}
         />
-        <View style={{ marginBottom: 20 }}>
+        <View style={{ marginBottom: 20, zIndex: 1 }}>
           <View>
             <View style={styles.skills}>
               {userSkills.map(skill => (
@@ -234,7 +234,6 @@ const NewOffer = ({ navigation }) => {
               items={pickerItems}
               onSelectItem={handleOnSelectSkill}
               searchable
-              dropDownContainerStyle={{ backgroundColor: '#fff' }}
             />
           </View>
           <CustomBottomModal

@@ -24,7 +24,6 @@ const styles = StyleSheet.create({
   },
 });
 
-//@TODO Change API call to just take room of user
 const MessageList = ({ navigation }) => {
   const { t } = useTranslation('messageListPage');
   const container = useContainerDimensions();
@@ -35,11 +34,10 @@ const MessageList = ({ navigation }) => {
   const [search, setSearch] = useState('');
 
   useEffect(async () => {
-    setLoading(true);
-    const messageRooms = await find('/messages/rooms'); // TODO add search
+    const messageRooms = await find('/messages/rooms', { search });
     await updateUser({ messageRooms });
     setLoading(false);
-  }, []);
+  }, [search]);
 
   // eslint-disable-next-line no-unused-vars
   const handleDeleteMessage = messageRoomId => () => {
