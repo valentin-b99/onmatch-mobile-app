@@ -90,7 +90,7 @@ const MessageList = ({ navigation }) => {
               t={t}
               firstName={recipient.userInformation.firstName}
               lastName={recipient.userInformation.lastName}
-              avatar={recipient.userInformation.avatar}
+              avatar={getFileUrl(recipient.userInformation.avatar, 'avatar')}
               lastMessageContent={lastMessage.content}
               lastMessageDate={lastMessage.createdAt}
               lastMessageSentByYou={lastMessage && lastMessageReceiver.id === currentUser.id}
