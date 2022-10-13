@@ -67,6 +67,13 @@ const styles = StyleSheet.create({
   bottomText: {
     fontWeight: '500',
   },
+  topContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    width: '100%',
+    marginBottom: 20,
+  },
 });
 
 const Profile = ({ navigation }) => {
@@ -141,9 +148,12 @@ const Profile = ({ navigation }) => {
     <Layout type="wave" large scrollable loading={loading}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <View style={styles.header}>
-          <Text style={styles.text}>
-            {t('welcomeOnYourProfile')}
-          </Text>
+          <View style={styles.topContainer}>
+            <Text style={styles.text}>
+              {t('welcomeOnYourProfile')}
+            </Text>
+            <ProfileIconButton icon="gear" Library={FontAwesome} navigateTo="SettingsPage" />
+          </View>
           <View style={{ alignItems: 'center' }}>
             <CustomAvatar
               uri={getFileUrl(currentUser.userInformation?.avatar, 'avatar')}
@@ -162,7 +172,7 @@ const Profile = ({ navigation }) => {
             </Text>
           </View>
           <View style={styles.buttonBox}>
-            <ProfileIconButton icon="gear" Library={FontAwesome} label={t('settings')} navigateTo="SettingsPage" />
+            {/* <ProfileIconButton icon="gear" Library={FontAwesome} label={t('settings')} navigateTo="SettingsPage" /> */}
             {currentUser.type === 'job_seeker' && (
               <ProfileIconButton
                 icon="eye"

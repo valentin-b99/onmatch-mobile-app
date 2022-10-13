@@ -18,7 +18,7 @@ const ProfileIconButton = ({ Library, icon, label, navigateTo, navigationParams 
       name={icon}
       Library={Library}
       color={COLORS.WHITE}
-      size="normal"
+      size="small"
       label={label}
       onPress={handleNavigate}
     />
