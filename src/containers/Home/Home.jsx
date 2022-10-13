@@ -315,14 +315,14 @@ const Home = ({ navigation }) => {
 
   const handleButtonLike = useCallback(direction => () => {
     if (direction === 0) {
-      Animated.timing(swipe.x, {
-        toValue: direction * 500,
+      Animated.timing(swipe.y, {
+        toValue: -1 * 700,
         duration: 400,
         useNativeDriver: true,
       }).start(handleSuperlike);
     } else {
-      Animated.timing(swipe.y, {
-        toValue: (direction - 1) * 700,
+      Animated.timing(swipe.x, {
+        toValue: direction * 500,
         duration: 400,
         useNativeDriver: true,
       }).start(handleLike(direction));
@@ -378,7 +378,7 @@ const Home = ({ navigation }) => {
             name="thumbs-down"
             Library={FontAwesome}
             backgroundColor={COLORS.RED}
-            onPress={handleLike(-1)}
+            onPress={handleButtonLike(-1)}
             buttonSize={45}
             iconSize={22}
             style={{ transform: [{ scaleX: -1 }] }}
@@ -396,7 +396,7 @@ const Home = ({ navigation }) => {
             name="thumbs-up"
             Library={FontAwesome}
             backgroundColor={COLORS.GREEN}
-            onPress={handleLike(1)}
+            onPress={handleButtonLike(1)}
             buttonSize={45}
             iconSize={22}
           />
