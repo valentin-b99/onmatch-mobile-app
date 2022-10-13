@@ -75,7 +75,6 @@ const MessageList = ({ navigation }) => {
           style={styles.searchBar}
         />
         {currentUser.messageRooms?.map(messageRoom => {
-
           const lastMessage = messageRoom.messages.length
             && messageRoom.messages[messageRoom.messages.length - 1];
 
@@ -90,7 +89,7 @@ const MessageList = ({ navigation }) => {
               lastName={recipient.userInformation.lastName}
               avatar={getFileUrl(recipient.userInformation.avatar, 'avatar')}
               lastMessageContent={lastMessage.content}
-              lastMessageDate={lastMessage.createdAt}
+              lastMessageDate={lastMessage.createdAt || messageRoom.createdAt}
               lastMessageSentByYou={lastMessage && lastMessageReceiver.id === currentUser.id}
               // lastMessageUnread={!lastMessage.readedAt} TODO
               onPress={handleOpenMessage(messageRoom.id)}

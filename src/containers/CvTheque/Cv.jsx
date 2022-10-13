@@ -136,12 +136,9 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
     try {
       await create('/messages/rooms', {
         uuid: uuidv4(),
-        users: [
-          userId,
-          currentUser.userInformation.id,
-        ],
-      }).then(() => {
-        navigation.navigate('MessageListPage');
+        users: [userId],
+      }).then(messageRoom => {
+        navigation.navigate('DiscussionPage', { messageRoomId: messageRoom.id });
       });
     } catch (e) {
       alert('Error while creating a message room');
