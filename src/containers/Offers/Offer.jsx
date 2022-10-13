@@ -44,6 +44,8 @@ const styles = StyleSheet.create({
   headerStatus: {
     fontSize: 20,
     fontWeight: '700',
+    textAlign: 'center',
+    marginBottom: 10,
   },
   recruiterStatus: {
     fontSize: 12,
@@ -174,13 +176,13 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
         style={{ alignItems: 'center' }}
         subtitleStyle={{ textAlign: 'center' }}
       />
-      {offer?.jobSeekerApplications?.[0] && (
-        <Text style={[styles.headerStatus, STATUS_MAPPING[offer.jobSeekerApplications[0].status]]}>
-          {t(`common:applicationStatus.${offer.jobSeekerApplications[0].status}`)}
-        </Text>
-      )}
       <View style={styles.container}>
         <View>
+          {offer?.jobSeekerApplications?.[0] && (
+            <Text style={[styles.headerStatus, STATUS_MAPPING[offer.jobSeekerApplications[0].status]]}>
+              {t(`common:applicationStatus.${offer.jobSeekerApplications[0].status}`)}
+            </Text>
+          )}
           {offer?.jobSeekerApplications?.[0]?.status === 'pre_interview_viewed' ? (
             <Text style={styles.recruiterStatus}>
               {t('recruiterStatusViewedAt', {

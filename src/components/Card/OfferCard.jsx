@@ -14,7 +14,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   smallText: {
-    fontSize: 10,
+    fontSize: 14,
     fontWeight: 'bold',
     color: COLORS.DARK_GREY,
   },
@@ -95,7 +95,7 @@ const OfferCard = ({ t, isRecruiter = false, title, logo, date, onPress, status,
         {title}
       </Text>
       {isRecruiter
-        ? <Feather name="edit" size={15} color={COLORS.DARK_GREY} />
+        ? <Feather name="edit" size={20} color={COLORS.DARK_GREY} />
         : (
           <Text style={[styles.smallText, STATUS_MAPPING[status]]}>
             {t(`common:applicationStatus.${status}`)}
