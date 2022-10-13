@@ -88,17 +88,25 @@ const CvTheque = ({ navigation }) => {
             onRefresh={onRefresh}
           />
         }>
-          {cvInformations.map(cvInformation => (
-            <CVCard
-              key={cvInformation.userInformation.id}
-              firstName={cvInformation.userInformation.firstName}
-              lastName={cvInformation.userInformation.lastName}
-              avatar={cvInformation.userInformation.avatar}
-              profession={cvInformation.userInformation.title}
-              skills={cvInformation.userSkills.map(us => us.skill)}
-              onPress={() => navigation.navigate('CvPage', { userId: cvInformation.id })}
-            />
-          ))}
+          {cvInformations.length === 0 ? (
+            <View style={{ marginTop: '50%' }}>
+              <Text style={{ textAlign: 'center' }}>{t('noCVAvailable')}</Text>
+            </View>
+          ):(
+            <View>
+              {cvInformations.map(cvInformation => (
+                <CVCard
+                  key={cvInformation.userInformation.id}
+                  firstName={cvInformation.userInformation.firstName}
+                  lastName={cvInformation.userInformation.lastName}
+                  avatar={cvInformation.userInformation.avatar}
+                  profession={cvInformation.userInformation.title}
+                  skills={cvInformation.userSkills.map(us => us.skill)}
+                  onPress={() => navigation.navigate('CvPage', { userId: cvInformation.id })}
+                />
+              ))}
+            </View>
+          )}
         </CustomScrollView>
       </View>
     </Layout>
