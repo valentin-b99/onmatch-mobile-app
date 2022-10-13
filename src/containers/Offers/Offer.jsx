@@ -112,9 +112,9 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
 
   const questionPressed = (step, question) => {
     navigation.navigate('RecordPage', {
-      step: step,
-      question: question,
-      applicationId: id,
+      step,
+      question,
+      jobSeekerApplicationId: offer.jobSeekerApplications[0]?.id,
     });
   };
 

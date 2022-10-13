@@ -54,9 +54,7 @@ const PreEntretien = ({ navigation, route: { params: { offerId, companyName, tit
 
   return (
     <Layout backButton type="wave" medium>
-      <Header
-        subtitle={t('preInterview')}
-      />
+      <Header subtitle={t('preInterview')} />
       <ScrollView style={[styles.container, { height: container.heightFull }]} onLayout={container.handleOnLayout}>
         <View>
           <Text style={styles.title}>

@@ -103,18 +103,18 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
 
   const [cvInformations, setCvInformations] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [questions, setQuestions] = useState([]);
+  const [jobOffer, setJobOffer] = useState([]);
 
   const getInfoCv = async (endpoint, id) => {
     try {
       setLoading(true);
       const result = await findOne(endpoint, id);
       if (jobOfferId) {
-        const { jobOfferQuestions } = await findOne(
+        const _jobOffer = await findOne(
           `/${me ? 'job-seekers' : 'recruiters'}/job-offers`,
           jobOfferId
         );
-        setQuestions(jobOfferQuestions);
+        setJobOffer(_jobOffer);
       }
       setCvInformations(result);
       setLoading(false);
@@ -123,11 +123,11 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
     }
   };
 
-  const questionPressed = (step, question, applicationId) => {
+  const questionPressed = (step, question) => {
     navigation.navigate('RecordPage', {
       step,
       question,
-      applicationId,
+      jobSeekerApplicationId: jobOffer.jobSeekerApplications[0]?.id,
     });
   };
 
@@ -250,19 +250,17 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
               />
             ))}
           </View>
-          {!!questions.length && (
+          {!!jobOffer.jobOfferQuestions.length && (
             <View style={{ marginBottom: 70 }}>
               <TitleText style={styles.title}>Pré-entretien</TitleText>
-              {questions.map(({ id, text }, i) => (
+              {jobOffer.jobOfferQuestions.map((question, i) => (
                 <QuestionCardApplication
-                  key={id}
+                  key={question.id}
                   t={t}
                   number={i + 1}
-                  onPress={() => {
-                    questionPressed(i + 1, { id, text }, id);
-                  }}
+                  onPress={() => questionPressed(i + 1, question)}
                 >
-                  {text}
+                  {question.text}
                 </QuestionCardApplication>
               ))}
               <CustomButton onPress={handleSendTo}>
