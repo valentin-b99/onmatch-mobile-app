@@ -191,7 +191,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
               <CustomAvatar
                 style={styles.avatar}
                 size="medium"
-                uri={recipient?.userInformation.avatar}
+                uri={getFileUrl(recipient?.userInformation.avatar, 'avatar')}
               />
               <View style={styles.titleDate}>
                 <Text style={styles.title}>
