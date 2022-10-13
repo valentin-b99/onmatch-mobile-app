@@ -99,8 +99,7 @@ const styles = StyleSheet.create({
 
 const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
   const { t } = useTranslation('cv');
-  const { getFileUrl, getUser, create, findOne, update } = useStrapi();
-  const currentUser = getUser();
+  const { getFileUrl, create, findOne, update } = useStrapi();
 
   const [cvInformations, setCvInformations] = useState(null);
   const [loading, setLoading] = useState(false);

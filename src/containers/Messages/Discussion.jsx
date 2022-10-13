@@ -219,7 +219,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
                       status="disconnected" // TODO
                       uri={message.userId === currentUser.id
                         ? getFileUrl(currentUser.userInformation.avatar, 'avatar')
-                        : recipient?.userInformation.avatar
+                        : getFileUrl(recipient?.userInformation.avatar, 'avatar')
                       }
                     />
                   ))}
