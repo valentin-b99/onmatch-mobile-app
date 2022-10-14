@@ -88,7 +88,7 @@ const CreateExperience = ({ navigation }) => {
   return (
     <Layout
       type="wave"
-      medium
+      small
       hideNavbar
       backButton
       scrollable

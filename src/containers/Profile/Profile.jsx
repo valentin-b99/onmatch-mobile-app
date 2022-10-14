@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Text, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Entypo, FontAwesome } from '@expo/vector-icons';
+import { Entypo, FontAwesome, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import moment from 'moment';
 
@@ -17,6 +17,7 @@ import OfferCard from 'components/Card/OfferCard';
 import MessageCard from 'components/Card/MessageCard';
 import ProfileIconButton from 'components/Profile/ProfileIconButton';
 import HelperText from 'components/Text/HelperText';
+import CustomButton from 'components/Button/CustomButton';
 
 const styles = StyleSheet.create({
   container: {
@@ -27,7 +28,7 @@ const styles = StyleSheet.create({
     alignContent: 'center',
     justifyContent: 'space-between',
     width: '100%',
-    height: WINDOW.height / 2.1,
+    height: WINDOW.height / 2.7,
     marginBottom: 50,
   },
   text: {
@@ -47,17 +48,15 @@ const styles = StyleSheet.create({
     color: COLORS.WHITE,
   },
   buttonBox: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    width: '100%',
-    marginBottom: 10,
+    width: '35%',
+    marginTop: 25,
   },
   bottomContainer: {
     flexDirection: 'column',
     alignSelf: 'flex-start',
     textAlign: 'left',
     width: '100%',
+    marginTop: 15,
   },
   bottomTextWrapper: {
     flexDirection: 'row',
@@ -145,7 +144,7 @@ const Profile = ({ navigation }) => {
   );
 
   return (
-    <Layout type="wave" large scrollable loading={loading}>
+    <Layout type="wave" medium scrollable loading={loading}>
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <View style={styles.header}>
           <View style={styles.topContainer}>
@@ -154,7 +153,7 @@ const Profile = ({ navigation }) => {
             </Text>
             <ProfileIconButton icon="gear" Library={FontAwesome} navigateTo="SettingsPage" />
           </View>
-          <View style={{ alignItems: 'center' }}>
+          <View style={{ alignItems: 'center', marginTop: 5 }}>
             <CustomAvatar
               uri={getFileUrl(currentUser.userInformation?.avatar, 'avatar')}
               editable
@@ -173,12 +172,14 @@ const Profile = ({ navigation }) => {
           </View>
           <View style={styles.buttonBox}>
             {currentUser.type === 'job_seeker' && (
-              <ProfileIconButton
-                icon="eye"
-                label={t('cv')}
-                navigateTo="CvPage"
-                navigationParams={{ me: true }}
-              />
+              <CustomButton
+                invertColor
+                onPress={() => navigation.navigate('CvPage', { me: true })}
+                style={{ width: '100%' }}
+                small
+              >
+                <Text style={{ fontSize: 13 }}>{t('seeMyCV')}</Text>
+              </CustomButton>
             )}
           </View>
         </View>
