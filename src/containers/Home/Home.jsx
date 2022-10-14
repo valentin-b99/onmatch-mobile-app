@@ -243,7 +243,7 @@ const Home = ({ navigation }) => {
     }
   };
 
-  const handleSuperlike = async () => {
+  const handleSuperLike = async () => {
     const card = cards[cards.length - 1];
 
     try {
@@ -290,7 +290,7 @@ const Home = ({ navigation }) => {
             y: directionY * 900,
           },
           useNativeDriver: true,
-        }).start(handleSuperlike);
+        }).start(handleSuperLike);
       } else if (isActionActiveY !== true && isActionActiveX !== false) {
         Animated.timing(swipe, {
           duration: 500,
@@ -319,7 +319,7 @@ const Home = ({ navigation }) => {
         toValue: -1 * 700,
         duration: 400,
         useNativeDriver: true,
-      }).start(handleSuperlike);
+      }).start(handleSuperLike);
     } else {
       Animated.timing(swipe.x, {
         toValue: direction * 500,
@@ -346,61 +346,74 @@ const Home = ({ navigation }) => {
             </Text>
           </View>
         </View>
-        <View style={{ position: 'relative', height: cardHeight, zIndex: 1 }}>
-          {cards.slice(-3).map((data, index) => {
-            const isFirst = index === cards.slice(-3).length - 1;
-            const isThird = index === 0 && !isFirst;
-            const dragHandlers = isFirst ? panResponder.panHandlers : {};
-
-            return (
-              <SwipableCard
-                key={data.id}
-                isFirst={isFirst}
-                isThird={isThird}
-                swipe={swipe}
-                tiltSign={tiltSign}
-                {...dragHandlers}
-              >
-                {currentUser.type === 'job_seeker' ? (
-                  <JobSeekerOfferContent data={data} />
-                ) : (
-                  <RecruiterOfferContent data={data} />
-                )}
-              </SwipableCard>
-            );
-          })}
-          <View style={styles.backCardWrapper}>
-            <CustomCard shadow="strong" style={styles.backCard} />
+        {cards.length === 0 ? (
+          <View style={{ position: 'relative', bottom: '30%' }}>
+            {currentUser?.type === 'recruiter' ? (
+              <Text style={{ textAlign: 'center' }}>{t('noJobSeekerFound')}</Text>
+            ):(
+              <Text style={{ textAlign: 'center' }}>{t('noJobOfferFound')}</Text>
+            )}
           </View>
-        </View>
-        <View style={styles.buttonsBar}>
-          <RoundedIconButton
-            name="thumbs-down"
-            Library={FontAwesome}
-            backgroundColor={COLORS.RED}
-            onPress={handleButtonLike(-1)}
-            buttonSize={45}
-            iconSize={22}
-            style={{ transform: [{ scaleX: -1 }] }}
-          />
-          <RoundedIconButton
-            name="star"
-            Library={Fontisto}
-            backgroundColor={COLORS.WHITE}
-            iconColor={COLORS.BLUE_LIGHT}
-            onPress={handleButtonLike(0)}
-            buttonSize={30}
-            iconSize={16}
-          />
-          <RoundedIconButton
-            name="thumbs-up"
-            Library={FontAwesome}
-            backgroundColor={COLORS.GREEN}
-            onPress={handleButtonLike(1)}
-            buttonSize={45}
-            iconSize={22}
-          />
-        </View>
+        ) : (
+          <View>
+            <View style={{ position: 'relative', height: cardHeight, zIndex: 1 }}>
+              {cards.slice(-3).map((data, index) => {
+                const isFirst = index === cards.slice(-3).length - 1;
+                const isThird = index === 0 && !isFirst;
+                const dragHandlers = isFirst ? panResponder.panHandlers : {};
+
+                return (
+                  <SwipableCard
+                    key={data.id}
+                    isFirst={isFirst}
+                    isThird={isThird}
+                    swipe={swipe}
+                    tiltSign={tiltSign}
+                    {...dragHandlers}
+                  >
+                    {currentUser.type === 'job_seeker' ? (
+                      <JobSeekerOfferContent data={data} />
+                    ) : (
+                      <RecruiterOfferContent data={data} />
+                    )}
+                  </SwipableCard>
+                );
+              })}
+              <View style={styles.backCardWrapper}>
+                <CustomCard shadow="strong" style={styles.backCard} />
+              </View>
+            </View>
+            <View style={styles.buttonsBar}>
+              <RoundedIconButton
+                name="thumbs-down"
+                Library={FontAwesome}
+                backgroundColor={COLORS.RED}
+                onPress={handleButtonLike(-1)}
+                buttonSize={45}
+                iconSize={22}
+                style={{ transform: [{ scaleX: -1 }] }}
+              />
+              <RoundedIconButton
+                name="star"
+                Library={Fontisto}
+                backgroundColor={COLORS.WHITE}
+                iconColor={COLORS.BLUE_LIGHT}
+                onPress={handleButtonLike(0)}
+                buttonSize={30}
+                iconSize={16}
+              />
+              <RoundedIconButton
+                name="thumbs-up"
+                Library={FontAwesome}
+                backgroundColor={COLORS.GREEN}
+                onPress={handleButtonLike(1)}
+                buttonSize={45}
+                iconSize={22}
+              />
+            </View>
+            <View/>
+          </View>
+        )}
       </View>
     </Layout>
   );

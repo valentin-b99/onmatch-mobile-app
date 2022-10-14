@@ -141,40 +141,52 @@ const ApplicationList = ({ navigation }) => {
             onRefresh={onRefresh}
           />
         }>
-          {offers && offers.map(value => (
-            <OfferCard
-              key={value.id}
-              t={t}
-              title={currentUser?.type === 'job_seeker' ? value.jobOffer.title : value.title}
-              logo={getFileUrl(value.jobOffer?.company?.logo ?? value.company?.logo, 'company')}
-              status={currentUser?.type === 'job_seeker' ? value.status : 'none'}
-              date={value.updatedAt}
-              onPress={() =>
-                currentUser?.type === 'job_seeker'
-                  ? navigation.navigate('OfferPage', { id: value.jobOffer.id })
-                  : navigation.navigate('JobSeekerApplicationsPage', { id: value.id })}
-              longPressBottomModalProps={{
-                title: t('bottomModalTitle'),
-                buttons: [
-                  {
-                    key: 'delete',
-                    text: t('bottomModalDeleteButton'),
-                    squared: true,
-                    onPress: handleDeleteApplication(
-                      currentUser?.type === 'job_seeker' ? value.id : value.id),
-                  },
-                  {
-                    key: 'delete-and-report',
-                    text: t('bottomModalDeleteAndReportButton'),
-                    squared: true,
-                    invertColor: true,
-                    onPress: handleDeleteAndReportApplication(
-                      currentUser?.type === 'job_seeker' ? value.id : value.id),
-                  },
-                ],
-              }}
-            />
-          ))}
+          {offers?.length === 0 ? (
+            <View style={{ marginTop: '70%' }}>
+              {currentUser?.type === 'job_seeker' ? (
+                <Text style={{ textAlign: 'center' }}>{t('noJobApplication')}</Text>
+              ) : (
+                <Text style={{ textAlign: 'center' }}>{t('noJobOffer')}</Text>
+              )}
+            </View>
+          ):(
+            <View>
+              {offers && offers.map(value => (
+                <OfferCard
+                  key={value.id}
+                  t={t}
+                  title={currentUser?.type === 'job_seeker' ? value.jobOffer.title : value.title}
+                  logo={getFileUrl(value.jobOffer?.company?.logo ?? value.company?.logo, 'company')}
+                  status={currentUser?.type === 'job_seeker' ? value.status : 'none'}
+                  date={value.updatedAt}
+                  onPress={() =>
+                    currentUser?.type === 'job_seeker'
+                      ? navigation.navigate('OfferPage', { id: value.jobOffer.id })
+                      : navigation.navigate('JobSeekerApplicationsPage', { id: value.id })}
+                  longPressBottomModalProps={{
+                    title: t('bottomModalTitle'),
+                    buttons: [
+                      {
+                        key: 'delete',
+                        text: t('bottomModalDeleteButton'),
+                        squared: true,
+                        onPress: handleDeleteApplication(
+                          currentUser?.type === 'job_seeker' ? value.id : value.id),
+                      },
+                      {
+                        key: 'delete-and-report',
+                        text: t('bottomModalDeleteAndReportButton'),
+                        squared: true,
+                        invertColor: true,
+                        onPress: handleDeleteAndReportApplication(
+                          currentUser?.type === 'job_seeker' ? value.id : value.id),
+                      },
+                    ],
+                  }}
+                />
+              ))}
+            </View>
+          )}
         </CustomScrollView>
       </View>
     </Layout>

@@ -74,46 +74,54 @@ const MessageList = ({ navigation }) => {
           onChangeText={setSearch}
           style={styles.searchBar}
         />
-        {currentUser.messageRooms?.map(messageRoom => {
-          const lastMessage = messageRoom.messages.length
-            && messageRoom.messages[messageRoom.messages.length - 1];
+        {currentUser.messageRooms?.length === 0 ? (
+          <View style={{ marginTop: '70%' }}>
+            <Text style={{ textAlign: 'center' }}>{t('noMessageAvailable')}</Text>
+          </View>
+        ) : (
+          <View>
+            {currentUser.messageRooms?.map(messageRoom => {
+              const lastMessage = messageRoom.messages.length
+                && messageRoom.messages[messageRoom.messages.length - 1];
 
-          const lastMessageReceiver = lastMessage.user;
-          const recipient = messageRoom.users.find(u => u.id !== currentUser.id);
+              const lastMessageReceiver = lastMessage.user;
+              const recipient = messageRoom.users.find(u => u.id !== currentUser.id);
 
-          return (
-            <MessageCard
-              key={messageRoom.id}
-              t={t}
-              firstName={recipient.userInformation.firstName}
-              lastName={recipient.userInformation.lastName}
-              avatar={getFileUrl(recipient.userInformation.avatar, 'avatar')}
-              lastMessageContent={lastMessage.content}
-              lastMessageDate={lastMessage.createdAt || messageRoom.createdAt}
-              lastMessageSentByYou={lastMessage && lastMessageReceiver.id === currentUser.id}
-              // lastMessageUnread={!lastMessage.readedAt} TODO
-              onPress={handleOpenMessage(messageRoom.id)}
-              longPressBottomModalProps={{
-                title: t('bottomModalTitle'),
-                buttons: [
-                  {
-                    key: 'delete',
-                    text: t('bottomModalDeleteButton'),
-                    squared: true,
-                    onPress: handleDeleteMessage(messageRoom.id),
-                  },
-                  {
-                    key: 'delete-and-report',
-                    text: t('bottomModalDeleteAndReportButton'),
-                    squared: true,
-                    invertColor: true,
-                    onPress: handleDeleteAndReportMessage(messageRoom.id),
-                  },
-                ],
-              }}
-            />
-          );
-        })}
+              return (
+                <MessageCard
+                  key={messageRoom.id}
+                  t={t}
+                  firstName={recipient.userInformation.firstName}
+                  lastName={recipient.userInformation.lastName}
+                  avatar={getFileUrl(recipient.userInformation.avatar, 'avatar')}
+                  lastMessageContent={lastMessage.content}
+                  lastMessageDate={lastMessage.createdAt  || messageRoom.createdAt}
+                  lastMessageSentByYou={lastMessage && lastMessageReceiver.id === currentUser.id}
+                  // lastMessageUnread={!lastMessage.readedAt} TODO
+                  onPress={handleOpenMessage(messageRoom.id)}
+                  longPressBottomModalProps={{
+                    title: t('bottomModalTitle'),
+                    buttons: [
+                      {
+                        key: 'delete',
+                        text: t('bottomModalDeleteButton'),
+                        squared: true,
+                        onPress: handleDeleteMessage(messageRoom.id),
+                      },
+                      {
+                        key: 'delete-and-report',
+                        text: t('bottomModalDeleteAndReportButton'),
+                        squared: true,
+                        invertColor: true,
+                        onPress: handleDeleteAndReportMessage(messageRoom.id),
+                      },
+                    ],
+                  }}
+                />
+              );
+            })}
+          </View>
+        )}
       </View>
     </Layout>
   );

@@ -296,6 +296,8 @@ export default {
     salaryDetails: 'Brut en Euro ($t(common:moneySymbol))',
   },
   homePage: {
+    noJobSeekerFound: 'Aucun chercheur d\'emplois trouvé',
+    noJobOfferFound: 'Aucune offre d\'emplois disponible',
     offerContent: {
       distanceFromLocation: ' ~{{ distance }}',
       detailName: '{{ name }} :',
@@ -319,6 +321,7 @@ export default {
     },
   },
   messageListPage: {
+    noMessageAvailable: 'Aucun message disponible',
     title: 'Mes messages',
     searchPlaceholder: 'Rechercher une personne',
     bottomModalTitle: 'Que voulez-vous faire ?',
@@ -329,6 +332,8 @@ export default {
     activeTwoHoursAgo: 'Actif il y a 2 heures',
   },
   applicationListPage: {
+    noJobOffer: 'Aucune offre d\'emplois',
+    noJobApplication: 'Aucune canditature',
     titleJobSeeker: 'Mes candidatures',
     titleRecruiter: 'Mes offres d\'emploi',
     searchPlaceholder: 'Rechercher une candidature',
@@ -364,6 +369,7 @@ export default {
     recruiterStatusViewedAt: 'Le recruteur a visionné votre candidature pour la dernière fois {{ date }}.',
   },
   cvThequePage: {
+    noCVAvailable: 'Aucun CV disponible',
     title: 'CVThèque',
     searchPlaceholder: 'Rechercher un CV',
     bottomModalTitle: 'Que voulez-vous faire ?',
