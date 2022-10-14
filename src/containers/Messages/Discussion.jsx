@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Entypo, MaterialCommunityIcons } from '@expo/vector-icons';
 import io from 'socket.io-client';
 import { useTranslation } from 'react-i18next';
+import axios from 'axios';
 
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
@@ -120,11 +121,26 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
 
   const handleBack = () => navigation.goBack();
 
-  const sendMessage = () => {
+  const sendNotificationPush = token => {
+    return axios.post(Config.notification.url, {
+      to: `ExponentPushToken[${token}]`,
+      title: `${currentUser.userInformation.firstName} ${currentUser.userInformation.lastName}`,
+      body: `Nouveau message : ${text}`,
+      data: {
+        type: 'message',
+        id: messageRoomId,
+      },
+    });
+  };
+
+  const sendMessage = async () => {
     if (text.length < 1) {
       return;
     }
 
+    await Promise.all(recipient?.userNotificationTokens.map(async userNotificationToken => {
+      await sendNotificationPush(userNotificationToken.token);
+    }));
     socket.emit('sendMessage', {
       userId: currentUser.id,
       message: text,
@@ -240,9 +256,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
                   />
                 </View>
                 <View style={styles.sendIcon}>
-                  <TouchableOpacity
-                    onPress={sendMessage}
-                  >
+                  <TouchableOpacity onPress={sendMessage}>
                     <MaterialCommunityIcons name="send" size={30} color={COLORS.BLUE_LIGHT} />
                   </TouchableOpacity>
                 </View>
