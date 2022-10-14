@@ -145,7 +145,7 @@ const ApplicationList = ({ navigation }) => {
             <View style={{ marginTop: '70%' }}>
               {currentUser?.type === 'job_seeker' ? (
                 <Text style={{ textAlign: 'center' }}>{t('noJobApplication')}</Text>
-              ):(
+              ) : (
                 <Text style={{ textAlign: 'center' }}>{t('noJobOffer')}</Text>
               )}
             </View>
