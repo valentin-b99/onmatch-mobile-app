@@ -92,7 +92,7 @@ const CvTheque = ({ navigation }) => {
             <View style={{ marginTop: '50%' }}>
               <Text style={{ textAlign: 'center' }}>{t('noCVAvailable')}</Text>
             </View>
-          ):(
+          ) : (
             <View>
               {cvInformations.map(cvInformation => (
                 <CVCard
