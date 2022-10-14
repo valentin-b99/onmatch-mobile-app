@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { View, StyleSheet, Text } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import * as ImagePicker from 'expo-image-picker';
-import DateTimePicker from '@react-native-community/datetimepicker';
+import DateTimePickerModal from 'react-native-modal-datetime-picker';
 
 import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
@@ -17,6 +17,7 @@ import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
+import CustomButtonFakeInput from '../../components/Input/CustomButtonFakeInput';
 
 const styles = StyleSheet.create({
   container: {
@@ -91,7 +92,7 @@ const UserInformation = ({ navigation }) => {
     setLoading(false);
   }, []);
 
-  const handleOnChangeBirthDate = (_event, selectedDate) => {
+  const handleOnChangeBirthDate = selectedDate => {
     setDisplayBirthDate(false);
     if (selectedDate) {
       setBirthDate(selectedDate);
@@ -230,20 +231,23 @@ const UserInformation = ({ navigation }) => {
             style={styles.input}
             error={userInformationError.some(uie => uie === 'phone') && t('common:thisFieldIsRequired')}
           />
-          <CustomButton
-            style={styles.input}
-            onPress={() => setDisplayBirthDate(!displayBirthDate)}
-            squared
-          >
-            {t('birthDate')}
-          </CustomButton>
-          {displayBirthDate && (
-            <DateTimePicker
-              value={birthDate}
-              onChange={handleOnChangeBirthDate}
+
+
+          <TouchableOpacity onPress={() => setDisplayBirthDate(true)}>
+            <CustomButtonFakeInput
+              label={t('birthDate')}
+              value={birthDate.toLocaleDateString()}
+              style={styles.input}
             />
-          )}
-          <Text>{birthDate?.toLocaleString()}</Text>
+          </TouchableOpacity>
+          <DateTimePickerModal
+            isVisible={displayBirthDate}
+            mode="date"
+            locale="fr_FR"
+            onConfirm={date => handleOnChangeBirthDate(date)}
+            onCancel={() => setDisplayBirthDate(false)}
+          />
+
           <CustomInput
             t={t}
             placeholder={t('placeholder.title')}
