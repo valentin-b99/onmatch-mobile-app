@@ -395,6 +395,7 @@ export default {
     noApplications: 'Vous n\'avez pas de candidature',
     noMessage: 'Vous n\'avez pas de message',
     thanks: 'Merci beaucoup',
+    seeMyCV: 'Voir mon CV',
   },
   recordPage: {
     dontPanicRetry: 'Pas de panique ! Vous pouvez recommencer si besoin !',

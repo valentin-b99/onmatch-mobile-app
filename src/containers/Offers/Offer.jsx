@@ -164,7 +164,7 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
       avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       onPressAvatar={() => alert('coming soon')}
       backButton
-      medium
+      small
       scrollable
       loading={loading}
     >

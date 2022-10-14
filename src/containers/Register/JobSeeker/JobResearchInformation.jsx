@@ -98,7 +98,7 @@ const JobResearchInformation = ({ navigation }) => {
   return (
     <Layout
       type="wave"
-      medium
+      small
       hideNavbar
       backButton={() => navigation.navigate('JobSeeker/CreateCV/CreateCvSkillsPage')}
       scrollable

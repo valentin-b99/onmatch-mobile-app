@@ -51,7 +51,7 @@ const EducationsList = ({ navigation }) => {
   return (
     <Layout
       type="wave"
-      medium
+      small
       hideNavbar
       backButton={() => navigation.navigate('UserInformationPage')}
       scrollable

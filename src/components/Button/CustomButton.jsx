@@ -6,14 +6,6 @@ import COLORS from 'constants/colors';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 
 const styles = StyleSheet.create({
-  boxButton: {
-    height: 50,
-    borderRadius: 50,
-    paddingLeft: '5%',
-    paddingRight: '5%',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   textButton: {
     fontWeight: 'bold',
     fontSize: 18,
@@ -50,6 +42,7 @@ const styles = StyleSheet.create({
  * @param {boolean} disabled - Define if the button is disqbled.
  * @param {object} style - Define more style on the button if needed.
  * @param {object} textStyle - Define more style on the text if needed.
+ * @param small {boolean} small - Define if the button is small
  */
 const CustomButton = ({
   children,
@@ -59,20 +52,34 @@ const CustomButton = ({
   disabled = false,
   style,
   textStyle,
-}) => (
-  <CustomTouchableOpacity onPress={!disabled ? onPress : null}>
-    <View style={[
-      styles.boxButton,
-      invertColor ? styles.buttonWhite : styles.buttonBlue,
-      squared && styles.squared,
-      disabled && styles.disabled,
-      style,
-    ]}>
-      <Text style={[styles.textButton, invertColor ? styles.textButtonWhite : styles.textButtonBlue, textStyle]}>
-        {children}
-      </Text>
-    </View>
-  </CustomTouchableOpacity>
-);
+  small = false,
+}) => {
+  const dynamicStyle = StyleSheet.create({
+    boxButton: {
+      height: small ? 30 : 50,
+      borderRadius: 50,
+      paddingLeft: '5%',
+      paddingRight: '5%',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+  });
+
+  return (
+    <CustomTouchableOpacity onPress={!disabled ? onPress : null}>
+      <View style={[
+        dynamicStyle.boxButton,
+        invertColor ? styles.buttonWhite : styles.buttonBlue,
+        squared && styles.squared,
+        disabled && styles.disabled,
+        style,
+      ]}>
+        <Text style={[styles.textButton, invertColor ? styles.textButtonWhite : styles.textButtonBlue, textStyle]}>
+          {children}
+        </Text>
+      </View>
+    </CustomTouchableOpacity>
+  );
+};
 
 export default CustomButton;

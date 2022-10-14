@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-evenly',
     flexWrap: 'wrap',
   },
-  skill: {
+  education: {
     marginBottom: 50,
   },
 });
@@ -171,7 +171,7 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
   return (
     <Layout
       type="wave"
-      medium
+      small
       backButton
       scrollable
       loading={loading}
@@ -190,24 +190,16 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
           </Text>
         </View>
         <View>
-          <TitleText style={styles.title}>{t('educations')}</TitleText>
-          {cvInformations?.educations.map(education => (
-            <CustomCard key={education.id}>
-              {Object.entries(education).map(([key, value]) => (
-                <View key={key} style={styles.detail}>
-                  {/*@todo weird stuff need to change it*/}
-                  {(typeof value === 'string') && (
-                    <>
-                      <Text style={styles.detailName}>
-                        {t(`card.${key}`)}
-                        &nbsp;:
-                      </Text>
-                      <Label textStyle={styles.detailLabel}>{value}</Label>
-                    </>
-                  )}
-                </View>
-              ))}
-            </CustomCard>
+          <TitleText style={styles.title}>{t('skills')}</TitleText>
+          {cvInformations?.userSkills.map(userSkill => (
+            <SkillCard
+              key={userSkill.id}
+              img={getFileUrl(userSkill.skill.icon, 'skill')}
+              title={t(`common:skills.${userSkill.skill.name}`).replace('skills.', '')}
+              subtitle={userSkill.isCommon && t('common:commonSkill')}
+              size="normal"
+              style={styles.skill}
+            />
           ))}
           <TitleText style={styles.title}>{t('experiences')}</TitleText>
           {cvInformations?.experiences.map(experience => (
@@ -237,20 +229,28 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
               ))}
             </CustomCard>
           ))}
-          <TitleText style={styles.title}>{t('skills')}</TitleText>
-          <View style={styles.skills}>
-            {cvInformations?.userSkills.map(userSkill => (
-              <SkillCard
-                key={userSkill.id}
-                img={getFileUrl(userSkill.skill.icon, 'skill')}
-                title={t(`common:skills.${userSkill.skill.name}`).replace('skills.', '')}
-                subtitle={userSkill.isCommon && t('common:commonSkill')}
-                size="normal"
-                style={styles.skill}
-              />
+          <TitleText style={styles.title}>{t('educations')}</TitleText>
+          <View style={styles.education}>
+            {cvInformations?.educations.map(education => (
+              <CustomCard key={education.id}>
+                {Object.entries(education).map(([key, value]) => (
+                  <View key={key} style={styles.detail}>
+                    {/*@todo weird stuff need to change it*/}
+                    {(typeof value === 'string') && (
+                      <>
+                        <Text style={styles.detailName}>
+                          {t(`card.${key}`)}
+                          &nbsp;:
+                        </Text>
+                        <Label textStyle={styles.detailLabel}>{value}</Label>
+                      </>
+                    )}
+                  </View>
+                ))}
+              </CustomCard>
             ))}
           </View>
-          {!!jobOffer.jobOfferQuestions.length && (
+          {!!jobOffer?.jobOfferQuestions?.length && (
             <View style={{ marginBottom: 70 }}>
               <TitleText style={styles.title}>Pré-entretien</TitleText>
               {jobOffer.jobOfferQuestions.map((question, i) => (

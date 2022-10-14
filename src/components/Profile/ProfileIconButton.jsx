@@ -5,7 +5,6 @@ import COLORS from 'constants/colors';
 
 import IconButton from 'components/Button/IconButton';
 
-
 const ProfileIconButton = ({ Library, icon, label, navigateTo, navigationParams }) => {
   const navigation = useNavigation();
 

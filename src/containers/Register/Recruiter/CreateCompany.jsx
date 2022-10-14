@@ -112,7 +112,7 @@ const CreateCompany = ({ navigation }) => {
   return (
     <Layout
       type="wave"
-      medium
+      small
       hideNavbar
       backButton={() => navigation.navigate('UserInformationPage')}
       loading={loading}

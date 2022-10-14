@@ -12,22 +12,25 @@ const styles = StyleSheet.create({
     top: WINDOW.height * -0.66,
     left: 0,
   },
-  medium: {
+  small: {
     top: WINDOW.height * -0.6,
+  },
+  medium: {
+    top: WINDOW.height * -0.5,
   },
   large: {
     top: WINDOW.height * -0.4,
   },
 });
 
-const WaveGradient = ({ medium, large }) => (
+const WaveGradient = ({ small, medium, large }) => (
   <Svg
     width={WINDOW.width}
     height={WINDOW.height}
     viewBox="0 0 375 892"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    style={[styles.shape, medium && styles.medium, large && styles.large]}
+    style={[styles.shape, small && styles.small, medium && styles.medium, large && styles.large]}
     preserveAspectRatio="none"
   >
     <Path

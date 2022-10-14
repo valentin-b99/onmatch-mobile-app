@@ -163,7 +163,7 @@ const NewOffer = ({ navigation }) => {
   return (
     <Layout
       type="wave"
-      medium
+      small
       backButton
       avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       onPressAvatar={() => navigation.navigate('ProfilePage')}
