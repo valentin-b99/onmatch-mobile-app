@@ -121,12 +121,10 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
 
   const handleBack = () => navigation.goBack();
 
-  const getTokenNotificationRecipient = () => findOne('users', recipient.id);
-
   const sendNotificationPush = token => {
-    axios.post(Config.notification.url, {
+    return axios.post(Config.notification.url, {
       to: `ExponentPushToken[${token}]`,
-      title: `${currentUser.first_name} ${currentUser.last_name}`,
+      title: `${currentUser.userInformation.firstName} ${currentUser.userInformation.lastName}`,
       body: `Nouveau message : ${text}`,
       data: {
         type: 'message',
@@ -135,16 +133,14 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
     });
   };
 
-  const sendMessage = () => {
+  const sendMessage = async () => {
     if (text.length < 1) {
       return;
     }
 
-    getTokenNotificationRecipient().then(user => {
-      if (user.user_notification_token !== null) {
-        sendNotificationPush(user.user_notification_token.token);
-      }
-    });
+    await Promise.all(recipient?.userNotificationTokens.map(async userNotificationToken => {
+      await sendNotificationPush(userNotificationToken.token);
+    }));
     socket.emit('sendMessage', {
       userId: currentUser.id,
       message: text,
@@ -260,9 +256,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
                   />
                 </View>
                 <View style={styles.sendIcon}>
-                  <TouchableOpacity
-                    onPress={sendMessage}
-                  >
+                  <TouchableOpacity onPress={sendMessage}>
                     <MaterialCommunityIcons name="send" size={30} color={COLORS.BLUE_LIGHT} />
                   </TouchableOpacity>
                 </View>

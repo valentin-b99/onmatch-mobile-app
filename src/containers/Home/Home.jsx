@@ -196,42 +196,23 @@ const Home = ({ navigation }) => {
     }
   };
 
-  const getToken = async id => {
-    try {
-      return findOne('user-notification-tokens', id);
-    } catch (e) {
-      console.error(e); // TODO sentry
-      alert('An error occured!'); // TODO translate
-    }
-  };
-
   const setupNotification = async () => {
     let expoToken;
-    await registerForPushNotificationsAsync().then(token => {
-      if (token) {
-        expoToken = token.slice(18, token.length - 1);
-      }
-    }).catch(e => {
-      console.error(e); // TODO sentry
-    });
+    await registerForPushNotificationsAsync()
+      .then(token => {
+        if (token) {
+          expoToken = token.slice(18, token.length - 1);
+        }
+      }).catch(e => {
+        console.error(e); // TODO sentry
+      });
 
-    if (currentUser.user_notification_token === null && expoToken) {
+    if (!currentUser.userNotificationTokens.some(unt => unt.token === expoToken)) {
       try {
-        await create('user-notification-tokens', { user: currentUser.id, token: expoToken });
+        await create('/users/notification-tokens', { token: expoToken });
       } catch (e) {
         console.error(e); // TODO sentry
         alert('An error occured!'); // TODO translate
-      }
-    } else if (currentUser.user_notification_token && expoToken) {
-      const token = await getToken(currentUser.user_notification_token);
-      if (token.token != expoToken) {
-        try {
-          await update('user-notification-tokens', currentUser.user_notification_token, { token: expoToken });
-          currentUser.user_notification_token = expoToken;
-        } catch (e) {
-          console.error(e); // TODO sentry
-          alert('An error occured!'); // TODO translate
-        }
       }
     }
   };
@@ -259,7 +240,7 @@ const Home = ({ navigation }) => {
       }
       token = (await Notifications.getExpoPushTokenAsync()).data;
     } else {
-      alert('Must use physical device for Push Notifications');
+      console.error('Must use physical device for Push Notifications');
     }
 
     if (Platform.OS === 'android') {
