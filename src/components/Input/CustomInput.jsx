@@ -79,9 +79,9 @@ const CustomInput = ({
 
   const handleFocus = () => setSelected(true);
 
-  const handleBlur = e => {
+  const handleBlur = () => {
     setSelected(false);
-    setReqError(required && !e.nativeEvent.text);
+    setReqError(required && !value);
   };
 
   return (
@@ -93,7 +93,8 @@ const CustomInput = ({
             selected && inputStyles.boxSelectedInput,
             (error || reqError) && inputStyles.boxErrorInput,
             style,
-          ]}>
+          ]}
+        >
           <View style={{ flexDirection: 'row' }}>
             <Text style={[inputStyles.textInput, selected && inputStyles.textSelectedInput]}>
               {label}

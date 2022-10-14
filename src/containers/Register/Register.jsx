@@ -81,6 +81,7 @@ const Register = ({ navigation }) => {
             placeholder={t('common:placeholder.email')}
             containerStyle={{ marginBottom: 30 }}
             label={t('common:email')}
+            value={email}
             onChange={handleChange(setEmail)}
             required
             t={t}
@@ -93,6 +94,7 @@ const Register = ({ navigation }) => {
             placeholder={t('common:placeholder.password')}
             type="password"
             label={t('common:password')}
+            value={password}
             onChange={handleChange(setPassword)}
             required
             t={t}
@@ -122,9 +124,6 @@ const Register = ({ navigation }) => {
             </Text>
           </View>
           <CustomButton onPress={handleRegister}>
-            {/* TODO
-              <CustomButton onPress={() => navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage')}>
-            */}
             {t('common:register')}
           </CustomButton>
           <TextButton onPress={() => navigation.navigate('LoginPage')} style={{ alignSelf: 'center', marginTop: 15 }}>
