@@ -163,7 +163,7 @@ const JobResearchInformation = ({ navigation }) => {
         <CustomButton
           onPress={handleSubmit}
           disabled={!userJobContracts.length || !userJobWorkHours.length}
-          style={{ marginTop: 30 }}
+          style={{ marginTop: 30, marginBottom: 20 }}
         >
           {t('common:save')}
         </CustomButton>

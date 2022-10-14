@@ -227,6 +227,7 @@ export default {
     },
   },
   educationsListPage: {
+    noEducation: 'Veuillez ajouter une formation / étude',
     subtitle: 'Créer un CV',
     helper: 'Vos études / formations',
     whatDoYouWant: 'Voulez-vous supprimer ?',
@@ -252,11 +253,12 @@ export default {
     },
   },
   experiencesListPage: {
+    noExperience: 'Veuillez ajouter une expérience',
     subtitle: 'Créer un CV',
     helper: 'Vos expériences',
     whatDoYouWant: 'Voulez-vous supprimer ?',
     actual: 'Actuel',
-    addExperience: 'Ajouter une formation',
+    addExperience: 'Ajouter une expérience',
   },
   createCvCreateExperiencePage: {
     subtitle: 'Créer un CV',

@@ -58,6 +58,7 @@ const Welcome = ({ navigation }) => {
       hideNavbar
       containerStyle={styles.container}
       loading={isLoading}
+      small
     >
       <View style={styles.wrapper}>
         <View style={styles.topBox}>

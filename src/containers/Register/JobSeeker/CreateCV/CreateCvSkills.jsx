@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, StyleSheet, Image } from 'react-native';
+import { View, StyleSheet, Image, ScrollView } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import WINDOW from 'constants/window';
@@ -84,20 +84,14 @@ const CreateCvSkills = ({ navigation }) => {
       small
       hideNavbar
       backButton={() => navigation.navigate('JobSeeker/CreateCV/ExperiencesListPage')}
-      scrollable
       loading={loading}
     >
       <View>
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View
           onLayout={container.handleOnLayout}
-          style={[styles.container, {
-            height: container.height === 'auto'
-              ? 'auto'
-              : container.height - container.insets - (WINDOW.height * 0.11),
-          }]}
         >
-          <View>
+          <ScrollView style={{ marginTop: '25%', height: '46%' }}>
             <View style={styles.skills}>
               {userSkills.map(skill => (
                 <CustomTouchableOpacity key={skill.id} onPress={handleEditSkill(skill)}>
@@ -111,13 +105,7 @@ const CreateCvSkills = ({ navigation }) => {
             {!userSkills.length && (
               <HelperText grey style={{ marginBottom: 20 }}>{t('onSkillNeededAtLeast')}</HelperText>
             )}
-            <CustomPicker
-              placeholder={t('addSkill')}
-              items={pickerItems}
-              onSelectItem={handleOnSelectSkill}
-              searchable
-            />
-          </View>
+          </ScrollView>
           <CustomBottomModal
             t={t}
             title={t('whatDoYouWant', { skill: t(`common:skills.${userSkillEdition?.name}`).replace('skills.', '') })}
@@ -131,6 +119,14 @@ const CreateCvSkills = ({ navigation }) => {
             onCancelPress={handleCloseBottomModal}
             isVisible={!!userSkillEdition}
           />
+          <View>
+            <CustomPicker
+              placeholder={t('addSkill')}
+              items={pickerItems}
+              onSelectItem={handleOnSelectSkill}
+              searchable
+            />
+          </View>
           <CustomButton onPress={handleSubmit} invertColor disabled={!userSkills.length} style={{ marginTop: 20 }}>
             {t('common:next')}
           </CustomButton>

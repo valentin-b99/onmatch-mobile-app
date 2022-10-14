@@ -332,7 +332,7 @@ const Home = ({ navigation }) => {
   if (!currentUser) return null;
 
   return (
-    <Layout type="centeredOval" loading={loading}>
+    <Layout small type="centeredOval" loading={loading}>
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
           <CustomAvatar

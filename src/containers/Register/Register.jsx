@@ -73,6 +73,7 @@ const Register = ({ navigation }) => {
       hideNavbar
       scrollable
       backButton
+      small
     >
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Header subtitle={t('subtitle')} margin />

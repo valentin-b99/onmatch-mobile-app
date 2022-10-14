@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, ScrollView, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import WINDOW from 'constants/window';
@@ -18,8 +18,14 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'space-between',
   },
-  button: {
+  noExperience: {
+    marginTop: '35%',
+  },
+  buttons: {
     marginTop: 20,
+  },
+  button: {
+    marginBottom: 20,
   },
 });
 
@@ -54,42 +60,50 @@ const ExperiencesList = ({ navigation }) => {
       small
       hideNavbar
       backButton={() => navigation.navigate('JobSeeker/CreateCV/EducationsListPage')}
-      scrollable
       loading={loading}
     >
       <View>
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View
           onLayout={container.handleOnLayout}
-          style={[styles.container, {
-            height: container.height === 'auto' ? 'auto' : container.height - container.insets - (WINDOW.height * 0.11),
-          }]}
         >
           <View>
-            {currentUser.experiences?.map(experience => (
-              <ExperienceCard
-                t={t}
-                key={experience?.id}
-                {...experience}
-                longPressBottomModalProps={{
-                  title: t('whatDoYouWant'),
-                  buttons: [
-                    {
-                      text: t('common:delete'),
-                      squared: true,
-                      onPress: handleDeleteExperience(experience),
-                    },
-                  ],
-                }}
-              />
-            ))}
+            <ScrollView style={{ height: '60%' }}>
+              {currentUser.experiences?.length === 0 ? (
+                <View style={styles.noExperience}>
+                  <Text style={{ textAlign: 'center', fontSize: 15 }}>{t('noExperience')}</Text>
+                </View>
+              ):(
+                <View>
+                  {currentUser.experiences?.map(experience => (
+                    <ExperienceCard
+                      t={t}
+                      key={experience?.id}
+                      {...experience}
+                      longPressBottomModalProps={{
+                        title: t('whatDoYouWant'),
+                        buttons: [
+                          {
+                            text: t('common:delete'),
+                            squared: true,
+                            onPress: handleDeleteExperience(experience),
+                          },
+                        ],
+                      }}
+                    />
+                  ))}
+                </View>
+              )}
+            </ScrollView>
+          </View>
+          <View style={styles.buttons}>
             <CustomButton onPress={handleAddExperience} style={styles.button}>
               {t('addExperience')}
             </CustomButton>
+            <CustomButton onPress={handleNext} invertColor style={styles.button}>
+              {t('common:next')}
+            </CustomButton>
           </View>
-          <CustomButton onPress={handleNext} invertColor style={styles.button}>
-            {t('common:next')}
-          </CustomButton>
         </View>
       </View>
     </Layout>

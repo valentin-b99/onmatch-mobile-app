@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
 });
 
 const ContactTake = ({ navigation }) => (
-  <Layout containerStyle={styles.container}>
+  <Layout containerStyle={styles.container} small>
     <Header
       subtitle="Pré-entretien"
       helper="Appel vidéo."

@@ -191,16 +191,18 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
         </View>
         <View>
           <TitleText style={styles.title}>{t('skills')}</TitleText>
-          {cvInformations?.userSkills.map(userSkill => (
-            <SkillCard
-              key={userSkill.id}
-              img={getFileUrl(userSkill.skill.icon, 'skill')}
-              title={t(`common:skills.${userSkill.skill.name}`).replace('skills.', '')}
-              subtitle={userSkill.isCommon && t('common:commonSkill')}
-              size="normal"
-              style={styles.skill}
-            />
-          ))}
+          <View style={styles.skills}>
+            {cvInformations?.userSkills.map(userSkill => (
+              <SkillCard
+                key={userSkill.id}
+                img={getFileUrl(userSkill.skill.icon, 'skill')}
+                title={t(`common:skills.${userSkill.skill.name}`).replace('skills.', '')}
+                subtitle={userSkill.isCommon && t('common:commonSkill')}
+                size="normal"
+                style={styles.skill}
+              />
+            ))}
+          </View>
           <TitleText style={styles.title}>{t('experiences')}</TitleText>
           {cvInformations?.experiences.map(experience => (
             <CustomCard key={experience.id}>
