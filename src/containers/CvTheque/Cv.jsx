@@ -250,7 +250,7 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
               />
             ))}
           </View>
-          {!!jobOffer.jobOfferQuestions.length && (
+          {!!jobOffer?.jobOfferQuestions?.length && (
             <View style={{ marginBottom: 70 }}>
               <TitleText style={styles.title}>Pré-entretien</TitleText>
               {jobOffer.jobOfferQuestions.map((question, i) => (
