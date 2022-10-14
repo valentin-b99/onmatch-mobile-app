@@ -473,7 +473,7 @@ const Home = ({ navigation }) => {
                 iconSize={22}
               />
             </View>
-            <View/>
+            <View />
           </View>
         )}
       </View>
