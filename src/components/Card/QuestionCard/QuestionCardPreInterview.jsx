@@ -8,7 +8,6 @@ import CustomCard from '../CustomCard';
 const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.WHITE_05,
-    borderColor: COLORS.BLUE_LIGHT,
     borderWidth: 1,
   },
   title: {
