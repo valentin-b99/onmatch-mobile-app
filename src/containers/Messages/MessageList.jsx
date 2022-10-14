@@ -78,7 +78,7 @@ const MessageList = ({ navigation }) => {
           <View style={{ marginTop: '70%' }}>
             <Text style={{ textAlign: 'center' }}>{t('noMessageAvailable')}</Text>
           </View>
-        ):(
+        ) : (
           <View>
             {currentUser.messageRooms?.map(messageRoom => {
               const lastMessage = messageRoom.messages.length
