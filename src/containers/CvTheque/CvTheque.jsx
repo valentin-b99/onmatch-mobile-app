@@ -4,16 +4,15 @@ import { RefreshControl, StyleSheet, Text, View } from 'react-native';
 
 import COLORS from 'constants/colors';
 
+import { useContainerDimensions } from 'hooks/container';
 import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
-import { useContainerDimensions } from 'hooks/container';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
 import CustomScrollView from 'components/ScrollView/CustomScrollView';
 import CustomButton from 'components/Button/CustomButton';
-import CustomPicker from 'components/Picker/CustomPicker';
-import CVCard from './components/CVCard';
-import FilterOverlay from './FilterOverlay';
+import CVCard from 'components/Card/CVCard';
+import FilterOverlay from 'components/FilterOverlay/FilterOverlay';
 
 const styles = StyleSheet.create({
   container: {
@@ -31,51 +30,27 @@ const styles = StyleSheet.create({
   },
 });
 
-const FILTERS = [
-  'asc',
-  'desc',
-];
-
 const CvTheque = ({ navigation }) => {
   const { t } = useTranslation('cvThequePage');
-  const { find, getUrl, getUser } = useStrapi();
-  const [refreshing, setRefreshing] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const [info, setInfo] = useState({
-    monthsBegin: [],
-    yearsBegin: [],
-    monthsFinish: [],
-    yearsFinish: [],
-    fromMonthBegin: '',
-    fromYearBegin: '',
-    toMonthFinish: '',
-    toYearFinish: '',
-    description: '',
-  });
-  const currentUser = getUser();
+  const { find, getFileUrl, getUser } = useStrapi();
   const container = useContainerDimensions();
+  const currentUser = getUser();
 
-  const [search, setSearch] = useState('');
+  const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(true);
-  //TODO
-  // eslint-disable-next-line no-unused-vars
-  const [cv, setCv] = useState([]);
+  const [refreshing, setRefreshing] = useState(false);
+  const [search, setSearch] = useState('');
+  const [cvInformations, setCvInformations] = useState([]);
 
   const getCvs = async () => {
     try {
-      const result = await find('/recruiter/cvs', { search });
-      setCv(result);
+      const result = await find('/recruiters/cvs', { search });
+      setCvInformations(result);
     } catch (e) {
       console.error(e);
       alert('An error occured');
     }
   };
-
-  useEffect(() => {
-    setLoading(true);
-    getCvs();
-    setLoading(false);
-  }, []);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -83,25 +58,14 @@ const CvTheque = ({ navigation }) => {
     setRefreshing(false);
   }, [search]);
 
-  // eslint-disable-next-line no-unused-vars
-  const handleDeleteMessage = id => () => {
-    // TODO
-
-    alert('coming soon');
-  };
-
-  // eslint-disable-next-line no-unused-vars
-  const handleDeleteAndReportMessage = id => () => {
-    // TODO
-
-    alert('coming soon');
-  };
-
-  const handleOnChangeSelect = key => selectedValues => setInfo({ ...info, [key]: selectedValues });
+  useEffect(async () => {
+    await getCvs();
+    setLoading(false);
+  }, [search]);
 
   return (
-    <Layout large avatar={getUrl(currentUser?.avatar[0]?.url)} scrollable loading={loading}>
-      {visible && <FilterOverlay onExit={setVisible} />}
+    <Layout large avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')} scrollable loading={loading}>
+      {visible && <FilterOverlay onExit={() => setVisible(false)} />}
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t('title')}
@@ -115,19 +79,8 @@ const CvTheque = ({ navigation }) => {
         />
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
           <CustomButton style={{ height: 50 }} onPress={() => setVisible(true)} invertColor>
-            Filtre
+            {t('filter')}
           </CustomButton>
-          <CustomPicker
-            placeholder="Filtrer par"
-            value={info.toMonthFinish}
-            options={FILTERS.map(filter => ({
-              value: t(filter),
-              label: t(filter),
-            }))}
-            selectedValue={info.monthsFinish}
-            onValueChange={handleOnChangeSelect('monthsFinish')}
-            style={{ width: 260 }}
-          />
         </View>
         <CustomScrollView refreshControl={
           <RefreshControl
@@ -135,36 +88,25 @@ const CvTheque = ({ navigation }) => {
             onRefresh={onRefresh}
           />
         }>
-          {cv.map(value => (
-            <CVCard
-              key={value.id}
-              t={t}
-              firstName={value.firstName}
-              lastName={value.lastName}
-              avatar={value.avatar}
-              profession={value.title}
-              skills={value.skills}
-              onPress={() => navigation.navigate('CvPage', { id: value.id, me: false })}
-              longPressBottomModalProps={{
-                title: t('bottomModalTitle'),
-                buttons: [
-                  {
-                    key: 'delete',
-                    text: t('bottomModalDeleteButton'),
-                    squared: true,
-                    onPress: handleDeleteMessage(value.id),
-                  },
-                  {
-                    key: 'delete-and-report',
-                    text: t('bottomModalDeleteAndReportButton'),
-                    squared: true,
-                    invertColor: true,
-                    onPress: handleDeleteAndReportMessage(value.id),
-                  },
-                ],
-              }}
-            />
-          ))}
+          {cvInformations.length === 0 ? (
+            <View style={{ marginTop: '50%' }}>
+              <Text style={{ textAlign: 'center' }}>{t('noCVAvailable')}</Text>
+            </View>
+          ) : (
+            <View>
+              {cvInformations.map(cvInformation => (
+                <CVCard
+                  key={cvInformation.userInformation.id}
+                  firstName={cvInformation.userInformation.firstName}
+                  lastName={cvInformation.userInformation.lastName}
+                  avatar={cvInformation.userInformation.avatar}
+                  profession={cvInformation.userInformation.title}
+                  skills={cvInformation.userSkills.map(us => us.skill)}
+                  onPress={() => navigation.navigate('CvPage', { userId: cvInformation.id })}
+                />
+              ))}
+            </View>
+          )}
         </CustomScrollView>
       </View>
     </Layout>

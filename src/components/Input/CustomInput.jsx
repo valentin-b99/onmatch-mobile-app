@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Text, View, KeyboardAvoidingView } from 'react-native';
 
 import COLORS from 'constants/colors';
 
@@ -30,17 +30,21 @@ const INPUT_COMPONENT_MAPPING = {
  * @param {Function} onChange - Define the fuction when the input value is changed.
  * @param {boolean} required - Define if the input is required and if we should display the star after the label.
  * @param {object} style - Define more style on the input if needed.
+ * @param {object} containerStyle - Define more style on the input container if needed.
  * @param {string} error - Define if the input is in error mode & the error text.
  * @param {boolean} multiline - Define if the text input can accept multiple lines.
  *                              Available only with the type "text".
  * @param {number} numberOfLines - Define the number of lines of the input.
  *                                 Default: 4
- *                                 Avalable only with the type "text" and multiline "true"
+ *                                 Available only with the type "text" and multiline "true"
  * @param {Function} t - Define the translate method.
  * @param {string} autoCapitalize - Define if you want auto capitalize on the text input
  * @param {string} autoCompleteType - Define if you want auto completeType on the text input
  * @param {string} textContentType - Define the text content type of the text input
  * @param {string} keyboardType - Define the keyboard type of the text input
+ * @param {string} actionIconName - Used for the text type; Define the icon name
+ * @param {string} actionIconColor - Used for the text type; Define the icon color
+ * @param {string} handleOnPressActionIcon - Used for the text type; Define the action of the icon button
  */
 const CustomInput = ({
   type = 'text',
@@ -50,6 +54,7 @@ const CustomInput = ({
   onChange,
   required = false,
   style,
+  containerStyle,
   error,
   multiline = false,
   numberOfLines,
@@ -58,7 +63,9 @@ const CustomInput = ({
   autoCompleteType = 'off',
   textContentType = 'none',
   keyboardType = 'default',
-
+  actionIconName,
+  actionIconColor,
+  handleOnPressActionIcon,
 }) => {
   const [selected, setSelected] = useState(false);
   const [reqError, setReqError] = useState(false);
@@ -72,43 +79,49 @@ const CustomInput = ({
 
   const handleFocus = () => setSelected(true);
 
-  const handleBlur = e => {
+  const handleBlur = () => {
     setSelected(false);
-    setReqError(required && !e.nativeEvent.text);
+    setReqError(required && !value);
   };
 
   return (
-    <View>
-      <View
-        style={[
-          inputStyles.boxInput,
-          selected && inputStyles.boxSelectedInput,
-          (error || reqError) && inputStyles.boxErrorInput,
-          style,
-        ]}>
-        <View style={{ flexDirection: 'row' }}>
-          <Text style={[inputStyles.textInput, selected && inputStyles.textSelectedInput]}>
-            {label}
-          </Text>
-          {required && <Text style={{ color: COLORS.RED }}> *</Text>}
+    <KeyboardAvoidingView behavior="padding">
+      <View style={containerStyle}>
+        <View
+          style={[
+            inputStyles.boxInput,
+            selected && inputStyles.boxSelectedInput,
+            (error || reqError) && inputStyles.boxErrorInput,
+            style,
+          ]}
+        >
+          <View style={{ flexDirection: 'row' }}>
+            <Text style={[inputStyles.textInput, selected && inputStyles.textSelectedInput]}>
+              {label}
+            </Text>
+            {required && <Text style={{ color: COLORS.RED }}> *</Text>}
+          </View>
+          <InputComponent
+            value={value}
+            onChange={handleChange}
+            placeholder={placeholder}
+            handleFocus={handleFocus}
+            handleBlur={handleBlur}
+            multiline={type === 'text' && multiline}
+            numberOfLines={type === 'text' && numberOfLines}
+            autoCapitalize={autoCapitalize}
+            autoCompleteType={autoCompleteType}
+            textContentType={textContentType}
+            keyboardType={keyboardType}
+            actionIconName={actionIconName}
+            actionIconColor={actionIconColor}
+            handleOnPressActionIcon={handleOnPressActionIcon}
+          />
         </View>
-        <InputComponent
-          value={value}
-          onChange={handleChange}
-          placeholder={placeholder}
-          handleFocus={handleFocus}
-          handleBlur={handleBlur}
-          multiline={type === 'text' && multiline}
-          numberOfLines={type === 'text' && numberOfLines}
-          autoCapitalize={autoCapitalize}
-          autoCompleteType={autoCompleteType}
-          textContentType={textContentType}
-          keyboardType={keyboardType}
-        />
+        {!error && reqError && <Text style={inputStyles.errorInput}>{t('common:thisFieldIsRequired')}</Text>}
+        {error && <Text style={inputStyles.errorInput}>{error}</Text>}
       </View>
-      {reqError && <Text style={inputStyles.errorInput}>{t('common:thisFieldIsRequired')}</Text>}
-      {error && <Text style={inputStyles.errorInput}>{error}</Text>}
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 

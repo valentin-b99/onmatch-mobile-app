@@ -1,18 +1,18 @@
 import React from 'react';
 import { Text, View, StyleSheet, ScrollView } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import COLORS from 'constants/colors';
+import WINDOW from 'constants/window';
 
 import { useContainerDimensions } from 'hooks/container';
 
+import Header from 'components/Header/Header';
 import Layout from 'components/Layout/Layout';
 import CustomButton from 'components/Button/CustomButton';
-import COLORS from 'constants/colors';
-import WINDOW from 'constants/window';
-import Header from '../../components/Header/Header';
-
-
-// TODO: translate
 
 const PreEntretien = ({ navigation, route: { params: { offerId, companyName, title } } }) => {
+  const { t } = useTranslation('preInterviewPage');
   const container = useContainerDimensions();
 
   const handleBack = () => navigation.goBack();
@@ -53,38 +53,25 @@ const PreEntretien = ({ navigation, route: { params: { offerId, companyName, tit
   };
 
   return (
-    <Layout backButton type="wave" medium>
-      <Header
-        subtitle="Pré-entretien"
-      />
+    <Layout backButton type="wave" small>
+      <Header subtitle={t('preInterview')} />
       <ScrollView style={[styles.container, { height: container.heightFull }]} onLayout={container.handleOnLayout}>
         <View>
           <Text style={styles.title}>
-            Pré-entretien vidéo
+            {t('preInterviewVideo')}
           </Text>
         </View>
         <View style={{ marginTop: 42 }}>
           <Text style={styles.content}>
-            Vous avez likez la candidature d’
-            {companyName}
-            :
-            {' '}
-            {title}
-            .
-            Vous allez maintenant effectuer un pré-entretien vidéo afin de mettre toutes les chances de votre cotés.
-            Répondez aux questions données par la recruteur d’
-            {companyName}
-            .
-            {' '}
-            Vous pouvez recommencer à tout moment
+            {t('offerLiked', { companyName: companyName, title: title })}
           </Text>
         </View>
         <View style={{ marginTop: 32, alignItems: 'center' }}>
           <CustomButton onPress={handleStartInterview} style={styles.button} >
-            Commencer
+            {t('begin')}
           </CustomButton>
           <Text style={styles.skip} onPress={handleBack}>
-            Passer le pré-entretien
+            {t('skipPreInterview')}
           </Text>
         </View>
       </ScrollView>

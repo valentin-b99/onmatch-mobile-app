@@ -1,12 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, StyleSheet, Text, Animated, PanResponder, Platform } from 'react-native';
+import { useRoute } from '@react-navigation/native';
 import { FontAwesome, Fontisto } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
 import * as Notifications from 'expo-notifications';
 import * as Device from 'expo-device';
 
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
+
+import { show as setShowNavbar } from 'redux/navbar/actions';
 
 import { useContainerDimensions } from 'hooks/container';
 import { useStrapi } from 'hooks/strapi';
@@ -72,10 +76,13 @@ Notifications.setNotificationHandler({
 
 const Home = ({ navigation }) => {
   const { t } = useTranslation('homePage');
+  const route = useRoute();
+  const dispatch = useDispatch();
   const container = useContainerDimensions();
-  const { getUser, find, create, getUrl, update, findOne } = useStrapi();
+  const { getUser, find, create, getFileUrl, update, updateUser } = useStrapi();
   const currentUser = getUser();
 
+  const [loading, setLoading] = useState(true);
   const [cards, setCards] = useState([]);
 
   const swipe = useRef(new Animated.ValueXY()).current;
@@ -84,21 +91,104 @@ const Home = ({ navigation }) => {
   const cardHeight = useMemo(() => container.heightFull - 10 - 5 - 54 - 45 - 5, [container.heightFull]);
   // topBar.marginTop - topBar.marginBottom - Avatar size - RoundedIconButton size - buttonsBar.marginTop
 
+  /**
+   * This useEffect is used in order to check if the user (connected) profile is completed or not
+   * and redirect this user to the good page.
+   * Because in the Navigation component we only check if the user is connected or not.
+   */
+  useEffect(async () => {
+    if (!currentUser.userInformation) {
+      navigation.navigate(currentUser.type === 'recruiter' ? 'UserInformationPage' : 'JobSeeker/CreateCV/ChoicePage');
+    } else if (currentUser.type === 'job_seeker') {
+      if (
+        currentUser.userSkills === undefined
+        || currentUser.educations === undefined
+        || currentUser.experiences === undefined
+        || currentUser.jobSeekerApplications === undefined
+        || currentUser.jobContracts === undefined
+        || currentUser.jobWorkHours === undefined
+        || currentUser.jobSeekerSalary === undefined
+      ) {
+        setLoading(true);
+        const user = await find('/job-seekers/me')
+          .catch(console.error);
+        if (user) {
+          await updateUser({
+            userSkills: user.userSkills,
+            educations: user.educations,
+            experiences: user.experiences,
+            jobSeekerApplications: user.jobSeekerApplications,
+            jobContracts: user.jobContracts,
+            jobWorkHours: user.jobWorkHours,
+            jobSeekerSalary: user.jobSeekerSalary,
+          });
+        }
+        setLoading(false);
+      } else if (route.name === 'HomePage') {
+        if (!currentUser.userInformation.createCvEducationCompleted) {
+          navigation.navigate('JobSeeker/CreateCV/EducationsListPage');
+        } else if (!currentUser.userInformation.createCvExperienceCompleted) {
+          navigation.navigate('JobSeeker/CreateCV/ExperiencesListPage');
+        } else if (!currentUser.userSkills.length) {
+          navigation.navigate('JobSeeker/CreateCV/CreateCvSkillsPage');
+        } else if (0 === currentUser.jobContracts.length
+          || 0 === currentUser.jobWorkHours.length
+          || false === currentUser.jobSeekerSalary
+        ) {
+          navigation.navigate('JobSeeker/JobResearchInformationPage');
+        } else {
+          await dispatch(setShowNavbar());
+        }
+      }
+    } else if (currentUser.type === 'recruiter') {
+      if (currentUser.recruiterCompany === undefined) {
+        setLoading(true);
+        const user = await find('/recruiters/me')
+          .catch(console.error);
+        if (user) {
+          await updateUser({
+            recruiterCompany: user.recruiterCompany,
+          });
+        }
+        setLoading(false);
+      } else if (route.name === 'HomePage') {
+        if (!currentUser.recruiterCompany) {
+          navigation.navigate('Recruiter/CreateCompanyPage');
+        } else {
+          await dispatch(setShowNavbar());
+        }
+      }
+    }
+  }, [currentUser]);
+
   const getOffers = async limit => {
-    if (!currentUser) return;
+    if (!currentUser.userInformation) return;
 
     if (currentUser.type === 'job_seeker') {
+      if (
+        !currentUser.userInformation.createCvEducationCompleted
+        || !currentUser.userInformation.createCvExperienceCompleted
+        || !currentUser.userSkills.length
+        || !currentUser.jobContracts.length
+        || !currentUser.jobWorkHours.length
+        || !currentUser.jobSeekerSalary
+      ) {
+        return;
+      }
       try {
-        const offersResult = await find('/job-seeker/job-offers', { limit });
+        const offersResult = await find('/job-seekers/job-offers', { limit });
         setCards([...offersResult.reverse(), ...cards]);
       } catch (e) {
         console.error(e); // TODO sentry
         alert('An error occured!'); // TODO translate
       }
     } else {
+      if (!currentUser.recruiterCompany) {
+        return;
+      }
       try {
-        const offersResult = await find('/recruiter/job-seekers', { limit });
-        setCards([...offersResult.reverse(), ...cards]);
+        const jobSeekersResult = await find('/recruiters/job-seekers', { limit });
+        setCards([...jobSeekersResult.reverse(), ...cards]);
       } catch (e) {
         console.error(e); // TODO sentry
         alert('An error occured!'); // TODO translate
@@ -152,7 +242,7 @@ const Home = ({ navigation }) => {
     }
     await getOffers(50);
     setupNotification();
-  }, [cards.length]);
+  }, [cards.length, currentUser]);
 
   async function registerForPushNotificationsAsync() {
     let token;
@@ -190,37 +280,31 @@ const Home = ({ navigation }) => {
   }, [swipe]);
 
   const handleLike = direction => async () => {
-    // eslint-disable-next-line no-unused-vars
-    // todo
     let isDislike = direction < 0;
     const card = cards[cards.length - 1];
 
     if (isDislike) {
       try {
         if (currentUser?.type !== 'recruiter') {
-          await create('/job-seeker/job-offer-status', {
-            job_offer: card.id,
+          await create(`/job-seekers/job-offers/${card.id}/status`, {
             status: 'unlike',
           });
         } else {
-          await update('/recruiter/job-seekers/application/', card.job_seeker_application_id, {
-            data: {
-              status: 'refused',
-            },
+          await update('/recruiters/job-offers/applications', card.id, {
+            status: 'refused',
           });
         }
         removeTopCard();
       } catch (e) {
         console.error(e);
-        alert('An error occured');
+        alert('Error with dislike');
       }
 
       return;
     }
     try {
       if (currentUser?.type !== 'recruiter') {
-        await create('/job-seeker/job-offer-status', {
-          job_offer: card.id,
+        await create(`/job-seekers/job-offers/${card.id}/status`, {
           status: 'like',
         });
         navigation.navigate('PreEntretienPage', {
@@ -229,38 +313,39 @@ const Home = ({ navigation }) => {
           title: card.title,
         });
       } else {
-        await update('/recruiter/job-seekers/application/', card.job_seeker_application_id, {
-          data: {
-            status: 'liked',
-          },
+        await update('/recruiters/job-offers/applications', card.id, {
+          status: 'accepted',
         });
       }
       removeTopCard();
     } catch (e) {
       console.error(e);
-      alert('An error occured');
+      alert('Error with like');
     }
   };
 
-  const handleSuperlike = async () => {
+  const handleSuperLike = async () => {
     const card = cards[cards.length - 1];
 
     try {
       if (currentUser?.type !== 'recruiter') {
-        await create('/job-seeker/job-offer-status', {
-          job_offer: card.id,
-          status: 'favourite',
+        await create(`/job-seekers/job-offers/${card.id}/status`, {
+          status: 'super_like',
         });
         navigation.navigate('PreEntretienPage', {
           offerId: card.id,
           companyName: card.company.name,
           title: card.title,
         });
+      } else {
+        await update('/recruiters/job-offers/applications', card.id, {
+          status: 'accepted',
+        });
       }
       removeTopCard();
     } catch (e) {
       console.error(e);
-      alert('An error occured');
+      alert('Error with superlike');
     }
 
     removeTopCard();
@@ -286,7 +371,7 @@ const Home = ({ navigation }) => {
             y: directionY * 900,
           },
           useNativeDriver: true,
-        }).start(handleSuperlike);
+        }).start(handleSuperLike);
       } else if (isActionActiveY !== true && isActionActiveX !== false) {
         Animated.timing(swipe, {
           duration: 500,
@@ -311,14 +396,14 @@ const Home = ({ navigation }) => {
 
   const handleButtonLike = useCallback(direction => () => {
     if (direction === 0) {
-      Animated.timing(swipe.x, {
-        toValue: direction * 500,
+      Animated.timing(swipe.y, {
+        toValue: -1 * 700,
         duration: 400,
         useNativeDriver: true,
-      }).start(handleSuperlike);
+      }).start(handleSuperLike);
     } else {
-      Animated.timing(swipe.y, {
-        toValue: (direction - 1) * 700,
+      Animated.timing(swipe.x, {
+        toValue: direction * 500,
         duration: 400,
         useNativeDriver: true,
       }).start(handleLike(direction));
@@ -328,75 +413,88 @@ const Home = ({ navigation }) => {
   if (!currentUser) return null;
 
   return (
-    <Layout type="centeredOval">
+    <Layout type="centeredOval" loading={loading}>
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
           <CustomAvatar
-            uri={getUrl(currentUser?.avatar?.[0]?.url)}
+            uri={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
             onPress={() => navigation.navigate('ProfilePage')}
           />
           <View style={styles.topBarText}>
             <TextLogo height={20} />
             <Text style={styles.username}>
-              {t('common:fullName', { firstName: currentUser?.first_name, lastName: currentUser?.last_name })}
+              {t('common:fullName', currentUser?.userInformation)}
             </Text>
           </View>
         </View>
-        <View style={{ position: 'relative', height: cardHeight, zIndex: 1 }}>
-          {cards.slice(-3).map((data, index) => {
-            const isFirst = index === cards.slice(-3).length - 1;
-            const isThird = index === 0 && !isFirst;
-            const dragHandlers = isFirst ? panResponder.panHandlers : {};
-
-            return (
-              <SwipableCard
-                key={data.id}
-                isFirst={isFirst}
-                isThird={isThird}
-                swipe={swipe}
-                tiltSign={tiltSign}
-                {...dragHandlers}
-              >
-                {currentUser.type === 'job_seeker' ? (
-                  <JobSeekerOfferContent data={data} />
-                ) : (
-                  <RecruiterOfferContent data={data} />
-                )}
-              </SwipableCard>
-            );
-          })}
-          <View style={styles.backCardWrapper}>
-            <CustomCard shadow="strong" style={styles.backCard} />
+        {cards.length === 0 ? (
+          <View style={{ position: 'relative', bottom: '30%' }}>
+            {currentUser?.type === 'recruiter' ? (
+              <Text style={{ textAlign: 'center' }}>{t('noJobSeekerFound')}</Text>
+            ):(
+              <Text style={{ textAlign: 'center' }}>{t('noJobOfferFound')}</Text>
+            )}
           </View>
-        </View>
-        <View style={styles.buttonsBar}>
-          <RoundedIconButton
-            name="thumbs-down"
-            Library={FontAwesome}
-            backgroundColor={COLORS.RED}
-            onPress={handleButtonLike(-1)}
-            buttonSize={45}
-            iconSize={22}
-            style={{ transform: [{ scaleX: -1 }] }}
-          />
-          <RoundedIconButton
-            name="star"
-            Library={Fontisto}
-            backgroundColor={COLORS.WHITE}
-            iconColor={COLORS.BLUE_LIGHT}
-            onPress={handleButtonLike(0)}
-            buttonSize={30}
-            iconSize={16}
-          />
-          <RoundedIconButton
-            name="thumbs-up"
-            Library={FontAwesome}
-            backgroundColor={COLORS.GREEN}
-            onPress={handleLike(1)}
-            buttonSize={45}
-            iconSize={22}
-          />
-        </View>
+        ) : (
+          <View>
+            <View style={{ position: 'relative', height: cardHeight, zIndex: 1 }}>
+              {cards.slice(-3).map((data, index) => {
+                const isFirst = index === cards.slice(-3).length - 1;
+                const isThird = index === 0 && !isFirst;
+                const dragHandlers = isFirst ? panResponder.panHandlers : {};
+
+                return (
+                  <SwipableCard
+                    key={data.id}
+                    isFirst={isFirst}
+                    isThird={isThird}
+                    swipe={swipe}
+                    tiltSign={tiltSign}
+                    {...dragHandlers}
+                  >
+                    {currentUser.type === 'job_seeker' ? (
+                      <JobSeekerOfferContent data={data} />
+                    ) : (
+                      <RecruiterOfferContent data={data} />
+                    )}
+                  </SwipableCard>
+                );
+              })}
+              <View style={styles.backCardWrapper}>
+                <CustomCard shadow="strong" style={styles.backCard} />
+              </View>
+            </View>
+            <View style={styles.buttonsBar}>
+              <RoundedIconButton
+                name="thumbs-down"
+                Library={FontAwesome}
+                backgroundColor={COLORS.RED}
+                onPress={handleButtonLike(-1)}
+                buttonSize={45}
+                iconSize={22}
+                style={{ transform: [{ scaleX: -1 }] }}
+              />
+              <RoundedIconButton
+                name="star"
+                Library={Fontisto}
+                backgroundColor={COLORS.WHITE}
+                iconColor={COLORS.BLUE_LIGHT}
+                onPress={handleButtonLike(0)}
+                buttonSize={30}
+                iconSize={16}
+              />
+              <RoundedIconButton
+                name="thumbs-up"
+                Library={FontAwesome}
+                backgroundColor={COLORS.GREEN}
+                onPress={handleButtonLike(1)}
+                buttonSize={45}
+                iconSize={22}
+              />
+            </View>
+            <View/>
+          </View>
+        )}
       </View>
     </Layout>
   );

@@ -5,7 +5,6 @@ import COLORS from 'constants/colors';
 
 import IconButton from 'components/Button/IconButton';
 
-
 const ProfileIconButton = ({ Library, icon, label, navigateTo, navigationParams }) => {
   const navigation = useNavigation();
 
@@ -18,7 +17,7 @@ const ProfileIconButton = ({ Library, icon, label, navigateTo, navigationParams 
       name={icon}
       Library={Library}
       color={COLORS.WHITE}
-      size="normal"
+      size="small"
       label={label}
       onPress={handleNavigate}
     />

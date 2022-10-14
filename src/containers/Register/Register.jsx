@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, View, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
+import { Text, View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
@@ -59,17 +59,12 @@ const Register = ({ navigation }) => {
   const handleChange = method => ({ nativeEvent: { text } }) => method(text);
 
   const handleRegister = async () => {
-    try {
-      await register({ email, password, type: isRecruiter ? 'recruiter' : 'job_seeker' });
-      // await sendEmailConfirmation({ email });
-      if (isRecruiter)
-        navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage');
-      else
-        navigation.navigate('Recruiter/CreateCompany');
-    } catch(e) {
-      console.error(e); // TODO sentry
-      alert('An error occured!'); // TODO translate
-    }
+    await register({ email, password, type: isRecruiter ? 'recruiter' : 'job_seeker' })
+      .catch(e => {
+        console.error(e); // TODO sentry
+        alert('An error occured!'); // TODO translate
+      });
+    navigation.navigate('ConfirmEmailPage', { email });
   };
 
   return (
@@ -81,65 +76,60 @@ const Register = ({ navigation }) => {
     >
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Header subtitle={t('subtitle')} margin />
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        >
-          <View style={styles.inputBox}>
-            <CustomInput
-              placeholder={t('common:placeholder.email')}
-              style={{ marginBottom: 30 }}
-              label={t('common:email')}
-              onChange={handleChange(setEmail)}
-              required
-              t={t}
-              autoCapitalize="none"
-              autoCompleteType="email"
-              textContentType="emailAddress"
-              keyboardType="email-address"
-            />
-            <CustomInput
-              placeholder={t('common:placeholder.password')}
-              type="password"
-              label={t('common:password')}
-              onChange={handleChange(setPassword)}
-              required
-              t={t}
-              autoCapitalize="none"
-              autoCompleteType="password"
-              textContentType="password"
-              keyboardType="default"
-            />
-            <CustomSwitch
-              title={t('iAmRecruiter')}
-              checked={isRecruiter}
-              onPress={() => setIsRecruiter(!isRecruiter)}
-              style={styles.switch}
-              textStyle={{ color: COLORS.DARK_GREY }}
-            />
+        <View style={styles.inputBox}>
+          <CustomInput
+            placeholder={t('common:placeholder.email')}
+            containerStyle={{ marginBottom: 30 }}
+            label={t('common:email')}
+            value={email}
+            onChange={handleChange(setEmail)}
+            required
+            t={t}
+            autoCapitalize="none"
+            autoCompleteType="email"
+            textContentType="emailAddress"
+            keyboardType="email-address"
+          />
+          <CustomInput
+            placeholder={t('common:placeholder.password')}
+            type="password"
+            label={t('common:password')}
+            value={password}
+            onChange={handleChange(setPassword)}
+            required
+            t={t}
+            autoCapitalize="none"
+            autoCompleteType="password"
+            textContentType="password"
+            keyboardType="default"
+          />
+          <CustomSwitch
+            title={t('iAmRecruiter')}
+            checked={isRecruiter}
+            onPress={() => setIsRecruiter(!isRecruiter)}
+            style={styles.switch}
+            textStyle={{ color: COLORS.DARK_GREY }}
+          />
+        </View>
+        <View style={styles.textBox}>
+          <View style={styles.cguBox}>
+            <Text style={styles.cguTextStyle}>
+              {t('cgu.1')}
+            </Text>
+            <CustomTouchableOpacity onPress={() => navigation.navigate('TermsOfUsePage')}>
+              <Text style={styles.cguStyle}>{t('cgu.2')}</Text>
+            </CustomTouchableOpacity>
+            <Text style={styles.cguTextStyle}>
+              {t('cgu.3')}
+            </Text>
           </View>
-          <View style={styles.textBox}>
-            <View style={styles.cguBox}>
-              <Text style={styles.cguTextStyle}>
-                {t('cgu.1')}
-              </Text>
-              <CustomTouchableOpacity onPress={() => navigation.navigate('TermsOfUsePage')}>
-                <Text style={styles.cguStyle}>{t('cgu.2')}</Text>
-              </CustomTouchableOpacity>
-              <Text style={styles.cguTextStyle}>
-                {t('cgu.3')}
-              </Text>
-            </View>
-            <CustomButton onPress={handleRegister}>
-              {/* TODO
-                <CustomButton onPress={() => navigation.navigate('JobSeeker/AccountInformations/MandatoryInfoPage')}>
-              */}
-              {t('common:register')}
-            </CustomButton>
-            <TextButton onPress={() => navigation.navigate('LoginPage')} style={{ alignSelf: 'center', marginTop: 15 }}>
-              {t('haveAccount')}
-            </TextButton>
-          </View>
-        </KeyboardAvoidingView>
+          <CustomButton onPress={handleRegister}>
+            {t('common:register')}
+          </CustomButton>
+          <TextButton onPress={() => navigation.navigate('LoginPage')} style={{ alignSelf: 'center', marginTop: 15 }}>
+            {t('haveAccount')}
+          </TextButton>
+        </View>
       </View>
     </Layout>
   );

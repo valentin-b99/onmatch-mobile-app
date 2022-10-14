@@ -125,14 +125,14 @@ const MessageCard = ({
         <Text style={styles.name}>
           {t('common:fullName', { firstName, lastName })}
         </Text>
-        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.lastMessage}>
+        {lastMessageContent && <Text numberOfLines={1} ellipsizeMode="tail" style={styles.lastMessage}>
           {t('common:lastMessageResume', {
             personTranslation: lastMessageSentByYou ? 'lastMessageResumeYou' : 'lastMessageResumeName',
             firstName: firstName,
-            lastNameFirstLetter: lastName.charAt(0),
+            lastNameFirstLetter: lastName?.charAt(0),
             content: lastMessageContent,
           })}
-        </Text>
+        </Text>}
       </View>
     </View>
     <View style={styles.bottomLine}>

@@ -3,15 +3,13 @@ import { Text, View, StyleSheet, RefreshControl } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
-
 import { useContainerDimensions } from 'hooks/container';
+import { useStrapi } from 'hooks/strapi';
 
 import Layout from 'components/Layout/Layout';
 import OfferCard from 'components/Card/OfferCard';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
-
-import { useStrapi } from '../../hooks/strapi';
-import CustomScrollView from '../../components/ScrollView/CustomScrollView';
+import CustomScrollView from 'components/ScrollView/CustomScrollView';
 
 const styles = StyleSheet.create({
   container: {
@@ -32,19 +30,17 @@ const styles = StyleSheet.create({
 const ApplicationList = ({ navigation }) => {
   const { t } = useTranslation('applicationListPage');
   const container = useContainerDimensions();
-  const { find, delete: del, getUrl, getUser } = useStrapi();
+  const { find, delete: del, getFileUrl, getUser } = useStrapi();
 
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [refreshing, setRefreshing] = useState(false);
-  //TODO
-  // eslint-disable-next-line no-unused-vars
   const [offers, setOffers] = useState(null);
   const currentUser = getUser();
 
   const getApplications = () => {
     try {
-      return find('/job-seeker/applications', { search });
+      return find('/job-seekers/job-offers/applications', { search });
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -53,7 +49,7 @@ const ApplicationList = ({ navigation }) => {
 
   const getJobOffers = () => {
     try {
-      return find('/recruiter/job-offers', { search });
+      return find('/recruiters/job-offers', { search });
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -62,7 +58,7 @@ const ApplicationList = ({ navigation }) => {
 
   const deleteApplication = async id => {
     try {
-      return await del('/job-seeker/applications', id);
+      return await del('/job-seekers/job-offers/applications', id);
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -71,7 +67,7 @@ const ApplicationList = ({ navigation }) => {
 
   const deleteOffer = async id => {
     try {
-      return await del('/recruiter/job-offers', id);
+      return await del('/recruiters/job-offers', id);
     } catch (e) {
       console.error(e);
       alert('An error occured');
@@ -79,39 +75,34 @@ const ApplicationList = ({ navigation }) => {
   };
 
   useEffect(async () => {
-    setLoading(true);
     let result;
-    if (currentUser.type === 'job_seeker')
+    if (currentUser.type === 'job_seeker') {
       result = await getApplications();
-    else
+    } else {
       result = await getJobOffers();
-    result.reverse((a, b) => new Date(a.updated_at) - new Date(b.updated_at));
+    }
     setOffers(result);
     setLoading(false);
-  }, []);
+  }, [search]);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     let result;
-    if (currentUser.type === 'job_seeker')
+    if (currentUser.type === 'job_seeker') {
       result = await getApplications();
-    else
+    } else {
       result = await getJobOffers();
-    result.reverse((a, b) => new Date(a.updated_at) - new Date(b.updated_at));
+    }
     setOffers(result);
     setRefreshing(false);
   }, [search]);
 
-
-  // eslint-disable-next-line no-unused-vars
   const handleDeleteApplication = id => async () => {
     if (currentUser?.type === 'job_seeker') {
       await deleteApplication(id);
-      await getApplications();
       await onRefresh();
     } else {
       await deleteOffer(id);
-      await getJobOffers();
       await onRefresh();
     }
   };
@@ -126,15 +117,19 @@ const ApplicationList = ({ navigation }) => {
   return (
     <Layout
       large
-      avatar={getUrl(currentUser?.avatar?.[0]?.url)}
+      avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       loading={loading}
-      onPressAvatar={() => navigation.navigate('ProfilePage')}>
+      onPressAvatar={() => navigation.navigate('ProfilePage')}
+    >
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
           {t(currentUser?.type === 'job_seeker' ? 'titleJobSeeker' : 'titleRecruiter')}
         </Text>
         <CustomRoundInput
-          placeholder={t(currentUser?.type === 'job_seeker' ? 'titleJobSeeker' : 'titleRecruiter')}
+          placeholder={t(currentUser?.type === 'job_seeker'
+            ? 'jobSeekerSearchPlaceholder'
+            : 'recruiterSearchPlaceholder')
+          }
           value={search}
           onChangeText={setSearch}
           onBlur={onRefresh}
@@ -146,40 +141,52 @@ const ApplicationList = ({ navigation }) => {
             onRefresh={onRefresh}
           />
         }>
-          {offers && offers.map(value => (
-            <OfferCard
-              key={value.id}
-              t={t}
-              title={currentUser?.type === 'job_seeker' ? value.job_offer.title : value.title}
-              logo={getUrl(value.company.logo.url)}
-              status={currentUser?.type === 'job_seeker' ? value.status : 'none'}
-              date={value.updated_at}
-              onPress={() =>
-                currentUser?.type === 'job_seeker'
-                  ? navigation.navigate('OfferPage', { id: value.job_offer.id })
-                  : navigation.navigate('JobSeekerApplications', value)}
-              longPressBottomModalProps={{
-                title: t('bottomModalTitle'),
-                buttons: [
-                  {
-                    key: 'delete',
-                    text: t('bottomModalDeleteButton'),
-                    squared: true,
-                    onPress: handleDeleteApplication(
-                      currentUser?.type === 'job_seeker' ? value.job_offer.id : value.id),
-                  },
-                  {
-                    key: 'delete-and-report',
-                    text: t('bottomModalDeleteAndReportButton'),
-                    squared: true,
-                    invertColor: true,
-                    onPress: handleDeleteAndReportApplication(
-                      currentUser?.type === 'job_seeker' ? value.job_offer.id : value.id),
-                  },
-                ],
-              }}
-            />
-          ))}
+          {offers?.length === 0 ? (
+            <View style={{ marginTop: '70%' }}>
+              {currentUser?.type === 'job_seeker' ? (
+                <Text style={{ textAlign: 'center' }}>{t('noJobApplication')}</Text>
+              ) : (
+                <Text style={{ textAlign: 'center' }}>{t('noJobOffer')}</Text>
+              )}
+            </View>
+          ):(
+            <View>
+              {offers && offers.map(value => (
+                <OfferCard
+                  key={value.id}
+                  t={t}
+                  title={currentUser?.type === 'job_seeker' ? value.jobOffer.title : value.title}
+                  logo={getFileUrl(value.jobOffer?.company?.logo ?? value.company?.logo, 'company')}
+                  status={currentUser?.type === 'job_seeker' ? value.status : 'none'}
+                  date={value.updatedAt}
+                  onPress={() =>
+                    currentUser?.type === 'job_seeker'
+                      ? navigation.navigate('OfferPage', { id: value.jobOffer.id })
+                      : navigation.navigate('JobSeekerApplicationsPage', { id: value.id })}
+                  longPressBottomModalProps={{
+                    title: t('bottomModalTitle'),
+                    buttons: [
+                      {
+                        key: 'delete',
+                        text: t('bottomModalDeleteButton'),
+                        squared: true,
+                        onPress: handleDeleteApplication(
+                          currentUser?.type === 'job_seeker' ? value.id : value.id),
+                      },
+                      {
+                        key: 'delete-and-report',
+                        text: t('bottomModalDeleteAndReportButton'),
+                        squared: true,
+                        invertColor: true,
+                        onPress: handleDeleteAndReportApplication(
+                          currentUser?.type === 'job_seeker' ? value.id : value.id),
+                      },
+                    ],
+                  }}
+                />
+              ))}
+            </View>
+          )}
         </CustomScrollView>
       </View>
     </Layout>

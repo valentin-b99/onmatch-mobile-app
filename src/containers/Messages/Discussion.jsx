@@ -10,22 +10,23 @@ import {
   KeyboardAvoidingView,
   TouchableWithoutFeedback,
   Keyboard,
-  Dimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Entypo, MaterialCommunityIcons } from '@expo/vector-icons';
 import io from 'socket.io-client';
-import { useStrapi } from 'hooks/strapi';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
+
+import COLORS from 'constants/colors';
+import WINDOW from 'constants/window';
+import { useStrapi } from 'hooks/strapi';
+
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
-import COLORS from 'constants/colors';
 import MessageBubble from 'components/MessageBubble/MessageBubble';
+
 import Config from '../../../config';
 
-const windowWidth = Dimensions.get('window').width;
-const windowHeight = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
   container: {
@@ -34,21 +35,21 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   leftButton: {
-    marginTop: windowHeight * 0.01,
+    marginTop: WINDOW.height * 0.01,
   },
   topbar: {
     width: '100%',
-    height: windowHeight * 0.08,
+    height: WINDOW.height * 0.08,
     backgroundColor: COLORS.WHITE,
     flexDirection: 'row',
     paddingLeft: 10,
     zIndex: 1,
   },
   avatar: {
-    marginTop: windowHeight * 0.001,
+    marginTop: WINDOW.height * 0.001,
   },
   titleDate: {
-    marginTop: windowHeight * 0.001,
+    marginTop: WINDOW.height * 0.001,
     flexDirection: 'column',
     marginLeft: 15,
   },
@@ -69,20 +70,20 @@ const styles = StyleSheet.create({
   bandeau: {
     backgroundColor: COLORS.GREY_LIGHT,
     width: '100%',
-    height: windowHeight * 0.006,
+    height: WINDOW.height * 0.006,
   },
   content: {
-    height: windowHeight * 0.8,
+    height: WINDOW.height * 0.8,
     padding: 10,
     overflow: 'hidden',
   },
   BottomBar: {
     flexDirection: 'row',
-    marginTop: windowHeight * 0.01,
+    marginTop: WINDOW.height * 0.01,
     justifyContent: 'center',
   },
   input: {
-    maxWidth: windowWidth * 0.7,
+    maxWidth: WINDOW.width * 0.7,
     width: '100%',
     height: '100%',
     borderRadius: 13,
@@ -108,17 +109,15 @@ const styles = StyleSheet.create({
 
 const socket = io(Config.api.url);
 
-const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
+const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
+  const { t } = useTranslation('discussionPage');
+  const { findOne, getUser, getFileUrl } = useStrapi();
+  const currentUser = getUser();
 
   const [text, setText] = useState('');
   const [messages, setMessages] = useState([]);
-  const { findOne, getUser, getUrl } = useStrapi();
-  const { t } = useTranslation();   // TODO : translate
+  const [recipient, setRecipient] = useState(null);
   const scrollViewRef = useRef();
-  const currentUser = getUser();
-  const firstName = recipient.firstName;
-  const lastName = recipient.lastName;
-  const activeTime = 'Actif il y a 2 heures'; // TODO
 
   const handleBack = () => navigation.goBack();
 
@@ -147,7 +146,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
       }
     });
     socket.emit('sendMessage', {
-      userId: currentUser.user.id,
+      userId: currentUser.id,
       message: text,
       roomId: messageRoomId,
     });
@@ -155,14 +154,19 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
   };
 
   const getMessageRoom = () => {
-    findOne('message-rooms', messageRoomId).then(res => {
+    findOne('/messages/rooms', messageRoomId).then(res => {
+      setRecipient(res.users.find(u => u.id !== currentUser.id));
       setMessages(res.messages.map(message => ({
         id: message.id,
         msg: message.content,
-        userId: message.user,
-        updated_at: message.updated_at,
+        userId: message.user.id,
+        updatedAt: message.updatedAt,
       })));
-    }).catch(() => alert('an error occured'));
+    }).catch(() => alert('getMessageRoom error'));
+  };
+
+  const handleOnChangeText = txt => {
+    setText(txt);
   };
 
 
@@ -176,7 +180,7 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
         id: message.id,
         msg: message.message,
         userId: message.user,
-        updated_at: message.updated_at,
+        updatedAt: message.updatedAt,
       };
       setMessages(messages => [...messages, newMessage]);
     });
@@ -207,13 +211,14 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
               <CustomAvatar
                 style={styles.avatar}
                 size="medium"
-                uri={recipient.avatar}
+                uri={getFileUrl(recipient?.userInformation.avatar, 'avatar')}
               />
               <View style={styles.titleDate}>
                 <Text style={styles.title}>
-                  {t('common:fullName', { firstName, lastName })}
+                  {t('common:fullName', recipient?.userInformation)}
                 </Text>
-                <Text style={styles.activeTime}>{activeTime}</Text>
+                {/* TODO Will do it later */}
+                <Text style={styles.activeTime}>{t('activeTwoHoursAgo')}</Text>
               </View>
             </View>
             <View style={styles.bandeau} />
@@ -224,17 +229,17 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
               <View style={styles.content}>
                 <ScrollView
                   ref={scrollViewRef}
-                  onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: true })}
+                  onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
                 >
                   {messages.map(message => (
                     <MessageBubble
                       key={message.id}
                       message={message.msg}
-                      isMe={message.userId === currentUser.user.id}
+                      isMe={message.userId === currentUser.id}
                       status="disconnected" // TODO
-                      uri={message.userId === currentUser.user.id
-                        ? getUrl(currentUser.avatar[0].url)
-                        : recipient.avatar
+                      uri={message.userId === currentUser.id
+                        ? getFileUrl(currentUser.userInformation.avatar, 'avatar')
+                        : getFileUrl(recipient?.userInformation.avatar, 'avatar')
                       }
                     />
                   ))}
@@ -248,9 +253,9 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
                   <TextInput
                     style={styles.inputText}
                     placeholder="Aa"
-                    placeholderTextColor="rgba(68, 68, 68, 0.8)"
+                    placeholderTextColor={COLORS.GREY_08}
                     multiline
-                    onChangeText={txt => setText(txt)}
+                    onChangeText={handleOnChangeText}
                     value={text}
                   />
                 </View>
@@ -270,4 +275,4 @@ const Mydiscussion = ({ navigation, route: { params: { messageRoomId, recipient 
   );
 };
 
-export default Mydiscussion;
+export default Discussion;

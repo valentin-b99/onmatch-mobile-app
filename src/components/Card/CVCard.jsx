@@ -2,16 +2,16 @@ import React from 'react';
 import { Entypo } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from 'react-native-elements';
-
-import COLORS from 'constants/colors';
-
-import { useStrapi } from 'hooks/strapi';
+import { useTranslation } from 'react-i18next';
 
 import CustomCard from 'components/Card/CustomCard';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import SkillCard from 'components/Card/SkillCard';
 
+import COLORS from 'constants/colors';
 import jobSeekerConnected from 'mockData/jobSeekerConnected';
+
+import { useStrapi } from 'hooks/strapi';
 
 const styles = StyleSheet.create({
   iconStatus: {
@@ -63,7 +63,6 @@ const styles = StyleSheet.create({
 /**
  * This is the card of message used in the messages list for job seeker & recruiter
  *
- * @param {Function} t - Define the translate method.
  * @param {string} firstName - Define if the name of the contact.
  * @param {string} lastName - Define if the last name of the contact.
  * @param {string} avatar - Define the avatar's uri of the contact.
@@ -87,7 +86,6 @@ const styles = StyleSheet.create({
  *                                             }
  */
 const CVCard = ({
-  t,
   firstName,
   lastName,
   avatar,
@@ -97,7 +95,8 @@ const CVCard = ({
   status = null,
   longPressBottomModalProps,
 }) => {
-  const { getUrl } = useStrapi();
+  const { t } = useTranslation('common');
+  const { getFileUrl } = useStrapi();
 
   const getStatusIcon = status => {
     switch (status) {
@@ -123,12 +122,12 @@ const CVCard = ({
       longPressBottomModalProps={longPressBottomModalProps}
     >
       <View style={styles.topLine}>
-        <CustomAvatar uri={getUrl(avatar)} />
+        <CustomAvatar uri={getFileUrl(avatar, 'avatar')} />
         <View style={styles.details}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <View style={{ flexDirection: 'column' }}>
               <Text style={styles.name}>
-                {t('common:fullName', { firstName, lastName })}
+                {t('fullName', { firstName, lastName })}
               </Text>
               <Text style={styles.prof}>
                 {profession}
@@ -142,7 +141,7 @@ const CVCard = ({
             {skills.slice(0, 5).map(skill => (
               <SkillCard
                 key={skill.id}
-                img={getUrl(skill.logo)}
+                img={getFileUrl(skill.icon, 'skill')}
                 size="small"
               />
             ))}

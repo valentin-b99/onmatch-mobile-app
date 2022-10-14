@@ -52,8 +52,6 @@ const Welcome = ({ navigation }) => {
     }
   }, [currentUser]);
 
-  //TODO: savoir si qqun et deja connecté
-
   return (
     <Layout
       type="full"

@@ -27,9 +27,8 @@ export const CONTAINER_MARGIN_BOTTOM = 20;
 
 const styles = StyleSheet.create({
   containerWrapper: {
-    // paddingTop: StatusBar.currentHeight,
     flex: 1,
-    backgroundColor: COLORS.WHITE,
+    backgroundColor: COLORS.WHITE_05,
     overflow: 'hidden',
   },
   container: {
@@ -59,6 +58,7 @@ const styles = StyleSheet.create({
  * @param {boolean} scrollable - Define if the page is scrollable (with the gradient).
  * @param {string} type - Define the type of the background.
  *                        Choices: centeredOval (default) / tiltedOval / wave / full / none
+ * @param small
  * @param {boolean} medium - Define if the background gradient is medium.
  *                           Only for type wave
  * @param {boolean} large - Define if the background gradient is large.
@@ -82,6 +82,7 @@ const styles = StyleSheet.create({
 const Layout = ({
   scrollable = false,
   type = 'centeredOval',
+  small = false,
   medium = false,
   large = false,
   avatar = null,
@@ -113,7 +114,7 @@ const Layout = ({
         ) : type === 'tiltedOval' ? (
           <TiltedOvalGradient large={large} />
         ) : type === 'wave' ? (
-          <WaveGradient medium={medium} large={large} />
+          <WaveGradient small={small} medium={medium} large={large} />
         ) : type === 'full' ? (
           <FullGradient />
         ) : null}

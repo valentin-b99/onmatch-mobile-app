@@ -36,7 +36,6 @@ i18n
 
     ns: [
       'common',
-      'welcomePage',
     ],
     defaultNS: 'common',
 

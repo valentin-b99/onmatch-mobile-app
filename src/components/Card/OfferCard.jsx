@@ -14,7 +14,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   smallText: {
-    fontSize: 10,
+    fontSize: 14,
     fontWeight: 'bold',
     color: COLORS.DARK_GREY,
   },
@@ -69,7 +69,7 @@ export const STATUS_MAPPING = {
  * This is the card of offers used in the offers list for job seeker & recruiter
  *
  * @param {Function} t - Define the translate method.
- * @param {boolean} isRecruiter - Define if the style mode of the card is for the recruiter of not.
+ * @param {boolean} isRecruiter - Define if the style mode of the card is for the recruiter or not.
  *                                Default: false
  * @param {string} title - Define the title of the offer.
  * @param {string} logo - Define the uri of the logo image of the company.
@@ -95,7 +95,7 @@ const OfferCard = ({ t, isRecruiter = false, title, logo, date, onPress, status,
         {title}
       </Text>
       {isRecruiter
-        ? <Feather name="edit" size={15} color={COLORS.DARK_GREY} />
+        ? <Feather name="edit" size={20} color={COLORS.DARK_GREY} />
         : (
           <Text style={[styles.smallText, STATUS_MAPPING[status]]}>
             {t(`common:applicationStatus.${status}`)}

@@ -3,7 +3,7 @@ import { Image, View, StyleSheet, Text } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { Divider } from 'react-native-elements';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+// import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import COLORS from 'constants/colors';
 import { abbreviateNumber } from 'utils/formatTools';
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
 const JobSeekerOfferContent = ({ data }) => {
   const { t } = useTranslation('homePage');
   const navigation = useNavigation();
-  const { getUrl } = useStrapi();
+  const { getFileUrl } = useStrapi();
 
   const [isSmall, setIsSmall] = useState(false);
 
@@ -148,7 +148,7 @@ const JobSeekerOfferContent = ({ data }) => {
       <View style={styles.headerWrapper}>
         <View style={styles.header}>
           <View style={[styles.companyLogoWrapper, isSmall && styles.companyLogoWrapperSmall]}>
-            <Image source={{ uri: getUrl(data.company.logo?.url) }} style={styles.companyLogo} />
+            <Image source={{ uri: getFileUrl(data.company.logo, 'company') }} style={styles.companyLogo} />
           </View>
           <View>
             <Text style={[styles.companyName, isSmall && styles.companyNameSmall]}>
@@ -158,10 +158,12 @@ const JobSeekerOfferContent = ({ data }) => {
               <Text style={[styles.companyCity, isSmall && styles.companyCitySmall]}>
                 {data.company.city}
               </Text>
+              {/* TODO
               <Text style={styles.companyCity}>
                 <MaterialCommunityIcons name="map-marker-outline" size={10} color={COLORS.GREY_MIDDLE} />
-                {t('offerContent.distanceFromLocation', { distance: data.company.distanceFromLocation })}
+                {t('offerContent.distanceFromLocation', { distance: data.distanceFromLocation })}
               </Text>
+              */}
             </View>
           </View>
         </View>
@@ -178,65 +180,86 @@ const JobSeekerOfferContent = ({ data }) => {
       <View style={styles.info}>
         <View style={styles.detail}>
           <Text style={styles.detailName}>
-            {t('offerContent.detailName', { name: t('offerContent.detailsNameList.educations') })}
+            {t('offerContent.detailName', { name: t('offerContent.detailsNameList.jobContracts') })}
           </Text>
-          <Label>{data.educations_required}</Label>
+          {data.jobContracts.slice(0, isSmall ? 1 : 2).map(jobContract => (
+            <Label key={jobContract.id}>{t(`common:contracts.${jobContract.name}`)}</Label>
+          ))}
+          {data.jobContracts.length > (isSmall ? 1 : 2) && (
+            <Label>
+              +
+              {data.jobContracts.length - (isSmall ? 1 : 2)}
+            </Label>
+          )}
         </View>
         <View style={styles.detail}>
           <Text style={styles.detailName}>
-            {t('offerContent.detailName', { name: t('offerContent.detailsNameList.experiences') })}
+            {t('offerContent.detailName', { name: t('offerContent.detailsNameList.educations') })}
           </Text>
-          <Label>{data.experiences_required}</Label>
+          <Label>{data.educationsRequired}</Label>
         </View>
-        {Object.entries(data.details).slice(0, isSmall ? 1 : 3).map(([key, values]) => (
-          <View key={key} style={styles.detail}>
-            <Text style={styles.detailName}>
-              {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.${key}`) })}
-            </Text>
-            {/* TODO translate */}
-            {values.slice(0, isSmall ? 1 : 2).map(value => value.name ? (
-              <Label key={value}>{value.name}</Label>
-            ) : (
-              <Label key={value}>
-                {t('common:salary', { min: abbreviateNumber(value.min), max: abbreviateNumber(value.max) })}
-              </Label>
-            ))}
-            {values.length > (isSmall ? 1 : 2) && (
+        {!isSmall ? (
+          <>
+            <View style={styles.detail}>
+              <Text style={styles.detailName}>
+                {t('offerContent.detailName', { name: t('offerContent.detailsNameList.experiences') })}
+              </Text>
+              <Label>{data.experiencesRequired}</Label>
+            </View>
+            <View style={styles.detail}>
+              <Text style={styles.detailName}>
+                {t('offerContent.detailName', { name: t('offerContent.detailsNameList.jobPositionTakings') })}
+              </Text>
+              {data.jobPositionTakings.slice(0, isSmall ? 1 : 2).map(jobPositionTaking => (
+                <Label key={jobPositionTaking.id}>{t(`common:jobPositionTakings.${jobPositionTaking.name}`)}</Label>
+              ))}
+              {data.jobPositionTakings.length > (isSmall ? 1 : 2) && (
+                <Label>
+                  +
+                  {data.jobPositionTakings.length - (isSmall ? 1 : 2)}
+                </Label>
+              )}
+            </View>
+            <View style={styles.detail}>
+              <Text style={styles.detailName}>
+                {t('offerContent.detailName', { name: t('offerContent.detailsNameList.jobSalary') })}
+              </Text>
               <Label>
-                +
-                {values.length - (isSmall ? 1 : 2)}
+                {t('common:salary', {
+                  min: abbreviateNumber(data.jobSalary.min),
+                  max: abbreviateNumber(data.jobSalary.max),
+                })}
               </Label>
-            )}
-          </View>
-        ))}
-        {Object.keys(data.details).length > (isSmall ? 1 : 3) && (
+            </View>
+          </>
+        ) : (
           <CustomTouchableOpacity onPress={handleOpenDetails(data.id)}>
             <Text style={[styles.detailName, { marginTop: 5 }]}>
-              {t('offerContent.detailsMore', { number: Object.keys(data.details).length - (isSmall ? 1 : 3) })}
+              {t('offerContent.detailsMore', { number: 3 })}
             </Text>
           </CustomTouchableOpacity>
-        )}
+        ) }
       </View>
       <View style={styles.footer}>
         <Text style={styles.skillsTitle}>
           {t('offerContent.skillsRequired')}
         </Text>
-        <View style={[styles.skills, data.job_skills.length > 5 && styles.skillsSpaceBetween]}>
-          {data.job_skills.slice(0, 5).map(skill => (
+        <View style={[styles.skills, data.skills.length > 5 && styles.skillsSpaceBetween]}>
+          {data.skills.slice(0, 5).map(skill => (
             <SkillCard
               key={skill.id}
-              img={getUrl(skill.icon.url)}
+              img={getFileUrl(skill.icon, 'skill')}
               title={t(`common:skills.${skill.name}`).replace('skills.', '')}
               subtitle={skill.detail && t(`common:skills.details.${skill.detail}`).replace('skills.details.', '')}
               size={isSmall ? 'small' : 'normal'}
             />
           ))}
-          {data.job_skills.length > 5 && (
+          {data.skills.length > 5 && (
             <CustomTouchableOpacity onPress={handleOpenDetails(data.id)}>
               {isSmall ? (
-                <SkillCard title={`+${data.job_skills.length - 5}`} size="small" />
+                <SkillCard title={`+${data.skills.length - 5}`} size="small" />
               ) : (
-                <SkillCard content={`+${data.job_skills.length - 5}`} />
+                <SkillCard content={`+${data.skills.length - 5}`} />
               )}
             </CustomTouchableOpacity>
           )}

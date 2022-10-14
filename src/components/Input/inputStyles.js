@@ -43,6 +43,7 @@ const inputStyles = StyleSheet.create({
   inputInput: {
     fontWeight: '600',
     textAlignVertical: 'top',
+    width: '100%',
   },
   errorInput: {
     color: COLORS.RED,

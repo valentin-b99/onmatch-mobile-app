@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useContainerDimensions } from 'hooks/container';
@@ -33,7 +33,7 @@ const Login = ({ navigation }) => {
   const handleConnect = async () => {
     try {
       await login({ identifier: email, password });
-    } catch(e) {
+    } catch (e) {
       console.error(e); // TODO sentry
       alert('An error occured!'); // TODO translate
     }
@@ -47,46 +47,42 @@ const Login = ({ navigation }) => {
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
         <Header subtitle={t('subtitle')} margin />
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        >
-          <View style={styles.inputBox}>
-            <CustomInput
-              placeholder={t('common:placeholder.email')}
-              style={{ marginBottom: 30 }}
-              label={t('common:email')}
-              onChange={handleChange(setEmail)}
-              autoCapitalize="none"
-              autoCompleteType="email"
-              textContentType="emailAddress"
-              keyboardType="email-address"
-            />
-            <CustomInput
-              placeholder={t('common:placeholder.password')}
-              type="password"
-              label={t('common:password')}
-              onChange={handleChange(setPassword)}
-              autoCapitalize="none"
-              autoCompleteType="password"
-              textContentType="password"
-              keyboardType="default"
-            />
-            <TextButton onPress={() => navigation.navigate('ForgotPasswordPage')} style={{ alignSelf: 'flex-end' }}>
-              {t('forgotPassword')}
-            </TextButton>
-          </View>
-          <View>
-            <CustomButton onPress={handleConnect}>
-              {t('common:connect')}
-            </CustomButton>
-            <TextButton
-              onPress={() => navigation.navigate('RegisterPage')}
-              style={{ alignSelf: 'center', marginTop: 15 }}
-            >
-              {t('noAccount')}
-            </TextButton>
-          </View>
-        </KeyboardAvoidingView>
+        <View style={styles.inputBox}>
+          <CustomInput
+            placeholder={t('common:placeholder.email')}
+            containerStyle={{ marginBottom: 30 }}
+            label={t('common:email')}
+            onChange={handleChange(setEmail)}
+            autoCapitalize="none"
+            autoCompleteType="email"
+            textContentType="emailAddress"
+            keyboardType="email-address"
+          />
+          <CustomInput
+            placeholder={t('common:placeholder.password')}
+            type="password"
+            label={t('common:password')}
+            onChange={handleChange(setPassword)}
+            autoCapitalize="none"
+            autoCompleteType="password"
+            textContentType="password"
+            keyboardType="default"
+          />
+          <TextButton onPress={() => navigation.navigate('ForgotPasswordPage')} style={{ alignSelf: 'flex-end' }}>
+            {t('forgotPassword')}
+          </TextButton>
+        </View>
+        <View>
+          <CustomButton onPress={handleConnect}>
+            {t('common:connect')}
+          </CustomButton>
+          <TextButton
+            onPress={() => navigation.navigate('RegisterPage')}
+            style={{ alignSelf: 'center', marginTop: 15 }}
+          >
+            {t('noAccount')}
+          </TextButton>
+        </View>
       </View>
     </Layout>
   );

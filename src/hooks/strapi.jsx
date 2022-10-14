@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import axios from 'axios';
 import join from 'url-join';
 import { useDispatch } from 'react-redux';
@@ -15,7 +14,7 @@ import Config from '../../config';
 
 const axiosDefaultOptions = {
   url: 'http://localhost:1337/',
-  prefix: '',
+  prefix: '/api',
   responseType: 'json',
   ...Config.api,
 };
@@ -32,15 +31,15 @@ export const useStrapi = () => {
   const currentUserData = useCurrentUserData();
   const currentUserToken = useCurrentUserToken();
 
-  useEffect(() => {
-    if (!currentUserToken) {
-      setUser(null);
-    } else {
-      fetchUser();
+  const getFileUrl = (fileObj, type = 'avatar') => {
+    if (fileObj?.url) {
+      if (fileObj.url.startsWith('https://') || fileObj.url.startsWith('http://')) {
+        return fileObj.url;
+      }
+      return join(axiosDefaultOptions.url, fileObj.url);
     }
-  }, [currentUserToken]);
-
-  const getUrl = (path = undefined) => join(axiosDefaultOptions.url, axiosDefaultOptions.prefix, path ?? '');
+    return `https://onmatch.s3.eu-west-3.amazonaws.com/default-${type}.png`;
+  };
 
   /**
    * Basic axios request
@@ -101,11 +100,11 @@ export const useStrapi = () => {
    *
    * @param  {string} email - Email of the new user
    * @param  {string} password - Password of the new user
+   * @param  {string} type - Type of the new user: "job_seeker" or "recruiter"
    * @returns Promise
    */
-  const register = async ({ email, password, type }) => {
-    await removeToken();
-    const { user, jwt } = await request('post', '/auth/local/register', {
+  const register = ({ email, password, type }) =>
+    request('post', '/auth/local/register', {
       data: {
         email,
         password,
@@ -113,10 +112,6 @@ export const useStrapi = () => {
         confirmed: false,
       },
     });
-    await setToken(jwt);
-    await setUser(user);
-    return { user, jwt };
-  };
 
   /**
    * Send an email to a user in order to reset his password
@@ -186,7 +181,7 @@ export const useStrapi = () => {
    * @param  {AxiosRequestConfig['params']} params? - Filter and order queries
    * @returns Promise
    */
-  const findOne = (endpoint, id, params = {}) =>
+  const findOne = (endpoint, id = '', params = {}) =>
     request('get', join('/', endpoint, id.toString()), { params });
 
   /**
@@ -198,19 +193,23 @@ export const useStrapi = () => {
    * @returns Promise
    */
   const create = (endpoint, data, params = {}) =>
-    request('post', join('/', endpoint), { data: { data }, params });
+    request('post', join('/', endpoint), { data, params });
 
   /**
    * Update a specific entry
    *
    * @param  {string} endpoint - Endpoint
-   * @param  {string|number} id - ID of entry to be updated
-   * @param  {AxiosRequestConfig['data']} data - New entry data
+   * @param  {string|number|object} idOrData - ID of entry to be updated or new data entry
+   * @param  {AxiosRequestConfig['data']} dataOrParams - New entry data or Filter and order queries
    * @param  {AxiosRequestConfig['params']} params? - Filter and order queries
    * @returns Promise
    */
-  const update = (endpoint, id = '', data, params = {}) =>
-    request('patch', join('/', endpoint, id.toString()), { data: { data }, params });
+  const update = (endpoint, idOrData = '', dataOrParams = {}, params = {}) => {
+    if (typeof idOrData === 'object') {
+      return request('patch', join('/', endpoint), { data: idOrData, params: dataOrParams });
+    }
+    return request('patch', join('/', endpoint, idOrData.toString()), { data: dataOrParams, params });
+  };
 
   /**
    * Delete en entry
@@ -241,23 +240,23 @@ export const useStrapi = () => {
   };
 
   const uploadMedia = async (file, type, name) => {
-    let data = new FormData();
+    const data = new FormData();
     data.append('files', {
       uri: file,
       type: type,
       name: name,
     });
 
-    const myHeaders = new Headers();
-    myHeaders.append('Authorization', `Bearer ${currentUserToken}`);
+    const headers = new Headers();
+    headers.append('Authorization', `Bearer ${currentUserToken}`);
 
     const requestOptions = {
       method: 'POST',
-      headers: myHeaders,
+      headers: headers,
       body: data,
     };
 
-    const response = await fetch(join(axiosDefaultOptions.url, 'upload'), requestOptions);
+    const response = await fetch(join(axiosDefaultOptions.url, axiosDefaultOptions.prefix, '/upload'), requestOptions);
     return response.json();
   };
 
@@ -326,7 +325,7 @@ export const useStrapi = () => {
     setUser,
     updateUser,
     removeToken,
-    getUrl,
+    getFileUrl,
     uploadMedia,
   };
 };
