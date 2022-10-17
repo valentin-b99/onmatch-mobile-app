@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import DateTimePickerModal from 'react-native-modal-datetime-picker';
 
 import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
@@ -14,7 +13,6 @@ import RequiredFields from 'components/Text/RequiredFields';
 import CustomInput from 'components/Input/CustomInput';
 import CustomButton from 'components/Button/CustomButton';
 import CustomSwitch from 'components/Checkbox/CustomSwitch';
-import CustomButtonFakeInput from 'components/Input/CustomButtonFakeInput';
 
 const styles = StyleSheet.create({
   container: {
@@ -39,6 +37,8 @@ const TEXT_INPUTS = [
   'domain',
   'city',
   'country',
+  'fromDate',
+  'toDate',
 ];
 
 const CreateEducation = ({ navigation }) => {
@@ -52,27 +52,15 @@ const CreateEducation = ({ navigation }) => {
     domain: '',
     city: '',
     country: '',
-    fromDate: new Date(),
-    toDate: new Date(),
+    fromDate: null,
+    toDate: null,
     isCurrent: true,
   });
-  const [displayToDate, setDisplayToDate] = useState(false);
-  const [displayFromDate, setDisplayFromDate] = useState(false);
 
   const handleOnChangeTextInput = key => e => setEducation({ ...education, [key]: e.nativeEvent.text });
 
-  const handleOnChangeFromDate = selectedDate => {
-    setDisplayFromDate(false);
-    if (selectedDate) {
-      setEducation({ ...education, fromDate: selectedDate });
-    }
-  };
-
-  const handleOnChangeToDate = selectedDate => {
-    setDisplayToDate(false);
-    if (selectedDate) {
-      setEducation({ ...education, toDate: selectedDate });
-    }
+  const handleOnChangeDate = key => date => {
+    setEducation({ ...education, [key]: date });
   };
 
   const handleSubmit = async () => {
@@ -109,39 +97,22 @@ const CreateEducation = ({ navigation }) => {
               style={styles.input}
             />
           ))}
-
-
-
-          <TouchableOpacity onPress={() => setDisplayFromDate(true)}>
-            <CustomButtonFakeInput
-              label={t('fromDate')}
-              value={education.fromDate.toLocaleDateString()}
-              style={styles.input}
-            />
-          </TouchableOpacity>
-          <DateTimePickerModal
-            isVisible={displayFromDate}
-            mode="date"
-            locale="fr_FR"
-            onConfirm={date => handleOnChangeFromDate(date)}
-            onCancel={() => setDisplayFromDate(false)}
+          <CustomInput
+            type="date"
+            label={t('fromDate')}
+            value={education.fromDate}
+            onChange={handleOnChangeDate('fromDate')}
+            style={styles.input}
+            t={t}
           />
-
-          <TouchableOpacity onPress={() => setDisplayFromDate(true)}>
-            <CustomButtonFakeInput
-              label={t('toDate')}
-              value={education.toDate.toLocaleDateString()}
-              style={styles.input}
-            />
-          </TouchableOpacity>
-          <DateTimePickerModal
-            isVisible={displayToDate}
-            mode="date"
-            locale="fr_FR"
-            onConfirm={date => handleOnChangeToDate(date)}
-            onCancel={() => setDisplayToDate(false)}
+          <CustomInput
+            type="date"
+            label={t('toDate')}
+            value={education.toDate}
+            onChange={handleOnChangeDate('toDate')}
+            style={styles.input}
+            t={t}
           />
-
           <CustomSwitch
             title={t('isCurrent')}
             checked={education.isCurrent}
