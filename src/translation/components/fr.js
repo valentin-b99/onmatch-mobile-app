@@ -269,6 +269,8 @@ export default {
     city: 'Ville',
     country: 'Pays',
     isCurrent: 'Ceci est votre établissement actuel ?',
+    fromDate: 'Depuis',
+    toDate: 'À',
     placeholder: {
       title: 'Développeur Back-End',
       description: '',

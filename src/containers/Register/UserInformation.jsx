@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { View, StyleSheet, Text } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import * as ImagePicker from 'expo-image-picker';
-import DateTimePicker from '@react-native-community/datetimepicker';
 
 import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
@@ -48,6 +47,7 @@ const USER_INFORMATION = [
   'phone',
   'title',
   'description',
+  'birthDate',
 ];
 
 const UserInformation = ({ navigation }) => {
@@ -66,11 +66,10 @@ const UserInformation = ({ navigation }) => {
     phone: '',
     title: '',
     description: '',
+    birthDate: null,
   });
   const [userInformationError, setUserInformationError] = useState([]);
   const [avatarFile, setAvatarFile] = useState(null);
-  const [birthDate, setBirthDate] = useState(new Date());
-  const [displayBirthDate, setDisplayBirthDate] = useState(false);
 
   useEffect(async () => {
     setLoading(true);
@@ -85,21 +84,16 @@ const UserInformation = ({ navigation }) => {
       ...userInformation,
       ...user.userInformation,
       avatar: user.userInformation.avatar?.id,
-      birthDate: new Date(user.userInformation.birthDate),
     });
-    user?.birthDate && setBirthDate(new Date(user.userInformation.birthDate));
     setLoading(false);
   }, []);
 
-  const handleOnChangeBirthDate = (_event, selectedDate) => {
-    setDisplayBirthDate(false);
-    if (selectedDate) {
-      setBirthDate(selectedDate);
-      setUserInformation({
-        ...userInformation,
-        birthDate: selectedDate,
-      });
-    }
+  const handleOnChangeBirthDate = date => {
+    setUserInformation({
+      ...userInformation,
+      birthDate: date,
+    });
+    setUserInformationError(userInformationError.filter(uie => uie !== 'birthDate'));
   };
 
   const handleOnChange = key => e => {
@@ -231,20 +225,15 @@ const UserInformation = ({ navigation }) => {
             style={styles.input}
             error={userInformationError.some(uie => uie === 'phone') && t('common:thisFieldIsRequired')}
           />
-          <CustomButton
+          <CustomInput
+            type="date"
+            label={t('birthDate')}
+            value={userInformation.birthDate}
+            onChange={handleOnChangeBirthDate}
             style={styles.input}
-            onPress={() => setDisplayBirthDate(!displayBirthDate)}
-            squared
-          >
-            {t('birthDate')}
-          </CustomButton>
-          {displayBirthDate && (
-            <DateTimePicker
-              value={birthDate}
-              onChange={handleOnChangeBirthDate}
-            />
-          )}
-          <Text>{birthDate?.toLocaleString()}</Text>
+            error={userInformationError.some(uie => uie === 'birthDate') && t('common:thisFieldIsRequired')}
+            t={t}
+          />
           <CustomInput
             t={t}
             placeholder={t('placeholder.title')}

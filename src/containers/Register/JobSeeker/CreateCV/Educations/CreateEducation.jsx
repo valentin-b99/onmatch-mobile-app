@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, Text } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import DateTimePicker from '@react-native-community/datetimepicker';
 
 import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
@@ -38,6 +37,8 @@ const TEXT_INPUTS = [
   'domain',
   'city',
   'country',
+  'fromDate',
+  'toDate',
 ];
 
 const CreateEducation = ({ navigation }) => {
@@ -51,27 +52,15 @@ const CreateEducation = ({ navigation }) => {
     domain: '',
     city: '',
     country: '',
-    fromDate: new Date(),
-    toDate: new Date(),
+    fromDate: null,
+    toDate: null,
     isCurrent: true,
   });
-  const [displayToDate, setDisplayToDate] = useState(false);
-  const [displayFromDate, setDisplayFromDate] = useState(false);
 
   const handleOnChangeTextInput = key => e => setEducation({ ...education, [key]: e.nativeEvent.text });
 
-  const handleOnChangeFromDate = (event, selectedDate) => {
-    setDisplayFromDate(false);
-    if (selectedDate) {
-      setEducation({ ...education, fromDate: selectedDate });
-    }
-  };
-
-  const handleOnChangeToDate = (event, selectedDate) => {
-    setDisplayToDate(false);
-    if (selectedDate) {
-      setEducation({ ...education, toDate: selectedDate });
-    }
+  const handleOnChangeDate = key => date => {
+    setEducation({ ...education, [key]: date });
   };
 
   const handleSubmit = async () => {
@@ -108,22 +97,22 @@ const CreateEducation = ({ navigation }) => {
               style={styles.input}
             />
           ))}
-          <CustomButton onPress={() => setDisplayFromDate(!displayFromDate)} squared>De:</CustomButton>
-          {displayFromDate && (
-            <DateTimePicker
-              value={education.fromDate}
-              onChange={handleOnChangeFromDate}
-            />
-          )}
-          <Text>{education.fromDate && education.fromDate.toLocaleString()}</Text>
-          <CustomButton onPress={() => setDisplayToDate(!displayToDate)} squared>A:</CustomButton>
-          {displayToDate && (
-            <DateTimePicker
-              value={education.toDate}
-              onChange={handleOnChangeToDate}
-            />
-          )}
-          <Text>{education.toDate && education.toDate.toLocaleString()}</Text>
+          <CustomInput
+            type="date"
+            label={t('fromDate')}
+            value={education.fromDate}
+            onChange={handleOnChangeDate('fromDate')}
+            style={styles.input}
+            t={t}
+          />
+          <CustomInput
+            type="date"
+            label={t('toDate')}
+            value={education.toDate}
+            onChange={handleOnChangeDate('toDate')}
+            style={styles.input}
+            t={t}
+          />
           <CustomSwitch
             title={t('isCurrent')}
             checked={education.isCurrent}

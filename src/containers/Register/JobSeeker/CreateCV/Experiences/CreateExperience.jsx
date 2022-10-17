@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, Text } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import DateTimePicker from '@react-native-community/datetimepicker';
 
 import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
@@ -38,6 +37,8 @@ const TEXT_INPUTS = [
   'company',
   'city',
   'country',
+  'fromDate',
+  'toDate',
 ];
 
 const CreateExperience = ({ navigation }) => {
@@ -51,27 +52,15 @@ const CreateExperience = ({ navigation }) => {
     company: '',
     city: '',
     country: '',
-    fromDate: new Date(),
-    toDate: new Date(),
+    fromDate: null,
+    toDate: null,
     isCurrent: true,
   });
-  const [displayToDate, setDisplayToDate] = useState(false);
-  const [displayFromDate, setDisplayFromDate] = useState(false);
 
   const handleOnChangeTextInput = key => e => setExperience({ ...experience, [key]: e.nativeEvent.text });
 
-  const handleOnChangeFromDate = (event, selectedDate) => {
-    setDisplayFromDate(false);
-    if (selectedDate) {
-      setExperience({ ...experience, fromDate: selectedDate });
-    }
-  };
-
-  const handleOnChangeToDate = (event, selectedDate) => {
-    setDisplayToDate(false);
-    if (selectedDate) {
-      setExperience({ ...experience, toDate: selectedDate });
-    }
+  const handleOnChangeDate = key => date => {
+    setExperience({ ...experience, [key]: date });
   };
 
   const handleSubmit = async () => {
@@ -109,22 +98,22 @@ const CreateExperience = ({ navigation }) => {
               multiline={key === 'description'}
             />
           ))}
-          <CustomButton onPress={() => setDisplayFromDate(!displayFromDate)} squared>De:</CustomButton>
-          {displayFromDate && (
-            <DateTimePicker
-              value={experience.fromDate}
-              onChange={handleOnChangeFromDate}
-            />
-          )}
-          <Text>{experience.fromDate && experience.fromDate.toLocaleString()}</Text>
-          <CustomButton onPress={() => setDisplayToDate(!displayToDate)} squared>A:</CustomButton>
-          {displayToDate && (
-            <DateTimePicker
-              value={experience.toDate}
-              onChange={handleOnChangeToDate}
-            />
-          )}
-          <Text>{experience.toDate && experience.toDate.toLocaleString()}</Text>
+          <CustomInput
+            type="date"
+            label={t('fromDate')}
+            value={experience.fromDate}
+            onChange={handleOnChangeDate('fromDate')}
+            style={styles.input}
+            t={t}
+          />
+          <CustomInput
+            type="date"
+            label={t('toDate')}
+            value={experience.toDate}
+            onChange={handleOnChangeDate('toDate')}
+            style={styles.input}
+            t={t}
+          />
           <CustomSwitch
             title={t('isCurrent')}
             checked={experience.isCurrent}

@@ -7,6 +7,7 @@ import EmailInput from './components/EmailInput';
 import PasswordInput from './components/PasswordInput';
 import TextInput from './components/TextInput';
 import NumericInput from './components/NumericInput';
+import DateInput from './components/DateInput';
 
 import inputStyles from './inputStyles';
 
@@ -15,6 +16,7 @@ const INPUT_COMPONENT_MAPPING = {
   email: EmailInput,
   password: PasswordInput,
   numeric: NumericInput,
+  date: DateInput,
 };
 
 /**
@@ -23,11 +25,11 @@ const INPUT_COMPONENT_MAPPING = {
  * See documentation here https://reactnative.dev/docs/textinput
  *
  * @param {string} type - Define the type of the input.
- *                        Choices: text (default) / email / password
+ *                        Choices: text (default) / email / password / numeric / date
  * @param {string} label - Define the label above the input.
  * @param {string} placeholder - Define the placeholder of the input.
  * @param {string} value - Define the value in the input.
- * @param {Function} onChange - Define the fuction when the input value is changed.
+ * @param {Function} onChange - Define the function when the input value is changed.
  * @param {boolean} required - Define if the input is required and if we should display the star after the label.
  * @param {object} style - Define more style on the input if needed.
  * @param {object} containerStyle - Define more style on the input container if needed.
@@ -37,7 +39,7 @@ const INPUT_COMPONENT_MAPPING = {
  * @param {number} numberOfLines - Define the number of lines of the input.
  *                                 Default: 4
  *                                 Available only with the type "text" and multiline "true"
- * @param {Function} t - Define the translate method.
+ * @param {Function} t - Define the translate method (required for type "date").
  * @param {string} autoCapitalize - Define if you want auto capitalize on the text input
  * @param {string} autoCompleteType - Define if you want auto completeType on the text input
  * @param {string} textContentType - Define the text content type of the text input
@@ -116,6 +118,7 @@ const CustomInput = ({
             actionIconName={actionIconName}
             actionIconColor={actionIconColor}
             handleOnPressActionIcon={handleOnPressActionIcon}
+            t={t}
           />
         </View>
         {!error && reqError && <Text style={inputStyles.errorInput}>{t('common:thisFieldIsRequired')}</Text>}
