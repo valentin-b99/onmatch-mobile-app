@@ -121,9 +121,10 @@ const Home = ({ navigation }) => {
           navigation.navigate('JobSeeker/CreateCV/ExperiencesListPage');
         } else if (!currentUser.userSkills.length) {
           navigation.navigate('JobSeeker/CreateCV/CreateCvSkillsPage');
-        } else if (0 === currentUser.jobContracts.length
-          || 0 === currentUser.jobWorkHours.length
-          || false === currentUser.jobSeekerSalary
+        } else if (
+          !currentUser.jobContracts.length
+          || !currentUser.jobWorkHours.length
+          || !currentUser.jobSeekerSalary
         ) {
           navigation.navigate('JobSeeker/JobResearchInformationPage');
         } else {

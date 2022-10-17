@@ -49,7 +49,8 @@ const EducationsList = ({ navigation }) => {
 
   const handleNext = async () => {
     setLoading(true);
-    await update('/users/informations/me', { createCvEducationCompleted: true });
+    const userInfo = await update('/users/informations/me', { createCvEducationCompleted: true });
+    await updateUser({ userInformation: userInfo });
     setLoading(false);
     navigation.navigate('JobSeeker/CreateCV/ExperiencesListPage');
   };
