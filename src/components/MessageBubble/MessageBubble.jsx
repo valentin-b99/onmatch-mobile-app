@@ -24,6 +24,7 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
     paddingLeft: 15,
     marginLeft: 'auto',
+    maxWidth: '90%',
   },
   messageBubbleOther: {
     backgroundColor: COLORS.GREY,
@@ -36,17 +37,18 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
     paddingLeft: 15,
     marginRight: 'auto',
+    maxWidth: '90%',
   },
   messageBubbleAvatarMe: {
     bottom: 0,
     right: 0,
-    marginTop: 15,
+    marginTop: 5,
     paddingLeft: 5,
   },
   messageBubbleAvatarOther: {
     bottom: 0,
     left: 0,
-    marginTop: 15,
+    marginTop: 5,
     paddingRight: 5,
   },
   messageBubbleMessageContent: {
@@ -63,7 +65,7 @@ const styles = StyleSheet.create({
     lineHeight: 21,
     color: COLORS.WHITE,
   },
-  DisplayNone: {
+  displayNone: {
     display: 'none',
   },
 });
@@ -71,17 +73,15 @@ const styles = StyleSheet.create({
 
 const MessageBubble = ({ message, isMe, status, uri }) => (
   <View style={styles.messageBubble}>
-    <View style={!isMe ? styles.messageBubbleAvatarOther : styles.DisplayNone}>
+    <View style={!isMe ? styles.messageBubbleAvatarOther : styles.displayNone}>
       <Avatar uri={uri} status={status} size="small" />
     </View>
     <View style={isMe ? styles.messageBubbleMe : styles.messageBubbleOther}>
-      <View>
-        <Text style={isMe ? styles.messageBubbleMessageContentMe : styles.messageBubbleMessageContent}>
-          {message}
-        </Text>
-      </View>
+      <Text style={isMe ? styles.messageBubbleMessageContentMe : styles.messageBubbleMessageContent}>
+        {message}
+      </Text>
     </View>
-    <View style={isMe ? styles.messageBubbleAvatarMe : styles.DisplayNone}>
+    <View style={isMe ? styles.messageBubbleAvatarMe : styles.displayNone}>
       <Avatar uri={uri} size="small" />
     </View>
   </View>

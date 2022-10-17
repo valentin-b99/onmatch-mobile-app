@@ -4,7 +4,6 @@ import {
   View,
   StyleSheet,
   StatusBar,
-  TouchableOpacity,
   TextInput,
   ScrollView,
   KeyboardAvoidingView,
@@ -24,6 +23,7 @@ import { useStrapi } from 'hooks/strapi';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import MessageBubble from 'components/MessageBubble/MessageBubble';
+import Layout from 'components/Layout/Layout';
 
 import Config from '../../../config';
 
@@ -114,6 +114,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
   const { findOne, getUser, getFileUrl } = useStrapi();
   const currentUser = getUser();
 
+  const [loading, setLoading] = useState(true);
   const [text, setText] = useState('');
   const [messages, setMessages] = useState([]);
   const [recipient, setRecipient] = useState(null);
@@ -125,7 +126,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
     return axios.post(Config.notification.url, {
       to: `ExponentPushToken[${token}]`,
       title: `${currentUser.userInformation.firstName} ${currentUser.userInformation.lastName}`,
-      body: `Nouveau message : ${text}`,
+      body: text,
       data: {
         type: 'message',
         id: messageRoomId,
@@ -158,6 +159,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
         userId: message.user.id,
         updatedAt: message.updatedAt,
       })));
+      setLoading(false);
     }).catch(() => alert('getMessageRoom error'));
   };
 
@@ -182,10 +184,12 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
     });
   }, []);
 
+  if (loading) {
+    return <Layout loading />;
+  }
+
   return (
-    <View
-      style={styles.container}
-    >
+    <View style={styles.container}>
       <StatusBar
         barStyle="dark-content"
         backgroundColor={COLORS.WHITE}
@@ -218,33 +222,33 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
               </View>
             </View>
             <View style={styles.bandeau} />
+            <View style={styles.content}>
+              <ScrollView
+                ref={scrollViewRef}
+                onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
+              >
+                {messages.map(message => (
+                  <MessageBubble
+                    key={message.id}
+                    message={message.msg}
+                    isMe={message.userId === currentUser.id}
+                    status="disconnected" // TODO
+                    uri={message.userId === currentUser.id
+                      ? getFileUrl(currentUser.userInformation.avatar, 'avatar')
+                      : getFileUrl(recipient?.userInformation.avatar, 'avatar')
+                    }
+                  />
+                ))}
+              </ScrollView>
+            </View>
             <KeyboardAvoidingView
               behavior="position"
-              style={{ overflow: 'hidden' }}
+              keyboardVerticalOffset={-120} // TODO c'est un fix temporaire...
             >
-              <View style={styles.content}>
-                <ScrollView
-                  ref={scrollViewRef}
-                  onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
-                >
-                  {messages.map(message => (
-                    <MessageBubble
-                      key={message.id}
-                      message={message.msg}
-                      isMe={message.userId === currentUser.id}
-                      status="disconnected" // TODO
-                      uri={message.userId === currentUser.id
-                        ? getFileUrl(currentUser.userInformation.avatar, 'avatar')
-                        : getFileUrl(recipient?.userInformation.avatar, 'avatar')
-                      }
-                    />
-                  ))}
-                </ScrollView>
-              </View>
               <View style={styles.BottomBar}>
-                <TouchableOpacity style={{ transform: [{ rotate: '45deg' }] }}>
+                <CustomTouchableOpacity style={{ transform: [{ rotate: '45deg' }] }}>
                   <MaterialCommunityIcons name="paperclip" size={30} color={COLORS.BLUE_LIGHT} />
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
                 <View style={styles.input}>
                   <TextInput
                     style={styles.inputText}
@@ -256,9 +260,9 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
                   />
                 </View>
                 <View style={styles.sendIcon}>
-                  <TouchableOpacity onPress={sendMessage}>
+                  <CustomTouchableOpacity onPress={sendMessage}>
                     <MaterialCommunityIcons name="send" size={30} color={COLORS.BLUE_LIGHT} />
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                 </View>
               </View>
             </KeyboardAvoidingView>
