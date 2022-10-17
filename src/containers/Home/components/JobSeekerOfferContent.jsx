@@ -233,7 +233,7 @@ const JobSeekerOfferContent = ({ data }) => {
             </View>
           </>
         ) : (
-          <CustomTouchableOpacity onPress={handleOpenDetails(data.id)}>
+          <CustomTouchableOpacity onPressIn={handleOpenDetails(data.id)}>
             <Text style={[styles.detailName, { marginTop: 5 }]}>
               {t('offerContent.detailsMore', { number: 3 })}
             </Text>
@@ -255,7 +255,7 @@ const JobSeekerOfferContent = ({ data }) => {
             />
           ))}
           {data.skills.length > 5 && (
-            <CustomTouchableOpacity onPress={handleOpenDetails(data.id)}>
+            <CustomTouchableOpacity onPressIn={handleOpenDetails(data.id)}>
               {isSmall ? (
                 <SkillCard title={`+${data.skills.length - 5}`} size="small" />
               ) : (
@@ -268,7 +268,7 @@ const JobSeekerOfferContent = ({ data }) => {
           <CustomButton
             style={styles.buttonStyle}
             textStyle={styles.buttonTextStyle}
-            onPress={handleOpenDetails(data.id)}
+            onPressIn={handleOpenDetails(data.id)}
           >
             {t('offerContent.knowMore')}
           </CustomButton>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View, Platform } from 'react-native';
 import DropDownPicker from 'react-native-dropdown-picker';
 import { Entypo, Feather } from '@expo/vector-icons';
 
@@ -49,6 +49,12 @@ const styles = StyleSheet.create({
     paddingTop: 2,
     paddingBottom: 2,
   },
+  viewContainer: {
+    zIndex: 10,
+  },
+  androidContainer: {
+    minHeight: 250,
+  },
 });
 
 const ArrowDownIconComponent = () => (
@@ -78,21 +84,24 @@ const CustomPicker = ({
   const [open, setOpen] = useState(false);
 
   return (
-    <DropDownPicker
-      style={[styles.picker, style]}
-      placeholderStyle={styles.placeholder}
-      dropDownContainerStyle={styles.dropDownContainer}
-      searchContainerStyle={styles.searchContainer}
-      searchTextInputStyle={styles.searchTextInput}
-      ArrowUpIconComponent={ArrowUpIconComponent}
-      ArrowDownIconComponent={ArrowDownIconComponent}
-      TickIconComponent={TickIconComponent}
-      renderBadgeItem={props => <Badge {...props} displayIconOnBadge={displayIconOnBadge} />}
-      badgeStyle={displayIconOnBadge && styles.badgeStyleDisplayIconOnBadge}
-      open={open}
-      setOpen={setOpen}
-      {...rest}
-    />
+    <View style={[styles.viewContainer, Platform.OS === 'android' && open && styles.androidContainer]}>
+      <DropDownPicker
+        style={[styles.picker, style]}
+        placeholderStyle={styles.placeholder}
+        dropDownContainerStyle={styles.dropDownContainer}
+        searchContainerStyle={styles.searchContainer}
+        searchTextInputStyle={styles.searchTextInput}
+        ArrowUpIconComponent={ArrowUpIconComponent}
+        ArrowDownIconComponent={ArrowDownIconComponent}
+        TickIconComponent={TickIconComponent}
+        renderBadgeItem={props => <Badge {...props} displayIconOnBadge={displayIconOnBadge} />}
+        badgeStyle={displayIconOnBadge && styles.badgeStyleDisplayIconOnBadge}
+        open={open}
+        setOpen={setOpen}
+        closeOnBackPressed
+        {...rest}
+      />
+    </View>
   );
 };
 

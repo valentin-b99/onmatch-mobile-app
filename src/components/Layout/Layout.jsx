@@ -56,6 +56,7 @@ const styles = StyleSheet.create({
  * Paddings and background gradients are setup.
  *
  * @param {boolean} scrollable - Define if the page is scrollable (with the gradient).
+ * @param {boolean} scrollEnabled - Dinfine if the scroll of the scrollView is enabled.
  * @param {string} type - Define the type of the background.
  *                        Choices: centeredOval (default) / tiltedOval / wave / full / none
  * @param small
@@ -81,6 +82,7 @@ const styles = StyleSheet.create({
  */
 const Layout = ({
   scrollable = false,
+  scrollEnabled = true,
   type = 'centeredOval',
   small = false,
   medium = false,
@@ -108,7 +110,7 @@ const Layout = ({
   return (
     <View style={styles.containerWrapper}>
       <LoadingScreen loading={loading} />
-      <ContainerComponent>
+      <ContainerComponent scrollEnabled={scrollEnabled}>
         {type === 'centeredOval' ? (
           <CenteredOvalGradient large={large} />
         ) : type === 'tiltedOval' ? (

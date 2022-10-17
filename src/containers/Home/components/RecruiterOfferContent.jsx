@@ -270,7 +270,7 @@ const JobSeekerOfferContent = ({ data }) => {
               />
             ))}
             {data.user.userSkills.length > 10 && (
-              <CustomTouchableOpacity onPress={handleOpenDetails(data.id)}>
+              <CustomTouchableOpacity onPressIn={handleOpenDetails(data.id)}>
                 {isSmall ? (
                   <SkillCard title={`+${data.user.userSkills.length - 10}`} size="small" />
                 ) : (
@@ -284,7 +284,7 @@ const JobSeekerOfferContent = ({ data }) => {
           <CustomButton
             style={styles.buttonStyle}
             textStyle={styles.buttonTextStyle}
-            onPress={handleOpenDetails(data.user.id)}
+            onPressIn={handleOpenDetails(data.user.id)}
           >
             {t('offerContent.viewCv')}
           </CustomButton>
