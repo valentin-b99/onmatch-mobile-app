@@ -48,6 +48,7 @@ const ForgotPassword = ({ navigation }) => {
       type="tiltedOval"
       hideNavbar
       backButton
+      small
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
         <Header subtitle={t('subtitle')} margin />

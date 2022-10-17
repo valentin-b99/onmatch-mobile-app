@@ -164,6 +164,7 @@ const UserInformation = ({ navigation }) => {
   return (
     <Layout
       type="wave"
+      small
       hideNavbar
       scrollable
       loading={loading}
@@ -268,7 +269,7 @@ const UserInformation = ({ navigation }) => {
             style={styles.input}
             error={userInformationError.some(uie => uie === 'description') && t('common:thisFieldIsRequired')}
           />
-          <CustomButton onPress={handleSubmit} style={{ marginTop: 20 }}>
+          <CustomButton onPress={handleSubmit} style={{ marginTop: 20, marginBottom: 20 }}>
             {t('common:next')}
           </CustomButton>
         </View>

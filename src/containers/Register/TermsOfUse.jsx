@@ -27,6 +27,7 @@ const TermsOfUse = () => {
       hideNavbar
       backButton
       scrollable
+      small
     >
       <View style={{ height: container.heightWithTopElements }}>
         <Header helper={t('helper')} margin />

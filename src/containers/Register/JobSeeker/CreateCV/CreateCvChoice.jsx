@@ -33,6 +33,7 @@ const CreateCvChoice = ({ navigation }) => {
     <Layout
       type="tiltedOval"
       hideNavbar
+      small
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
         <Header subtitle={t('subtitle')} margin />

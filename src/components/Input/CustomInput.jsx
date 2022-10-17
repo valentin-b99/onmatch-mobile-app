@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, View, KeyboardAvoidingView } from 'react-native';
+import { Text, View } from 'react-native';
 
 import COLORS from 'constants/colors';
 
@@ -79,13 +79,13 @@ const CustomInput = ({
 
   const handleFocus = () => setSelected(true);
 
-  const handleBlur = e => {
+  const handleBlur = () => {
     setSelected(false);
-    setReqError(required && !e.nativeEvent.text);
+    setReqError(required && !value);
   };
 
   return (
-    <KeyboardAvoidingView behavior="padding">
+    <View>
       <View style={containerStyle}>
         <View
           style={[
@@ -93,7 +93,8 @@ const CustomInput = ({
             selected && inputStyles.boxSelectedInput,
             (error || reqError) && inputStyles.boxErrorInput,
             style,
-          ]}>
+          ]}
+        >
           <View style={{ flexDirection: 'row' }}>
             <Text style={[inputStyles.textInput, selected && inputStyles.textSelectedInput]}>
               {label}
@@ -120,7 +121,7 @@ const CustomInput = ({
         {!error && reqError && <Text style={inputStyles.errorInput}>{t('common:thisFieldIsRequired')}</Text>}
         {error && <Text style={inputStyles.errorInput}>{error}</Text>}
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 };
 

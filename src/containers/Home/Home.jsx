@@ -1,9 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, StyleSheet, Text, Animated, PanResponder } from 'react-native';
+import { View, StyleSheet, Text, Animated, PanResponder, Platform } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import { FontAwesome, Fontisto } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
+import * as Notifications from 'expo-notifications';
+import * as Device from 'expo-device';
 
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
@@ -64,6 +66,14 @@ const styles = StyleSheet.create({
   },
 });
 
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldPlaySound: true,
+    shouldSetBadge: false,
+  }),
+});
+
 const Home = ({ navigation }) => {
   const { t } = useTranslation('homePage');
   const route = useRoute();
@@ -121,9 +131,10 @@ const Home = ({ navigation }) => {
           navigation.navigate('JobSeeker/CreateCV/ExperiencesListPage');
         } else if (!currentUser.userSkills.length) {
           navigation.navigate('JobSeeker/CreateCV/CreateCvSkillsPage');
-        } else if (0 === currentUser.jobContracts.length
-          || 0 === currentUser.jobWorkHours.length
-          || false === currentUser.jobSeekerSalary
+        } else if (
+          !currentUser.jobContracts.length
+          || !currentUser.jobWorkHours.length
+          || !currentUser.jobSeekerSalary
         ) {
           navigation.navigate('JobSeeker/JobResearchInformationPage');
         } else {
@@ -186,12 +197,64 @@ const Home = ({ navigation }) => {
     }
   };
 
+  const setupNotification = async () => {
+    let expoToken;
+    await registerForPushNotificationsAsync()
+      .then(token => {
+        if (token) {
+          expoToken = token.slice(18, token.length - 1);
+        }
+      }).catch(e => {
+        console.error(e); // TODO sentry
+      });
+
+    if (!currentUser.userNotificationTokens.some(unt => unt.token === expoToken)) {
+      try {
+        await create('/users/notification-tokens', { token: expoToken });
+      } catch (e) {
+        console.error(e); // TODO sentry
+        alert('An error occured!'); // TODO translate
+      }
+    }
+  };
+
   useEffect(async () => {
     if (cards.length) {
       return;
     }
     await getOffers(50);
+    setupNotification();
   }, [cards.length, currentUser]);
+
+  async function registerForPushNotificationsAsync() {
+    let token;
+    if (Device.isDevice) {
+      const { status: existingStatus } = await Notifications.getPermissionsAsync();
+      let finalStatus = existingStatus;
+      if (existingStatus !== 'granted') {
+        const { status } = await Notifications.requestPermissionsAsync();
+        finalStatus = status;
+      }
+      if (finalStatus !== 'granted') {
+        alert('Failed to get push token for push notification!');
+        return;
+      }
+      token = (await Notifications.getExpoPushTokenAsync()).data;
+    } else {
+      console.error('Must use physical device for Push Notifications');
+    }
+
+    if (Platform.OS === 'android') {
+      Notifications.setNotificationChannelAsync('default', {
+        name: 'default',
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 250, 250, 250],
+        lightColor: COLORS.BLUE,
+      });
+    }
+
+    return token;
+  }
 
   const removeTopCard = useCallback(() => {
     setCards(prevState => prevState.slice(0, -1));
@@ -332,7 +395,7 @@ const Home = ({ navigation }) => {
   if (!currentUser) return null;
 
   return (
-    <Layout type="centeredOval" loading={loading}>
+    <Layout small type="centeredOval" loading={loading}>
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
           <CustomAvatar
@@ -411,7 +474,7 @@ const Home = ({ navigation }) => {
                 iconSize={22}
               />
             </View>
-            <View/>
+            <View />
           </View>
         )}
       </View>
