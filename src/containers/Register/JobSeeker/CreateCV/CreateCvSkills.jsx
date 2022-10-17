@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { View, StyleSheet, Image, ScrollView } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -49,13 +49,13 @@ const CreateCvSkills = ({ navigation }) => {
     setLoading(false);
   }, []);
 
-  const pickerItems = skills
+  const pickerItems = useMemo(() => skills
     .filter(skill => !userSkills.some(us => us.id === skill.id))
     .map(skill => ({
       label: t(`common:skills.${skill.name}`).replace('skills.', ''),
       value: skill.id,
       icon: () => <Image source={{ uri: getFileUrl(skill.icon, 'skill') }} style={{ width: 30, height: 30 }} />,
-    }));
+    })), [skills, userSkills, t]);
 
   const handleOnSelectSkill = item => setUserSkills([...userSkills, skills.find(skill => skill.id === item.value)]);
 

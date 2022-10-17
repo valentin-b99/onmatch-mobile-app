@@ -1,12 +1,13 @@
-import React, { useState, useEffect } from 'react';
-import { Text, View, StyleSheet, Image } from 'react-native';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Text, View, StyleSheet, Image, Platform } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import 'react-native-get-random-values';
 import { v4 as uuidv4 } from 'uuid';
+import { useDetectClickOutside } from 'react-detect-click-outside';
 
 import { useStrapi } from 'hooks/strapi';
-import { useContainerDimensions } from 'hooks/container';
+
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
 
@@ -39,7 +40,6 @@ const styles = StyleSheet.create({
 const NewOffer = ({ navigation }) => {
   const { t } = useTranslation('newOfferPage');
   const { getUser, getFileUrl, find, create } = useStrapi();
-  const container = useContainerDimensions();
   const currentUser = getUser();
 
   const [loading, setLoading] = useState(true);
@@ -63,6 +63,7 @@ const NewOffer = ({ navigation }) => {
   const [skills, setSkills] = useState([]);
   const [userSkills, setUserSkills] = useState([]);
   const [userSkillEdition, setUserSkillEdition] = useState(null);
+  const [scrollEnabled, setScrollEnabled] = useState(true);
 
   useEffect(async () => {
     setLoading(true);
@@ -107,13 +108,13 @@ const NewOffer = ({ navigation }) => {
     jobSalary: values,
   });
 
-  const pickerItems = skills
+  const pickerItems = useMemo(() => skills
     .filter(skill => !userSkills.some(us => us.id === skill.id))
     .map(skill => ({
       label: t(`common:skills.${skill.name}`).replace('skills.', ''),
       value: skill.id,
       icon: () => <Image source={{ uri: getFileUrl(skill.icon, 'skill') }} style={{ width: 30, height: 30 }} />,
-    }));
+    })), [skills, userSkills, t]);
 
   const handleOnSelectSkill = item => setUserSkills([...userSkills, skills.find(skill => skill.id === item.value)]);
 
@@ -168,13 +169,11 @@ const NewOffer = ({ navigation }) => {
       avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       onPressAvatar={() => navigation.navigate('ProfilePage')}
       scrollable
+      scrollEnabled={Platform.OS !== 'android' || scrollEnabled}
       loading={loading}
     >
       <Header subtitle={t('subtitle')} helper={t('helper')} />
-      <View
-        style={[styles.container, { height: '100%', marginBottom: 70 }]}
-        onLayout={container.handleOnLayout}
-      >
+      <View style={[styles.container, { height: '100%', marginBottom: 70 }]}>
         <RequiredFields t={t} />
         <CustomInput
           type="text"
@@ -234,6 +233,9 @@ const NewOffer = ({ navigation }) => {
               items={pickerItems}
               onSelectItem={handleOnSelectSkill}
               searchable
+              onOpen={() => setScrollEnabled(false)}
+              onClose={() => setScrollEnabled(true)}
+              dropDownDirection={Platform.OS === 'android' ? 'BOTTOM' : 'AUTO'}
             />
           </View>
           <CustomBottomModal
