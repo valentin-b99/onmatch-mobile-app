@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import 'react-native-get-random-values';
 import { v4 as uuidv4 } from 'uuid';
-import { useDetectClickOutside } from 'react-detect-click-outside';
 
 import { useStrapi } from 'hooks/strapi';
 
