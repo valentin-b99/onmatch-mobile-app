@@ -8,7 +8,7 @@ import CustomCard from './CustomCard';
 
 const styles = StyleSheet.create({
   cardMarginTop: {
-    marginTop: 15,
+    marginTop: 5,
   },
   title: {
     fontSize: 16,

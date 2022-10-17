@@ -41,6 +41,7 @@ const ConfirmEmail = ({ navigation, route: { params: { email } } }) => {
       type="tiltedOval"
       hideNavbar
       backButton={handleBack}
+      small
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
         <Header subtitle={t('subtitle')} margin />

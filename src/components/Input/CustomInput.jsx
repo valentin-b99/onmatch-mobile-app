@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, View, KeyboardAvoidingView } from 'react-native';
+import { Text, View } from 'react-native';
 
 import COLORS from 'constants/colors';
 
@@ -85,7 +85,7 @@ const CustomInput = ({
   };
 
   return (
-    <KeyboardAvoidingView behavior="padding">
+    <View>
       <View style={containerStyle}>
         <View
           style={[
@@ -121,7 +121,7 @@ const CustomInput = ({
         {!error && reqError && <Text style={inputStyles.errorInput}>{t('common:thisFieldIsRequired')}</Text>}
         {error && <Text style={inputStyles.errorInput}>{error}</Text>}
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 };
 

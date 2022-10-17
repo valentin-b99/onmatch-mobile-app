@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, ScrollView, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import WINDOW from 'constants/window';
@@ -18,8 +18,14 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'space-between',
   },
-  button: {
+  noEducation: {
+    marginTop: '35%',
+  },
+  buttons: {
     marginTop: 20,
+  },
+  button: {
+    marginBottom: 20,
   },
 });
 
@@ -43,7 +49,8 @@ const EducationsList = ({ navigation }) => {
 
   const handleNext = async () => {
     setLoading(true);
-    await update('/users/informations/me', { createCvEducationCompleted: true });
+    const userInfo = await update('/users/informations/me', { createCvEducationCompleted: true });
+    await updateUser({ userInformation: userInfo });
     setLoading(false);
     navigation.navigate('JobSeeker/CreateCV/ExperiencesListPage');
   };
@@ -54,42 +61,50 @@ const EducationsList = ({ navigation }) => {
       small
       hideNavbar
       backButton={() => navigation.navigate('UserInformationPage')}
-      scrollable
       loading={loading}
     >
       <View>
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View
           onLayout={container.handleOnLayout}
-          style={[styles.container, {
-            height: container.height === 'auto' ? 'auto' : container.height - container.insets - (WINDOW.height * 0.11),
-          }]}
         >
           <View>
-            {currentUser.educations?.map(education => (
-              <EducationCard
-                t={t}
-                key={education?.id}
-                {...education}
-                longPressBottomModalProps={{
-                  title: t('whatDoYouWant'),
-                  buttons: [
-                    {
-                      text: t('common:delete'),
-                      squared: true,
-                      onPress: handleDeleteEducation(education),
-                    },
-                  ],
-                }}
-              />
-            ))}
+            <ScrollView style={{ height: '62%' }}>
+              {currentUser.educations?.length === 0 ? (
+                <View style={styles.noEducation}>
+                  <Text style={{ textAlign: 'center', fontSize: 15 }}>{t('noEducation')}</Text>
+                </View>
+              ):(
+                <View>
+                  {currentUser.educations?.map(education => (
+                    <EducationCard
+                      t={t}
+                      key={education?.id}
+                      {...education}
+                      longPressBottomModalProps={{
+                        title: t('whatDoYouWant'),
+                        buttons: [
+                          {
+                            text: t('common:delete'),
+                            squared: true,
+                            onPress: handleDeleteEducation(education),
+                          },
+                        ],
+                      }}
+                    />
+                  ))}
+                </View>
+              )}
+            </ScrollView>
+          </View>
+          <View style={styles.buttons}>
             <CustomButton onPress={handleAddEducation} style={styles.button}>
               {t('addEducation')}
             </CustomButton>
+            <CustomButton onPress={handleNext} invertColor>
+              {t('common:next')}
+            </CustomButton>
           </View>
-          <CustomButton onPress={handleNext} invertColor style={styles.button}>
-            {t('common:next')}
-          </CustomButton>
         </View>
       </View>
     </Layout>
