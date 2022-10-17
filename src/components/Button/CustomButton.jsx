@@ -34,7 +34,8 @@ const styles = StyleSheet.create({
  * This is our button with all style needed. If you should add a button, use this one!
  *
  * @param {string|object} children - Define the text in the button.
- * @param {Function} onPress - Define the fuction when the button is pressed.
+ * @param {Function} onPress - Define the function when the button is pressed.
+ * @param {Function} onPressIn - Define the function when the button is pressed (before onPress).
  * @param {boolean} invertColor - Define if the button should be blue with a white text or the inverse.
  *                                By default the button is blue with white text.
  * @param {boolean} squared - Define if the button should have a full rounded corners or not.
@@ -47,6 +48,7 @@ const styles = StyleSheet.create({
 const CustomButton = ({
   children,
   onPress,
+  onPressIn,
   invertColor = false,
   squared = false,
   disabled = false,
@@ -66,7 +68,7 @@ const CustomButton = ({
   });
 
   return (
-    <CustomTouchableOpacity onPress={!disabled ? onPress : null}>
+    <CustomTouchableOpacity onPress={!disabled ? onPress : undefined} onPressIn={!disabled ? onPressIn : undefined}>
       <View style={[
         dynamicStyle.boxButton,
         invertColor ? styles.buttonWhite : styles.buttonBlue,
