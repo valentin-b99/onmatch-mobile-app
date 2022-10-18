@@ -4,11 +4,10 @@ import {
   View,
   StyleSheet,
   StatusBar,
-  TextInput,
   ScrollView,
   KeyboardAvoidingView,
-  TouchableWithoutFeedback,
   Keyboard,
+  Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Entypo, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -24,87 +23,77 @@ import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableO
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import MessageBubble from 'components/MessageBubble/MessageBubble';
 import Layout from 'components/Layout/Layout';
+import CustomRoundInput, { MAX_HEIGHT } from 'components/Input/CustomRoundInput';
 
 import Config from '../../../config';
 
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.WHITE,
-    overflow: 'hidden',
-  },
-  leftButton: {
-    marginTop: WINDOW.height * 0.01,
-  },
   topbar: {
     width: '100%',
-    height: WINDOW.height * 0.08,
     backgroundColor: COLORS.WHITE,
     flexDirection: 'row',
-    paddingLeft: 10,
+    alignItems: 'center',
+    padding: 10,
     zIndex: 1,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.GREY_LIGHT,
   },
-  avatar: {
-    marginTop: WINDOW.height * 0.001,
+  backButton: {
+    padding: 10,
+    marginRight: 10,
   },
-  titleDate: {
-    marginTop: WINDOW.height * 0.001,
+  userInfoWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  titleWrapper: {
     flexDirection: 'column',
-    marginLeft: 15,
+    justifyContent: 'center',
+    marginLeft: 10,
   },
   title: {
     fontStyle: 'normal',
     fontWeight: 'bold',
     fontSize: 18,
-    lineHeight: 27,
     color: COLORS.DARK_GREY,
   },
   activeTime: {
     fontStyle: 'normal',
     fontWeight: '300',
     fontSize: 14,
-    lineHeight: 21,
     color: COLORS.DARK_GREY,
   },
-  bandeau: {
-    backgroundColor: COLORS.GREY_LIGHT,
-    width: '100%',
-    height: WINDOW.height * 0.006,
-  },
   content: {
-    height: WINDOW.height * 0.8,
-    padding: 10,
     overflow: 'hidden',
   },
-  BottomBar: {
-    flexDirection: 'row',
-    marginTop: WINDOW.height * 0.01,
-    justifyContent: 'center',
-  },
-  input: {
-    maxWidth: WINDOW.width * 0.7,
+  bottomBarWrapper: {
+    backgroundColor: COLORS.WHITE,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.GREY_LIGHT,
+    padding: 10,
+    position: 'absolute',
+    bottom: 0,
+    zIndex: 1,
     width: '100%',
-    height: '100%',
-    borderRadius: 13,
-    backgroundColor: COLORS.GREY,
-    marginLeft: 10,
+  },
+  bottomBar: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'flex-start',
   },
   inputText: {
-    fontStyle: 'normal',
-    fontWeight: '300',
-    fontSize: 14,
-    lineHeight: 21,
+    maxWidth: WINDOW.width * 0.75,
+    width: '100%',
+  },
+  attachementButton: {
+    padding: 5,
+  },
+  sendButton: {
     paddingLeft: 15,
+    paddingRight: 15,
+    paddingTop: 5,
   },
-  sendIcon: {
-    marginLeft: 15,
-  },
-  inner: {
-    flex: 1,
-    justifyContent: 'space-around',
-  },
-  messages: {},
 });
 
 const socket = io(Config.api.url);
@@ -118,9 +107,15 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
   const [text, setText] = useState('');
   const [messages, setMessages] = useState([]);
   const [recipient, setRecipient] = useState(null);
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
+  const [topbarHeight, setTopBarHeight] = useState(null);
+  const [bottombarHeight, setBottomBarHeight] = useState(null);
+  const [contentHeight, setContentHeight] = useState(null);
   const scrollViewRef = useRef();
 
   const handleBack = () => navigation.goBack();
+
+  const handleOpenProfile = () => navigation.navigate('CvPage', { userId: recipient.id });
 
   const sendNotificationPush = token => {
     return axios.post(Config.notification.url, {
@@ -163,10 +158,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
     }).catch(() => alert('getMessageRoom error'));
   };
 
-  const handleOnChangeText = txt => {
-    setText(txt);
-  };
-
+  const handleOnLayout = setter => e => setter(e.nativeEvent.layout.height);
 
   useEffect(() => {
     getMessageRoom();
@@ -184,91 +176,111 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
     });
   }, []);
 
+  useEffect(() => {
+    const showSubscription = Keyboard.addListener('keyboardDidShow', e => {
+      setKeyboardHeight(e.endCoordinates.height);
+    });
+    const hideSubscription = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardHeight(0);
+    });
+
+    return () => {
+      showSubscription.remove();
+      hideSubscription.remove();
+    };
+  }, []);
+
+  useEffect(() => {
+    setContentHeight(
+      WINDOW.height
+      - StatusBar.currentHeight
+      - topbarHeight
+      - bottombarHeight
+      - keyboardHeight
+    );
+  }, [WINDOW.height, StatusBar.currentHeight, keyboardHeight, topbarHeight, bottombarHeight]);
+
+  useEffect(() => {
+    scrollViewRef.current?.scrollToEnd({ animated: true });
+  }, [contentHeight]);
+
   if (loading) {
     return <Layout loading />;
   }
 
   return (
-    <View style={styles.container}>
+    <View>
       <StatusBar
         barStyle="dark-content"
         backgroundColor={COLORS.WHITE}
       />
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View style={styles.inner}>
-          <SafeAreaView
-            backgroundColor={COLORS.WHITE}
-            accessibilityElementsHidden
-          >
-            <View style={styles.topbar}>
-              <CustomTouchableOpacity
-                onPress={handleBack}
-                style={styles.leftButton}
-                activeOpacity={0.7}
-              >
-                <Entypo name="chevron-thin-left" size={32} color={COLORS.BLACK} />
-              </CustomTouchableOpacity>
-              <CustomAvatar
-                style={styles.avatar}
-                size="medium"
-                uri={getFileUrl(recipient?.userInformation.avatar, 'avatar')}
-              />
-              <View style={styles.titleDate}>
-                <Text style={styles.title}>
-                  {t('common:fullName', recipient?.userInformation)}
-                </Text>
-                {/* TODO Will do it later */}
-                <Text style={styles.activeTime}>{t('activeTwoHoursAgo')}</Text>
-              </View>
+      <SafeAreaView
+        backgroundColor={COLORS.GREY_EXTRA_LIGHT}
+        accessibilityElementsHidden
+        style={{ height: '100%' }}
+      >
+        <View style={styles.topbar} onLayout={handleOnLayout(setTopBarHeight)}>
+          <CustomTouchableOpacity onPress={handleBack} style={styles.backButton}>
+            <Entypo name="chevron-thin-left" size={32} color={COLORS.BLACK} />
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity onPress={handleOpenProfile} style={styles.userInfoWrapper}>
+            <CustomAvatar
+              size="medium"
+              uri={getFileUrl(recipient?.userInformation.avatar, 'avatar')}
+            />
+            <View style={styles.titleWrapper}>
+              <Text style={styles.title}>
+                {t('common:fullName', recipient?.userInformation)}
+              </Text>
+              {/* TODO Will do it later */}
+              <Text style={styles.activeTime}>{t('activeTwoHoursAgo')}</Text>
             </View>
-            <View style={styles.bandeau} />
-            <View style={styles.content}>
-              <ScrollView
-                ref={scrollViewRef}
-                onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
-              >
-                {messages.map(message => (
-                  <MessageBubble
-                    key={message.id}
-                    message={message.msg}
-                    isMe={message.userId === currentUser.id}
-                    status="disconnected" // TODO
-                    uri={message.userId === currentUser.id
-                      ? getFileUrl(currentUser.userInformation.avatar, 'avatar')
-                      : getFileUrl(recipient?.userInformation.avatar, 'avatar')
-                    }
-                  />
-                ))}
-              </ScrollView>
-            </View>
-            <KeyboardAvoidingView
-              behavior="position"
-              keyboardVerticalOffset={-120} // TODO c'est un fix temporaire...
-            >
-              <View style={styles.BottomBar}>
-                <CustomTouchableOpacity style={{ transform: [{ rotate: '45deg' }] }}>
-                  <MaterialCommunityIcons name="paperclip" size={30} color={COLORS.BLUE_LIGHT} />
-                </CustomTouchableOpacity>
-                <View style={styles.input}>
-                  <TextInput
-                    style={styles.inputText}
-                    placeholder="Aa"
-                    placeholderTextColor={COLORS.GREY_08}
-                    multiline
-                    onChangeText={handleOnChangeText}
-                    value={text}
-                  />
-                </View>
-                <View style={styles.sendIcon}>
-                  <CustomTouchableOpacity onPress={sendMessage}>
-                    <MaterialCommunityIcons name="send" size={30} color={COLORS.BLUE_LIGHT} />
-                  </CustomTouchableOpacity>
-                </View>
-              </View>
-            </KeyboardAvoidingView>
-          </SafeAreaView>
+          </CustomTouchableOpacity>
         </View>
-      </TouchableWithoutFeedback>
+        <View style={[styles.content, contentHeight && { height: contentHeight }]}>
+          <ScrollView
+            ref={scrollViewRef}
+            onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
+            style={{ padding: 10 }}
+          >
+            {messages.map(message => (
+              <MessageBubble
+                key={message.id}
+                message={message.msg}
+                isMe={message.userId === currentUser.id}
+                status="disconnected" // TODO
+                uri={message.userId === currentUser.id
+                  ? getFileUrl(currentUser.userInformation.avatar, 'avatar')
+                  : getFileUrl(recipient?.userInformation.avatar, 'avatar')
+                }
+              />
+            ))}
+          </ScrollView>
+        </View>
+        <View style={styles.bottomBarWrapper} onLayout={handleOnLayout(setBottomBarHeight)}>
+          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}>
+            <View style={styles.bottomBar}>
+              <CustomTouchableOpacity style={[styles.attachementButton, { transform: [{ rotate: '45deg' }] }]}>
+                <MaterialCommunityIcons name="paperclip" size={30} color={COLORS.BLUE_LIGHT} />
+              </CustomTouchableOpacity>
+              <CustomRoundInput
+                placeholder="Aa"
+                value={text}
+                onChangeText={setText}
+                style={styles.inputText}
+                multiline
+                number
+                onContentSizeChange={e =>
+                  setBottomBarHeight(Math.min(MAX_HEIGHT + 20, e.nativeEvent.contentSize.height + 20))
+                }
+              />
+              <CustomTouchableOpacity onPress={sendMessage} style={styles.sendButton}>
+                <MaterialCommunityIcons name="send" size={30} color={COLORS.BLUE_LIGHT} />
+              </CustomTouchableOpacity>
+            </View>
+          </KeyboardAvoidingView>
+        </View>
+      </SafeAreaView>
     </View>
   );
 };

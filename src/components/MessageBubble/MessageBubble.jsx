@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'flex-start',
-    marginTop: 10,
+    marginBottom: 10,
   },
   messageBubbleMe: {
     backgroundColor: COLORS.BLUE_LIGHT,

@@ -208,7 +208,10 @@ const Home = ({ navigation }) => {
         console.error(e); // TODO sentry
       });
 
-    if (!currentUser.userNotificationTokens.some(unt => unt.token === expoToken)) {
+    if (
+      currentUser.userNotificationTokens
+      && !currentUser.userNotificationTokens.some(unt => unt.token === expoToken)
+    ) {
       try {
         await create('/users/notification-tokens', { token: expoToken });
       } catch (e) {
