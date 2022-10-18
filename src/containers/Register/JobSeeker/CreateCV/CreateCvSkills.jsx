@@ -111,6 +111,7 @@ const CreateCvSkills = ({ navigation }) => {
             title={t('whatDoYouWant', { skill: t(`common:skills.${userSkillEdition?.name}`).replace('skills.', '') })}
             buttons={[
               {
+                key: 'delete',
                 text: t('common:delete'),
                 squared: true,
                 onPress: handleDeleteUserSkill,

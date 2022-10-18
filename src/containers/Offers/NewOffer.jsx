@@ -34,6 +34,15 @@ const styles = StyleSheet.create({
     justifyContent: 'space-evenly',
     marginTop: 20,
   },
+  inputText: {
+    marginBottom: 15,
+  },
+  checkBoxListTitle: {
+    marginTop: 20,
+  },
+  validateButton: {
+    marginTop: 50,
+  },
 });
 
 const NewOffer = ({ navigation }) => {
@@ -183,16 +192,19 @@ const NewOffer = ({ navigation }) => {
           required
           t={t}
           error={jobOfferError.some(joe => joe === 'title') && t('common:thisFieldIsRequired')}
+          style={styles.inputText}
         />
         <CustomInput
           type="text"
           label={t('description')}
           placeholder={t('placeholders.description')}
+          multiline
           value={jobOffer.description}
           onChange={handleOnChange('description')}
           required
           t={t}
           error={jobOfferError.some(joe => joe === 'description') && t('common:thisFieldIsRequired')}
+          style={styles.inputText}
         />
         <CustomInput
           type="text"
@@ -202,6 +214,7 @@ const NewOffer = ({ navigation }) => {
           onChange={handleOnChange('educationsRequired')}
           required
           t={t}
+          style={styles.inputText}
         />
         <CustomInput
           type="text"
@@ -211,6 +224,7 @@ const NewOffer = ({ navigation }) => {
           onChange={handleOnChange('experiencesRequired')}
           required
           t={t}
+          style={styles.inputText}
         />
         <View style={{ marginBottom: 20, zIndex: 1 }}>
           <View>
@@ -244,6 +258,7 @@ const NewOffer = ({ navigation }) => {
             })}
             buttons={[
               {
+                key: 'delete',
                 text: t('common:delete'),
                 squared: true,
                 onPress: handleDeleteUserSkill,
@@ -253,7 +268,10 @@ const NewOffer = ({ navigation }) => {
             isVisible={!!userSkillEdition}
           />
         </View>
-        <TitleText>{t('jobContracts')}</TitleText>
+        <TitleText>
+          {t('jobContracts')}
+          <Text style={{ color: COLORS.RED }}> *</Text>
+        </TitleText>
         {jobContracts.map(jobContract => (
           <CustomCheckbox
             key={jobContract.id}
@@ -262,7 +280,10 @@ const NewOffer = ({ navigation }) => {
             onPress={handleChangeCheckbox('jobContracts', jobContract)}
           />
         ))}
-        <TitleText>{t('jobPositionTakings')}</TitleText>
+        <TitleText style={styles.checkBoxListTitle}>
+          {t('jobPositionTakings')}
+          <Text style={{ color: COLORS.RED }}> *</Text>
+        </TitleText>
         {jobPositionTakings.map(jobPositionTaking => (
           <CustomCheckbox
             key={jobPositionTaking.id}
@@ -271,7 +292,10 @@ const NewOffer = ({ navigation }) => {
             onPress={handleChangeCheckbox('jobPositionTakings', jobPositionTaking)}
           />
         ))}
-        <TitleText>{t('salary')}</TitleText>
+        <TitleText style={styles.checkBoxListTitle}>
+          {t('salary')}
+          <Text style={{ color: COLORS.RED }}> *</Text>
+        </TitleText>
         <CustomMultiSlider
           onChange={handleChangeSalary}
           values={jobOffer.jobSalary}
@@ -281,13 +305,10 @@ const NewOffer = ({ navigation }) => {
           displayValuesFormat="abbreviateNumber"
           displaySuffixValues={t('common:moneySymbol')}
         />
-        <View style={[styles.mandatoryFields, styles.title]}>
-          <Text>
-            {t('preInterView')}
-            {' '}
-          </Text>
-          <Text style={{ color: COLORS.RED }}>*</Text>
-        </View>
+        <TitleText style={styles.checkBoxListTitle}>
+          {t('preInterviewQuestions')}
+          <Text style={{ color: COLORS.RED }}> *</Text>
+        </TitleText>
         {jobOffer.jobOfferQuestions.map((jobOfferQuestion, index) => (
           <CustomInput
             key={jobOfferQuestion.uuid}
@@ -299,6 +320,7 @@ const NewOffer = ({ navigation }) => {
             t={t}
             actionIconName="trash-can"
             handleOnPressActionIcon={handleRemoveQuestion(jobOfferQuestion.uuid)}
+            style={styles.inputText}
           />
         ))}
         <CustomButton invertColor onPress={handleAddQuestion}>
@@ -309,7 +331,7 @@ const NewOffer = ({ navigation }) => {
           />
           {t('addQuestion')}
         </CustomButton>
-        <CustomButton onPress={handleSubmit}>
+        <CustomButton onPress={handleSubmit} style={styles.validateButton}>
           {t('validate')}
         </CustomButton>
       </View>

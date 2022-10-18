@@ -426,6 +426,7 @@ export default {
     jobContracts: 'Types de contrats',
     jobPositionTakings: 'Prise de poste',
     salary: 'Salaire',
+    preInterviewQuestions: 'Questions de pré-interview',
     placeholders: {
       title: 'Développeur Full Stack (H/F)',
       description: '...',

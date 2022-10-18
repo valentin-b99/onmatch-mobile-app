@@ -10,7 +10,7 @@ import WINDOW from 'constants/window';
 
 import { useStrapi } from 'hooks/strapi';
 
-import { getNavbarDisplay } from 'redux/navbar/selector';
+import { getNavbarDisplay, getNavbarKeyboard } from 'redux/navbar/selector';
 import { keyboardIsShow as setKeyboardIsShow, keyboardIsHide as setKeyboardIsHide } from 'redux/navbar/actions';
 
 import { NAVBAR_JOB_SEEKER_TABS, NAVBAR_RECRUITER_TABS } from 'navigation/navbar';
@@ -67,6 +67,7 @@ const Navbar = () => {
   const dispatch = useDispatch();
   const insets = useSafeAreaInsets();
   const navbarDisplay = getNavbarDisplay();
+  const keyboardIsShow = getNavbarKeyboard();
   const { getUser } = useStrapi();
   const currentUser = getUser();
 
@@ -91,7 +92,7 @@ const Navbar = () => {
     [currentUser?.type]
   );
 
-  if (!navbarDisplay) return null;
+  if (!navbarDisplay || keyboardIsShow) return null;
 
   return (
     <View style={[styles.wrapper, { height: styles.wrapper.height + insets.bottom }]}>

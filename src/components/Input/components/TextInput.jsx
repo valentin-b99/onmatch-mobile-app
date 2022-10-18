@@ -23,7 +23,12 @@ const NormalInput = ({
   actionIconColor = COLORS.DARK_GREY,
   handleOnPressActionIcon,
 }) => (
-  <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+  <View
+    style={[
+      { flexDirection: 'row', justifyContent: 'space-between' },
+      actionIconName && handleOnPressActionIcon && { width: '93%' },
+    ]}
+  >
     <TextInput
       style={inputStyles.inputInput}
       value={value}
