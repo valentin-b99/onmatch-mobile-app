@@ -6,11 +6,13 @@ import { useStrapi } from 'hooks/strapi';
 import { useContainerDimensions } from 'hooks/container';
 
 import COLORS from 'constants/colors';
-import { socket } from 'utils/socket';
 
+import NoMessageFound from 'components/Svg/NoMessageFound';
 import Layout from 'components/Layout/Layout';
 import MessageCard from 'components/Card/MessageCard';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
+
+import { socket } from '../../utils/socket';
 
 const styles = StyleSheet.create({
   container: {
@@ -108,8 +110,9 @@ const MessageList = ({ navigation }) => {
           style={styles.searchBar}
         />
         {currentUser.messageRooms?.length === 0 ? (
-          <View style={{ marginTop: '70%' }}>
-            <Text style={{ textAlign: 'center' }}>{t('noMessageAvailable')}</Text>
+          <View style={{ position: 'relative', top: '17%', display: 'flex', alignItems: 'center' }}>
+            <NoMessageFound/>
+            <Text style={{ textAlign: 'center', marginTop: '10%', fontSize: 20 }}>{t('noMessageAvailable')}</Text>
           </View>
         ) : (
           <View>

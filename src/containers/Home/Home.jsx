@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, StyleSheet, Text, Animated, PanResponder, Platform, AppState } from 'react-native';
+import { View, StyleSheet, Text, Animated, PanResponder, Platform, AppState, Image } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import { FontAwesome, Fontisto } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -22,11 +22,11 @@ import CustomAvatar from 'components/Avatar/CustomAvatar';
 import TextLogo from 'components/Logo/TextLogo';
 import RoundedIconButton from 'components/Button/RoundedIconButton';
 import CustomCard from 'components/Card/CustomCard';
+import NoCardFound from 'components/Svg/NoCardFound';
 
 import SwipableCard from './components/SwipableCard';
 import JobSeekerOfferContent from './components/JobSeekerOfferContent';
 import RecruiterOfferContent from './components/RecruiterOfferContent';
-
 
 const styles = StyleSheet.create({
   container: {
@@ -434,11 +434,14 @@ const Home = ({ navigation }) => {
           </View>
         </View>
         {cards.length === 0 ? (
-          <View style={{ position: 'relative', bottom: '30%' }}>
+          <View style={{ position: 'relative', bottom: '20%', display: 'flex', alignItems: 'center' }}>
+            <View>
+              <NoCardFound />
+            </View>
             {currentUser?.type === 'recruiter' ? (
-              <Text style={{ textAlign: 'center' }}>{t('noJobSeekerFound')}</Text>
+              <Text style={{ textAlign: 'center', marginTop: '10%', fontSize: 20 }}>{t('noJobSeekerFound')}</Text>
             ):(
-              <Text style={{ textAlign: 'center' }}>{t('noJobOfferFound')}</Text>
+              <Text style={{ textAlign: 'center', marginTop: '10%', fontSize: 20 }}>{t('noJobOfferFound')}</Text>
             )}
           </View>
         ) : (

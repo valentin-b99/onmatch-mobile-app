@@ -337,7 +337,7 @@ export default {
     activeSince: 'Actif {{ date }}',
   },
   applicationListPage: {
-    noJobOffer: 'Aucune offre d\'emplois',
+    noJobOffer: 'Aucune offre d\'emploi',
     noJobApplication: 'Aucune canditature',
     titleJobSeeker: 'Mes candidatures',
     titleRecruiter: 'Mes offres d\'emploi',
