@@ -300,8 +300,8 @@ export default {
     salaryDetails: 'Brut en Euro ($t(common:moneySymbol))',
   },
   homePage: {
-    noJobSeekerFound: 'Aucun chercheur d\'emplois trouvé',
-    noJobOfferFound: 'Aucune offre d\'emplois disponible',
+    noJobSeekerFound: 'Aucun chercheur d\'emploi trouvé',
+    noJobOfferFound: 'Aucune offre d\'emploi disponible',
     offerContent: {
       distanceFromLocation: ' ~{{ distance }}',
       detailName: '{{ name }} :',

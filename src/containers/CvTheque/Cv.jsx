@@ -3,6 +3,7 @@ import { Text, View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import 'react-native-get-random-values';
 import { v4 as uuidv4 } from 'uuid';
+import moment from 'moment';
 
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
@@ -21,6 +22,7 @@ import CustomButton from 'components/Button/CustomButton';
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'column',
+    marginBottom: 60,
   },
   header: {
     flexDirection: 'column',
@@ -203,12 +205,48 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
           <TitleText style={styles.title}>{t('experiences')}</TitleText>
           {cvInformations?.experiences.map(experience => (
             <CustomCard key={experience.id}>
-              {Object.entries(experience).map(([key, value]) => (
-                <View key={key} style={styles.detail}>
-                  {(typeof value === 'string') && (
-                    <>
+              {Object.entries(experience).map(([key, value]) => {
+                if ('fromDate' === key || 'toDate' === key || 'createdAt' === key || 'updatedAt' === key) {
+                  value = moment(value).format(t('common:dateFormat.shortDateOnly'));
+                }
+                return (
+                  <View key={key} style={styles.detail}>
+                    {(typeof value === 'string') && (
+                      <>
+                        {/*@todo weird stuff need to change it*/}
+                        {(value.length < 25) ? (
+                          <>
+                            <Text style={styles.detailName}>
+                              {t(`card.${key}`)}
+                              &nbsp;:
+                            </Text>
+                            <Label textStyle={styles.detailLabel}>{value}</Label>
+                          </>
+                        ) : (
+                          <View>
+                            <Text style={styles.detailName}>Description:</Text>
+                            <Text>{value}</Text>
+                          </View>
+                        )}
+                      </>
+                    )}
+                  </View>
+                );
+              })}
+            </CustomCard>
+          ))}
+          <TitleText style={styles.title}>{t('educations')}</TitleText>
+          <View>
+            {cvInformations?.educations.map(education => (
+              <CustomCard key={education.id}>
+                {Object.entries(education).map(([key, value]) => {
+                  if ('fromDate' === key || 'toDate' === key || 'createdAt' === key || 'updatedAt' === key) {
+                    value = moment(value).format(t('common:dateFormat.shortDateOnly'));
+                  }
+                  return (
+                    <View key={key} style={styles.detail}>
                       {/*@todo weird stuff need to change it*/}
-                      {(value.length < 25) ? (
+                      {(typeof value === 'string') && (
                         <>
                           <Text style={styles.detailName}>
                             {t(`card.${key}`)}
@@ -216,36 +254,10 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
                           </Text>
                           <Label textStyle={styles.detailLabel}>{value}</Label>
                         </>
-                      ) : (
-                        <View>
-                          <Text style={styles.detailName}>Description:</Text>
-                          <Text>{value}</Text>
-                        </View>
                       )}
-                    </>
-                  )}
-                </View>
-              ))}
-            </CustomCard>
-          ))}
-          <TitleText style={styles.title}>{t('educations')}</TitleText>
-          <View>
-            {cvInformations?.educations.map(education => (
-              <CustomCard key={education.id}>
-                {Object.entries(education).map(([key, value]) => (
-                  <View key={key} style={styles.detail}>
-                    {/*@todo weird stuff need to change it*/}
-                    {(typeof value === 'string') && (
-                      <>
-                        <Text style={styles.detailName}>
-                          {t(`card.${key}`)}
-                          &nbsp;:
-                        </Text>
-                        <Label textStyle={styles.detailLabel}>{value}</Label>
-                      </>
-                    )}
-                  </View>
-                ))}
+                    </View>
+                  );
+                })}
               </CustomCard>
             ))}
           </View>
