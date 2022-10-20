@@ -118,7 +118,7 @@ const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
             />
           ))}
         </View>
-        <CustomButton style={styles.button} onPress={() => navigation.navigate('OfferPage', { id })}>
+        <CustomButton style={styles.button} onPress={() => navigation.navigate('OfferPage', { id: jobOffer.id })}>
           {t('common:viewOffer')}
         </CustomButton>
       </View>
