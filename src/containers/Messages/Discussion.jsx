@@ -184,13 +184,15 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
       roomId: messageRoomId,
     });
     socket.on('messages:new', handleSocketUpdateMessages);
+
+    return () => socket.off('messages:new', handleSocketUpdateMessages);
+  }, []);
+
+  useEffect(() => {
     socket.on('user:status:updated', handleSocketUpdateUserStatus);
 
-    return () => {
-      socket.off('messages:new', handleSocketUpdateMessages);
-      socket.off('user:status:updated', handleSocketUpdateUserStatus);
-    };
-  }, []);
+    return () => socket.off('user:status:updated', handleSocketUpdateUserStatus);
+  }, [recipient]);
 
   useEffect(() => {
     const showSubscription = Keyboard.addListener('keyboardDidShow', e => {
