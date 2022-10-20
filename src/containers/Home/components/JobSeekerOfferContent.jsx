@@ -140,7 +140,7 @@ const JobSeekerOfferContent = ({ data }) => {
   };
 
   const handleOpenDetails = id => () => {
-    navigation.navigate('OfferPage', { id });
+    navigation.navigate('OfferPage', { id, preview: true });
   };
 
   return (
@@ -173,7 +173,7 @@ const JobSeekerOfferContent = ({ data }) => {
         <Text numberOfLines={2} ellipsizeMode="tail" style={styles.title}>
           {data.title}
         </Text>
-        <Text numberOfLines={isSmall ? 4 : 5} ellipsizeMode="tail" style={styles.description}>
+        <Text numberOfLines={4} ellipsizeMode="tail" style={styles.description}>
           {data.description}
         </Text>
       </View>

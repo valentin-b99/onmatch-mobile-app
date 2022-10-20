@@ -105,8 +105,9 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
   useEffect(async () => {
     if (currentUser?.type === 'recruiter' && recruiterVideo === null) {
       setUploading(true);
-      const question = await findOne(`/recruiters/job-offers/questions/${question?.id}/answers`);
-      setRecruiterVideo(question[question.length - 1].video.url);
+      const questionAnswers = await findOne(`/recruiters/job-offers/questions/${question?.id}/answers`);
+
+      setRecruiterVideo(questionAnswers[questionAnswers.length - 1].video.url);
       setUploading(false);
     }
   }, []);
@@ -165,6 +166,7 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
   if (hasCameraPermission === false || hasAudioPermission === false) {
     return <Text>{t.noCameraAccess}</Text>;
   }
+
 
   if (record !== null || currentUser?.type === 'recruiter') {
     return (

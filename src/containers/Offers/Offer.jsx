@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const Offer = ({ navigation, route: { params: { id } } }) => {
+const Offer = ({ navigation, route: { params: { id, preview } } }) => {
   const { t } = useTranslation('offerPage');
   const { findOne, getFileUrl, getUser } = useStrapi();
   const currentUser = getUser();
@@ -268,11 +268,10 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
               key={id}
               t={t}
               number={i + 1}
-              onPress={() => {
-                currentUser?.type === 'job_seeker'
-                  ? questionPressed(i + 1, { id, text })
-                  : () => null;
-              }}
+              onPress={!preview && currentUser?.type === 'job_seeker'
+                ? () => questionPressed(i + 1, { id, text })
+                : undefined
+              }
             >
               {text}
             </QuestionCardApplication>
