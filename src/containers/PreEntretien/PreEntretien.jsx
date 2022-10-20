@@ -54,11 +54,11 @@ const PreEntretien = ({ navigation, route: { params: { offerId, companyName, tit
 
   return (
     <Layout backButton type="wave" small>
-      <Header subtitle={t('preInterview')} />
+      <Header subtitle={t('preInterView')} />
       <ScrollView style={[styles.container, { height: container.heightFull }]} onLayout={container.handleOnLayout}>
         <View>
           <Text style={styles.title}>
-            {t('preInterviewVideo')}
+            {t('preInterViewVideo')}
           </Text>
         </View>
         <View style={{ marginTop: 42 }}>

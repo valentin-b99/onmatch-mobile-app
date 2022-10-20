@@ -224,14 +224,16 @@ const Offer = ({ navigation, route: { params: { id } } }) => {
             <Text style={styles.detailName}>
               {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.jobContracts`) })}
             </Text>
-            {offer && offer.jobContracts.map(contract => <Label key={contract.id}>{contract.name}</Label>)}
+            {offer && offer.jobContracts.map(
+              contract => <Label key={contract.id}>{t(`common:contracts.${contract.name}`)}</Label>
+            )}
           </View>}
           {offer?.jobPositionTakings && <View style={styles.detail}>
             <Text style={styles.detailName}>
               {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.jobPositionTakings`) })}
             </Text>
             {offer?.jobPositionTakings.map(jobPositionTaking => (
-              <Label key={jobPositionTaking.id}>{jobPositionTaking.name}</Label>
+              <Label key={jobPositionTaking.id}>{t(`common:jobPositionTakings.${jobPositionTaking.name}`)}</Label>
             ))}
           </View>}
           {offer?.experiencesRequired && <View style={styles.detail}>
