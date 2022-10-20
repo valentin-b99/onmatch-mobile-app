@@ -229,7 +229,8 @@ const Home = ({ navigation }) => {
       });
 
     if (
-      currentUser.userNotificationTokens
+      expoToken
+      && currentUser.userNotificationTokens
       && !currentUser.userNotificationTokens.some(unt => unt.token === expoToken)
     ) {
       try {
