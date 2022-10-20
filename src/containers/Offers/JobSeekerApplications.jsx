@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
 });
 
 const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
-  const { t } = useTranslation('jobSeekerApplications');
+  const { t } = useTranslation('applicationListPage');
   const container = useContainerDimensions();
   const { findOne, getFileUrl, getUser } = useStrapi();
 
@@ -79,7 +79,7 @@ const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
             {jobOffer?.company?.name}
           </Text>
           <CustomRoundInput
-            placeholder={t('search')}
+            placeholder={t('searchPlaceholder')}
             value={search}
             onChangeText={setSearch}
             style={styles.searchBar}
@@ -90,7 +90,7 @@ const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
               firstName={value.user.userInformation.firstName}
               lastName={value.user.userInformation.lastName}
               avatar={value.user.userInformation.avatar}
-              profession={value.user.userInformation.title}
+              title={value.user.userInformation.title}
               skills={value.user.userSkills.map(us => us.skill)}
               status={value.user.status}
               onPress={() => navigation.navigate('CvPage', {

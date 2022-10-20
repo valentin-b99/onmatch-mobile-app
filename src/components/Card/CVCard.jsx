@@ -4,21 +4,15 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from 'react-native-elements';
 import { useTranslation } from 'react-i18next';
 
+import COLORS from 'constants/colors';
+
+import { useStrapi } from 'hooks/strapi';
+
 import CustomCard from 'components/Card/CustomCard';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import SkillCard from 'components/Card/SkillCard';
 
-import COLORS from 'constants/colors';
-import jobSeekerConnected from 'mockData/jobSeekerConnected';
-
-import { useStrapi } from 'hooks/strapi';
-
 const styles = StyleSheet.create({
-  iconStatus: {
-    position: 'absolute',
-    top: 10,
-    right: 15,
-  },
   topLine: {
     flexDirection: 'row',
     justifyContent: 'flex-start',
@@ -60,19 +54,32 @@ const styles = StyleSheet.create({
 });
 
 
+const getStatusIcon = status => {
+  switch (status) {
+    case 'waiting':
+      return <Icon name="pending" color={COLORS.ORANGE} />;
+    case 'liked':
+      return <Icon name="thumb-up" color={COLORS.GREEN} />;
+    case 'accepted':
+      return <Icon name="thumb-up" color={COLORS.GREEN} />;
+    case 'refused':
+      return <Icon name="thumb-down" color={COLORS.RED} />;
+    case 'pre_interview_viewed':
+      return <Icon name="visibility" color={COLORS.BLUE} />;
+    default:
+      return <Icon name="stop" />;
+  }
+};
+
 /**
  * This is the card of message used in the messages list for job seeker & recruiter
  *
  * @param {string} firstName - Define if the name of the contact.
  * @param {string} lastName - Define if the last name of the contact.
  * @param {string} avatar - Define the avatar's uri of the contact.
- * @param {string} avatarStatus - Define the contact status.
- *                                Choices avatar's status: connected / disconected / idle
- * @param {string} lastMessageContent - Define the content text of the last message sent.
- * @param {string|Date} lastMessageDate - Define the date of when the last message was sent.
- * @param {boolean} lastMessageSentByYou - Define if the author of the message is the user connected.
- * @param {boolean} lastMessageUnread - Define if the last message is unread by the user connected.
  * @param {Function} onPress - Define the action of the card when it press.
+ * @param {string} title - Define the title of the user job.
+ * @param {Array} skills - Define the skills list of the user.
  * @param {string} status - Define the status of the application of the job seeker.
  *                          Choices: noPlanned / planned / done
  * @param {object} longPressBottomModalProps - Define if long time press display a bottom modal and
@@ -90,30 +97,13 @@ const CVCard = ({
   lastName,
   avatar,
   onPress,
-  profession,
+  title,
   skills,
   status = null,
   longPressBottomModalProps,
 }) => {
   const { t } = useTranslation('common');
   const { getFileUrl } = useStrapi();
-
-  const getStatusIcon = status => {
-    switch (status) {
-      case 'waiting':
-        return <Icon name="pending" color={COLORS.ORANGE} />;
-      case 'liked':
-        return <Icon name="thumb-up" color={COLORS.GREEN} />;
-      case 'accepted':
-        return <Icon name="thumb-up" color={COLORS.GREEN} />;
-      case 'refused':
-        return <Icon name="thumb-down" color={COLORS.RED} />;
-      case 'pre_interview_viwed':
-        return <Icon name="visibility" color={COLORS.BLUE} />;
-      default:
-        return <Icon name="stop" />;
-    }
-  };
 
   return (
     <CustomCard
@@ -130,14 +120,14 @@ const CVCard = ({
                 {t('fullName', { firstName, lastName })}
               </Text>
               <Text style={styles.prof}>
-                {profession}
+                {title}
               </Text>
             </View>
             {status && <Text style={styles.prof}>
               {getStatusIcon(status)}
             </Text>}
           </View>
-          <View style={[styles.skills]}>
+          <View style={styles.skills}>
             {skills.slice(0, 5).map(skill => (
               <SkillCard
                 key={skill.id}
@@ -148,7 +138,7 @@ const CVCard = ({
             {skills.length > 5 && (
               <SkillCard
                 iconStyle={{ borderColor: 'transparent' }}
-                content={`+${jobSeekerConnected.skills.length - 5}`}
+                content={`+${skills.length - 5}`}
                 size="small"
               />
             )}

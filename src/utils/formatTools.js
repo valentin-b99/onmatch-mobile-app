@@ -1,3 +1,5 @@
+import moment from 'moment';
+
 export const numberWithSpaces = x => x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
 const SI_SYMBOL = ['', 'k', 'M', 'G', 'T', 'P', 'E'];
@@ -19,4 +21,17 @@ export const abbreviateNumber = number => {
 
   // format number and add suffix
   return scaled.toFixed(1) + suffix;
+};
+
+export const momentFormatText = (t, date, format) => {
+  const momentDate = moment.isMoment(date) && date.isValid() ? date : moment(date);
+
+  if (!moment.isMoment(momentDate) || !momentDate.isValid()) {
+    return date;
+  }
+
+  if (momentDate.isBefore(moment().subtract(7, 'days'))) {
+    return momentDate.format(t(format));
+  }
+  return momentDate.fromNow();
 };

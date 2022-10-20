@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, StyleSheet, Text, Animated, PanResponder, Platform } from 'react-native';
+import { View, StyleSheet, Text, Animated, PanResponder, Platform, AppState } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import { FontAwesome, Fontisto } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -10,10 +10,12 @@ import * as Device from 'expo-device';
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
 
-import { show as setShowNavbar } from 'redux/navbar/actions';
-
 import { useContainerDimensions } from 'hooks/container';
 import { useStrapi } from 'hooks/strapi';
+
+import { socket } from 'utils/socket';
+
+import { show as setShowNavbar } from 'redux/navbar/actions';
 
 import Layout from 'components/Layout/Layout';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
@@ -97,6 +99,9 @@ const Home = ({ navigation }) => {
    * Because in the Navigation component we only check if the user is connected or not.
    */
   useEffect(async () => {
+    if (currentUser) {
+      await socket.emit('set:user:id', currentUser.id);
+    }
     if (!currentUser.userInformation) {
       navigation.navigate(currentUser.type === 'recruiter' ? 'UserInformationPage' : 'JobSeeker/CreateCV/ChoicePage');
     } else if (currentUser.type === 'job_seeker') {
@@ -161,6 +166,21 @@ const Home = ({ navigation }) => {
       }
     }
   }, [currentUser]);
+
+  useEffect(() => {
+    const handleAppStateChange = appState => {
+      if (appState === 'active') {
+        socket.emit('set:user:status:connected');
+      }
+      if (appState === 'background') {
+        socket.emit('set:user:status:idle');
+      }
+    };
+
+    AppState.addEventListener('change', handleAppStateChange);
+
+    return () => handleAppStateChange.remove();
+  }, []);
 
   const getOffers = async limit => {
     if (!currentUser.userInformation) return;
