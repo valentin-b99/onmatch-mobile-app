@@ -13,6 +13,7 @@ import CustomScrollView from 'components/ScrollView/CustomScrollView';
 import CustomButton from 'components/Button/CustomButton';
 import CVCard from 'components/Card/CVCard';
 import FilterOverlay from 'components/FilterOverlay/FilterOverlay';
+import NoCardFound from 'components/Svg/NoCardFound';
 
 const styles = StyleSheet.create({
   container: {
@@ -64,7 +65,7 @@ const CvTheque = ({ navigation }) => {
   }, [search]);
 
   return (
-    <Layout large avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')} scrollable loading={loading}>
+    <Layout small avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')} scrollable loading={loading}>
       {visible && <FilterOverlay onExit={() => setVisible(false)} />}
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
         <Text style={styles.title}>
@@ -89,8 +90,11 @@ const CvTheque = ({ navigation }) => {
           />
         }>
           {cvInformations.length === 0 ? (
-            <View style={{ marginTop: '50%' }}>
-              <Text style={{ textAlign: 'center' }}>{t('noCVAvailable')}</Text>
+            <View style={{ position: 'relative', top: '60%', display: 'flex', alignItems: 'center' }}>
+              <View>
+                <NoCardFound />
+              </View>
+              <Text style={{ textAlign: 'center', marginTop: '10%', fontSize: 20 }}>{t('noCVAvailable')}</Text>
             </View>
           ) : (
             <View>

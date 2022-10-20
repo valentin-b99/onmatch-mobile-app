@@ -10,6 +10,7 @@ import Layout from 'components/Layout/Layout';
 import OfferCard from 'components/Card/OfferCard';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
 import CustomScrollView from 'components/ScrollView/CustomScrollView';
+import NoCardFound from 'components/Svg/NoCardFound';
 
 const styles = StyleSheet.create({
   container: {
@@ -116,7 +117,7 @@ const ApplicationList = ({ navigation }) => {
 
   return (
     <Layout
-      large
+      small
       avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       loading={loading}
       onPressAvatar={() => navigation.navigate('ProfilePage')}
@@ -142,11 +143,12 @@ const ApplicationList = ({ navigation }) => {
           />
         }>
           {offers?.length === 0 ? (
-            <View style={{ marginTop: '70%' }}>
+            <View style={{ position: 'relative', top: '85%', display: 'flex', alignItems: 'center' }}>
+              <NoCardFound/>
               {currentUser?.type === 'job_seeker' ? (
-                <Text style={{ textAlign: 'center' }}>{t('noJobApplication')}</Text>
+                <Text style={{ textAlign: 'center', fontSize: 20, marginTop: '10%' }}>{t('noJobApplication')}</Text>
               ) : (
-                <Text style={{ textAlign: 'center' }}>{t('noJobOffer')}</Text>
+                <Text style={{ textAlign: 'center', fontSize: 20, marginTop: '10%' }}>{t('noJobOffer')}</Text>
               )}
             </View>
           ):(
