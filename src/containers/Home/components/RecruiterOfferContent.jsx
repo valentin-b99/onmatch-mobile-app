@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const JobSeekerOfferContent = ({ data }) => {
+const RecruiterOfferContent = ({ data }) => {
   const { t } = useTranslation('homePage');
   const navigation = useNavigation();
   const container = useContainerDimensions();
@@ -294,4 +294,4 @@ const JobSeekerOfferContent = ({ data }) => {
   );
 };
 
-export default JobSeekerOfferContent;
+export default RecruiterOfferContent;
