@@ -171,10 +171,10 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
 
   const handleSocketUpdateUserStatus = newUserConnectionInfo => {
     if (newUserConnectionInfo.userId === recipient.id) {
-      setRecipient({
+      setRecipient(recipient => ({
         ...recipient,
         userConnectionStatus: newUserConnectionInfo.userConnectionStatus,
-      });
+      }));
     }
   };
 
@@ -190,7 +190,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
       socket.off('messages:new', handleSocketUpdateMessages);
       socket.off('user:status:updated', handleSocketUpdateUserStatus);
     };
-  }, [recipient]);
+  }, []);
 
   useEffect(() => {
     const showSubscription = Keyboard.addListener('keyboardDidShow', e => {
