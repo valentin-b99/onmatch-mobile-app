@@ -125,7 +125,8 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
         type: 'message',
         id: messageRoomId,
       },
-    });
+    })
+      .catch(() => {});
   };
 
   const sendMessage = async () => {
