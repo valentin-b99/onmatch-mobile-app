@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
+
 import { useStrapi } from 'hooks/strapi';
 import { useContainerDimensions } from 'hooks/container';
+
 import COLORS from 'constants/colors';
+import { socket } from 'utils/socket';
+
 import Layout from 'components/Layout/Layout';
 import MessageCard from 'components/Card/MessageCard';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
-import { socket } from '../../utils/socket';
 
 const styles = StyleSheet.create({
   container: {
