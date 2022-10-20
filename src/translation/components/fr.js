@@ -333,7 +333,8 @@ export default {
     bottomModalDeleteAndReportButton: 'Supprimer et signaler ce message',
   },
   discussionPage: {
-    activeTwoHoursAgo: 'Actif il y a 2 heures',
+    active: 'Actif',
+    activeSince: 'Actif {{ date }}',
   },
   applicationListPage: {
     noJobOffer: 'Aucune offre d\'emplois',

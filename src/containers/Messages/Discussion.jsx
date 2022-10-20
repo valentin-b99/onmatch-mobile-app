@@ -11,13 +11,14 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Entypo, MaterialCommunityIcons } from '@expo/vector-icons';
-import io from 'socket.io-client';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 
 import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
 import { useStrapi } from 'hooks/strapi';
+import { socket } from 'utils/socket';
+import { momentFormatText } from 'utils/formatTools';
 
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
@@ -96,8 +97,6 @@ const styles = StyleSheet.create({
   },
 });
 
-const socket = io(Config.api.url);
-
 const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
   const { t } = useTranslation('discussionPage');
   const { findOne, getUser, getFileUrl } = useStrapi();
@@ -137,7 +136,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
     await Promise.all(recipient?.userNotificationTokens.map(async userNotificationToken => {
       await sendNotificationPush(userNotificationToken.token);
     }));
-    socket.emit('sendMessage', {
+    socket.emit('messages:send', {
       userId: currentUser.id,
       message: text,
       roomId: messageRoomId,
@@ -160,21 +159,38 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
 
   const handleOnLayout = setter => e => setter(e.nativeEvent.layout.height);
 
+  const handleSocketUpdateMessages = message => {
+    const newMessage = {
+      id: message.id,
+      msg: message.message,
+      userId: message.user,
+      updatedAt: message.updatedAt,
+    };
+    setMessages(messages => [...messages, newMessage]);
+  };
+
+  const handleSocketUpdateUserStatus = newUserConnectionInfo => {
+    if (newUserConnectionInfo.userId === recipient.id) {
+      setRecipient({
+        ...recipient,
+        userConnectionStatus: newUserConnectionInfo.userConnectionStatus,
+      });
+    }
+  };
+
   useEffect(() => {
     getMessageRoom();
-    socket.emit('join', {
+    socket.emit('messages:join', {
       roomId: messageRoomId,
     });
-    socket.on('newMessage', message => {
-      const newMessage = {
-        id: message.id,
-        msg: message.message,
-        userId: message.user,
-        updatedAt: message.updatedAt,
-      };
-      setMessages(messages => [...messages, newMessage]);
-    });
-  }, []);
+    socket.on('messages:new', handleSocketUpdateMessages);
+    socket.on('user:status:updated', handleSocketUpdateUserStatus);
+
+    return () => {
+      socket.off('messages:new', handleSocketUpdateMessages);
+      socket.off('user:status:updated', handleSocketUpdateUserStatus);
+    };
+  }, [recipient]);
 
   useEffect(() => {
     const showSubscription = Keyboard.addListener('keyboardDidShow', e => {
@@ -227,13 +243,25 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
             <CustomAvatar
               size="medium"
               uri={getFileUrl(recipient?.userInformation.avatar, 'avatar')}
+              status={recipient?.userConnectionStatus.status}
             />
             <View style={styles.titleWrapper}>
               <Text style={styles.title}>
                 {t('common:fullName', recipient?.userInformation)}
               </Text>
               {/* TODO Will do it later */}
-              <Text style={styles.activeTime}>{t('activeTwoHoursAgo')}</Text>
+              <Text style={styles.activeTime}>
+                {recipient?.userConnectionStatus.status === 'connected'
+                  ? t('active')
+                  : t('activeSince', {
+                    date: momentFormatText(
+                      t,
+                      recipient?.userConnectionStatus.lastConnectedAt,
+                      'common:dateFormat.shortDate'
+                    ).toLowerCase(),
+                  })
+                }
+              </Text>
             </View>
           </CustomTouchableOpacity>
         </View>
@@ -248,7 +276,6 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
                 key={message.id}
                 message={message.msg}
                 isMe={message.userId === currentUser.id}
-                status="disconnected" // TODO
                 uri={message.userId === currentUser.id
                   ? getFileUrl(currentUser.userInformation.avatar, 'avatar')
                   : getFileUrl(recipient?.userInformation.avatar, 'avatar')

@@ -7,6 +7,7 @@ import COLORS from 'constants/colors';
 import Layout from 'components/Layout/Layout';
 import MessageCard from 'components/Card/MessageCard';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
+import { socket } from '../../utils/socket';
 
 const styles = StyleSheet.create({
   container: {
@@ -38,6 +39,35 @@ const MessageList = ({ navigation }) => {
     await updateUser({ messageRooms });
     setLoading(false);
   }, [search]);
+
+  const handleSocketUpdateUserStatus = newUserConnectionInfo => {
+    const messageRooms = currentUser.messageRooms.map(messageRoom => {
+      const userToUpdate = messageRoom.users.find(u => u.id === newUserConnectionInfo.userId);
+
+      if (userToUpdate) {
+        return {
+          ...messageRoom,
+          users: [
+            ...messageRoom.users.filter(u => u.id !== userToUpdate.id),
+            {
+              ...userToUpdate,
+              userConnectionStatus: newUserConnectionInfo.userConnectionStatus,
+            },
+          ],
+        };
+      }
+
+      return messageRoom;
+    });
+
+    updateUser({ messageRooms });
+  };
+
+  useEffect(() => {
+    socket.on('user:status:updated', handleSocketUpdateUserStatus);
+
+    return () => socket.off('user:status:updated', handleSocketUpdateUserStatus);
+  }, [currentUser.messageRooms]);
 
   // eslint-disable-next-line no-unused-vars
   const handleDeleteMessage = messageRoomId => () => {
@@ -94,6 +124,7 @@ const MessageList = ({ navigation }) => {
                   firstName={recipient.userInformation.firstName}
                   lastName={recipient.userInformation.lastName}
                   avatar={getFileUrl(recipient.userInformation.avatar, 'avatar')}
+                  avatarStatus={recipient.userConnectionStatus.status}
                   lastMessageContent={lastMessage.content}
                   lastMessageDate={lastMessage.createdAt  || messageRoom.createdAt}
                   lastMessageSentByYou={lastMessage && lastMessageReceiver.id === currentUser.id}

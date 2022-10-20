@@ -92,9 +92,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-evenly',
     flexWrap: 'wrap',
   },
-  education: {
-    marginBottom: 50,
-  },
 });
 
 const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
@@ -232,7 +229,7 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
             </CustomCard>
           ))}
           <TitleText style={styles.title}>{t('educations')}</TitleText>
-          <View style={styles.education}>
+          <View>
             {cvInformations?.educations.map(education => (
               <CustomCard key={education.id}>
                 {Object.entries(education).map(([key, value]) => (
@@ -265,10 +262,10 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
                   {question.text}
                 </QuestionCardApplication>
               ))}
-              <CustomButton onPress={handleSendTo}>
+              <CustomButton onPress={handleSendTo} style={{ marginTop: 30 }}>
                 {t('sendMessageTo', { name: cvInformations?.userInformation.firstName })}
               </CustomButton>
-              <CustomButton invertColor onPress={handleRefuse}>
+              <CustomButton invertColor onPress={handleRefuse} style={{ marginTop: 15 }}>
                 {t('refuse', { name: cvInformations?.userInformation.firstName })}
               </CustomButton>
             </View>

@@ -71,10 +71,10 @@ const styles = StyleSheet.create({
 });
 
 
-const MessageBubble = ({ message, isMe, status, uri }) => (
+const MessageBubble = ({ message, isMe, uri }) => (
   <View style={styles.messageBubble}>
     <View style={!isMe ? styles.messageBubbleAvatarOther : styles.displayNone}>
-      <Avatar uri={uri} status={status} size="small" />
+      <Avatar uri={uri} size="small" />
     </View>
     <View style={isMe ? styles.messageBubbleMe : styles.messageBubbleOther}>
       <Text style={isMe ? styles.messageBubbleMessageContentMe : styles.messageBubbleMessageContent}>

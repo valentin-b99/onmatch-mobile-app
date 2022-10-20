@@ -100,7 +100,7 @@ const CvTheque = ({ navigation }) => {
                   firstName={cvInformation.userInformation.firstName}
                   lastName={cvInformation.userInformation.lastName}
                   avatar={cvInformation.userInformation.avatar}
-                  profession={cvInformation.userInformation.title}
+                  title={cvInformation.userInformation.title}
                   skills={cvInformation.userSkills.map(us => us.skill)}
                   onPress={() => navigation.navigate('CvPage', { userId: cvInformation.id })}
                 />

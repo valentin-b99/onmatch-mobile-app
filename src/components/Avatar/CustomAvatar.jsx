@@ -88,7 +88,7 @@ const STATUS_MAPPING = {
  *
  * @param {string} uri - Define the uri of the avatar image.
  * @param {string} status - Define the status badge of the user.
- *                          Choices: connected / disconected / idle
+ *                          Choices: connected / disconnected / idle
  * @param {string} size - Define the size of the avatar.
  *                        Choices: normal (default) / small / large / extraLarge
  * @param {boolean} editable - Define if you want to display the pencil icon.
