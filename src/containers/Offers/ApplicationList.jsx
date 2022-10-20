@@ -155,7 +155,7 @@ const ApplicationList = ({ navigation }) => {
                 <OfferCard
                   key={value.id}
                   t={t}
-                  title={currentUser?.type === 'job_seeker' ? value.jobOffer.title : value.title}
+                  title={currentUser?.type === 'job_seeker' ? value.jobOffer?.title : value.title}
                   logo={getFileUrl(value.jobOffer?.company?.logo ?? value.company?.logo, 'company')}
                   status={currentUser?.type === 'job_seeker' ? value.status : 'none'}
                   date={value.updatedAt}

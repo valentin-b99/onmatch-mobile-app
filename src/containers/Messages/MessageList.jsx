@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import React, { useEffect, useState, useCallback } from 'react';
+import { Text, View, StyleSheet, RefreshControl } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useStrapi } from 'hooks/strapi';
 import { useContainerDimensions } from 'hooks/container';
@@ -7,6 +7,7 @@ import COLORS from 'constants/colors';
 import Layout from 'components/Layout/Layout';
 import MessageCard from 'components/Card/MessageCard';
 import CustomRoundInput from 'components/Input/CustomRoundInput';
+import CustomScrollView from 'components/ScrollView/CustomScrollView';
 import { socket } from '../../utils/socket';
 
 const styles = StyleSheet.create({
@@ -33,6 +34,8 @@ const MessageList = ({ navigation }) => {
 
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [refreshing, setRefreshing] = useState(false);
+
 
   useEffect(async () => {
     const messageRooms = await find('/messages/rooms', { search });
@@ -85,13 +88,19 @@ const MessageList = ({ navigation }) => {
 
   const handleOpenMessage = messageRoomId => () => navigation.navigate('DiscussionPage', { messageRoomId });
 
+  const handleRefresh = useCallback(async () => {
+    setRefreshing(true);
+    const messageRooms = await find('/messages/rooms', { search });
+    await updateUser({ messageRooms });
+    setRefreshing(false);
+  }, [search]);
+
   return (
     <Layout
       large
       avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       onPressAvatar={() => navigation.navigate('ProfilePage')}
       backButton
-      scrollable
       loading={loading}
     >
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
@@ -104,55 +113,63 @@ const MessageList = ({ navigation }) => {
           onChangeText={setSearch}
           style={styles.searchBar}
         />
-        {currentUser.messageRooms?.length === 0 ? (
-          <View style={{ marginTop: '70%' }}>
-            <Text style={{ textAlign: 'center' }}>{t('noMessageAvailable')}</Text>
-          </View>
-        ) : (
-          <View>
-            {currentUser.messageRooms?.map(messageRoom => {
-              const lastMessage = messageRoom.messages.length
-                && messageRoom.messages[messageRoom.messages.length - 1];
+        <CustomScrollView refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+          />
+        }>
 
-              const lastMessageReceiver = lastMessage.user;
-              const recipient = messageRoom.users.find(u => u.id !== currentUser.id);
+          {currentUser.messageRooms?.length === 0 ? (
+            <View style={{ marginTop: '70%' }}>
+              <Text style={{ textAlign: 'center' }}>{t('noMessageAvailable')}</Text>
+            </View>
+          ) : (
+            <View>
+              {currentUser.messageRooms?.map(messageRoom => {
+                const lastMessage = messageRoom.messages.length
+              && messageRoom.messages[messageRoom.messages.length - 1];
 
-              return (
-                <MessageCard
-                  key={messageRoom.id}
-                  t={t}
-                  firstName={recipient.userInformation.firstName}
-                  lastName={recipient.userInformation.lastName}
-                  avatar={getFileUrl(recipient.userInformation.avatar, 'avatar')}
-                  avatarStatus={recipient.userConnectionStatus.status}
-                  lastMessageContent={lastMessage.content}
-                  lastMessageDate={lastMessage.createdAt  || messageRoom.createdAt}
-                  lastMessageSentByYou={lastMessage && lastMessageReceiver.id === currentUser.id}
-                  // lastMessageUnread={!lastMessage.readedAt} TODO
-                  onPress={handleOpenMessage(messageRoom.id)}
-                  longPressBottomModalProps={{
-                    title: t('bottomModalTitle'),
-                    buttons: [
-                      {
-                        key: 'delete',
-                        text: t('bottomModalDeleteButton'),
-                        squared: true,
-                        onPress: handleDeleteMessage(messageRoom.id),
-                      },
-                      {
-                        key: 'delete-and-report',
-                        text: t('bottomModalDeleteAndReportButton'),
-                        squared: true,
-                        invertColor: true,
-                        onPress: handleDeleteAndReportMessage(messageRoom.id),
-                      },
-                    ],
-                  }}
-                />
-              );
-            })}
-          </View>
-        )}
+                const lastMessageReceiver = lastMessage.user;
+                const recipient = messageRoom.users.find(u => u.id !== currentUser.id);
+
+                return (
+                  <MessageCard
+                    key={messageRoom.id}
+                    t={t}
+                    firstName={recipient.userInformation.firstName}
+                    lastName={recipient.userInformation.lastName}
+                    avatar={getFileUrl(recipient.userInformation.avatar, 'avatar')}
+                    avatarStatus={recipient.userConnectionStatus.status}
+                    lastMessageContent={lastMessage.content}
+                    lastMessageDate={lastMessage.createdAt  || messageRoom.createdAt}
+                    lastMessageSentByYou={lastMessage && lastMessageReceiver.id === currentUser.id}
+                    // lastMessageUnread={!lastMessage.readedAt} TODO
+                    onPress={handleOpenMessage(messageRoom.id)}
+                    longPressBottomModalProps={{
+                      title: t('bottomModalTitle'),
+                      buttons: [
+                        {
+                          key: 'delete',
+                          text: t('bottomModalDeleteButton'),
+                          squared: true,
+                          onPress: handleDeleteMessage(messageRoom.id),
+                        },
+                        {
+                          key: 'delete-and-report',
+                          text: t('bottomModalDeleteAndReportButton'),
+                          squared: true,
+                          invertColor: true,
+                          onPress: handleDeleteAndReportMessage(messageRoom.id),
+                        },
+                      ],
+                    }}
+                  />
+                );
+              })}
+            </View>
+          )}
+        </CustomScrollView>
       </View>
     </Layout>
   );
