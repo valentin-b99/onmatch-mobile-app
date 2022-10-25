@@ -74,7 +74,7 @@ build-apk:
       - .expo/
     policy: pull-push
   before_script:
-    - cp config.${$CONFIG_SLUG:-$CI_COMMIT_REF_SLUG}.js config.js
+    - cp config.${${CONFIG_SLUG}:-${CI_COMMIT_REF_SLUG}}.js config.js
   script:
     - apk add --no-cache bash
     - npx eas-cli build --platform android --non-interactive
