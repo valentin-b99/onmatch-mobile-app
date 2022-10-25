@@ -84,7 +84,15 @@ build-apk:
       fi
   script:
     - apk add --no-cache bash
-    - EAS_NO_VCS=1 npx eas-cli build --platform android --non-interactive
+    - EAS_NO_VCS=1 npx eas-cli build --platform android --non-interactive --profile
+    - >
+      if [ "${CI_COMMIT_REF_NAME}" == "master" ]; then
+        EAS_NO_VCS=1 npx eas-cli build --platform android --non-interactive --profile production  
+      elif [ -n "${PROFILE_NAME}" ]; then
+        EAS_NO_VCS=1 npx eas-cli build --platform android --non-interactive --profile ${PROFILE_NAME}
+      else
+        EAS_NO_VCS=1 npx eas-cli build --platform android --non-interactive --profile development
+      fi
   rules:
     - if: '$CI_COMMIT_REF_NAME == "master"'
       when: always
