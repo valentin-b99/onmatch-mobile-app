@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, StyleSheet, Text, Animated, PanResponder, Platform, AppState, Image } from 'react-native';
+import { View, StyleSheet, Text, Animated, PanResponder, Platform, AppState } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import { FontAwesome, Fontisto } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';

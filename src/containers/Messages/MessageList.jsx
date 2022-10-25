@@ -127,7 +127,7 @@ const MessageList = ({ navigation }) => {
 
           {currentUser.messageRooms?.length === 0 ? (
             <View style={{ position: 'relative', top: '17%', display: 'flex', alignItems: 'center' }}>
-              <NoMessageFound/>
+              <NoMessageFound />
               <Text style={{ textAlign: 'center', marginTop: '10%', fontSize: 20 }}>{t('noMessageAvailable')}</Text>
             </View>
           ) : (
