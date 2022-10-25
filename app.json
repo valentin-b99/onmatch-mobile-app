@@ -2,6 +2,7 @@
   "expo": {
     "name": "OnMatch",
     "slug": "onmatch",
+    "owner": "valentin.b.onmatch.fr",
     "version": "beta-1.0.0",
     "orientation": "portrait",
     "icon": "./src/assets/icon.png",
