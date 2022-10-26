@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import COLORS from 'src/constants/colors';
 
 module.exports = {
   name: 'OnMatch',
@@ -7,10 +8,11 @@ module.exports = {
   version: 'beta-1.0.0',
   orientation: 'portrait',
   icon: './src/assets/icon.png',
+  primaryColor: COLORS.BLUE,
   splash: {
     image: './src/assets/splash.png',
     resizeMode: 'contain',
-    backgroundColor: '#ffffff',
+    backgroundColor: COLORS.WHITE,
   },
   updates: {
     fallbackToCacheTimeout: 0,
@@ -26,7 +28,7 @@ module.exports = {
   android: {
     adaptiveIcon: {
       foregroundImage: './src/assets/adaptive-icon.png',
-      backgroundColor: '#FFFFFF',
+      backgroundColor: COLORS.WHITE,
     },
     package: 'fr.onmatch',
     versionCode: 1,
