@@ -73,15 +73,6 @@ build-apk:
       - .npm/
       - .expo/
     policy: pull-push
-  before_script:
-    - >
-      if [ "${CI_COMMIT_REF_NAME}" == "master" ]; then
-        cp config.master.js config.js  
-      elif [ -n "${CONFIG_SLUG}" ]; then
-        cp config.${CONFIG_SLUG}.js config.js
-      else
-        cp config.dev.js config.js
-      fi
   script:
     - apk add --no-cache bash
     - >

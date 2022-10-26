@@ -1,12 +1,11 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import * as Localization from 'expo-localization';
+import Constants from 'expo-constants';
 import moment from 'moment';
 import 'moment/locale/fr';
 
 import fr from './components/fr';
-
-import { debug } from '../../config';
 
 const resources = {
   fr,
@@ -39,7 +38,7 @@ i18n
     ],
     defaultNS: 'common',
 
-    debug,
+    debug: Constants.manifest.extra.i18nDebug === 'true' || Constants.manifest.extra.i18nDebug === true,
 
     interpolation: {
       escapeValue: false,

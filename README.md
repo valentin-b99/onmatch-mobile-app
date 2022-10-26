@@ -25,9 +25,8 @@ Mobile version of the OnMatch's product.
 
 ## Scripts usefull :
 - `npm run start`: Launch mobile app on default config
-- `npm run android `: Launch an android version of the mobile app
-- `npm run ios`: Launch an ios's version of the mobile app
-- `npm run web`: Launch an web's version of the mobile app
+- `npm run start:android `: Launch an android version of the mobile app
+- `npm run start:ios`: Launch an ios's version of the mobile app
 - `npm run lint` : Enlight see nomenclature error
 - `npm run lint:fix`: Automatically fix nomenclature
 - `npm run test` : Execute the unit test detailled in `__tests__` folder (with Jest's lib)

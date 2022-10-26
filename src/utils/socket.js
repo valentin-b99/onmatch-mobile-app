@@ -1,4 +1,4 @@
 import Socket from 'socket.io-client';
-import Config from '../../config';
+import Constants from 'expo-constants';
 
-export const socket = Socket(Config.api.url);
+export const socket = Socket(Constants.manifest.extra.apiUrl);
