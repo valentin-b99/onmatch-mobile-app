@@ -19,14 +19,13 @@ import WINDOW from 'constants/window';
 import { useStrapi } from 'hooks/strapi';
 import { socket } from 'utils/socket';
 import { momentFormatText } from 'utils/formatTools';
+import Constants from 'expo-constants';
 
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import MessageBubble from 'components/MessageBubble/MessageBubble';
 import Layout from 'components/Layout/Layout';
 import CustomRoundInput, { MAX_HEIGHT } from 'components/Input/CustomRoundInput';
-
-import Config from '../../../config';
 
 
 const styles = StyleSheet.create({
@@ -117,7 +116,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
   const handleOpenProfile = () => navigation.navigate('CvPage', { userId: recipient.id });
 
   const sendNotificationPush = token => {
-    return axios.post(Config.notification.url, {
+    return axios.post(Constants.manifest.extra.expoNotificationPushUrl, {
       to: `ExponentPushToken[${token}]`,
       title: `${currentUser.userInformation.firstName} ${currentUser.userInformation.lastName}`,
       body: text,

@@ -144,7 +144,7 @@ const ApplicationList = ({ navigation }) => {
         }>
           {offers?.length === 0 ? (
             <View style={{ position: 'relative', top: '85%', display: 'flex', alignItems: 'center' }}>
-              <NoCardFound/>
+              <NoCardFound />
               {currentUser?.type === 'job_seeker' ? (
                 <Text style={{ textAlign: 'center', fontSize: 20, marginTop: '10%' }}>{t('noJobApplication')}</Text>
               ) : (
