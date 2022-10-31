@@ -14,4 +14,4 @@ web-build/
 .idea
 yarn.lock
 
-config.js
+.env

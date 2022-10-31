@@ -5,6 +5,7 @@ stages:
   - build
   - lints
   - tests
+  - build-apk
 
 variables:
   npm_config_cache: '$CI_PROJECT_DIR/.npm'
@@ -59,6 +60,33 @@ test:components:
     policy: pull
   script:
     - npm run test
+  dependencies:
+    - install
+    - build
+
+build-apk:
+  stage: build-apk
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
+      - .expo/
+    policy: pull-push
+  script:
+    - apk add --no-cache bash
+    - >
+      if [ "${CI_COMMIT_REF_NAME}" == "master" ]; then
+        EAS_NO_VCS=1 npx eas-cli build --platform android --non-interactive --profile production  
+      elif [ -n "${PROFILE_NAME}" ]; then
+        EAS_NO_VCS=1 npx eas-cli build --platform android --non-interactive --profile ${PROFILE_NAME}
+      else
+        EAS_NO_VCS=1 npx eas-cli build --platform android --non-interactive --profile development
+      fi
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "master"'
+      when: always
+    - when: manual
   dependencies:
     - install
     - build

@@ -1,6 +1,7 @@
 import axios from 'axios';
 import join from 'url-join';
 import { useDispatch } from 'react-redux';
+import Constants from 'expo-constants';
 
 import { getUserData as useCurrentUserData, getUserToken as useCurrentUserToken } from 'redux/user/selector';
 import {
@@ -10,13 +11,10 @@ import {
   resetToken as resetUserToken,
 } from 'redux/user/actions';
 
-import Config from '../../config';
-
 const axiosDefaultOptions = {
-  url: 'http://localhost:1337/',
+  url: Constants.manifest.extra.apiUrl ?? 'http://localhost:1337/',
   prefix: '/api',
   responseType: 'json',
-  ...Config.api,
 };
 
 const axiosInstance = axios.create({
