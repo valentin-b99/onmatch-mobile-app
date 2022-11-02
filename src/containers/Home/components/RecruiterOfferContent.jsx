@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   description: {
     marginBottom: 10,
     fontSize: 13,
-    color: COLORS.GREY_PLACEHORLDER,
+    color: COLORS.GREY_PLACEHOLDER,
   },
   info: {
     marginTop: 10,

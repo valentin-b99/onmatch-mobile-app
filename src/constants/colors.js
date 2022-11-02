@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   WHITE: '#fff',
   WHITE_05: 'rgba(255, 255, 255, 0.5)',
   WHITE_07: 'rgba(255, 255, 255, 0.7)',
@@ -13,7 +13,7 @@ export default {
   GREY_08: 'rgba(68, 68, 68, 0.8)',
   GREY_MIDDLE: '#9d9d9d',
   GREY_LIGHT_SHADE: '#ccc',
-  GREY_PLACEHORLDER: '#6D6E70',
+  GREY_PLACEHOLDER: '#6D6E70',
   GREY_LIGHT_08: 'rgba(242, 242, 242, 0.8)',
 
   DARK_BLUE: '#001743',
