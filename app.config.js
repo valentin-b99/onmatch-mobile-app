@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import COLORS from './src/constants/colors';
+import COLORS from 'src/constants/colors';
 
 module.exports = {
   name: 'OnMatch',
