@@ -11,8 +11,8 @@ import CustomButton from 'components/Button/CustomButton';
 import TitleText from 'components/Text/TitleText';
 import HelperText from 'components/Text/HelperText';
 import TextButton from 'components/Button/TextButton';
-import RequiredFields from '../../components/Text/RequiredFields';
-import CustomInput from '../../components/Input/CustomInput';
+import RequiredFields from 'components/Text/RequiredFields';
+import CustomInput from 'components/Input/CustomInput';
 
 const styles = StyleSheet.create({
   container: {
