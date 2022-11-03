@@ -74,10 +74,10 @@ const ConfirmEmail = ({ navigation, route: { params: { email } } }) => {
             required
             t={t}
           />
-          <CustomButton onPress={handleConfirm} style={{ marginBottom: 120 }}>
+          <CustomButton onPress={handleConfirm} style={{ marginTop: 20 }}>
             {t('continue')}
           </CustomButton>
-          <TextButton onPress={handleEmailNotReceived}>
+          <TextButton onPress={handleEmailNotReceived} style={{ marginTop: 20, marginBottom: 80, textAlign: 'center' }}>
             {t('noReceivedEmail')}
           </TextButton>
         </View>
