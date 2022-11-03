@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -11,6 +11,8 @@ import CustomButton from 'components/Button/CustomButton';
 import TitleText from 'components/Text/TitleText';
 import HelperText from 'components/Text/HelperText';
 import TextButton from 'components/Button/TextButton';
+import RequiredFields from 'components/Text/RequiredFields';
+import CustomInput from 'components/Input/CustomInput';
 
 const styles = StyleSheet.create({
   container: {
@@ -27,12 +29,22 @@ const styles = StyleSheet.create({
 const ConfirmEmail = ({ navigation, route: { params: { email } } }) => {
   const { t } = useTranslation('confirmEmailPage');
   const container = useContainerDimensions();
-  const { sendEmailConfirmation } = useStrapi();
+  const { sendEmailConfirmation, confirmEmail } = useStrapi();
 
-  // TODO actually, it is not possible to resend mail if the user leave this page after register.
+  const [confirmationToken, setConfirmationToken] = useState('');
+
+  const handleOnChange = e => setConfirmationToken(e.nativeEvent.text);
+
   const handleEmailNotReceived = () => sendEmailConfirmation({ email });
 
-  const handleConfirm = () => navigation.navigate('LoginPage');
+  const handleConfirm = () => {
+    confirmEmail({ email, confirmationToken })
+      .then(() => navigation.navigate('HomePage'))
+      .catch(e => {
+        console.error(e); // TODO sentry
+        alert('An error occured!'); // TODO translate
+      });
+  };
 
   const handleBack = () => navigation.navigate('WelcomePage');
 
@@ -52,12 +64,22 @@ const ConfirmEmail = ({ navigation, route: { params: { email } } }) => {
           <HelperText style={styles.helper}>
             {t('explanations', { email })}
           </HelperText>
-          <TextButton onPress={handleEmailNotReceived} style={{ marginBottom: 120 }}>
-            {t('noReceivedEmail')}
-          </TextButton>
-          <CustomButton onPress={handleConfirm}>
+          <RequiredFields t={t} />
+          <CustomInput
+            type="numeric"
+            label={t('confirmationToken')}
+            placeholder={t('confirmationTokenPlaceholder')}
+            value={confirmationToken}
+            onChange={handleOnChange}
+            required
+            t={t}
+          />
+          <CustomButton onPress={handleConfirm} style={{ marginTop: 20 }}>
             {t('continue')}
           </CustomButton>
+          <TextButton onPress={handleEmailNotReceived} style={{ marginTop: 20, marginBottom: 80, textAlign: 'center' }}>
+            {t('noReceivedEmail')}
+          </TextButton>
         </View>
       </View>
     </Layout>

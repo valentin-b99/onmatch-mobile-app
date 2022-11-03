@@ -152,6 +152,21 @@ export const useStrapi = () => {
     request('post', '/auth/send-email-confirmation', { data: { email } });
 
   /**
+   * Confirm user email & retrieve his data and JWT
+   *
+   * @param  {string} email - The email of the user
+   * @param  {string} confirmationToken - The confirmation token of the user
+   * @returns Promise
+   */
+  const confirmEmail = async ({ email, confirmationToken }) => {
+    await removeToken();
+    const { user, jwt } = await request('post', '/auth/email-confirmation', { data: { email, confirmationToken } });
+    await setToken(jwt);
+    await setUser(user);
+    return { user, jwt };
+  };
+
+  /**
    * Logout by removing authentication token
    *
    * @returns void
@@ -310,6 +325,7 @@ export const useStrapi = () => {
     forgotPassword,
     resetPassword,
     sendEmailConfirmation,
+    confirmEmail,
     logout,
     find,
     findOne,

@@ -181,9 +181,11 @@ export default {
   confirmEmailPage: {
     subtitle: 'Bienvenue',
     confirmYourEmail: 'Confirmez votre email',
-    explanations: 'Nous vous avons envoyé un code de vérification à l\'adresse {{ email }} afin de confirmer votre compte.',
+    explanations: 'Nous vous avons envoyé un code de confirmation à l\'adresse {{ email }} afin de confirmer votre compte.',
+    confirmationToken: 'Code de confirmation',
+    confirmationTokenPlaceholder: '042042',
     noReceivedEmail: 'Vous n\'avez pas reçu notre email de vérification ?',
-    continue: 'J\'ai validé mon email',
+    continue: 'Validé mon code de confirmation',
   },
   createCvChoicePage: {
     subtitle: 'Créer un CV',
