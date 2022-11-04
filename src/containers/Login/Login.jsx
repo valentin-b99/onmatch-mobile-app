@@ -34,8 +34,12 @@ const Login = ({ navigation }) => {
     try {
       await login({ identifier: email, password });
     } catch (e) {
-      console.error(e); // TODO sentry
-      alert('An error occured!'); // TODO translate
+      if (e.error?.name === 'ApplicationError' && e.error?.message === 'Your account email is not confirmed') {
+        navigation.navigate('ConfirmEmailPage', { email });
+      } else {
+        console.error(e); // TODO sentry
+        alert('An error occured!'); // TODO translate
+      }
     }
   };
 
