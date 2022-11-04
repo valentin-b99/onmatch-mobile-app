@@ -37,8 +37,6 @@ const TEXT_INPUTS = [
   'company',
   'city',
   'country',
-  'fromDate',
-  'toDate',
 ];
 
 const CreateExperience = ({ navigation }) => {

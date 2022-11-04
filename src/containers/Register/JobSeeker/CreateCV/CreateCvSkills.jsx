@@ -14,6 +14,7 @@ import CustomPicker from 'components/Picker/CustomPicker';
 import SkillCard from 'components/Card/SkillCard';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import CustomBottomModal from 'components/Modal/CustomBottomModal';
+import CustomModal from 'components/Modal/CustomModal';
 import HelperText from 'components/Text/HelperText';
 
 const styles = StyleSheet.create({
@@ -40,6 +41,7 @@ const CreateCvSkills = ({ navigation }) => {
   const [skills, setSkills] = useState([]);
   const [userSkills, setUserSkills] = useState([]);
   const [userSkillEdition, setUserSkillEdition] = useState(null);
+  const [userSkillLevelEdition, setUserSkillLevelEdition] = useState(null);
 
   useEffect(async () => {
     setLoading(true);
@@ -63,15 +65,46 @@ const CreateCvSkills = ({ navigation }) => {
 
   const handleCloseBottomModal = () => setUserSkillEdition(null);
 
+  const handleOpenEditUserSkillLevelModal = () => {
+    setUserSkillLevelEdition(userSkillEdition);
+    setUserSkillEdition(null);
+  };
+
+  const handleCancelEditUserSkillLevelModal = () => {
+    setUserSkillEdition(userSkillLevelEdition);
+    setUserSkillLevelEdition(null);
+  };
+
+  const handleEditUserSkillLevel = skillLevel => () => {
+    setUserSkills(userSkills.map(us => {
+      if (us.id === userSkillLevelEdition.id) {
+        return { ...us, skillLevel };
+      }
+      return us;
+    }));
+    setUserSkillLevelEdition(null);
+  };
+
+  const handleRemoveUserSkillLevel = () => {
+    setUserSkills(userSkills.map(us => {
+      if (us.id === userSkillLevelEdition.id) {
+        delete us.skillLevel;
+        return us;
+      }
+      return us;
+    }));
+    setUserSkillLevelEdition(null);
+  };
+
   const handleDeleteUserSkill = () => {
     setUserSkills(userSkills.filter(us => us.id !== userSkillEdition.id));
-    setUserSkillEdition(null);
+    handleCloseBottomModal();
   };
 
   const handleSubmit = async () => {
     setLoading(true);
     const newUserSkills = await update('/job-seekers/skills', {
-      skills: userSkills.map(us => ({ id: us.id })),
+      skills: userSkills.map(us => ({ id: us.id, skillLevel: us.skillLevel?.id })),
     });
     await updateUser({ userSkills: newUserSkills });
     setLoading(false);
@@ -98,6 +131,7 @@ const CreateCvSkills = ({ navigation }) => {
                   <SkillCard
                     img={getFileUrl(skill.icon, 'skill')}
                     title={t(`common:skills.${skill.name}`).replace('skills.', '')}
+                    subtitle={skill.skillLevel && t(`common:skillLevels.${skill.skillLevel.name}`)}
                   />
                 </CustomTouchableOpacity>
               ))}
@@ -111,6 +145,12 @@ const CreateCvSkills = ({ navigation }) => {
             title={t('whatDoYouWant', { skill: t(`common:skills.${userSkillEdition?.name}`).replace('skills.', '') })}
             buttons={[
               {
+                key: 'editLevel',
+                text: t('editLevel'),
+                squared: true,
+                onPress: handleOpenEditUserSkillLevelModal,
+              },
+              {
                 key: 'delete',
                 text: t('common:delete'),
                 squared: true,
@@ -119,6 +159,39 @@ const CreateCvSkills = ({ navigation }) => {
             ]}
             onCancelPress={handleCloseBottomModal}
             isVisible={!!userSkillEdition}
+          />
+          <CustomModal
+            t={t}
+            title={t('whatIsYourLevelOfSkill', {
+              skill: t(`common:skills.${userSkillLevelEdition?.name}`).replace('skills.', ''),
+            })}
+            buttons={userSkillLevelEdition?.skillLevels?.length
+              ? [
+                ...(userSkillLevelEdition?.skillLevels?.map(skillLevel => ({
+                  key: skillLevel.name,
+                  text: t(`common:skillLevels.${skillLevel.name}`),
+                  squared: true,
+                  onPress: handleEditUserSkillLevel(skillLevel),
+                })) ?? []),
+                ...(userSkills.some(us => us.id === userSkillLevelEdition.id && us.skillLevel)
+                  ? [{
+                    key: 'removeSkillLevel',
+                    text: t('common:skillLevels.removeSkillLevel'),
+                    squared: true,
+                    onPress: handleRemoveUserSkillLevel,
+                  }]
+                  : []
+                ),
+              ]
+              : [{
+                key: 'noSkillLevelAvailable',
+                text: t('common:skillLevels.noSkillLevelAvailable'),
+                squared: true,
+                disabled: true,
+              }]
+            }
+            isVisible={!!userSkillLevelEdition}
+            onCancelPress={handleCancelEditUserSkillLevelModal}
           />
           <View>
             <CustomPicker

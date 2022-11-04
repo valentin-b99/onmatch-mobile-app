@@ -51,10 +51,12 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '700',
     color: COLORS.BLACK,
+    textAlign: 'center',
   },
   subtitle: {
     fontSize: 9,
     color: COLORS.GREY_MIDDLE,
+    textAlign: 'center',
   },
 });
 

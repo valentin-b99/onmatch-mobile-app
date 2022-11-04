@@ -37,8 +37,6 @@ const TEXT_INPUTS = [
   'domain',
   'city',
   'country',
-  'fromDate',
-  'toDate',
 ];
 
 const CreateEducation = ({ navigation }) => {

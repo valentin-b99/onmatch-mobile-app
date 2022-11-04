@@ -1,6 +1,6 @@
 import React from 'react';
-import { Button, Overlay } from 'react-native-elements';
-import { View, Text, StyleSheet } from 'react-native';
+import { Overlay } from 'react-native-elements';
+import { Text, StyleSheet } from 'react-native';
 
 import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
@@ -10,8 +10,9 @@ import CustomButton from 'components/Button/CustomButton';
 
 const styles = StyleSheet.create({
   button: {
-    height: WINDOW.height * 0.05,
-    width: WINDOW.width * 0.5,
+    width: WINDOW.width * 0.7,
+    marginTop: 3,
+    marginBottom: 3,
   },
   containerOverlay: {
     borderRadius: 15,
@@ -62,34 +63,27 @@ const CustomModal = ({
   isVisible = false,
   onCancelPress,
 }) => (
-  <View>
-    <Button
-      title={title}
-      onPress={isVisible}
-      buttonStyle={styles.button}
-    />
-    <Overlay isVisible={isVisible} onBackdropPress={onCancelPress} overlayStyle={styles.containerOverlay}>
-      <Text style={styles.textPrimary}>{title}</Text>
-      {buttons.map(value => (
-        <CustomButton
-          key={value.key}
-          invertColor={value.invertColor}
-          disabled={value.disabled}
-          onPress={value.onPress}
-          style={[styles.button, value.style]}
-        >
-          {value.text}
-        </CustomButton>
-      ))}
-      {onCancelPress && (
-        <CustomTouchableOpacity onPress={onCancelPress}>
-          <Text style={styles.textSecondary}>
-            {t('common:cancel')}
-          </Text>
-        </CustomTouchableOpacity>
-      )}
-    </Overlay>
-  </View>
+  <Overlay isVisible={isVisible} onBackdropPress={onCancelPress} overlayStyle={styles.containerOverlay}>
+    <Text style={styles.textPrimary}>{title}</Text>
+    {buttons.map(value => (
+      <CustomButton
+        key={value.key}
+        invertColor={value.invertColor}
+        disabled={value.disabled}
+        onPress={value.onPress}
+        style={[styles.button, value.style]}
+      >
+        {value.text}
+      </CustomButton>
+    ))}
+    {onCancelPress && (
+      <CustomTouchableOpacity onPress={onCancelPress}>
+        <Text style={styles.textSecondary}>
+          {t('common:cancel')}
+        </Text>
+      </CustomTouchableOpacity>
+    )}
+  </Overlay>
 );
 
 export default CustomModal;

@@ -130,7 +130,14 @@ export default {
       english: 'Anglais',
       spanish: 'Espagnol',
     },
-    commonSkill: '(courant)',
+    skillLevels: {
+      bilingualOrNative: 'Bilingue / Langue natale',
+      completeSkill: 'Compétence complète',
+      limitedSkill: 'Compétence limitée',
+      notions: 'Notions',
+      removeSkillLevel: 'Retirer le niveau',
+      noSkillLevelAvailable: 'Aucun niveau de compétence disponible',
+    },
     months: {
       january: 'Janvier',
       february: 'Février',
@@ -246,6 +253,8 @@ export default {
     city: 'Ville',
     country: 'Pays',
     isCurrent: 'Ceci est votre établissement actuel ?',
+    fromDate: 'Depuis',
+    toDate: 'À',
     placeholder: {
       title: 'Bac S',
       school: 'Epitech',
@@ -287,6 +296,8 @@ export default {
     whatDoYouWant: 'Que souhaitez-vous faire avec la compétence "{{ skill }}" ?',
     addSkill: 'Ajouter une compétence',
     onSkillNeededAtLeast: 'Vous devez sélectionner au moins une compétence.',
+    editLevel: 'Modifier mon niveau',
+    whatIsYourLevelOfSkill: 'Choisissez votre niveau de compétence pour "{{ skill }}"',
   },
   jobResearchInformationPage: {
     subtitle: 'Informations',
