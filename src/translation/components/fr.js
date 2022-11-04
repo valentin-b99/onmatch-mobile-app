@@ -127,8 +127,12 @@ export default {
       traefik: 'Traefik',
       vueJs: 'Vue js',
       windows: 'Windows',
+      french: 'Français',
       english: 'Anglais',
       spanish: 'Espagnol',
+      german: 'Allemand',
+      italian: 'Italien',
+      swedish: 'Suédois',
     },
     skillLevels: {
       bilingualOrNative: 'Bilingue / Langue natale',
