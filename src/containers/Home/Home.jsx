@@ -27,6 +27,7 @@ import NoCardFound from 'components/Svg/NoCardFound';
 import SwipableCard from './components/SwipableCard';
 import JobSeekerOfferContent from './components/JobSeekerOfferContent';
 import RecruiterOfferContent from './components/RecruiterOfferContent';
+import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 
 const styles = StyleSheet.create({
   container: {
@@ -171,15 +172,16 @@ const Home = ({ navigation }) => {
     const handleAppStateChange = appState => {
       if (appState === 'active') {
         socket.emit('set:user:status:connected');
+        reloadOffers().then(() => console.log("offers reloaded"));
       }
       if (appState === 'background') {
         socket.emit('set:user:status:idle');
       }
     };
 
-    AppState.addEventListener('change', handleAppStateChange);
+    const appState = AppState.addEventListener('change', handleAppStateChange);
 
-    return () => handleAppStateChange.remove();
+    return () => appState && appState.remove();
   }, []);
 
   const getOffers = async limit => {
@@ -216,6 +218,10 @@ const Home = ({ navigation }) => {
       }
     }
   };
+
+  const reloadOffers = async () => {
+    !cards.length && await getOffers();
+  }
 
   const setupNotification = async () => {
     let expoToken;
@@ -426,17 +432,21 @@ const Home = ({ navigation }) => {
             uri={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
             onPress={() => navigation.navigate('ProfilePage')}
           />
-          <View style={styles.topBarText}>
-            <TextLogo height={20} />
-            <Text style={styles.username}>
-              {t('common:fullName', currentUser?.userInformation)}
-            </Text>
-          </View>
+          <CustomTouchableOpacity onPress={reloadOffers}>
+            <View style={styles.topBarText}>
+              <TextLogo height={20} />
+              <Text style={styles.username}>
+                {t('common:fullName', currentUser?.userInformation)}
+              </Text>
+            </View>
+          </CustomTouchableOpacity>
         </View>
         {cards.length === 0 ? (
           <View style={{ position: 'relative', bottom: '20%', display: 'flex', alignItems: 'center' }}>
             <View>
-              <NoCardFound />
+              <CustomTouchableOpacity onPress={reloadOffers}>
+                <NoCardFound />
+              </CustomTouchableOpacity>
             </View>
             {currentUser?.type === 'recruiter' ? (
               <Text style={{ textAlign: 'center', marginTop: '10%', fontSize: 20 }}>{t('noJobSeekerFound')}</Text>
