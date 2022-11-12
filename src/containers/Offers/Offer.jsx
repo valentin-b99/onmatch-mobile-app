@@ -250,11 +250,12 @@ const Offer = ({ navigation, route: { params: { id, preview } } }) => {
           </View>}
           <TitleText style={styles.title}>{t('jobSkills')}</TitleText>
           <View style={styles.skills}>
-            {offer?.skills.map(skill => (
+            {offer?.jobOfferSkills.map(jobOfferSkill => (
               <SkillCard
-                key={skill.id}
-                img={getFileUrl(skill.icon, 'skill')}
-                title={t(`common:skills.${skill.name}`).replace('skills.', '')}
+                key={jobOfferSkill.id}
+                img={getFileUrl(jobOfferSkill.skill.icon, 'skill')}
+                title={t(`common:skills.${jobOfferSkill.skill.name}`).replace('skills.', '')}
+                subtitle={jobOfferSkill.skillLevel && t(`common:skillLevels.${jobOfferSkill.skillLevel.name}`)}
                 size="normal"
                 style={styles.skill}
               />

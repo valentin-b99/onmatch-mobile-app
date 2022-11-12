@@ -458,6 +458,8 @@ export default {
     },
     validate: 'Valider',
     addQuestion: 'Ajouter une question',
+    editLevel: 'Modifier le niveau requis',
+    whatIsTheRequiredLevelOfSkill: 'Choisissez le niveau de compétence requis pour "{{ skill }}"',
   },
   cv: {
     educations: 'Études',

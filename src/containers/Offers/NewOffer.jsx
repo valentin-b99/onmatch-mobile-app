@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Text, View, StyleSheet, Image, Platform } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import 'react-native-get-random-values';
 import { v4 as uuidv4 } from 'uuid';
+import { AnySizeDragSortableView } from 'react-native-drag-sort';
 
 import { useStrapi } from 'hooks/strapi';
 
@@ -23,6 +24,7 @@ import SkillCard from 'components/Card/SkillCard';
 import HelperText from 'components/Text/HelperText';
 import CustomPicker from 'components/Picker/CustomPicker';
 import CustomBottomModal from 'components/Modal/CustomBottomModal';
+import CustomModal from 'components/Modal/CustomModal';
 
 const styles = StyleSheet.create({
   container: {
@@ -33,6 +35,15 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'space-evenly',
     marginTop: 20,
+  },
+  skillCardWrapper: {
+    paddingVertical: 5,
+    paddingHorizontal: 2,
+    borderRadius: 4,
+  },
+  itemMoved: {
+    opacity: 0.8,
+    borderRadius: 4,
   },
   inputText: {
     marginBottom: 15,
@@ -69,9 +80,13 @@ const NewOffer = ({ navigation }) => {
   const [jobContracts, setJobContracts] = useState([]);
   const [jobPositionTakings, setJobPositionTakings] = useState([]);
   const [skills, setSkills] = useState([]);
-  const [userSkills, setUserSkills] = useState([]);
-  const [userSkillEdition, setUserSkillEdition] = useState(null);
+  const [jobOfferSkills, setJobOfferSkills] = useState([]);
+  const [jobOfferSkillEdition, setJobOfferSkillEdition] = useState(null);
+  const [jobOfferSkillLevelEdition, setJobOfferSkillLevelEdition] = useState(null);
   const [scrollEnabled, setScrollEnabled] = useState(true);
+  const [isMovingJobOfferSkill, setIsMovingJobOfferSkill] = useState(false);
+
+  const sortableViewRef = useRef();
 
   useEffect(async () => {
     setLoading(true);
@@ -117,22 +132,54 @@ const NewOffer = ({ navigation }) => {
   });
 
   const pickerItems = useMemo(() => skills
-    .filter(skill => !userSkills.some(us => us.id === skill.id))
+    .filter(skill => !jobOfferSkills.some(us => us.id === skill.id))
     .map(skill => ({
       label: t(`common:skills.${skill.name}`).replace('skills.', ''),
       value: skill.id,
       icon: () => <Image source={{ uri: getFileUrl(skill.icon, 'skill') }} style={{ width: 30, height: 30 }} />,
-    })), [skills, userSkills, t]);
+    })), [skills, jobOfferSkills, t]);
 
-  const handleOnSelectSkill = item => setUserSkills([...userSkills, skills.find(skill => skill.id === item.value)]);
+  const handleOnSelectSkill = item =>
+    setJobOfferSkills([...jobOfferSkills, skills.find(skill => skill.id === item.value)]);
 
-  const handleEditSkill = skill => () => setUserSkillEdition(skill);
+  const handleEditSkill = skill => () => setJobOfferSkillEdition(skill);
 
-  const handleCloseBottomModal = () => setUserSkillEdition(null);
+  const handleCloseBottomModal = () => setJobOfferSkillEdition(null);
 
-  const handleDeleteUserSkill = () => {
-    setUserSkills(userSkills.filter(us => us.id !== userSkillEdition.id));
-    setUserSkillEdition(null);
+  const handleDeleteJobOfferSkill = () => {
+    setJobOfferSkills(jobOfferSkills.filter(us => us.id !== jobOfferSkillEdition.id));
+    setJobOfferSkillEdition(null);
+  };
+
+  const handleOpenEditJobOfferSkillLevelModal = () => {
+    setJobOfferSkillLevelEdition(jobOfferSkillEdition);
+    setJobOfferSkillEdition(null);
+  };
+
+  const handleCancelEditJobOfferSkillLevelModal = () => {
+    setJobOfferSkillEdition(jobOfferSkillLevelEdition);
+    setJobOfferSkillLevelEdition(null);
+  };
+
+  const handleEditJobOfferSkillLevel = skillLevel => () => {
+    setJobOfferSkills(jobOfferSkills.map(us => {
+      if (us.id === jobOfferSkillLevelEdition.id) {
+        return { ...us, skillLevel };
+      }
+      return us;
+    }));
+    setJobOfferSkillLevelEdition(null);
+  };
+
+  const handleRemoveJobOfferSkillLevel = () => {
+    setJobOfferSkills(jobOfferSkills.map(us => {
+      if (us.id === jobOfferSkillLevelEdition.id) {
+        delete us.skillLevel;
+        return us;
+      }
+      return us;
+    }));
+    setJobOfferSkillLevelEdition(null);
   };
 
   const handleSubmit = async () => {
@@ -147,7 +194,11 @@ const NewOffer = ({ navigation }) => {
       jobOfferQuestions: jobOffer.jobOfferQuestions,
       jobContracts: jobOffer.jobContracts,
       jobPositionTakings: jobOffer.jobPositionTakings,
-      skills: userSkills,
+      skills: jobOfferSkills.map((jos, i) => ({
+        id: jos.id,
+        sort: i,
+        skillLevel: jos.skillLevel?.id,
+      })),
     })
       .then(() => navigation.navigate('HomePage'));
   };
@@ -169,6 +220,27 @@ const NewOffer = ({ navigation }) => {
     });
   };
 
+  const renderItemDragSortable = (skill, index, isMoved) => (
+    <CustomTouchableOpacity
+      onPress={handleEditSkill(skill)}
+      onLongPress={() => {
+        setIsMovingJobOfferSkill(true);
+        sortableViewRef.current.startTouch(skill, index);
+      }}
+      onPressOut={() => sortableViewRef.current.onPressOut()}
+    >
+      <View
+        style={[styles.skillCardWrapper, { backgroundColor: isMoved ? COLORS.GREY_EXTRA_LIGHT : COLORS.TRANSPARENT }]}
+      >
+        <SkillCard
+          img={getFileUrl(skill.icon, 'skill')}
+          title={t(`common:skills.${skill.name}`).replace('skills.', '')}
+          subtitle={skill.skillLevel && t(`common:skillLevels.${skill.skillLevel.name}`)}
+        />
+      </View>
+    </CustomTouchableOpacity>
+  );
+
   return (
     <Layout
       type="wave"
@@ -177,7 +249,7 @@ const NewOffer = ({ navigation }) => {
       avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       onPressAvatar={() => navigation.navigate('ProfilePage')}
       scrollable
-      scrollEnabled={Platform.OS !== 'android' || scrollEnabled}
+      scrollEnabled={(Platform.OS !== 'android' || scrollEnabled) && !isMovingJobOfferSkill}
       loading={loading}
     >
       <Header subtitle={t('subtitle')} helper={t('helper')} />
@@ -229,17 +301,21 @@ const NewOffer = ({ navigation }) => {
         <View style={{ marginBottom: 20, zIndex: 1 }}>
           <View>
             <View style={styles.skills}>
-              {userSkills.map(skill => (
-                <CustomTouchableOpacity key={skill.id} onPress={handleEditSkill(skill)}>
-                  <SkillCard
-                    img={getFileUrl(skill.icon, 'skill')}
-                    title={t(`common:skills.${skill.name}`).replace('skills.', '')}
-                  />
-                </CustomTouchableOpacity>
-              ))}
+              <AnySizeDragSortableView
+                ref={sortableViewRef}
+                dataSource={jobOfferSkills}
+                keyExtractor={skill => skill.id}
+                renderItem={renderItemDragSortable}
+                onDataChange={(data, callback) => {
+                  setJobOfferSkills(data);
+                  callback();
+                }}
+                movedWrapStyle={styles.itemMoved}
+                onDragEnd={() => setIsMovingJobOfferSkill(false)}
+              />
             </View>
-            {!userSkills.length && (
-              <HelperText grey style={{ marginBottom: 20 }}>{t('createCvSkillsPage:onSkillNeededAtLeast')}</HelperText>
+            {!jobOfferSkills.length && (
+              <HelperText grey>{t('createCvSkillsPage:onSkillNeededAtLeast')}</HelperText>
             )}
             <CustomPicker
               placeholder={t('createCvSkillsPage:addSkill')}
@@ -249,23 +325,63 @@ const NewOffer = ({ navigation }) => {
               onOpen={() => setScrollEnabled(false)}
               onClose={() => setScrollEnabled(true)}
               dropDownDirection={Platform.OS === 'android' ? 'BOTTOM' : 'AUTO'}
+              style={{ marginTop: 10 }}
             />
           </View>
           <CustomBottomModal
             t={t}
             title={t('createCvSkillsPage:whatDoYouWant', {
-              skill: t(`common:skills.${userSkillEdition?.name}`).replace('skills.', ''),
+              skill: t(`common:skills.${jobOfferSkillEdition?.name}`).replace('skills.', ''),
             })}
             buttons={[
+              {
+                key: 'editLevel',
+                text: t('editLevel'),
+                squared: true,
+                onPress: handleOpenEditJobOfferSkillLevelModal,
+              },
               {
                 key: 'delete',
                 text: t('common:delete'),
                 squared: true,
-                onPress: handleDeleteUserSkill,
+                onPress: handleDeleteJobOfferSkill,
               },
             ]}
             onCancelPress={handleCloseBottomModal}
-            isVisible={!!userSkillEdition}
+            isVisible={!!jobOfferSkillEdition}
+          />
+          <CustomModal
+            t={t}
+            title={t('whatIsTheRequiredLevelOfSkill', {
+              skill: t(`common:skills.${jobOfferSkillLevelEdition?.name}`).replace('skills.', ''),
+            })}
+            buttons={jobOfferSkillLevelEdition?.skillLevels?.length
+              ? [
+                ...(jobOfferSkillLevelEdition?.skillLevels?.map(skillLevel => ({
+                  key: skillLevel.name,
+                  text: t(`common:skillLevels.${skillLevel.name}`),
+                  squared: true,
+                  onPress: handleEditJobOfferSkillLevel(skillLevel),
+                })) ?? []),
+                ...(jobOfferSkills.some(us => us.id === jobOfferSkillLevelEdition.id && us.skillLevel)
+                  ? [{
+                    key: 'removeSkillLevel',
+                    text: t('common:skillLevels.removeSkillLevel'),
+                    squared: true,
+                    onPress: handleRemoveJobOfferSkillLevel,
+                  }]
+                  : []
+                ),
+              ]
+              : [{
+                key: 'noSkillLevelAvailable',
+                text: t('common:skillLevels.noSkillLevelAvailable'),
+                squared: true,
+                disabled: true,
+              }]
+            }
+            isVisible={!!jobOfferSkillLevelEdition}
+            onCancelPress={handleCancelEditJobOfferSkillLevelModal}
           />
         </View>
         <TitleText>
