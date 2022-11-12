@@ -196,7 +196,7 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
                 key={userSkill.id}
                 img={getFileUrl(userSkill.skill.icon, 'skill')}
                 title={t(`common:skills.${userSkill.skill.name}`).replace('skills.', '')}
-                subtitle={userSkill.skillLevel && t(`common:skillLevel.${userSkill.skillLevel.name}`)}
+                subtitle={userSkill.skillLevel && t(`common:skillLevels.${userSkill.skillLevel.name}`)}
                 size="normal"
                 style={styles.skill}
               />
