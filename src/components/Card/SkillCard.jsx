@@ -96,7 +96,9 @@ const SkillCard = ({
     {(title || subtitle) && (
       <View style={styles.texts}>
         <Text numberOfLines={1} ellipsizeMode="tail" style={styles.title}>{title}</Text>
-        <Text style={styles.subtitle}>{subtitle}</Text>
+        {subtitle && (
+          <Text style={styles.subtitle}>{subtitle}</Text>
+        )}
       </View>
     )}
   </View>

@@ -244,22 +244,22 @@ const JobSeekerOfferContent = ({ data }) => {
         <Text style={styles.skillsTitle}>
           {t('offerContent.skillsRequired')}
         </Text>
-        <View style={[styles.skills, data.skills.length > 5 && styles.skillsSpaceBetween]}>
-          {data.skills.slice(0, 5).map(skill => (
+        <View style={[styles.skills, data.jobOfferSkills.length > 5 && styles.skillsSpaceBetween]}>
+          {data.jobOfferSkills.slice(0, 5).map(jobOfferSkill => (
             <SkillCard
-              key={skill.id}
-              img={getFileUrl(skill.icon, 'skill')}
-              title={t(`common:skills.${skill.name}`).replace('skills.', '')}
-              subtitle={skill.detail && t(`common:skills.details.${skill.detail}`).replace('skills.details.', '')}
+              key={jobOfferSkill.id}
+              img={getFileUrl(jobOfferSkill.skill.icon, 'skill')}
+              title={t(`common:skills.${jobOfferSkill.skill.name}`).replace('skills.', '')}
+              subtitle={jobOfferSkill.skillLevel && t(`common:skillLevels.${jobOfferSkill.skillLevel.name}`)}
               size={isSmall ? 'small' : 'normal'}
             />
           ))}
-          {data.skills.length > 5 && (
+          {data.jobOfferSkills.length > 5 && (
             <CustomTouchableOpacity onPressIn={handleOpenDetails(data.id)}>
               {isSmall ? (
-                <SkillCard title={`+${data.skills.length - 5}`} size="small" />
+                <SkillCard title={`+${data.jobOfferSkills.length - 5}`} size="small" />
               ) : (
-                <SkillCard content={`+${data.skills.length - 5}`} />
+                <SkillCard content={`+${data.jobOfferSkills.length - 5}`} />
               )}
             </CustomTouchableOpacity>
           )}
