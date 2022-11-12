@@ -23,8 +23,8 @@ import TextLogo from 'components/Logo/TextLogo';
 import RoundedIconButton from 'components/Button/RoundedIconButton';
 import CustomCard from 'components/Card/CustomCard';
 import NoCardFound from 'components/Svg/NoCardFound';
-
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
+
 import SwipableCard from './components/SwipableCard';
 import JobSeekerOfferContent from './components/JobSeekerOfferContent';
 import RecruiterOfferContent from './components/RecruiterOfferContent';
