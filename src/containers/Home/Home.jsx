@@ -24,10 +24,10 @@ import RoundedIconButton from 'components/Button/RoundedIconButton';
 import CustomCard from 'components/Card/CustomCard';
 import NoCardFound from 'components/Svg/NoCardFound';
 
+import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import SwipableCard from './components/SwipableCard';
 import JobSeekerOfferContent from './components/JobSeekerOfferContent';
 import RecruiterOfferContent from './components/RecruiterOfferContent';
-import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 
 const styles = StyleSheet.create({
   container: {
@@ -172,7 +172,6 @@ const Home = ({ navigation }) => {
     const handleAppStateChange = appState => {
       if (appState === 'active') {
         socket.emit('set:user:status:connected');
-        reloadOffers().then(() => console.log("offers reloaded"));
       }
       if (appState === 'background') {
         socket.emit('set:user:status:idle');
@@ -218,10 +217,6 @@ const Home = ({ navigation }) => {
       }
     }
   };
-
-  const reloadOffers = async () => {
-    !cards.length && await getOffers();
-  }
 
   const setupNotification = async () => {
     let expoToken;
