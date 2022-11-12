@@ -172,6 +172,7 @@ const Home = ({ navigation }) => {
     const handleAppStateChange = appState => {
       if (appState === 'active') {
         socket.emit('set:user:status:connected');
+        reloadOffers();
       }
       if (appState === 'background') {
         socket.emit('set:user:status:idle');
@@ -216,6 +217,10 @@ const Home = ({ navigation }) => {
         alert('An error occured!'); // TODO translate
       }
     }
+  };
+
+  const reloadOffers = async () => {
+    !cards.length && await getOffers();
   };
 
   const setupNotification = async () => {
