@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import 'react-native-get-random-values';
 import { v4 as uuidv4 } from 'uuid';
+import { AnySizeDragSortableView } from 'react-native-drag-sort';
 
 import { useStrapi } from 'hooks/strapi';
 
@@ -24,7 +25,6 @@ import HelperText from 'components/Text/HelperText';
 import CustomPicker from 'components/Picker/CustomPicker';
 import CustomBottomModal from 'components/Modal/CustomBottomModal';
 import CustomModal from 'components/Modal/CustomModal';
-import { AnySizeDragSortableView } from 'react-native-drag-sort';
 
 const styles = StyleSheet.create({
   container: {
