@@ -72,6 +72,8 @@ export const useStrapi = () => {
             details: e,
           },
         };
+      } else if (e.response.status === 401) {
+        logout();
       } else {
         throw e.response.data;
       }
