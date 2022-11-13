@@ -28,6 +28,7 @@ import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableO
 import SwipableCard from './components/SwipableCard';
 import JobSeekerOfferContent from './components/JobSeekerOfferContent';
 import RecruiterOfferContent from './components/RecruiterOfferContent';
+import LoadingCards from './components/LoadingCards/LoadingCards';
 
 const styles = StyleSheet.create({
   container: {
@@ -67,6 +68,13 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     height: '100%',
   },
+  noCardWrapper: {
+    position: 'absolute',
+    bottom: '20%',
+    display: 'flex',
+    alignItems: 'center',
+    width: '100%',
+  },
 });
 
 Notifications.setNotificationHandler({
@@ -85,7 +93,8 @@ const Home = ({ navigation }) => {
   const { getUser, find, create, getFileUrl, update, updateUser } = useStrapi();
   const currentUser = getUser();
 
-  const [loading, setLoading] = useState(true);
+  const [loadingPage, setLoadingPage] = useState(true);
+  const [loadingCards, setLoadingCards] = useState(true);
   const [cards, setCards] = useState([]);
 
   const swipe = useRef(new Animated.ValueXY()).current;
@@ -115,7 +124,7 @@ const Home = ({ navigation }) => {
         || currentUser.jobWorkHours === undefined
         || currentUser.jobSeekerSalary === undefined
       ) {
-        setLoading(true);
+        setLoadingPage(true);
         const user = await find('/job-seekers/me')
           .catch(console.error);
         if (user) {
@@ -129,7 +138,7 @@ const Home = ({ navigation }) => {
             jobSeekerSalary: user.jobSeekerSalary,
           });
         }
-        setLoading(false);
+        setLoadingPage(false);
       } else if (route.name === 'HomePage') {
         if (!currentUser.userInformation.createCvEducationCompleted) {
           navigation.navigate('JobSeeker/CreateCV/EducationsListPage');
@@ -149,7 +158,7 @@ const Home = ({ navigation }) => {
       }
     } else if (currentUser.type === 'recruiter') {
       if (currentUser.recruiterCompany === undefined) {
-        setLoading(true);
+        setLoadingPage(true);
         const user = await find('/recruiters/me')
           .catch(console.error);
         if (user) {
@@ -157,7 +166,7 @@ const Home = ({ navigation }) => {
             recruiterCompany: user.recruiterCompany,
           });
         }
-        setLoading(false);
+        setLoadingPage(false);
       } else if (route.name === 'HomePage') {
         if (!currentUser.recruiterCompany) {
           navigation.navigate('Recruiter/CreateCompanyPage');
@@ -220,8 +229,17 @@ const Home = ({ navigation }) => {
   };
 
   const reloadOffers = async () => {
-    !cards.length && await getOffers();
+    if (cards.length) {
+      return;
+    }
+    setLoadingCards(true);
+    await getOffers(50);
+    setLoadingCards(false);
   };
+
+  useEffect(async () => {
+    reloadOffers();
+  }, [cards.length, currentUser]);
 
   const setupNotification = async () => {
     let expoToken;
@@ -236,8 +254,7 @@ const Home = ({ navigation }) => {
 
     if (
       expoToken
-      && currentUser.userNotificationTokens
-      && !currentUser.userNotificationTokens.some(unt => unt.token === expoToken)
+      && !currentUser.userNotificationTokens?.some(unt => unt.token === expoToken)
     ) {
       try {
         await create('/users/notification-tokens', { token: expoToken });
@@ -249,12 +266,8 @@ const Home = ({ navigation }) => {
   };
 
   useEffect(async () => {
-    if (cards.length) {
-      return;
-    }
-    await getOffers(50);
     setupNotification();
-  }, [cards.length, currentUser]);
+  }, [currentUser]);
 
   async function registerForPushNotificationsAsync() {
     let token;
@@ -425,7 +438,7 @@ const Home = ({ navigation }) => {
   if (!currentUser) return null;
 
   return (
-    <Layout small type="centeredOval" loading={loading}>
+    <Layout small type="centeredOval" loading={loadingPage}>
       <View style={[styles.container, { height: container.heightFull }]}>
         <View style={styles.topBar}>
           <CustomAvatar
@@ -441,78 +454,84 @@ const Home = ({ navigation }) => {
             </View>
           </CustomTouchableOpacity>
         </View>
-        {cards.length === 0 ? (
-          <View style={{ position: 'relative', bottom: '20%', display: 'flex', alignItems: 'center' }}>
-            <View>
-              <CustomTouchableOpacity onPress={reloadOffers}>
-                <NoCardFound />
-              </CustomTouchableOpacity>
-            </View>
-            {currentUser?.type === 'recruiter' ? (
-              <Text style={{ textAlign: 'center', marginTop: '10%', fontSize: 20 }}>{t('noJobSeekerFound')}</Text>
-            ):(
-              <Text style={{ textAlign: 'center', marginTop: '10%', fontSize: 20 }}>{t('noJobOfferFound')}</Text>
-            )}
-          </View>
+        {loadingCards ? (
+          <LoadingCards />
         ) : (
-          <View>
-            <View style={{ position: 'relative', height: cardHeight, zIndex: 1 }}>
-              {cards.slice(-3).map((data, index) => {
-                const isFirst = index === cards.slice(-3).length - 1;
-                const isThird = index === 0 && !isFirst;
-                const dragHandlers = isFirst ? panResponder.panHandlers : {};
-
-                return (
-                  <SwipableCard
-                    key={data.id}
-                    isFirst={isFirst}
-                    isThird={isThird}
-                    swipe={swipe}
-                    tiltSign={tiltSign}
-                    {...dragHandlers}
-                  >
-                    {currentUser.type === 'job_seeker' ? (
-                      <JobSeekerOfferContent data={data} />
-                    ) : (
-                      <RecruiterOfferContent data={data} />
-                    )}
-                  </SwipableCard>
-                );
-              })}
-              <View style={styles.backCardWrapper}>
-                <CustomCard shadow="strong" style={styles.backCard} />
+          <>
+            {cards.length < 2 && (
+              <View style={styles.noCardWrapper}>
+                <CustomTouchableOpacity onPress={reloadOffers}>
+                  <NoCardFound />
+                </CustomTouchableOpacity>
+                {currentUser?.type === 'recruiter' ? (
+                  <Text style={{ textAlign: 'center', marginTop: '10%', fontSize: 20 }}>{t('noJobSeekerFound')}</Text>
+                ) : (
+                  <Text style={{ textAlign: 'center', marginTop: '10%', fontSize: 20 }}>{t('noJobOfferFound')}</Text>
+                )}
               </View>
-            </View>
-            <View style={styles.buttonsBar}>
-              <RoundedIconButton
-                name="thumbs-down"
-                Library={FontAwesome}
-                backgroundColor={COLORS.RED}
-                onPress={handleButtonLike(-1)}
-                buttonSize={45}
-                iconSize={22}
-                style={{ transform: [{ scaleX: -1 }] }}
-              />
-              <RoundedIconButton
-                name="star"
-                Library={Fontisto}
-                backgroundColor={COLORS.WHITE}
-                iconColor={COLORS.BLUE_LIGHT}
-                onPress={handleButtonLike(0)}
-                buttonSize={30}
-                iconSize={16}
-              />
-              <RoundedIconButton
-                name="thumbs-up"
-                Library={FontAwesome}
-                backgroundColor={COLORS.GREEN}
-                onPress={handleButtonLike(1)}
-                buttonSize={45}
-                iconSize={22}
-              />
-            </View>
-            <View />
-          </View>
+            )}
+            {cards.length >= 1 && (
+              <View>
+                <View style={{ position: 'relative', height: cardHeight, zIndex: 1 }}>
+                  {cards.slice(-3).map((data, index) => {
+                    const isFirst = index === cards.slice(-3).length - 1;
+                    const isThird = index === 0 && !isFirst;
+                    const dragHandlers = isFirst ? panResponder.panHandlers : {};
+
+                    return (
+                      <SwipableCard
+                        key={data.id}
+                        isFirst={isFirst}
+                        isThird={isThird}
+                        swipe={swipe}
+                        tiltSign={tiltSign}
+                        {...dragHandlers}
+                      >
+                        {currentUser.type === 'job_seeker' ? (
+                          <JobSeekerOfferContent data={data} />
+                        ) : (
+                          <RecruiterOfferContent data={data} />
+                        )}
+                      </SwipableCard>
+                    );
+                  })}
+                  {cards.length > 1 && (
+                    <View style={styles.backCardWrapper}>
+                      <CustomCard shadow="strong" style={styles.backCard} />
+                    </View>
+                  )}
+                </View>
+                <View style={styles.buttonsBar}>
+                  <RoundedIconButton
+                    name="thumbs-down"
+                    Library={FontAwesome}
+                    backgroundColor={COLORS.RED}
+                    onPress={handleButtonLike(-1)}
+                    buttonSize={45}
+                    iconSize={22}
+                    style={{ transform: [{ scaleX: -1 }] }}
+                  />
+                  <RoundedIconButton
+                    name="star"
+                    Library={Fontisto}
+                    backgroundColor={COLORS.WHITE}
+                    iconColor={COLORS.BLUE_LIGHT}
+                    onPress={handleButtonLike(0)}
+                    buttonSize={30}
+                    iconSize={16}
+                  />
+                  <RoundedIconButton
+                    name="thumbs-up"
+                    Library={FontAwesome}
+                    backgroundColor={COLORS.GREEN}
+                    onPress={handleButtonLike(1)}
+                    buttonSize={45}
+                    iconSize={22}
+                  />
+                </View>
+              </View>
+            )}
+          </>
         )}
       </View>
     </Layout>
