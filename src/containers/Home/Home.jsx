@@ -432,7 +432,7 @@ const Home = ({ navigation }) => {
         useNativeDriver: true,
       }).start(handleLike(direction));
     }
-  }, []);
+  }, [swipe, handleLike, handleSuperLike]);
 
   if (!currentUser) return null;
 
