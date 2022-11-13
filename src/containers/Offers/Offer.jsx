@@ -95,6 +95,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     flexDirection: 'row',
     justifyContent: 'space-evenly',
+    alignItems: 'flex-start',
     flexWrap: 'wrap',
   },
   skill: {

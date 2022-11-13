@@ -13,6 +13,7 @@ import CustomButton from 'components/Button/CustomButton';
 import SkillCard from 'components/Card/SkillCard';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import Label from 'components/Text/Label';
+import HelperText from '../../../components/Text/HelperText';
 
 const styles = StyleSheet.create({
   container: {
@@ -185,6 +186,9 @@ const RecruiterOfferContent = ({ data }) => {
           </Text>
           <Label>{data.jobOffer.title}</Label>
         </View>
+        {!data.user.educations.length && (
+          <HelperText grey style={{ textAlign: 'center' }}>{t('common:noEducations')}</HelperText>
+        )}
         {data.user.educations.some(e => e.isCurrent) && (
           <View style={[styles.detail, { maxWidth: container.width - 140 }]}>
             <Text style={styles.detailName}>
@@ -214,6 +218,9 @@ const RecruiterOfferContent = ({ data }) => {
           </View>
         )}
 
+        {!data.user.experiences.length && (
+          <HelperText grey style={{ textAlign: 'center' }}>{t('common:noExperiences')}</HelperText>
+        )}
         {data.user.experiences.some(e => e.isCurrent) && (
           <View style={[styles.detail, { maxWidth: container.width - 140 }]}>
             <Text style={styles.detailName}>

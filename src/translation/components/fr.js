@@ -159,6 +159,8 @@ export default {
     delete: 'Supprimer',
     parenthesis: '({{ text }})',
     address: '{{ city }}, {{ country }}',
+    noExperiences: 'Aucune expérience renseignée',
+    noEducations: 'Aucune étude renseignée',
   },
   welcomePage: {
     title: 'Bienvenue',

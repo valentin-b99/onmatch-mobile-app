@@ -18,6 +18,7 @@ import CustomAvatar from 'components/Avatar/CustomAvatar';
 import CustomCard from 'components/Card/CustomCard';
 import QuestionCardApplication from 'components/Card/QuestionCard/QuestionCardApplication';
 import CustomButton from 'components/Button/CustomButton';
+import HelperText from 'components/Text/HelperText';
 
 const styles = StyleSheet.create({
   container: {
@@ -92,6 +93,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     flexDirection: 'row',
     justifyContent: 'space-evenly',
+    alignItems: 'flex-start',
     flexWrap: 'wrap',
   },
 });
@@ -203,6 +205,9 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
             ))}
           </View>
           <TitleText style={styles.title}>{t('experiences')}</TitleText>
+          {!cvInformations?.experiences.length && (
+            <HelperText grey style={{ textAlign: 'center' }}>{t('common:noExperiences')}</HelperText>
+          )}
           {cvInformations?.experiences.map(experience => (
             <CustomCard key={experience.id}>
               {Object.entries(experience).map(([key, value]) => {
@@ -220,7 +225,9 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
                               {t(`card.${key}`)}
                               &nbsp;:
                             </Text>
-                            <Label textStyle={styles.detailLabel}>{value}</Label>
+                            <View style={{ flex: 1, flexWrap: 'wrap' }}>
+                              <Label textStyle={styles.detailLabel}>{value}</Label>
+                            </View>
                           </>
                         ) : (
                           <View>
@@ -237,6 +244,9 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
           ))}
           <TitleText style={styles.title}>{t('educations')}</TitleText>
           <View>
+            {!cvInformations?.educations.length && (
+              <HelperText grey style={{ textAlign: 'center' }}>{t('common:noEducations')}</HelperText>
+            )}
             {cvInformations?.educations.map(education => (
               <CustomCard key={education.id}>
                 {Object.entries(education).map(([key, value]) => {
@@ -252,7 +262,9 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
                             {t(`card.${key}`)}
                             &nbsp;:
                           </Text>
-                          <Label textStyle={styles.detailLabel}>{value}</Label>
+                          <View style={{ flex: 1, flexWrap: 'wrap' }}>
+                            <Label textStyle={styles.detailLabel}>{value}</Label>
+                          </View>
                         </>
                       )}
                     </View>

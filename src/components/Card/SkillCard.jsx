@@ -8,7 +8,7 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    maxWidth: 70,
+    maxWidth: 80,
     paddingLeft: 5,
     paddingRight: 5,
   },
@@ -95,9 +95,9 @@ const SkillCard = ({
     </View>
     {(title || subtitle) && (
       <View style={styles.texts}>
-        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.title}>{title}</Text>
+        <Text numberOfLines={2} ellipsizeMode="tail" style={styles.title}>{title}</Text>
         {subtitle && (
-          <Text style={styles.subtitle}>{subtitle}</Text>
+          <Text numberOfLines={2} ellipsizeMode="tail" style={styles.subtitle}>{subtitle}</Text>
         )}
       </View>
     )}

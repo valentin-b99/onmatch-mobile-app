@@ -106,6 +106,7 @@ const styles = StyleSheet.create({
   skills: {
     marginTop: 10,
     flexDirection: 'row',
+    alignItems: 'flex-start',
   },
   skillsSpaceBetween: {
     justifyContent: 'space-between',
