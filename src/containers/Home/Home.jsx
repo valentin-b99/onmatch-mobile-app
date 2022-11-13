@@ -305,12 +305,12 @@ const Home = ({ navigation }) => {
   }, [swipe]);
 
   const handleLike = direction => async () => {
-    let isDislike = direction < 0;
+    const isDislike = direction < 0;
     const card = cards[cards.length - 1];
 
     if (isDislike) {
       try {
-        if (currentUser?.type !== 'recruiter') {
+        if (currentUser?.type === 'job_seeker') {
           await create(`/job-seekers/job-offers/${card.id}/status`, {
             status: 'unlike',
           });
@@ -324,28 +324,27 @@ const Home = ({ navigation }) => {
         console.error(e);
         alert('Error with dislike');
       }
-
-      return;
-    }
-    try {
-      if (currentUser?.type !== 'recruiter') {
-        await create(`/job-seekers/job-offers/${card.id}/status`, {
-          status: 'like',
-        });
-        navigation.navigate('PreEntretienPage', {
-          offerId: card.id,
-          companyName: card.company.name,
-          title: card.title,
-        });
-      } else {
-        await update('/recruiters/job-offers/applications', card.id, {
-          status: 'accepted',
-        });
+    } else {
+      try {
+        if (currentUser?.type === 'job_seeker') {
+          await create(`/job-seekers/job-offers/${card.id}/status`, {
+            status: 'like',
+          });
+          navigation.navigate('PreEntretienPage', {
+            offerId: card.id,
+            companyName: card.company.name,
+            title: card.title,
+          });
+        } else {
+          await update('/recruiters/job-offers/applications', card.id, {
+            status: 'accepted',
+          });
+        }
+        removeTopCard();
+      } catch (e) {
+        console.error(e);
+        alert('Error with like');
       }
-      removeTopCard();
-    } catch (e) {
-      console.error(e);
-      alert('Error with like');
     }
   };
 
@@ -353,7 +352,7 @@ const Home = ({ navigation }) => {
     const card = cards[cards.length - 1];
 
     try {
-      if (currentUser?.type !== 'recruiter') {
+      if (currentUser?.type === 'job_seeker') {
         await create(`/job-seekers/job-offers/${card.id}/status`, {
           status: 'super_like',
         });
