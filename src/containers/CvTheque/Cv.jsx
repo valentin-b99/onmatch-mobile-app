@@ -187,13 +187,13 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
             {t('common:fullName', cvInformations?.userInformation)}
           </Text>
           <Text style={styles.headerCompany}>
-            {`${cvInformations?.userInformation.title}, ${cvInformations?.userInformation.city}`}
+            {`${cvInformations?.userInformation?.title}, ${cvInformations?.userInformation?.city}`}
           </Text>
         </View>
         <View>
           <TitleText style={styles.title}>{t('skills')}</TitleText>
           <View style={styles.skills}>
-            {cvInformations?.userSkills.map(userSkill => (
+            {cvInformations?.userSkills?.map(userSkill => (
               <SkillCard
                 key={userSkill.id}
                 img={getFileUrl(userSkill.skill.icon, 'skill')}
@@ -205,10 +205,10 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
             ))}
           </View>
           <TitleText style={styles.title}>{t('experiences')}</TitleText>
-          {!cvInformations?.experiences.length && (
+          {!cvInformations?.experiences?.length && (
             <HelperText grey style={{ textAlign: 'center' }}>{t('common:noExperiences')}</HelperText>
           )}
-          {cvInformations?.experiences.map(experience => (
+          {cvInformations?.experiences?.map(experience => (
             <CustomCard key={experience.id}>
               {Object.entries(experience).map(([key, value]) => {
                 if ('fromDate' === key || 'toDate' === key || 'createdAt' === key || 'updatedAt' === key) {
@@ -244,10 +244,10 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
           ))}
           <TitleText style={styles.title}>{t('educations')}</TitleText>
           <View>
-            {!cvInformations?.educations.length && (
+            {!cvInformations?.educations?.length && (
               <HelperText grey style={{ textAlign: 'center' }}>{t('common:noEducations')}</HelperText>
             )}
-            {cvInformations?.educations.map(education => (
+            {cvInformations?.educations?.map(education => (
               <CustomCard key={education.id}>
                 {Object.entries(education).map(([key, value]) => {
                   if ('fromDate' === key || 'toDate' === key || 'createdAt' === key || 'updatedAt' === key) {
@@ -287,10 +287,10 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
                 </QuestionCardApplication>
               ))}
               <CustomButton onPress={handleSendTo} style={{ marginTop: 30 }}>
-                {t('sendMessageTo', { name: cvInformations?.userInformation.firstName })}
+                {t('sendMessageTo', { name: cvInformations?.userInformation?.firstName })}
               </CustomButton>
               <CustomButton invertColor onPress={handleRefuse} style={{ marginTop: 15 }}>
-                {t('refuse', { name: cvInformations?.userInformation.firstName })}
+                {t('refuse', { name: cvInformations?.userInformation?.firstName })}
               </CustomButton>
             </View>
           )}
