@@ -134,6 +134,11 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
 
   const handleSendTo = async () => {
     try {
+      await update(
+        '/recruiters/job-offers/applications',
+        cvInformations?.jobSeekerApplications.find(jsa => jsa.jobOffer.id === jobOfferId)?.id
+        , { status: 'accepted' }
+      );
       await create('/messages/rooms', {
         uuid: uuidv4(),
         users: [userId],
