@@ -30,7 +30,7 @@ export default {
     questionNumberColons: '$t(questionNumber) :',
     applicationStatus: {
       waiting: 'En attente',
-      interviewViewed: 'Pré-entretien visionnée',
+      pre_interview_viewed: 'Pré-entretien visionnée',
       accepted: 'Acceptée',
       refused: 'Refusée',
       liked: 'Aimé',
