@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
     color: COLORS.ORANGE,
   },
   statusInterviewViewed: {
-    color: COLORS.ORANGE,
+    color: COLORS.BLUE,
   },
   statusAccepted: {
     color: COLORS.GREEN,
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
 
 export const STATUS_MAPPING = {
   waiting: styles.statusWaiting,
-  interviewViewed: styles.statusInterviewViewed,
+  pre_interview_viewed: styles.statusInterviewViewed,
   accepted: styles.statusAccepted,
   refused: styles.statusRefused,
   liked: styles.statusLiked,
