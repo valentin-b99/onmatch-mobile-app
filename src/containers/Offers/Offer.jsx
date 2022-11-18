@@ -157,7 +157,7 @@ const Offer = ({ navigation, route: { params: { id, preview } } }) => {
     } else {
       await getOneOffer();
     }
-  }, []);
+  }, [id]);
 
   return (
     <Layout
