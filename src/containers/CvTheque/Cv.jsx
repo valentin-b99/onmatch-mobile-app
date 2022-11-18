@@ -167,7 +167,7 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
     } else {
       await getInfoCv('/recruiters/cvs', userId);
     }
-  }, []);
+  }, [userId]);
 
   return (
     <Layout
