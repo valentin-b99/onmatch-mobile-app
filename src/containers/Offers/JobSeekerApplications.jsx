@@ -92,7 +92,7 @@ const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
               avatar={value.user.userInformation.avatar}
               title={value.user.userInformation.title}
               skills={value.user.userSkills.map(us => us.skill)}
-              status={value.user.status}
+              status={value.status}
               onPress={() => navigation.navigate('CvPage', {
                 userId: value.user.userInformation.id,
                 jobOfferId: id,
