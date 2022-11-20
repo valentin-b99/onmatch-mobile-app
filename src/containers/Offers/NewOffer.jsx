@@ -183,7 +183,8 @@ const NewOffer = ({ navigation }) => {
   };
 
   const handleSubmit = async () => {
-    create('/recruiters/job-offers', {
+    setLoading(true);
+    await create('/recruiters/job-offers', {
       jobOffer: {
         description: jobOffer.description,
         title: jobOffer.title,
@@ -200,7 +201,9 @@ const NewOffer = ({ navigation }) => {
         skillLevel: jos.skillLevel?.id,
       })),
     })
-      .then(() => navigation.navigate('HomePage'));
+      .catch(console.error);
+    setLoading(false);
+    navigation.navigate('HomePage');
   };
 
   const handleAddQuestion = () => {

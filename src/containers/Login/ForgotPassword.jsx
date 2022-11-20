@@ -30,17 +30,20 @@ const ForgotPassword = ({ navigation }) => {
   const container = useContainerDimensions();
   const { forgotPassword } = useStrapi();
 
+  const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
 
   const handleChange = method => ({ nativeEvent: { text } }) => method(text);
 
   const handleSubmit = async () => {
+    setLoading(true);
     try {
       await forgotPassword({ email });
     } catch(e) {
       console.error(e); // TODO sentry
       alert('An error occured!'); // TODO translate
     }
+    setLoading(false);
   };
 
   return (
@@ -49,6 +52,7 @@ const ForgotPassword = ({ navigation }) => {
       hideNavbar
       backButton
       small
+      loading={loading}
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
         <Header subtitle={t('subtitle')} margin />
