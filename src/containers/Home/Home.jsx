@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, StyleSheet, Text, Animated, PanResponder, Platform, AppState } from 'react-native';
+import { View, StyleSheet, Text, Animated, PanResponder, Platform, AppState, Alert } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import { FontAwesome, Fontisto } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -96,6 +96,7 @@ const Home = ({ navigation }) => {
   const [loadingPage, setLoadingPage] = useState(true);
   const [loadingCards, setLoadingCards] = useState(true);
   const [cards, setCards] = useState([]);
+  const [incomingCall, setIncomingCall] = useState(false);
 
   const swipe = useRef(new Animated.ValueXY()).current;
   const tiltSign = useRef(new Animated.Value(1)).current;
@@ -284,7 +285,7 @@ const Home = ({ navigation }) => {
       }
       token = (await Notifications.getExpoPushTokenAsync()).data;
     } else {
-      console.error('Must use physical device for Push Notifications');
+      //console.error('Must use physical device for Push Notifications');
     }
 
     if (Platform.OS === 'android') {
@@ -433,6 +434,74 @@ const Home = ({ navigation }) => {
       }).start(handleLike(direction));
     }
   }, [swipe, handleLike, handleSuperLike]);
+
+  const getMyRooms = listOfRooms => {
+    let Myrooms = [];
+    listOfRooms.forEach(room => {
+      if (room.users.forEach(user => {
+        if (user.id === currentUser.id) {
+          Myrooms.push(room);
+        }
+      }));
+    });
+    return Myrooms;
+  };
+
+  const handleStartIncomingCall = () => {
+    socket.on('offerCall', async data => {
+      console.log('offerCall', data);
+      if (!incomingCall) {
+        setIncomingCall(true);
+        Alert.alert(
+          'Appel entrant',
+          `${data.data.senderName} veux faire un appel vidéo`,
+          [
+            {
+              text: 'Answer',
+              onPress: () => {
+                setIncomingCall(false);
+                navigation.navigate('IncomingCallPage', {
+                  offerIceCandidate: data.data.offerIceCandidate,
+                  offerLocalDescription: data.data.offerLocalDescription,
+                  receiver: data.data.receiver,
+                  sender: data.data.sender,
+                  senderName: data.data.senderName,
+                });
+              },
+            },
+            {
+              text: 'Reject',
+              onPress: () => {
+                setIncomingCall(false);
+                socket.emit('sendEndCall', {
+                  receiver: data.data.receiver,
+                });
+              },
+            },
+          ],
+          { cancelable: false }
+        );
+      }
+    });
+  };
+
+  useEffect(() => {
+    if (currentUser?.type === 'job_seeker') {
+      handleStartIncomingCall();
+    }
+  }
+  , []);
+
+  useEffect(async () => {
+    const messageRooms = await find('/messages/rooms');
+    const Myrooms = getMyRooms(messageRooms);
+
+    Myrooms.forEach(room => {
+      socket.emit('messages:join', {
+        roomId: room.id,
+      });
+    });
+  }, []);
 
   if (!currentUser) return null;
 
