@@ -179,10 +179,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
   };
 
   useEffect(() => {
-    getMessageRoom();
-    socket.emit('messages:join', {
-      roomId: messageRoomId,
-    });
+    getMessageRoom(); 
     socket.on('messages:new', handleSocketUpdateMessages);
 
     return () => socket.off('messages:new', handleSocketUpdateMessages);
