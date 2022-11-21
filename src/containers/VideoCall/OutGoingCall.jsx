@@ -32,9 +32,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
   const [connectionStatus, setConnectionStatus] = useState('connecting');
   const [isMuted, setIsMuted] = useState(false);
   const [isFront] = useState(true);
-  const [receiver] = useState(receiver);
 
-  const [calling, setCalling] = useState(false);
   const [startCall, setStartCall] = useState(false);
   const [localStream, setLocalStream] = useState(null);
   const [remoteStream, setRemoteStream] = useState(null);
@@ -48,28 +46,15 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
         }, {
           urls: 'stun:stun2.l.google.com:19302',
         },
-
       ],
+      iceCandidatePoolSize: 10,
     })
   );
-  // onicecandidate is like that onicecandidate Object {
-  //   "candidate": "candidate:3455568122 1 tcp 1518214911 192.168.1.25 62124 typ host tcptype passive generation 0 ufrag pwzB network-id 1 network-cost 10",
-  //   "sdpMLineIndex": 1,
-  //   "sdpMid": "video",
-  // }
-  // we need to store it in the state but we can have multiple candidates
-  // so we need to store it in an array
+
   const [iceCandidates, setIceCandidates] = useState([]);
 
   const handleAnswer = answer => {
     peerConnection.setRemoteDescription(new RTCSessionDescription(answer));
-    iceCandidates.forEach(candidate => {
-      socket.emit('sendOfferIceCandidate', {
-        candidate,
-        messageRoomId,
-      });
-    });
-
   };
 
   useEffect(() => {
@@ -90,8 +75,10 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
       handleAnswer(data.data.answer);
     });
     socket.on('answerIceCandidateInitCall', data => {
-      console.log('answerIceCandidateInitCall:');
-      peerConnection.addIceCandidate(new RTCIceCandidate(data.data.candidate));
+      data.data.candidate.map(candidate => {
+        peerConnection.addIceCandidate(new RTCIceCandidate(candidate));
+      });
+      //peerConnection.addIceCandidate(new RTCIceCandidate(data.data.candidate));
     });
 
     mediaDevices.enumerateDevices().then(sourceInfos => {
@@ -141,9 +128,41 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
         let newIceCandidates = iceCandidates;
         newIceCandidates.push(event.candidate);
         setIceCandidates(newIceCandidates);
+      } else {
+        console.log('Sent All Ice');
+        console.log('iceCandidates: ', iceCandidates);
+        socket.emit('sendOfferIceCandidate', {
+          candidate: iceCandidates,
+          messageRoomId,
+        });
       }
     };
+
+    peerConnection.onconnectionstatechange = event => {
+      console.log('On Connection State Change IN', event);
+      setConnectionStatus(event.target.connectionState);
+    };
   }, []);
+
+  const toggleMute = () => {
+    if (!remoteStream) return;
+    else {
+      localStream.getAudioTracks().forEach(track => {
+        track.enabled = !track.enabled;
+        setIsMuted(!isMuted);
+      });
+    }
+  };
+
+  const switchCamera = () => {
+    localStream.getVideoTracks().forEach(track => track._switchCamera());
+  };
+
+  const closeStreams = () => {
+    localStream.getTracks().forEach(track => track.stop());
+    remoteStream.getTracks().forEach(track => track.stop());
+    navigation.goBack();
+  };
 
   const startTheCall = () => {
     setStartCall(true);
@@ -153,7 +172,6 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
         socket.emit('offer', {
           offer,
           messageRoomId,
-          receiver,
           sender: currentUser,
         });
       });
@@ -162,8 +180,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
 
   return (
     <View style={styles.container}>
-      {/* if startCall is false add a text with, do you want to start the call with , and a button to call */}
-      {!startCall && (
+      {!startCall ? (
         <View style={styles.callContainer}>
           <Text style={styles.callText}>
             Do you want to start the call with
@@ -181,9 +198,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
             style={styles.endCallButton}>
           </RoundedIconButton>
         </View>
-      )}
-
-      {/* {connectionStatus !== 'connected' ? (
+      ) : (connectionStatus !== 'connected' ? (
         <View style={styles.onConnection}>
           <CustomAvatar
             style={styles.avatar}
@@ -217,14 +232,14 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
             )}
           </View>
         </View>
-      )}
+      ))}
       <View style={[styles.buttons, connectionStatus === 'connected' && { position: 'absolute' }]}>
-        {connectionStatus !== 'connected' && <View style={styles.firstRowButtons}>
+        {(connectionStatus !== 'connected' && startCall) && <View style={styles.firstRowButtons}>
           <RoundedIconButton
             name={isMuted ? 'microphone-off' : 'microphone'}
             iconColor={COLORS.DARK_GREY}
             backgroundColor={COLORS.WHITE}
-            // onPress={toggleMute}
+            onPress={toggleMute}
             buttonSize={70}
             iconSize={33}>
           </RoundedIconButton>
@@ -232,39 +247,39 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
             name="atom-variant"
             iconColor={COLORS.DARK_GREY}
             backgroundColor={COLORS.WHITE}
-            // onPress={switchCamera}
+            onPress={switchCamera}
             buttonSize={70}
             iconSize={33}>
           </RoundedIconButton>
         </View>}
         <View style={styles.secondRowButtons}>
-          {connectionStatus === 'connected' && <RoundedIconButton
+          {(connectionStatus === 'connected' && startCall) && <RoundedIconButton
             name={isMuted ? 'microphone-off' : 'microphone'}
             iconColor={COLORS.DARK_GREY}
             backgroundColor={COLORS.WHITE}
-            // onPress={toggleMute}
+            onPress={toggleMute}
             buttonSize={70}
             iconSize={33}>
           </RoundedIconButton>}
-          <RoundedIconButton
+          {startCall && <RoundedIconButton
             name="phone"
             iconColor={COLORS.WHITE}
             backgroundColor={COLORS.RED}
-            //onPress={closeStreams}
+            onPress={closeStreams}
             buttonSize={70}
             iconSize={33}
             style={styles.endCallButton}>
-          </RoundedIconButton>
-          {connectionStatus === 'connected' && <RoundedIconButton
+          </RoundedIconButton>}
+          {(connectionStatus === 'connected' && startCall) && <RoundedIconButton
             name="atom-variant"
             iconColor={COLORS.DARK_GREY}
             backgroundColor={COLORS.WHITE}
-            // onPress={switchCamera}
+            onPress={switchCamera}
             buttonSize={70}
             iconSize={33}>
           </RoundedIconButton>}
         </View>
-      </View> */}
+      </View>
     </View>
   );
 };

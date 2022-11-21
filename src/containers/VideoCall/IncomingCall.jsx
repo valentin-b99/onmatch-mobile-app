@@ -24,12 +24,9 @@ const IncomingCall = ({
   navigation,
   route: { params: { offer, receiver, sender, messageRoomId } },
 }) => {
-  const [cachedLocalPC, setCachedLocalPC] = useState(null);
-  const [cachedRemotePC] = useState(null);
   const [isMuted, setIsMuted] = useState(false);
   const [isFront] = useState(true);
-  const [audio] = useState(true);
-  const [video] = useState(true);
+
   const [connectionStatus, setConnectionStatus] = useState('connecting');
   const { getUser } = useStrapi();
   const currentUser = getUser();
@@ -47,14 +44,19 @@ const IncomingCall = ({
         }, {
           urls: 'stun:stun2.l.google.com:19302',
         },
-
       ],
+      iceCandidatePoolSize: 10,
     })
   );
 
+  const [iceCandidates, setIceCandidates] = useState([]);
+
   useEffect(() => {
     socket.on('answerIceCandidate', data => {
-      peerConnection.addIceCandidate(new RTCIceCandidate(data.data.candidate));
+      data.data.candidate.forEach(candidate => {
+        peerConnection.addIceCandidate(new RTCIceCandidate(candidate));
+      });
+      //peerConnection.addIceCandidate(new RTCIceCandidate(data.data.candidate));
     });
 
     peerConnection.onaddstream = event => {
@@ -62,13 +64,24 @@ const IncomingCall = ({
       setRemoteStream(event.stream);
     };
 
+    peerConnection.onconnectionstatechange = event => {
+      console.log('On Connection State Change IN', event);
+      setConnectionStatus(event.target.connectionState);
+    };
+
     // Setup ice handling
     peerConnection.onicecandidate = event => {
       if (event.candidate) {
+        let newIceCandidate = iceCandidates;
+        newIceCandidate.push(event.candidate);
+        setIceCandidates(newIceCandidate);
+      } else {
         socket.emit('sendAnswerIceCandidate', {
-          candidate: event.candidate,
+          candidate: iceCandidates,
           messageRoomId,
         });
+        console.log('End of candidates IN.');
+        console.log('ICE Candidates IN', iceCandidates);
       }
     };
   }, []);
@@ -85,15 +98,52 @@ const IncomingCall = ({
     return () => {
       InCallManager.stop();
     };
-  }, []);
+  }, [currentUser]);
 
   useEffect(async () => {
     try {
       await peerConnection.setRemoteDescription(new RTCSessionDescription(offer));
 
+      mediaDevices.enumerateDevices().then(sourceInfos => {
+        let videoSourceId;
+        for (let i = 0; i < sourceInfos.length; i++) {
+          const sourceInfo = sourceInfos[i];
+          if (
+            sourceInfo.kind == 'videoinput'
+            && sourceInfo.facing == (isFront ? 'front' : 'environment')
+          ) {
+            videoSourceId = sourceInfo.deviceId;
+          }
+        }
+        mediaDevices
+          .getUserMedia({
+            audio: true,
+            video: {
+              mandatory: {
+                minWidth: 500, // Provide your own width, height and frame rate here
+                minHeight: 300,
+                minFrameRate: 30,
+              },
+              facingMode: isFront ? 'user' : 'environment',
+              optional: videoSourceId ? [{ sourceId: videoSourceId }] : [],
+            },
+          })
+          .then(stream => {
+            // Got stream!
+            setLocalStream(stream);
+
+            // setup stream listening
+            peerConnection.addStream(stream);
+          })
+          .catch(error => {
+            console.log('error: ', error);
+          });
+      });
+
       const answer = await peerConnection.createAnswer();
 
       await peerConnection.setLocalDescription(answer);
+      console.log('answer');
       socket.emit('answer', {
         answer,
         messageRoomId,
@@ -101,8 +151,27 @@ const IncomingCall = ({
     } catch (err) {
       console.log('Offerr Error', err);
     }
-
   }, []);
+
+  const toggleMute = () => {
+    if (!remoteStream) return;
+    else {
+      localStream.getAudioTracks().forEach(track => {
+        track.enabled = !track.enabled;
+        setIsMuted(!isMuted);
+      });
+    }
+  };
+
+  const switchCamera = () => {
+    localStream.getVideoTracks().forEach(track => track._switchCamera());
+  };
+
+  const closeStreams = () => {
+    localStream.getTracks().forEach(track => track.stop());
+    remoteStream.getTracks().forEach(track => track.stop());
+    navigation.goBack();
+  };
 
   return (
     <View style={styles.container}>
@@ -140,7 +209,7 @@ const IncomingCall = ({
             name={isMuted ? 'microphone-off' : 'microphone'}
             iconColor={COLORS.DARK_GREY}
             backgroundColor={COLORS.WHITE}
-            //onPress={toggleMute}
+            onPress={toggleMute}
             buttonSize={70}
             iconSize={33}>
           </RoundedIconButton>
@@ -148,7 +217,7 @@ const IncomingCall = ({
             name="phone"
             iconColor={COLORS.WHITE}
             backgroundColor={COLORS.RED}
-            // onPress={closeStreams}
+            onPress={closeStreams}
             buttonSize={70}
             iconSize={33}
             style={styles.endCallButton}>
@@ -157,7 +226,7 @@ const IncomingCall = ({
             name="atom-variant"
             iconColor={COLORS.DARK_GREY}
             backgroundColor={COLORS.WHITE}
-            //onPress={switchCamera}
+            onPress={switchCamera}
             buttonSize={70}
             iconSize={33}>
           </RoundedIconButton>
