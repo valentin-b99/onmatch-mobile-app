@@ -58,6 +58,7 @@
     "react-native-elements": "^3.4.2",
     "react-native-gesture-handler": "^2.3.0",
     "react-native-get-random-values": "^1.8.0",
+    "react-native-incall-manager": "^3.2.7",
     "react-native-modal-datetime-picker": "^7.6.1",
     "react-native-multi-selectbox": "^1.5.0",
     "react-native-safe-area-context": "^3.3.2",
@@ -74,7 +75,7 @@
     "sentry-expo": "^4.1.0",
     "socket.io-client": "^4.5.0",
     "url-join": "^5.0.0",
-    "uuid": "^9.0.0"
+    "uuid": "^3.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.17.5",

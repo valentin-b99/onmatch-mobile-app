@@ -5,160 +5,185 @@ import {
   Text,
   StyleSheet,
 } from 'react-native';
-import { RTCPeerConnection, mediaDevices, RTCView } from 'react-native-webrtc';
+import {
+  RTCPeerConnection,
+  RTCIceCandidate,
+  RTCSessionDescription,
+  RTCView,
+  MediaStream,
+  MediaStreamTrack,
+  mediaDevices,
+  registerGlobals,
+} from 'react-native-webrtc';
+
+import InCallManager from 'react-native-incall-manager';
 
 import { socket } from 'utils/socket';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import COLORS from 'constants/colors';
 import { useStrapi } from '../../hooks/strapi';
 import RoundedIconButton from '../../components/Button/RoundedIconButton';
-
 const { height, width } = Dimensions.get('screen');
 
 const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
   const { getUser, getFileUrl } = useStrapi();
   const currentUser = getUser();
 
-  const [audio] = useState(true);
   const [connectionStatus, setConnectionStatus] = useState('connecting');
-  const [cachedLocalPC, setCachedLocalPC] = useState(null);
-  const [cachedRemotePC, setCachedRemotePC] = useState(null);
-  const [localStream, setLocalStream] = useState(null);
   const [isMuted, setIsMuted] = useState(false);
   const [isFront] = useState(true);
-  const [offerDescription, setofferDescription] = useState(null);
-  const [offerIceCandidate, setOfferIceCandidate] = useState([]);
   const [receiver] = useState(receiver);
+
+  const [calling, setCalling] = useState(false);
+  const [startCall, setStartCall] = useState(false);
+  const [localStream, setLocalStream] = useState(null);
   const [remoteStream, setRemoteStream] = useState(null);
-  const [video] = useState(true);
-
-  useEffect(() => {
-    startLocalStream();
-    socket.on('endCall', () => {
-      closeStreams();
-    });
-  }, []);
-
-  useEffect(() => {
-    connectionStatus == 'disconnected' && closeStreams();
-  }, [connectionStatus]);
-
-  useEffect(() => {
-    const data = {
-      sender: currentUser.id,
-      receiver: messageRoomId,
-      senderName: currentUser.userInformation.firstName + ' ' + currentUser.userInformation.lastName,
-      offerIceCandidate: offerIceCandidate,
-      offerLocalDescription: offerDescription,
-    };
-    offerIceCandidate.length > 0
-    && offerDescription
-    && socket.emit('offer', data);
-  }, [offerIceCandidate, offerDescription]);
-
-  const startLocalStream = async () => {
-    const devices = await mediaDevices.enumerateDevices();
-    const facing = isFront ? 'front' : 'environment';
-    const videoSourceId = devices.find(
-      device => device.kind === 'videoinput' && device.facing === facing
-    );
-    const facingMode = isFront ? 'user' : 'environment';
-    const constraints = {
-      audio: audio,
-      video: video
-        ? {
-          height: height,
-          width: width,
-          facingMode,
-          optional: videoSourceId ? [{ sourceId: videoSourceId }] : [],
-        }
-        : false,
-    };
-    const newStream = await mediaDevices.getUserMedia(constraints);
-    setLocalStream(newStream);
-    startCall(newStream);
-  };
-
-  const startCall = async stream => {
-    let newOfferIceCandidate = [];
-    let newOfferLocalDescription = null;
-    const configuration = {
+  const [peerConnection, setPeerConnection] = useState(
+    new RTCPeerConnection({
       iceServers: [
         {
-          urls: ['stun:stun.1.google.com:19302'],
+          urls: 'stun:stun.l.google.com:19302',
+        }, {
+          urls: 'stun:stun1.l.google.com:19302',
+        }, {
+          urls: 'stun:stun2.l.google.com:19302',
         },
+
       ],
+    })
+  );
+  // onicecandidate is like that onicecandidate Object {
+  //   "candidate": "candidate:3455568122 1 tcp 1518214911 192.168.1.25 62124 typ host tcptype passive generation 0 ufrag pwzB network-id 1 network-cost 10",
+  //   "sdpMLineIndex": 1,
+  //   "sdpMid": "video",
+  // }
+  // we need to store it in the state but we can have multiple candidates
+  // so we need to store it in an array
+  const [iceCandidates, setIceCandidates] = useState([]);
+
+  const handleAnswer = answer => {
+    peerConnection.setRemoteDescription(new RTCSessionDescription(answer));
+    iceCandidates.forEach(candidate => {
+      socket.emit('sendOfferIceCandidate', {
+        candidate,
+        messageRoomId,
+      });
+    });
+
+  };
+
+  useEffect(() => {
+    try {
+      InCallManager.start({ media: 'audio' });
+      InCallManager.setForceSpeakerphoneOn(true);
+      InCallManager.setSpeakerphoneOn(true);
+    } catch (err) {
+      console.log('err: ', err);
+    }
+    return () => {
+      InCallManager.stop();
     };
-    const localPC = new RTCPeerConnection(configuration);
-    localPC.addStream(stream);
-    localPC.onaddstream = e => {
-      if (e.stream && remoteStream !== e.stream) {
-        setRemoteStream(e.stream);
-      }
-    };
-    localPC.onicecandidate = async e => {
-      try {
-        if (e.candidate) {
-          newOfferIceCandidate.push(e.candidate);
-          await setOfferIceCandidate(newOfferIceCandidate);
+  }, [currentUser]);
+
+  useEffect(() => {
+    socket.on('answerCall', data => {
+      handleAnswer(data.data.answer);
+    });
+    socket.on('answerIceCandidateInitCall', data => {
+      console.log('answerIceCandidateInitCall:');
+      peerConnection.addIceCandidate(new RTCIceCandidate(data.data.candidate));
+    });
+
+    mediaDevices.enumerateDevices().then(sourceInfos => {
+      let videoSourceId;
+      for (let i = 0; i < sourceInfos.length; i++) {
+        const sourceInfo = sourceInfos[i];
+        if (
+          sourceInfo.kind == 'videoinput'
+          && sourceInfo.facing == (isFront ? 'front' : 'environment')
+        ) {
+          videoSourceId = sourceInfo.deviceId;
         }
-      } catch (err) {
-        console.error(`Error adding remotePC iceCandidate: ${err}`);
+      }
+      mediaDevices
+        .getUserMedia({
+          audio: true,
+          video: {
+            mandatory: {
+              minWidth: 500, // Provide your own width, height and frame rate here
+              minHeight: 300,
+              minFrameRate: 30,
+            },
+            facingMode: isFront ? 'user' : 'environment',
+            optional: videoSourceId ? [{ sourceId: videoSourceId }] : [],
+          },
+        })
+        .then(stream => {
+          // Got stream!
+          setLocalStream(stream);
+
+          // setup stream listening
+          peerConnection.addStream(stream);
+        })
+        .catch(error => {
+          console.log('error: ', error);
+        });
+    });
+
+    peerConnection.onaddstream = event => {
+      console.log('On Add Stream Out', event);
+      setRemoteStream(event.stream);
+    };
+
+    // Setup ice handling
+    peerConnection.onicecandidate = event => {
+      if (event.candidate) {
+        let newIceCandidates = iceCandidates;
+        newIceCandidates.push(event.candidate);
+        setIceCandidates(newIceCandidates);
       }
     };
+  }, []);
 
-    try{
-      newOfferLocalDescription = await localPC.createOffer();
-      await localPC.setLocalDescription(newOfferLocalDescription);
-      setofferDescription(newOfferLocalDescription);
-      socket.on('answerLocalDescription', async data => {
-        console.log('answerLocalDescription', data.data.answerLocalDescription);
-        localPC.setRemoteDescription(data.data.answerLocalDescription);
+  const startTheCall = () => {
+    setStartCall(true);
+
+    peerConnection.createOffer().then(offer => {
+      peerConnection.setLocalDescription(offer).then(() => {
+        socket.emit('offer', {
+          offer,
+          messageRoomId,
+          receiver,
+          sender: currentUser,
+        });
       });
-      socket.on('answerIceCandiate', async data => {
-        console.log('answerIceCandiate', data.data.offerIceCandidate);
-        localPC.addIceCandidate(data.data.offerIceCandidate);
-      });
-    }catch(err){
-      console.log(err);
-    }
-    localPC.onconnectionstatechange = e => {
-      //console.log('state', e.target);
-      console.log('connectionStatus', connectionStatus);
-      setConnectionStatus(e.target.connectionState);
-    };
-    setCachedLocalPC(localPC);
-  };
-
-  const closeStreams = () => {
-    if (cachedLocalPC) {
-      cachedLocalPC.removeStream(localStream);
-      cachedLocalPC.close();
-    }
-    if (cachedRemotePC) {
-      cachedRemotePC.removeStream(remoteStream);
-      cachedRemotePC.close();
-    }
-    navigation.goBack();
-  };
-
-  const toggleMute = () => {
-    if (!remoteStream) return;
-    else {
-      localStream.getAudioTracks().forEach(track => {
-        track.enabled = !track.enabled;
-        setIsMuted(!isMuted);
-      });
-    }
-  };
-
-  const switchCamera = () => {
-    localStream.getVideoTracks().forEach(track => track._switchCamera());
+    });
   };
 
   return (
     <View style={styles.container}>
-      {connectionStatus !== 'connected' ? (
+      {/* if startCall is false add a text with, do you want to start the call with , and a button to call */}
+      {!startCall && (
+        <View style={styles.callContainer}>
+          <Text style={styles.callText}>
+            Do you want to start the call with
+            {' '}
+            {recipient?.userInformation?.firstName + ' ' + recipient?.userInformation?.lastName}
+            ?
+          </Text>
+          <RoundedIconButton
+            name="phone"
+            iconColor={COLORS.WHITE}
+            backgroundColor={COLORS.RED}
+            onPress={startTheCall}
+            buttonSize={70}
+            iconSize={33}
+            style={styles.endCallButton}>
+          </RoundedIconButton>
+        </View>
+      )}
+
+      {/* {connectionStatus !== 'connected' ? (
         <View style={styles.onConnection}>
           <CustomAvatar
             style={styles.avatar}
@@ -199,7 +224,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
             name={isMuted ? 'microphone-off' : 'microphone'}
             iconColor={COLORS.DARK_GREY}
             backgroundColor={COLORS.WHITE}
-            onPress={toggleMute}
+            // onPress={toggleMute}
             buttonSize={70}
             iconSize={33}>
           </RoundedIconButton>
@@ -207,7 +232,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
             name="atom-variant"
             iconColor={COLORS.DARK_GREY}
             backgroundColor={COLORS.WHITE}
-            onPress={switchCamera}
+            // onPress={switchCamera}
             buttonSize={70}
             iconSize={33}>
           </RoundedIconButton>
@@ -217,7 +242,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
             name={isMuted ? 'microphone-off' : 'microphone'}
             iconColor={COLORS.DARK_GREY}
             backgroundColor={COLORS.WHITE}
-            onPress={toggleMute}
+            // onPress={toggleMute}
             buttonSize={70}
             iconSize={33}>
           </RoundedIconButton>}
@@ -225,7 +250,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
             name="phone"
             iconColor={COLORS.WHITE}
             backgroundColor={COLORS.RED}
-            onPress={closeStreams}
+            //onPress={closeStreams}
             buttonSize={70}
             iconSize={33}
             style={styles.endCallButton}>
@@ -234,12 +259,12 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
             name="atom-variant"
             iconColor={COLORS.DARK_GREY}
             backgroundColor={COLORS.WHITE}
-            onPress={switchCamera}
+            // onPress={switchCamera}
             buttonSize={70}
             iconSize={33}>
           </RoundedIconButton>}
         </View>
-      </View>
+      </View> */}
     </View>
   );
 };

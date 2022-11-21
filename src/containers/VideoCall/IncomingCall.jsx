@@ -1,6 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, Dimensions } from 'react-native';
-import { RTCPeerConnection, RTCView, mediaDevices } from 'react-native-webrtc';
+import {
+  RTCPeerConnection,
+  RTCIceCandidate,
+  RTCSessionDescription,
+  RTCView,
+  MediaStream,
+  MediaStreamTrack,
+  mediaDevices,
+  registerGlobals,
+} from 'react-native-webrtc';
+import InCallManager from 'react-native-incall-manager';
+
 import { useStrapi } from 'hooks/strapi';
 
 import { socket } from 'utils/socket';
@@ -11,10 +22,8 @@ const { height, width } = Dimensions.get('screen');
 
 const IncomingCall = ({
   navigation,
-  route: { params: { offerIceCandidate, offerLocalDescription, receiver, sender, senderName } },
+  route: { params: { offer, receiver, sender, messageRoomId } },
 }) => {
-  const [localStream, setLocalStream] = useState(null);
-  const [remoteStream, setRemoteStream] = useState(null);
   const [cachedLocalPC, setCachedLocalPC] = useState(null);
   const [cachedRemotePC] = useState(null);
   const [isMuted, setIsMuted] = useState(false);
@@ -25,124 +34,75 @@ const IncomingCall = ({
   const { getUser } = useStrapi();
   const currentUser = getUser();
 
-  console.log('receiver: ', receiver);
-  useEffect(() => {
-    connectionStatus == 'disconnected' && closeStreams();
-  }, [connectionStatus]);
 
-  const startCall = async stream => {
-    const configuration = {
+  const [localStream, setLocalStream] = useState(null);
+  const [remoteStream, setRemoteStream] = useState(null);
+  const [peerConnection, setPeerConnection] = useState(
+    new RTCPeerConnection({
       iceServers: [
         {
-          urls: ['stun:stun.l.google.com:19302'],
+          urls: 'stun:stun.l.google.com:19302',
+        }, {
+          urls: 'stun:stun1.l.google.com:19302',
+        }, {
+          urls: 'stun:stun2.l.google.com:19302',
         },
+
       ],
-    };
-    const localPC = new RTCPeerConnection(configuration);
-    localPC.addStream(stream);
-    localPC.onaddstream = e => {
-      console.log('onaddstream');
-      if (e.stream && remoteStream !== e.stream) {
-        setRemoteStream(e.stream);
-      }
-    };
-    localPC.onicecandidate = async e => {
-      try {
-        if (e.candidate != null) {
-          const data = {
-            sender: sender,
-            receiver: receiver,
-            senderName: senderName,
-            offerIceCandidate: e.candidate,
-          };
-          socket.emit('sendIceCandiate', data);
-        }
-      } catch (err) {
-        console.error(`Error adding remotePC iceCandidate: ${err}`);
-      }
-    };
-    try {
-      await localPC.setRemoteDescription(offerLocalDescription);
-      const answer = await localPC.createAnswer();
-      await localPC.setLocalDescription(answer);
-      const data = {
-        sender: sender,
-        receiver: receiver,
-        senderName: senderName,
-        answerLocalDescription: answer,
-      };
-      socket.emit('sendLocalDescription', data);
-    } catch (e) {
-      console.log(e);
-    }
-    offerIceCandidate.forEach(async data => {
-      try {
-        await localPC.addIceCandidate(data);
-      } catch (e) {
-        console.log('answer Ice' + e);
-      }
-    });
-
-    localPC.onconnectionstatechange = e => {
-      //console.log('state', e.target);
-      setConnectionStatus(e.target.connectionState);
-    };
-
-    setCachedLocalPC(localPC);
-  };
-
-  const closeStreams = () => {
-    if (cachedLocalPC) {
-      cachedLocalPC.removeStream(localStream);
-      cachedLocalPC.close();
-    }
-    if (cachedRemotePC) {
-      cachedRemotePC.removeStream(remoteStream);
-      cachedRemotePC.close();
-    }
-    navigation.goBack();
-  };
-
-  const toggleMute = () => {
-    if (!remoteStream) return;
-    else {
-      localStream.getAudioTracks().forEach(track => {
-        track.enabled = !track.enabled;
-        setIsMuted(!isMuted);
-      });
-    }
-  };
-
-  const switchCamera = () => {
-    localStream.getVideoTracks().forEach(track => track._switchCamera());
-  };
+    })
+  );
 
   useEffect(() => {
-    startLocalStream();
+    socket.on('answerIceCandidate', data => {
+      peerConnection.addIceCandidate(new RTCIceCandidate(data.data.candidate));
+    });
+
+    peerConnection.onaddstream = event => {
+      console.log('On Add Stream IN', event);
+      setRemoteStream(event.stream);
+    };
+
+    // Setup ice handling
+    peerConnection.onicecandidate = event => {
+      if (event.candidate) {
+        socket.emit('sendAnswerIceCandidate', {
+          candidate: event.candidate,
+          messageRoomId,
+        });
+      }
+    };
   }, []);
 
-  const startLocalStream = async () => {
-    const devices = await mediaDevices.enumerateDevices();
-    const facing = isFront ? 'front' : 'environment';
-    const videoSourceId = devices.find(
-      device => device.kind === 'videoinput' && device.facing === facing
-    );
-    const facingMode = isFront ? 'user' : 'environment';
-    const constraints = {
-      audio: audio,
-      video: video
-        ? {
-          height: height,
-          width: width,
-          facingMode,
-          optional: videoSourceId ? [{ sourceId: videoSourceId }] : [],
-        }
-        : false,
+  useEffect(() => {
+    try {
+      InCallManager.start({ media: 'audio' });
+      InCallManager.setForceSpeakerphoneOn(true);
+      InCallManager.setSpeakerphoneOn(true);
+    } catch (err) {
+      console.log('err: ', err);
+    }
+
+    return () => {
+      InCallManager.stop();
     };
-    const newStream = await mediaDevices.getUserMedia(constraints);
-    setLocalStream(newStream);
-    startCall(newStream);
-  };
+  }, []);
+
+  useEffect(async () => {
+    try {
+      await peerConnection.setRemoteDescription(new RTCSessionDescription(offer));
+
+      const answer = await peerConnection.createAnswer();
+
+      await peerConnection.setLocalDescription(answer);
+      socket.emit('answer', {
+        answer,
+        messageRoomId,
+      });
+    } catch (err) {
+      console.log('Offerr Error', err);
+    }
+
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -180,7 +140,7 @@ const IncomingCall = ({
             name={isMuted ? 'microphone-off' : 'microphone'}
             iconColor={COLORS.DARK_GREY}
             backgroundColor={COLORS.WHITE}
-            onPress={toggleMute}
+            //onPress={toggleMute}
             buttonSize={70}
             iconSize={33}>
           </RoundedIconButton>
@@ -188,7 +148,7 @@ const IncomingCall = ({
             name="phone"
             iconColor={COLORS.WHITE}
             backgroundColor={COLORS.RED}
-            onPress={closeStreams}
+            // onPress={closeStreams}
             buttonSize={70}
             iconSize={33}
             style={styles.endCallButton}>
@@ -197,7 +157,7 @@ const IncomingCall = ({
             name="atom-variant"
             iconColor={COLORS.DARK_GREY}
             backgroundColor={COLORS.WHITE}
-            onPress={switchCamera}
+            //onPress={switchCamera}
             buttonSize={70}
             iconSize={33}>
           </RoundedIconButton>
