@@ -449,23 +449,22 @@ const Home = ({ navigation }) => {
 
   const handleStartIncomingCall = () => {
     socket.on('offerCall', async data => {
-      console.log('offerCall', data);
+      // console.log('offerCall', data);
       if (!incomingCall) {
         setIncomingCall(true);
         Alert.alert(
           'Appel entrant',
-          `${data.data.senderName} veux faire un appel vidéo`,
+          `${data.data.sender.userInformation.firstName + ' ' + data.data.sender.userInformation.lastName} veux faire un appel vidéo`,
           [
             {
               text: 'Answer',
               onPress: () => {
                 setIncomingCall(false);
                 navigation.navigate('IncomingCallPage', {
-                  offerIceCandidate: data.data.offerIceCandidate,
-                  offerLocalDescription: data.data.offerLocalDescription,
+                  offer: data.data.offer,
                   receiver: data.data.receiver,
                   sender: data.data.sender,
-                  senderName: data.data.senderName,
+                  messageRoomId: data.data.messageRoomId,
                 });
               },
             },
