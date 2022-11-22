@@ -31,7 +31,7 @@ const IncomingCall = ({
   const { getUser } = useStrapi();
   const currentUser = getUser();
 
-
+  const [startCall, setStartCall] = useState(false);
   const [localStream, setLocalStream] = useState(null);
   const [remoteStream, setRemoteStream] = useState(null);
   const [peerConnection, setPeerConnection] = useState(
@@ -52,41 +52,7 @@ const IncomingCall = ({
   const [iceCandidates, setIceCandidates] = useState([]);
 
   useEffect(() => {
-    socket.on('answerIceCandidate', data => {
-      data.data.candidate.forEach(candidate => {
-        peerConnection.addIceCandidate(new RTCIceCandidate(candidate));
-      });
-      //peerConnection.addIceCandidate(new RTCIceCandidate(data.data.candidate));
-    });
-
-    peerConnection.onaddstream = event => {
-      console.log('On Add Stream IN', event);
-      setRemoteStream(event.stream);
-    };
-
-    peerConnection.onconnectionstatechange = event => {
-      console.log('On Connection State Change IN', event);
-      setConnectionStatus(event.target.connectionState);
-    };
-
-    // Setup ice handling
-    peerConnection.onicecandidate = event => {
-      if (event.candidate) {
-        let newIceCandidate = iceCandidates;
-        newIceCandidate.push(event.candidate);
-        setIceCandidates(newIceCandidate);
-      } else {
-        socket.emit('sendAnswerIceCandidate', {
-          candidate: iceCandidates,
-          messageRoomId,
-        });
-        console.log('End of candidates IN.');
-        console.log('ICE Candidates IN', iceCandidates);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
+    console.log('IncomingCall');
     try {
       InCallManager.start({ media: 'audio' });
       InCallManager.setForceSpeakerphoneOn(true);
@@ -100,58 +66,101 @@ const IncomingCall = ({
     };
   }, [currentUser]);
 
-  useEffect(async () => {
-    try {
-      await peerConnection.setRemoteDescription(new RTCSessionDescription(offer));
 
-      mediaDevices.enumerateDevices().then(sourceInfos => {
-        let videoSourceId;
-        for (let i = 0; i < sourceInfos.length; i++) {
-          const sourceInfo = sourceInfos[i];
-          if (
-            sourceInfo.kind == 'videoinput'
-            && sourceInfo.facing == (isFront ? 'front' : 'environment')
-          ) {
-            videoSourceId = sourceInfo.deviceId;
-          }
-        }
-        mediaDevices
-          .getUserMedia({
-            audio: true,
-            video: {
-              mandatory: {
-                minWidth: 500, // Provide your own width, height and frame rate here
-                minHeight: 300,
-                minFrameRate: 30,
-              },
-              facingMode: isFront ? 'user' : 'environment',
-              optional: videoSourceId ? [{ sourceId: videoSourceId }] : [],
-            },
-          })
-          .then(stream => {
-            // Got stream!
-            setLocalStream(stream);
-
-            // setup stream listening
-            peerConnection.addStream(stream);
-          })
-          .catch(error => {
-            console.log('error: ', error);
-          });
+  useEffect(() => {
+    socket.on('answerIceCandidate', data => {
+      data.data.candidate.forEach(candidate => {
+        peerConnection.addIceCandidate(new RTCIceCandidate(candidate));
       });
+    });
 
-      const answer = await peerConnection.createAnswer();
+    socket.on('endCallReceiver', data => {
+      console.log('endCallIN');
+      peerConnection.close();
+      if (localStream) {
+        localStream.getTracks().forEach(track => track.stop());
+      }
+      if (remoteStream) {
+        remoteStream.getTracks().forEach(track => track.stop());
+      }
+      navigation.goBack();
+    });
 
-      await peerConnection.setLocalDescription(answer);
-      console.log('answer');
+    mediaDevices.enumerateDevices().then(sourceInfos => {
+      let videoSourceId;
+      for (let i = 0; i < sourceInfos.length; i++) {
+        const sourceInfo = sourceInfos[i];
+        if (
+          sourceInfo.kind == 'videoinput'
+          && sourceInfo.facing == (isFront ? 'front' : 'environment')
+        ) {
+          videoSourceId = sourceInfo.deviceId;
+        }
+      }
+      mediaDevices
+        .getUserMedia({
+          audio: true,
+          video: {
+            mandatory: {
+              minWidth: 500,
+              minHeight: 300,
+              minFrameRate: 30,
+            },
+            facingMode: isFront ? 'user' : 'environment',
+            optional: videoSourceId ? [{ sourceId: videoSourceId }] : [],
+          },
+        })
+        .then(stream => {
+          setLocalStream(stream);
+          peerConnection.addStream(stream);
+        })
+        .catch(error => {
+          console.log('error: ', error);
+        });
+    });
+
+    peerConnection.onaddstream = event => {
+      console.log('On Add Stream IN', event);
+      setRemoteStream(event.stream);
+    };
+
+    peerConnection.onicecandidate = event => {
+      if (event.candidate) {
+        let newIceCandidates = iceCandidates;
+        newIceCandidates.push(event.candidate);
+        setIceCandidates(newIceCandidates);
+      } else {
+        console.log('Sent All Ice');
+        console.log('iceCandidates: ', iceCandidates);
+        socket.emit('sendOfferIceCandidate', {
+          candidate: iceCandidates,
+          messageRoomId,
+        });
+      }
+    };
+
+    peerConnection.onconnectionstatechange = event => {
+      console.log('On Connection State Change IN', event);
+      setConnectionStatus(event.target.connectionState);
+    };
+
+    return () => {
+      socket.off('answerIceCandidate');
+      socket.off('endCallReceiver');
+    };
+  }, []);
+
+  const handleStartCall = () => {
+    setStartCall(true);
+    peerConnection.setRemoteDescription(new RTCSessionDescription(offer));
+    peerConnection.createAnswer().then(sessionDescription => {
+      peerConnection.setLocalDescription(sessionDescription);
       socket.emit('answer', {
-        answer,
+        answer: sessionDescription,
         messageRoomId,
       });
-    } catch (err) {
-      console.log('Offerr Error', err);
-    }
-  }, []);
+    });
+  };
 
   const toggleMute = () => {
     if (!remoteStream) return;
@@ -168,43 +177,70 @@ const IncomingCall = ({
   };
 
   const closeStreams = () => {
-    localStream.getTracks().forEach(track => track.stop());
-    remoteStream.getTracks().forEach(track => track.stop());
+    peerConnection.close();
+    if (localStream) {
+      localStream.getTracks().forEach(track => track.stop());
+    }
+    if (remoteStream) {
+      remoteStream.getTracks().forEach(track => track.stop());
+    }
+    socket.emit('sendEndCallHost', {
+      messageRoomId,
+    });
     navigation.goBack();
   };
 
   return (
     <View style={styles.container}>
-      {connectionStatus !== 'connected' ? (
-        <View style={styles.onConnection}>
-          <Text style={styles.textCall}>Appel en cours...</Text>
+      {!startCall ? (
+        <View style={styles.callContainer}>
+          <Text style={styles.callText}>
+            Do you want to start the call with
+            {' '}
+            {sender?.userInformation?.firstName + ' ' + sender?.userInformation?.lastName}
+            ?
+          </Text>
+          <RoundedIconButton
+            name="phone"
+            iconColor={COLORS.WHITE}
+            backgroundColor={COLORS.RED}
+            onPress={handleStartCall}
+            buttonSize={70}
+            iconSize={33}
+            style={styles.endCallButton}>
+          </RoundedIconButton>
         </View>
-      ) : (
-        <View style={styles.onCall}>
-          <View style={styles.videoContainer}>
-            {remoteStream && (
-              <RTCView
-                style={styles.remoteView}
-                streamURL={remoteStream.toURL()}
-                objectFit="cover"
-                mirror
-              />
-            )}
+      )
+        : (connectionStatus !== 'connected' ? (
+          <View style={styles.onConnection}>
+            <Text style={styles.textCall}>Appel en cours...</Text>
           </View>
-          <View style={styles.myVideoContainer}>
-            {localStream && (
-              <RTCView
-                style={styles.localView}
-                streamURL={localStream.toURL()}
-                objectFit="cover"
-                mirror
-              />
-            )}
+        ) : (
+          <View style={styles.onCall}>
+            <View style={styles.videoContainer}>
+              {remoteStream && (
+                <RTCView
+                  style={styles.remoteView}
+                  streamURL={remoteStream.toURL()}
+                  objectFit="cover"
+                  mirror
+                />
+              )}
+            </View>
+            <View style={styles.myVideoContainer}>
+              {localStream && (
+                <RTCView
+                  style={styles.localView}
+                  streamURL={localStream.toURL()}
+                  objectFit="cover"
+                  mirror
+                />
+              )}
+            </View>
           </View>
-        </View>
-      )}
+        ))}
       <View style={styles.buttons}>
-        <View style={styles.secondRowButtons}>
+        {startCall && <View style={styles.secondRowButtons}>
           <RoundedIconButton
             name={isMuted ? 'microphone-off' : 'microphone'}
             iconColor={COLORS.DARK_GREY}
@@ -230,7 +266,7 @@ const IncomingCall = ({
             buttonSize={70}
             iconSize={33}>
           </RoundedIconButton>
-        </View>
+        </View>}
       </View>
     </View>
   );

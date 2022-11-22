@@ -449,38 +449,12 @@ const Home = ({ navigation }) => {
 
   const handleStartIncomingCall = () => {
     socket.on('offerCall', async data => {
-      // console.log('offerCall', data);
-      if (!incomingCall) {
-        setIncomingCall(true);
-        Alert.alert(
-          'Appel entrant',
-          `${data.data.sender.userInformation.firstName + ' ' + data.data.sender.userInformation.lastName} veux faire un appel vidéo`,
-          [
-            {
-              text: 'Answer',
-              onPress: () => {
-                setIncomingCall(false);
-                navigation.navigate('IncomingCallPage', {
-                  offer: data.data.offer,
-                  receiver: data.data.receiver,
-                  sender: data.data.sender,
-                  messageRoomId: data.data.messageRoomId,
-                });
-              },
-            },
-            {
-              text: 'Reject',
-              onPress: () => {
-                setIncomingCall(false);
-                socket.emit('sendEndCall', {
-                  receiver: data.data.receiver,
-                });
-              },
-            },
-          ],
-          { cancelable: false }
-        );
-      }
+      navigation.navigate('IncomingCallPage', {
+        offer: data.data.offer,
+        receiver: data.data.receiver,
+        sender: data.data.sender,
+        messageRoomId: data.data.messageRoomId,
+      });
     });
   };
 
