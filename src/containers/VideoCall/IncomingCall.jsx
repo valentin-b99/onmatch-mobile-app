@@ -203,8 +203,17 @@ const IncomingCall = ({
           <RoundedIconButton
             name="phone"
             iconColor={COLORS.WHITE}
-            backgroundColor={COLORS.RED}
+            backgroundColor={COLORS.GREEN}
             onPress={handleStartCall}
+            buttonSize={70}
+            iconSize={33}
+            style={styles.endCallButton}>
+          </RoundedIconButton>
+          <RoundedIconButton
+            name="phone"
+            iconColor={COLORS.WHITE}
+            backgroundColor={COLORS.RED}
+            onPress={closeStreams}
             buttonSize={70}
             iconSize={33}
             style={styles.endCallButton}>
