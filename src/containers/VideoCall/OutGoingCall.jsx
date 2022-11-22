@@ -33,6 +33,8 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
   const [isMuted, setIsMuted] = useState(false);
   const [isFront] = useState(true);
 
+  const [answer, setAnswer] = useState(false);
+  const [iceCandidateDone, setIceCandidateDone] = useState(false);
   const [startCall, setStartCall] = useState(false);
   const [localStream, setLocalStream] = useState(null);
   const [remoteStream, setRemoteStream] = useState(null);
@@ -55,8 +57,20 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
 
   const handleAnswer = answer => {
     peerConnection.setRemoteDescription(new RTCSessionDescription(answer));
+    setAnswer(true);
   };
 
+  useEffect(() => {
+    if (answer) {
+      socket.emit('sendOfferIceCandidate', {
+        candidate: iceCandidates,
+        messageRoomId,
+      });
+    }
+    return () => {
+      socket.off('sendOfferIceCandidate');
+    };
+  }, [iceCandidateDone, answer]);
   useEffect(() => {
     try {
       InCallManager.start({ media: 'audio' });
@@ -78,7 +92,18 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
       data.data.candidate.map(candidate => {
         peerConnection.addIceCandidate(new RTCIceCandidate(candidate));
       });
-      //peerConnection.addIceCandidate(new RTCIceCandidate(data.data.candidate));
+    });
+
+    socket.on('endCallHost', data => {
+      console.log('endCallOU');
+      peerConnection.close();
+      if (localStream) {
+        localStream.getTracks().forEach(track => track.stop());
+      }
+      if (remoteStream) {
+        remoteStream.getTracks().forEach(track => track.stop());
+      }
+      navigation.goBack();
     });
 
     mediaDevices.enumerateDevices().then(sourceInfos => {
@@ -97,7 +122,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
           audio: true,
           video: {
             mandatory: {
-              minWidth: 500, // Provide your own width, height and frame rate here
+              minWidth: 500,
               minHeight: 300,
               minFrameRate: 30,
             },
@@ -106,10 +131,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
           },
         })
         .then(stream => {
-          // Got stream!
           setLocalStream(stream);
-
-          // setup stream listening
           peerConnection.addStream(stream);
         })
         .catch(error => {
@@ -122,7 +144,6 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
       setRemoteStream(event.stream);
     };
 
-    // Setup ice handling
     peerConnection.onicecandidate = event => {
       if (event.candidate) {
         let newIceCandidates = iceCandidates;
@@ -131,16 +152,18 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
       } else {
         console.log('Sent All Ice');
         console.log('iceCandidates: ', iceCandidates);
-        socket.emit('sendOfferIceCandidate', {
-          candidate: iceCandidates,
-          messageRoomId,
-        });
+        setIceCandidateDone(true);
       }
     };
 
     peerConnection.onconnectionstatechange = event => {
-      console.log('On Connection State Change IN', event);
+      console.log('On Connection State Change OUT', event);
       setConnectionStatus(event.target.connectionState);
+    };
+    return () => {
+      socket.off('answerCall');
+      socket.off('answerIceCandidateInitCall');
+      socket.off('endCallHost');
     };
   }, []);
 
@@ -159,8 +182,16 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
   };
 
   const closeStreams = () => {
-    localStream.getTracks().forEach(track => track.stop());
-    remoteStream.getTracks().forEach(track => track.stop());
+    peerConnection.close();
+    if (localStream) {
+      localStream.getTracks().forEach(track => track.stop());
+    }
+    if (remoteStream) {
+      remoteStream.getTracks().forEach(track => track.stop());
+    }
+    socket.emit('sendEndCallReceiver', {
+      messageRoomId,
+    });
     navigation.goBack();
   };
 
