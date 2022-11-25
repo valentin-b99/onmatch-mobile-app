@@ -529,9 +529,9 @@ export default {
     settings: 'Paramètres',
   },
   incomingCallPage: {
-    incomingCallMessage: '{{firstName}} vous appelle !'
+    incomingCallMessage: '{{firstName}} vous appelle !',
   },
   outgoingCallPage: {
-    outgoingCallMessage: 'Voulez-vous appeler {{ firstName }} ?'
-  }
+    outgoingCallMessage: 'Voulez-vous appeler {{ firstName }} ?',
+  },
 };

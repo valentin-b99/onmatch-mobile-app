@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, StyleSheet, Text, Animated, PanResponder, Platform, AppState, Alert } from 'react-native';
+import { View, StyleSheet, Text, Animated, PanResponder, Platform, AppState } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import { FontAwesome, Fontisto } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -96,7 +96,6 @@ const Home = ({ navigation }) => {
   const [loadingPage, setLoadingPage] = useState(true);
   const [loadingCards, setLoadingCards] = useState(true);
   const [cards, setCards] = useState([]);
-  const [incomingCall, setIncomingCall] = useState(false);
 
   const swipe = useRef(new Animated.ValueXY()).current;
   const tiltSign = useRef(new Animated.Value(1)).current;
@@ -285,7 +284,7 @@ const Home = ({ navigation }) => {
       }
       token = (await Notifications.getExpoPushTokenAsync()).data;
     } else {
-      //console.error('Must use physical device for Push Notifications');
+      console.error('Must use physical device for Push Notifications');
     }
 
     if (Platform.OS === 'android') {
@@ -451,7 +450,6 @@ const Home = ({ navigation }) => {
     socket.on('offerCall', async data => {
       navigation.navigate('IncomingCallPage', {
         offer: data.data.offer,
-        receiver: data.data.receiver,
         sender: data.data.sender,
         messageRoomId: data.data.messageRoomId,
       });

@@ -1,30 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, Dimensions } from 'react-native';
+import { StyleSheet, Text, View, Dimensions } from 'react-native';
 import {
   RTCPeerConnection,
   RTCIceCandidate,
   RTCSessionDescription,
   RTCView,
-  MediaStream,
-  MediaStreamTrack,
   mediaDevices,
-  registerGlobals,
 } from 'react-native-webrtc';
 import InCallManager from 'react-native-incall-manager';
 
 import { useStrapi } from 'hooks/strapi';
 
 import { socket } from 'utils/socket';
+import { useTranslation } from 'react-i18next';
 import RoundedIconButton from '../../components/Button/RoundedIconButton';
 import COLORS from '../../constants/colors';
 import CustomAvatar from '../../components/Avatar/CustomAvatar';
-import { useTranslation } from 'react-i18next';
 
 const { height, width } = Dimensions.get('screen');
 
 const IncomingCall = ({
   navigation,
-  route: { params: { offer, receiver, sender, messageRoomId } },
+  route: { params: { offer, sender, messageRoomId } },
 }) => {
   const { t } = useTranslation('incomingCallPage');
   const [isMuted, setIsMuted] = useState(false);
@@ -37,7 +34,7 @@ const IncomingCall = ({
   const [startCall, setStartCall] = useState(false);
   const [localStream, setLocalStream] = useState(null);
   const [remoteStream, setRemoteStream] = useState(null);
-  const [peerConnection, setPeerConnection] = useState(
+  const [peerConnection] = useState(
     new RTCPeerConnection({
       iceServers: [
         {
@@ -55,13 +52,12 @@ const IncomingCall = ({
   const [iceCandidates, setIceCandidates] = useState([]);
 
   useEffect(() => {
-    console.log('IncomingCall');
     try {
       InCallManager.start({ media: 'audio' });
       InCallManager.setForceSpeakerphoneOn(true);
       InCallManager.setSpeakerphoneOn(true);
     } catch (err) {
-      console.log('err: ', err);
+      console.error('err: ', err);
     }
 
     return () => {
@@ -77,8 +73,7 @@ const IncomingCall = ({
       });
     });
 
-    socket.on('endCallReceiver', data => {
-      console.log('endCallIN');
+    socket.on('endCallReceiver', () => {
       peerConnection.close();
       if (localStream) {
         localStream.getTracks().forEach(track => track.stop());
@@ -118,12 +113,11 @@ const IncomingCall = ({
           peerConnection.addStream(stream);
         })
         .catch(error => {
-          console.log('error: ', error);
+          console.error('error: ', error);
         });
     });
 
     peerConnection.onaddstream = event => {
-      console.log('On Add Stream IN', event);
       setRemoteStream(event.stream);
     };
 
@@ -133,8 +127,6 @@ const IncomingCall = ({
         newIceCandidates.push(event.candidate);
         setIceCandidates(newIceCandidates);
       } else {
-        console.log('Sent All Ice');
-        console.log('iceCandidates: ', iceCandidates);
         socket.emit('sendOfferIceCandidate', {
           candidate: iceCandidates,
           messageRoomId,
@@ -143,7 +135,7 @@ const IncomingCall = ({
     };
 
     peerConnection.onconnectionstatechange = event => {
-      console.log('On Connection State Change IN', event);
+      console.error('On Connection State Change IN', event);
       setConnectionStatus(event.target.connectionState);
     };
 
@@ -203,8 +195,12 @@ const IncomingCall = ({
               size="large"
               uri={getFileUrl(sender?.userInformation?.avatar, 'avatar')}
             />
-            <Text style={styles.name}>{sender?.userInformation?.firstName + ' ' + sender?.userInformation?.lastName}</Text>
-            <Text style={styles.textCall}>{t('incomingCallMessage', { firstName: sender?.userInformation?.firstName})}</Text>
+            <Text style={styles.name}>
+              {sender?.userInformation?.firstName + ' ' + sender?.userInformation?.lastName}
+            </Text>
+            <Text style={styles.textCall}>
+              {t('incomingCallMessage', { firstName: sender?.userInformation?.firstName })}
+            </Text>
           </View>
           <View style={styles.buttonContainer}>
             <RoundedIconButton
@@ -385,7 +381,7 @@ const styles = StyleSheet.create({
   buttonContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-  }
+  },
 });
 
 export default IncomingCall;
