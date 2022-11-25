@@ -10,10 +10,7 @@ import {
   RTCIceCandidate,
   RTCSessionDescription,
   RTCView,
-  MediaStream,
-  MediaStreamTrack,
   mediaDevices,
-  registerGlobals,
 } from 'react-native-webrtc';
 
 import InCallManager from 'react-native-incall-manager';
@@ -21,9 +18,9 @@ import InCallManager from 'react-native-incall-manager';
 import { socket } from 'utils/socket';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import COLORS from 'constants/colors';
+import { useTranslation } from 'react-i18next';
 import { useStrapi } from '../../hooks/strapi';
 import RoundedIconButton from '../../components/Button/RoundedIconButton';
-import { useTranslation } from 'react-i18next';
 const { height, width } = Dimensions.get('screen');
 
 const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
@@ -40,7 +37,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
   const [startCall, setStartCall] = useState(false);
   const [localStream, setLocalStream] = useState(null);
   const [remoteStream, setRemoteStream] = useState(null);
-  const [peerConnection, setPeerConnection] = useState(
+  const [peerConnection] = useState(
     new RTCPeerConnection({
       iceServers: [
         {
@@ -79,7 +76,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
       InCallManager.setForceSpeakerphoneOn(true);
       InCallManager.setSpeakerphoneOn(true);
     } catch (err) {
-      console.log('err: ', err);
+      console.error('err: ', err);
     }
     return () => {
       InCallManager.stop();
@@ -96,8 +93,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
       });
     });
 
-    socket.on('endCallHost', data => {
-      console.log('endCallOU');
+    socket.on('endCallHost', () => {
       peerConnection.close();
       if (localStream) {
         localStream.getTracks().forEach(track => track.stop());
@@ -137,12 +133,11 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
           peerConnection.addStream(stream);
         })
         .catch(error => {
-          console.log('error: ', error);
+          console.error('error: ', error);
         });
     });
 
     peerConnection.onaddstream = event => {
-      console.log('On Add Stream Out', event);
       setRemoteStream(event.stream);
     };
 
@@ -152,14 +147,11 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
         newIceCandidates.push(event.candidate);
         setIceCandidates(newIceCandidates);
       } else {
-        console.log('Sent All Ice');
-        console.log('iceCandidates: ', iceCandidates);
         setIceCandidateDone(true);
       }
     };
 
     peerConnection.onconnectionstatechange = event => {
-      console.log('On Connection State Change OUT', event);
       setConnectionStatus(event.target.connectionState);
     };
     return () => {
@@ -222,8 +214,12 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
               uri={getFileUrl(recipient?.userInformation?.avatar, 'avatar')}
               status={recipient?.userConnectionStatus?.status}
             />
-            <Text style={styles.name}>{recipient?.userInformation?.firstName + ' ' + recipient?.userInformation?.lastName}</Text>
-            <Text style={styles.textCall}>{t('outgoingCallMessage', { firstName: recipient?.userInformation?.firstName})}</Text>
+            <Text style={styles.name}>
+              {recipient?.userInformation?.firstName + ' ' + recipient?.userInformation?.lastName}
+            </Text>
+            <Text style={styles.textCall}>
+              {t('outgoingCallMessage', { firstName: recipient?.userInformation?.firstName })}
+            </Text>
           </View>
           <View style={styles.buttonContainer}>
             <RoundedIconButton
@@ -254,7 +250,9 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
             uri={getFileUrl(recipient?.userInformation?.avatar, 'avatar')}
             status="connected"
           />
-          <Text style={styles.name}>{recipient?.userInformation?.firstName + ' ' + recipient?.userInformation?.lastName}</Text>
+          <Text style={styles.name}>
+            {recipient?.userInformation?.firstName + ' ' + recipient?.userInformation?.lastName}
+          </Text>
           <Text style={styles.textCall}>Appel en cours...</Text>
         </View>
       ) : (
@@ -419,7 +417,7 @@ const styles = StyleSheet.create({
   buttonContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-  }
+  },
 });
 
 export default OutGoingCall;
