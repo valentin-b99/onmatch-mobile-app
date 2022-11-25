@@ -12,15 +12,13 @@ import {
   RTCView,
   mediaDevices,
 } from 'react-native-webrtc';
-
 import InCallManager from 'react-native-incall-manager';
-
 import { socket } from 'utils/socket';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 import COLORS from 'constants/colors';
 import { useTranslation } from 'react-i18next';
-import { useStrapi } from '../../hooks/strapi';
-import RoundedIconButton from '../../components/Button/RoundedIconButton';
+import { useStrapi } from 'hooks/strapi';
+import RoundedIconButton from 'components/Button/RoundedIconButton';
 const { height, width } = Dimensions.get('screen');
 
 const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
@@ -109,8 +107,8 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
       for (let i = 0; i < sourceInfos.length; i++) {
         const sourceInfo = sourceInfos[i];
         if (
-          sourceInfo.kind == 'videoinput'
-          && sourceInfo.facing == (isFront ? 'front' : 'environment')
+          sourceInfo.kind === 'videoinput'
+          && sourceInfo.facing === (isFront ? 'front' : 'environment')
         ) {
           videoSourceId = sourceInfo.deviceId;
         }
@@ -162,8 +160,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
   }, []);
 
   const toggleMute = () => {
-    if (!remoteStream) return;
-    else {
+    if (remoteStream) {
       localStream.getAudioTracks().forEach(track => {
         track.enabled = !track.enabled;
         setIsMuted(!isMuted);

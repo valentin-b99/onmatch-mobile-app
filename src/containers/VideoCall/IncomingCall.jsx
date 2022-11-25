@@ -8,14 +8,12 @@ import {
   mediaDevices,
 } from 'react-native-webrtc';
 import InCallManager from 'react-native-incall-manager';
-
-import { useStrapi } from 'hooks/strapi';
-
-import { socket } from 'utils/socket';
 import { useTranslation } from 'react-i18next';
-import RoundedIconButton from '../../components/Button/RoundedIconButton';
-import COLORS from '../../constants/colors';
-import CustomAvatar from '../../components/Avatar/CustomAvatar';
+import { useStrapi } from 'hooks/strapi';
+import { socket } from 'utils/socket';
+import RoundedIconButton from 'components/Button/RoundedIconButton';
+import COLORS from 'constants/colors';
+import CustomAvatar from 'components/Avatar/CustomAvatar';
 
 const { height, width } = Dimensions.get('screen');
 
@@ -89,8 +87,8 @@ const IncomingCall = ({
       for (let i = 0; i < sourceInfos.length; i++) {
         const sourceInfo = sourceInfos[i];
         if (
-          sourceInfo.kind == 'videoinput'
-          && sourceInfo.facing == (isFront ? 'front' : 'environment')
+          sourceInfo.kind === 'videoinput'
+          && sourceInfo.facing === (isFront ? 'front' : 'environment')
         ) {
           videoSourceId = sourceInfo.deviceId;
         }
@@ -135,7 +133,6 @@ const IncomingCall = ({
     };
 
     peerConnection.onconnectionstatechange = event => {
-      console.error('On Connection State Change IN', event);
       setConnectionStatus(event.target.connectionState);
     };
 
@@ -158,8 +155,7 @@ const IncomingCall = ({
   };
 
   const toggleMute = () => {
-    if (!remoteStream) return;
-    else {
+    if (remoteStream) {
       localStream.getAudioTracks().forEach(track => {
         track.enabled = !track.enabled;
         setIsMuted(!isMuted);
