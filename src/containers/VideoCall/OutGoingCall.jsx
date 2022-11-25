@@ -23,10 +23,12 @@ import CustomAvatar from 'components/Avatar/CustomAvatar';
 import COLORS from 'constants/colors';
 import { useStrapi } from '../../hooks/strapi';
 import RoundedIconButton from '../../components/Button/RoundedIconButton';
+import { useTranslation } from 'react-i18next';
 const { height, width } = Dimensions.get('screen');
 
 const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
   const { getUser, getFileUrl } = useStrapi();
+  const { t } = useTranslation('outgoingCallPage');
   const currentUser = getUser();
 
   const [connectionStatus, setConnectionStatus] = useState('connecting');
@@ -213,30 +215,36 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
     <View style={styles.container}>
       {!startCall ? (
         <View style={styles.callContainer}>
-          <Text style={styles.callText}>
-            Do you want to start the call with
-            {' '}
-            {recipient?.userInformation?.firstName + ' ' + recipient?.userInformation?.lastName}
-            ?
-          </Text>
-          <RoundedIconButton
-            name="phone"
-            iconColor={COLORS.WHITE}
-            backgroundColor={COLORS.GREEN}
-            onPress={startTheCall}
-            buttonSize={70}
-            iconSize={33}
-            style={styles.endCallButton}>
-          </RoundedIconButton>
-          <RoundedIconButton
-            name="phone"
-            iconColor={COLORS.WHITE}
-            backgroundColor={COLORS.RED}
-            onPress={closeStreams}
-            buttonSize={70}
-            iconSize={33}
-            style={styles.endCallButton}>
-          </RoundedIconButton>
+          <View style={styles.callAvatar}>
+            <CustomAvatar
+              style={styles.avatar}
+              size="large"
+              uri={getFileUrl(recipient?.userInformation?.avatar, 'avatar')}
+              status={recipient?.userConnectionStatus?.status}
+            />
+            <Text style={styles.name}>{recipient?.userInformation?.firstName + ' ' + recipient?.userInformation?.lastName}</Text>
+            <Text style={styles.textCall}>{t('outgoingCallMessage', { firstName: recipient?.userInformation?.firstName})}</Text>
+          </View>
+          <View style={styles.buttonContainer}>
+            <RoundedIconButton
+              name="phone"
+              iconColor={COLORS.WHITE}
+              backgroundColor={COLORS.GREEN}
+              onPress={startTheCall}
+              buttonSize={70}
+              iconSize={33}
+              style={styles.endCallButton}>
+            </RoundedIconButton>
+            <RoundedIconButton
+              name="phone-off"
+              iconColor={COLORS.WHITE}
+              backgroundColor={COLORS.RED}
+              onPress={closeStreams}
+              buttonSize={70}
+              iconSize={33}
+              style={styles.endCallButton}>
+            </RoundedIconButton>
+          </View>
         </View>
       ) : (connectionStatus !== 'connected' ? (
         <View style={styles.onConnection}>
@@ -398,6 +406,20 @@ const styles = StyleSheet.create({
     fontSize: 18,
     color: COLORS.DARK_GREY,
   },
+  callContainer: {
+    display: 'flex',
+    height: '100%',
+    alignItems: 'center',
+    paddingVertical: 150,
+    justifyContent: 'space-between',
+  },
+  callAvatar: {
+    alignItems: 'center',
+  },
+  buttonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  }
 });
 
 export default OutGoingCall;

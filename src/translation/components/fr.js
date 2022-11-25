@@ -528,4 +528,10 @@ export default {
   headers: {
     settings: 'Paramètres',
   },
+  incomingCallPage: {
+    incomingCallMessage: '{{firstName}} vous appelle !'
+  },
+  outgoingCallPage: {
+    outgoingCallMessage: 'Voulez-vous appeler {{ firstName }} ?'
+  }
 };
