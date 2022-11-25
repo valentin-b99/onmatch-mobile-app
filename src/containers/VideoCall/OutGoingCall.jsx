@@ -60,7 +60,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
   };
 
   useEffect(() => {
-    if (answer) {
+    if (answer && iceCandidateDone) {
       socket.emit('sendOfferIceCandidate', {
         candidate: iceCandidates,
         messageRoomId,

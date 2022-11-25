@@ -127,7 +127,7 @@ const IncomingCall = ({
         newIceCandidates.push(event.candidate);
         setIceCandidates(newIceCandidates);
       } else {
-        socket.emit('sendOfferIceCandidate', {
+        socket.emit('sendAnswerIceCandidate', {
           candidate: iceCandidates,
           messageRoomId,
         });
@@ -135,7 +135,6 @@ const IncomingCall = ({
     };
 
     peerConnection.onconnectionstatechange = event => {
-      console.error('On Connection State Change IN', event);
       setConnectionStatus(event.target.connectionState);
     };
 
