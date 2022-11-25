@@ -12,6 +12,8 @@ import { useStrapi } from 'hooks/strapi';
 import QuestionCardPreInterview from 'components/Card/QuestionCard/QuestionCardPreInterview';
 import CustomButton from 'components/Button/CustomButton';
 import TextButton from 'components/Button/TextButton';
+import Layout from 'components/Layout/Layout';
+import Header from 'components/Header/Header';
 
 const styles = StyleSheet.create({
   fixedRatio: {
@@ -84,6 +86,23 @@ const styles = StyleSheet.create({
     fontSize: 25,
     color: COLORS.WHITE,
   },
+  container: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    height: '95%',
+  },
+  textBox: {
+    display: 'flex',
+    justifyContent: 'center',
+    alignSelf: 'center',
+  },
+  title: {
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
+  body: {
+    marginBottom: 10,
+  },
 });
 
 const Record = ({ route: { params: { step, question, jobSeekerApplicationId } }, navigation }) => {
@@ -100,16 +119,23 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
   const type = Camera.Constants.Type.front;
   const video = useRef(null);
   const [recording, setRecording] = useState(false);
+  const [asRecorded, setAsRecorded] = useState(false);
   const currentUser = getUser();
 
   useEffect(async () => {
-    if (currentUser?.type === 'recruiter' && recruiterVideo === null) {
-      setUploading(true);
-      const questionAnswers = await findOne(`/recruiters/job-offers/questions/${question?.id}/answers`);
+    const questionAnswers = await findOne(`/job-seekers/applications/${jobSeekerApplicationId}/questions/${question?.id}/answers`);
 
-      setRecruiterVideo(questionAnswers[questionAnswers.length - 1].video.url);
-      setUploading(false);
-    }
+      if (currentUser?.type === 'recruiter' && recruiterVideo === null) {
+        setUploading(true);
+
+        if (questionAnswers.length) {
+          setRecruiterVideo(questionAnswers[questionAnswers.length - 1].video.url);
+        }
+        setUploading(false);
+      } else {
+        setMediaId(questionAnswers[questionAnswers.length - 1].video.id)
+        setRecord(questionAnswers[questionAnswers.length - 1].video.url);
+      }
   }, []);
 
   useEffect(() => {
@@ -125,6 +151,7 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
 
   const takeVideo = async () => {
     if (camera) {
+      setAsRecorded(true);
       setRecording(true);
       const data = await camera.recordAsync();
       setRecord(data.uri);
@@ -136,9 +163,14 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
     camera.stopRecording();
   };
 
+  const deleteVideo = async () => {
+    await del('/upload/files', mediaId);
+  }
+
   const sendVideo = async () => {
     try {
       if (record) {
+        mediaId && await deleteVideo();
         setUploading(true);
         const fileNameSlit = record.split('/');
         const mediaUploaded = await uploadMedia(record, 'video/mp4', fileNameSlit[fileNameSlit.length - 1]);
@@ -170,7 +202,8 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
 
   if (record !== null || currentUser?.type === 'recruiter') {
     return (
-      <View style={{ flex: 1 }}>
+      recruiterVideo ? (
+        <View style={{ flex: 1 }}>
         {uploading && (
           <View style={styles.upload}>
             <Text style={styles.textUpload}>
@@ -190,17 +223,17 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
         />
         {(currentUser?.type === 'job_seeker') ? (
           <View style={{ alignItems: 'center' }}>
-            <CustomButton onPress={() => sendVideo()}>
+            {asRecorded &&
+              <CustomButton onPress={() => sendVideo()}>
               {t('sendVideo')}
-            </CustomButton>
+            </CustomButton>}
             <TextButton
               style={{ alignSelf: 'center', marginTop: 15 }}
               onPress={async () => {
+                setAsRecorded(false);
                 setRecord(null);
-                try {
-                  await del('/upload/files', mediaId);
-                } catch (e) {
-                  console.error(e);
+                if (!asRecorded && !mediaId) {
+                  await deleteVideo();
                 }
               }}
             >
@@ -215,6 +248,23 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
           </View>
         )}
       </View>
+      ) : (
+        <Layout hideNavbar containerStyle={styles.container} small>
+          <Header
+            subtitle={t('subtitle')}
+          />
+          <View style={styles.textBox}>
+            <Text style={styles.title}>{t('titleNoAnswer',{
+              question: question.text,
+            })}</Text>
+            <Text style={styles.body}>{t('textNoAnswer')}</Text>
+            <Text>{t('goCheck')}</Text>
+          </View>
+          <CustomButton onPress={() => navigation.navigate('ApplicationListPage')}>
+            {t('goBack')}
+          </CustomButton>
+        </Layout>
+      )
     );
   } else {
     return (

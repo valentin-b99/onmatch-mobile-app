@@ -124,11 +124,16 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
     }
   };
 
-  const questionPressed = (step, question) => {
+  const questionPressed = async (step, question) => {
+    await update(
+      '/recruiters/job-offers/applications',
+      cvInformations?.jobSeekerApplications.find(jsa => jsa.jobOffer.id === jobOfferId)?.id
+      , { status: 'pre_interview_viewed' }
+    );
     navigation.navigate('RecordPage', {
       step,
       question,
-      jobSeekerApplicationId: jobOffer.jobSeekerApplications[0]?.id,
+      jobSeekerApplicationId: cvInformations?.jobSeekerApplications.find(jsa => jsa.jobOffer.id === jobOfferId)?.id,
     });
   };
 

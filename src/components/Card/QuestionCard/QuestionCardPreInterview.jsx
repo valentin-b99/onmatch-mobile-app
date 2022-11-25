@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions } from 'react-native';
 
 import COLORS from 'constants/colors';
 
@@ -11,13 +11,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   title: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
     color: COLORS.DARK_GREY,
     marginBottom: 5,
   },
   question: {
-    fontSize: 15,
+    fontSize: 18,
     fontWeight: '500',
     color: COLORS.BLACK,
   },
@@ -37,18 +37,30 @@ const styles = StyleSheet.create({
  * @param {string|number} number - Define the number order of the question.
  * @param {string} question - Define the question text.
  */
-const QuestionCardPreInterview = ({ t, number, question }) => (
-  <CustomCard shadow="none" style={styles.card}>
-    <Text style={styles.title}>
-      {t('common:questionNumber', { number })}
-    </Text>
-    <Text style={styles.question}>
-      {question}
-    </Text>
-    <Text style={styles.helper}>
-      {t('dontPanicRetry')}
-    </Text>
-  </CustomCard>
-);
+const QuestionCardPreInterview = ({ t, number, question }) => {
+  const window = useWindowDimensions();
+  const WIDTH = window.width / 1.1;
+
+  const truncateText = (text, size = 50) => {
+    if (text.length > size) {
+      return text.substring(0, size) + '...';
+    }
+    return text;
+  }
+
+  return (
+    <CustomCard shadow="none" style={[styles.card, { maxWidth: WIDTH, minWidth: WIDTH }]}>
+      <Text style={styles.title}>
+        {t('common:questionNumber', { number })}
+      </Text>
+      <Text style={styles.question}>
+        {truncateText(question, 75)}
+      </Text>
+      <Text style={styles.helper}>
+        {t('dontPanicRetry')}
+      </Text>
+    </CustomCard>
+  )
+};
 
 export default QuestionCardPreInterview;
