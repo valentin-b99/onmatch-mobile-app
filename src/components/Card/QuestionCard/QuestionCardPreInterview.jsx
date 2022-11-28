@@ -46,7 +46,7 @@ const QuestionCardPreInterview = ({ t, number, question }) => {
       return text.substring(0, size) + '...';
     }
     return text;
-  }
+  };
 
   return (
     <CustomCard shadow="none" style={[styles.card, { maxWidth: WIDTH, minWidth: WIDTH }]}>
@@ -60,7 +60,7 @@ const QuestionCardPreInterview = ({ t, number, question }) => {
         {t('dontPanicRetry')}
       </Text>
     </CustomCard>
-  )
+  );
 };
 
 export default QuestionCardPreInterview;

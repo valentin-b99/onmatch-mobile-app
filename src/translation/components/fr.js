@@ -438,7 +438,7 @@ export default {
     subtitle: 'Pré-entretien',
     titleNoAnswer: 'Cet utilisateur n\'a pas encore répondu à la question: \"{{ question }}\"',
     textNoAnswer: 'L\'utilisateur peut effectué son pré-entretien quand il le désire. Il est donc possible que ce candidat soit en préparation pour répondre à cette question. D\'autres questions sont peut être déjà visionnable.',
-    goCheck: 'Allez jeter un coup d\'oeil!'
+    goCheck: 'Allez jeter un coup d\'oeil!',
   },
   newOfferPage: {
     subtitle: 'Offre d\'emploi',

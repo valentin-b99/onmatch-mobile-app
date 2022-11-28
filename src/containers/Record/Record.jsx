@@ -123,19 +123,21 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
   const currentUser = getUser();
 
   useEffect(async () => {
-    const questionAnswers = await findOne(`/job-seekers/applications/${jobSeekerApplicationId}/questions/${question?.id}/answers`);
+    const questionAnswers = await findOne(
+      `/job-seekers/applications/${jobSeekerApplicationId}/questions/${question?.id}/answers`
+    );
 
-      if (currentUser?.type === 'recruiter' && recruiterVideo === null) {
-        setUploading(true);
+    if (currentUser?.type === 'recruiter' && recruiterVideo === null) {
+      setUploading(true);
 
-        if (questionAnswers.length) {
-          setRecruiterVideo(questionAnswers[questionAnswers.length - 1].video.url);
-        }
-        setUploading(false);
-      } else {
-        setMediaId(questionAnswers[questionAnswers.length - 1].video.id)
-        setRecord(questionAnswers[questionAnswers.length - 1].video.url);
+      if (questionAnswers.length) {
+        setRecruiterVideo(questionAnswers[questionAnswers.length - 1].video.url);
       }
+      setUploading(false);
+    } else {
+      setMediaId(questionAnswers[questionAnswers.length - 1].video.id);
+      setRecord(questionAnswers[questionAnswers.length - 1].video.url);
+    }
   }, []);
 
   useEffect(() => {
@@ -165,7 +167,7 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
 
   const deleteVideo = async () => {
     await del('/upload/files', mediaId);
-  }
+  };
 
   const sendVideo = async () => {
     try {
@@ -204,59 +206,61 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
     return (
       recruiterVideo ? (
         <View style={{ flex: 1 }}>
-        {uploading && (
-          <View style={styles.upload}>
-            <Text style={styles.textUpload}>
-              {currentUser.type === 'job_seeker' ? t('uploading') : t('downloading')}
-            </Text>
-          </View>
-        )}
-        <Video
-          ref={video}
-          style={styles.video}
-          source={{
-            uri: currentUser.type === 'job_seeker' ? record : recruiterVideo,
-          }}
-          useNativeControls
-          resizeMode="contain"
-          isLooping={currentUser?.type === 'job_seeker'}
-        />
-        {(currentUser?.type === 'job_seeker') ? (
-          <View style={{ alignItems: 'center' }}>
-            {asRecorded &&
-              <CustomButton onPress={() => sendVideo()}>
-              {t('sendVideo')}
-            </CustomButton>}
-            <TextButton
-              style={{ alignSelf: 'center', marginTop: 15 }}
-              onPress={async () => {
-                setAsRecorded(false);
-                setRecord(null);
-                if (!asRecorded && !mediaId) {
-                  await deleteVideo();
-                }
-              }}
-            >
-              {t('retakeVideo')}
-            </TextButton>
-          </View>
-        ) : (
-          <View style={{ alignItems: 'center' }}>
-            <CustomButton onPress={() => navigation.goBack()}>
-              {t('goBack')}
-            </CustomButton>
-          </View>
-        )}
-      </View>
+          {uploading && (
+            <View style={styles.upload}>
+              <Text style={styles.textUpload}>
+                {currentUser.type === 'job_seeker' ? t('uploading') : t('downloading')}
+              </Text>
+            </View>
+          )}
+          <Video
+            ref={video}
+            style={styles.video}
+            source={{
+              uri: currentUser.type === 'job_seeker' ? record : recruiterVideo,
+            }}
+            useNativeControls
+            resizeMode="contain"
+            isLooping={currentUser?.type === 'job_seeker'}
+          />
+          {(currentUser?.type === 'job_seeker') ? (
+            <View style={{ alignItems: 'center' }}>
+              {asRecorded
+              && <CustomButton onPress={() => sendVideo()}>
+                {t('sendVideo')}
+              </CustomButton>}
+              <TextButton
+                style={{ alignSelf: 'center', marginTop: 15 }}
+                onPress={async () => {
+                  setAsRecorded(false);
+                  setRecord(null);
+                  if (!asRecorded && !mediaId) {
+                    await deleteVideo();
+                  }
+                }}
+              >
+                {t('retakeVideo')}
+              </TextButton>
+            </View>
+          ) : (
+            <View style={{ alignItems: 'center' }}>
+              <CustomButton onPress={() => navigation.goBack()}>
+                {t('goBack')}
+              </CustomButton>
+            </View>
+          )}
+        </View>
       ) : (
         <Layout hideNavbar containerStyle={styles.container} small>
           <Header
             subtitle={t('subtitle')}
           />
           <View style={styles.textBox}>
-            <Text style={styles.title}>{t('titleNoAnswer',{
-              question: question.text,
-            })}</Text>
+            <Text style={styles.title}>
+              {t('titleNoAnswer',{
+                question: question.text,
+              })}
+            </Text>
             <Text style={styles.body}>{t('textNoAnswer')}</Text>
             <Text>{t('goCheck')}</Text>
           </View>
