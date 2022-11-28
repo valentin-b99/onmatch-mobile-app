@@ -249,8 +249,8 @@ const JobSeekerOfferContent = ({ data }) => {
           {data.jobOfferSkills.slice(0, 5).map(jobOfferSkill => (
             <SkillCard
               key={jobOfferSkill.id}
-              img={getFileUrl(jobOfferSkill.skill.icon, 'skill')}
-              title={t(`common:skills.${jobOfferSkill.skill.name}`).replace('skills.', '')}
+              img={getFileUrl(jobOfferSkill.skill?.icon, 'skill')}
+              title={t(`common:skills.${jobOfferSkill.skill?.name}`).replace('skills.', '')}
               subtitle={jobOfferSkill.skillLevel && t(`common:skillLevels.${jobOfferSkill.skillLevel.name}`)}
               size={isSmall ? 'small' : 'normal'}
             />

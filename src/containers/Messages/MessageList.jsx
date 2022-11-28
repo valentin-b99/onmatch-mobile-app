@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
 const MessageList = ({ navigation }) => {
   const { t } = useTranslation('messageListPage');
   const container = useContainerDimensions();
-  const { getUser, find, getFileUrl, updateUser } = useStrapi();
+  const { getUser, find, getFileUrl, updateUser, delete: del } = useStrapi();
   const currentUser = getUser();
 
   const [loading, setLoading] = useState(true);
@@ -78,17 +78,21 @@ const MessageList = ({ navigation }) => {
   }, [currentUser.messageRooms]);
 
   // eslint-disable-next-line no-unused-vars
-  const handleDeleteMessage = messageRoomId => () => {
-    // TODO
-
-    alert('coming soon');
+  const handleDeleteMessage = messageRoomId => async () => {
+    setRefreshing(true);
+    await del(`/messages/rooms/${messageRoomId}`);
+    const messageRooms = await find('/messages/rooms', { search });
+    await updateUser({ messageRooms });
+    setRefreshing(false);
   };
 
   // eslint-disable-next-line no-unused-vars
-  const handleDeleteAndReportMessage = messageRoomId => () => {
-    // TODO
-
-    alert('coming soon');
+  const handleDeleteAndReportMessage = messageRoomId => async () => {
+    setRefreshing(true);
+    await del(`/messages/rooms/${messageRoomId}`);
+    const messageRooms = await find('/messages/rooms', { search });
+    await updateUser({ messageRooms });
+    setRefreshing(false);
   };
 
   const handleOpenMessage = messageRoomId => () => navigation.navigate('DiscussionPage', { messageRoomId });
