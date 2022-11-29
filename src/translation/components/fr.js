@@ -538,5 +538,6 @@ export default {
   },
   outgoingCallPage: {
     outgoingCallMessage: 'Voulez-vous appeler {{ firstName }} ?',
+    callInProgress: 'Appel en cours...',
   },
 };
