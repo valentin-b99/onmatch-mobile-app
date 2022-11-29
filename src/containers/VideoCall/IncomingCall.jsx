@@ -17,6 +17,105 @@ import CustomAvatar from 'components/Avatar/CustomAvatar';
 
 const { height, width } = Dimensions.get('screen');
 
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.WHITE,
+  },
+  onConnection: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  onCall: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  videoContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  myVideoContainer: {
+    top: height * 0.2,
+    right: height * 0.05,
+    position: 'absolute',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  remoteView: {
+    width: width,
+    height: '100%',
+  },
+  localView: {
+    height: height * 0.15,
+    borderRadius: 5,
+    width: width * 0.2,
+    position: 'absolute',
+    overflow: 'hidden',
+  },
+  avatar: {
+    marginBottom: 10,
+  },
+  name: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
+  textCall: {
+    fontSize: 18,
+    marginBottom: 10,
+    color: COLORS.DARK_GREY,
+  },
+  secondRowButtons: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  endCallButton: {
+    marginHorizontal: 35,
+    alignSelf: 'center',
+  },
+  buttons: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    width: width,
+    backgroundColor: 'transparent',
+    position: 'absolute',
+    bottom: 0,
+    marginBottom: height * 0.1,
+  },
+  button: {
+    width: 75,
+    height: 75,
+    borderRadius: 50,
+    backgroundColor: COLORS.WHITE,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.DARK_GREY,
+  },
+  text: {
+    fontSize: 18,
+    color: COLORS.DARK_GREY,
+  },
+  callContainer: {
+    display: 'flex',
+    height: '100%',
+    alignItems: 'center',
+    paddingVertical: 150,
+    justifyContent: 'space-between',
+  },
+  callAvatar: {
+    alignItems: 'center',
+  },
+  buttonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+});
+
 const IncomingCall = ({
   navigation,
   route: { params: { offer, sender, messageRoomId } },
@@ -222,7 +321,7 @@ const IncomingCall = ({
       )
         : (connectionStatus !== 'connected' ? (
           <View style={styles.onConnection}>
-            <Text style={styles.textCall}>Appel en cours...</Text>
+            <Text style={styles.textCall}>{t('callInProgress')}</Text>
           </View>
         ) : (
           <View style={styles.onCall}>
@@ -282,104 +381,5 @@ const IncomingCall = ({
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-  },
-  onConnection: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  onCall: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  videoContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  myVideoContainer: {
-    top: height * 0.2,
-    right: height * 0.05,
-    position: 'absolute',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  remoteView: {
-    width: width,
-    height: '100%',
-  },
-  localView: {
-    height: height * 0.15,
-    borderRadius: 5,
-    width: width * 0.2,
-    position: 'absolute',
-    overflow: 'hidden',
-  },
-  avatar: {
-    marginBottom: 10,
-  },
-  name: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 10,
-  },
-  textCall: {
-    fontSize: 18,
-    marginBottom: 10,
-    color: '#787878',
-  },
-  secondRowButtons: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-  },
-  endCallButton: {
-    marginHorizontal: 35,
-    alignSelf: 'center',
-  },
-  buttons: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    width: width,
-    backgroundColor: 'transparent',
-    position: 'absolute',
-    bottom: 0,
-    marginBottom: height * 0.1,
-  },
-  button: {
-    width: 75,
-    height: 75,
-    borderRadius: 50,
-    backgroundColor: '#fff',
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#787878',
-  },
-  text: {
-    fontSize: 18,
-    color: '#787878',
-  },
-  callContainer: {
-    display: 'flex',
-    height: '100%',
-    alignItems: 'center',
-    paddingVertical: 150,
-    justifyContent: 'space-between',
-  },
-  callAvatar: {
-    alignItems: 'center',
-  },
-  buttonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-});
 
 export default IncomingCall;

@@ -21,6 +21,96 @@ import { useStrapi } from 'hooks/strapi';
 import RoundedIconButton from 'components/Button/RoundedIconButton';
 const { height, width } = Dimensions.get('screen');
 
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.WHITE_08,
+  },
+  onConnection: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  onCall: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  videoContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  myVideoContainer: {
+    top: height * 0.2,
+    right: height * 0.05,
+    position: 'absolute',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  remoteView: {
+    height: '100%',
+    width: width,
+  },
+  localView: {
+    height: height * 0.15,
+    borderRadius: 5,
+    width: width * 0.2,
+    position: 'absolute',
+    overflow: 'hidden',
+  },
+  avatar: {
+    marginBottom: 10,
+  },
+  name: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
+  textCall: {
+    fontSize: 18,
+    marginBottom: 10,
+    color: COLORS.DARK_GREY,
+  },
+  buttons: {
+    bottom: 0,
+    flexDirection: 'column',
+    marginHorizontal: width * 0.15,
+    marginBottom: height * 0.1,
+  },
+  firstRowButtons: {
+    flexDirection: 'row',
+    marginBottom: 150,
+    justifyContent: 'space-between',
+  },
+  secondRowButtons: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  endCallButton: {
+    marginHorizontal: 35,
+    alignSelf: 'center',
+  },
+  text: {
+    fontSize: 18,
+    color: COLORS.DARK_GREY,
+  },
+  callContainer: {
+    display: 'flex',
+    height: '100%',
+    alignItems: 'center',
+    paddingVertical: 150,
+    justifyContent: 'space-between',
+  },
+  callAvatar: {
+    alignItems: 'center',
+  },
+  buttonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+});
+
 const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient } } }) => {
   const { getUser, getFileUrl } = useStrapi();
   const { t } = useTranslation('outgoingCallPage');
@@ -250,7 +340,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
           <Text style={styles.name}>
             {recipient?.userInformation?.firstName + ' ' + recipient?.userInformation?.lastName}
           </Text>
-          <Text style={styles.textCall}>Appel en cours...</Text>
+          <Text style={styles.textCall}>{t('callInProgress')}</Text>
         </View>
       ) : (
         <View style={styles.onCall}>
@@ -326,95 +416,5 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.WHITE_08,
-  },
-  onConnection: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  onCall: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  videoContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  myVideoContainer: {
-    top: height * 0.2,
-    right: height * 0.05,
-    position: 'absolute',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  remoteView: {
-    height: '100%',
-    width: width,
-  },
-  localView: {
-    height: height * 0.15,
-    borderRadius: 5,
-    width: width * 0.2,
-    position: 'absolute',
-    overflow: 'hidden',
-  },
-  avatar: {
-    marginBottom: 10,
-  },
-  name: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 10,
-  },
-  textCall: {
-    fontSize: 18,
-    marginBottom: 10,
-    color: COLORS.DARK_GREY,
-  },
-  buttons: {
-    bottom: 0,
-    flexDirection: 'column',
-    marginHorizontal: width * 0.15,
-    marginBottom: height * 0.1,
-  },
-  firstRowButtons: {
-    flexDirection: 'row',
-    marginBottom: 150,
-    justifyContent: 'space-between',
-  },
-  secondRowButtons: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-  },
-  endCallButton: {
-    marginHorizontal: 35,
-    alignSelf: 'center',
-  },
-  text: {
-    fontSize: 18,
-    color: COLORS.DARK_GREY,
-  },
-  callContainer: {
-    display: 'flex',
-    height: '100%',
-    alignItems: 'center',
-    paddingVertical: 150,
-    justifyContent: 'space-between',
-  },
-  callAvatar: {
-    alignItems: 'center',
-  },
-  buttonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-});
 
 export default OutGoingCall;
