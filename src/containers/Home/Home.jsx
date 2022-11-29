@@ -460,14 +460,12 @@ const Home = ({ navigation }) => {
     if (currentUser?.type === 'job_seeker') {
       handleStartIncomingCall();
     }
-  }
-  , []);
+  }, []);
 
   useEffect(async () => {
     const messageRooms = await find('/messages/rooms');
-    const Myrooms = getMyRooms(messageRooms);
 
-    Myrooms.forEach(room => {
+    messageRooms.forEach(room => {
       socket.emit('messages:join', {
         roomId: room.id,
       });

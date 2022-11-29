@@ -6,8 +6,8 @@ import COLORS from 'constants/colors';
 
 import DateFromNowText from 'components/Text/DateFromNowText';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
+import IconButton from 'components/Button/IconButton';
 import CustomCard from './CustomCard';
-import IconButton from '../Button/IconButton';
 
 const styles = StyleSheet.create({
   iconStatus: {
