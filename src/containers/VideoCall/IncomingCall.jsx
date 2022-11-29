@@ -249,33 +249,35 @@ const IncomingCall = ({
           </View>
         ))}
       <View style={styles.buttons}>
-        {startCall && <View style={styles.secondRowButtons}>
-          <RoundedIconButton
-            name={isMuted ? 'microphone-off' : 'microphone'}
-            iconColor={COLORS.DARK_GREY}
-            backgroundColor={COLORS.WHITE}
-            onPress={toggleMute}
-            buttonSize={70}
-            iconSize={33}>
-          </RoundedIconButton>
-          <RoundedIconButton
-            name="phone"
-            iconColor={COLORS.WHITE}
-            backgroundColor={COLORS.RED}
-            onPress={closeStreams}
-            buttonSize={70}
-            iconSize={33}
-            style={styles.endCallButton}>
-          </RoundedIconButton>
-          <RoundedIconButton
-            name="atom-variant"
-            iconColor={COLORS.DARK_GREY}
-            backgroundColor={COLORS.WHITE}
-            onPress={switchCamera}
-            buttonSize={70}
-            iconSize={33}>
-          </RoundedIconButton>
-        </View>}
+        {startCall && (
+          <View style={styles.secondRowButtons}>
+            <RoundedIconButton
+              name={isMuted ? 'microphone-off' : 'microphone'}
+              iconColor={COLORS.DARK_GREY}
+              backgroundColor={COLORS.WHITE}
+              onPress={toggleMute}
+              buttonSize={70}
+              iconSize={33}>
+            </RoundedIconButton>
+            <RoundedIconButton
+              name="phone"
+              iconColor={COLORS.WHITE}
+              backgroundColor={COLORS.RED}
+              onPress={closeStreams}
+              buttonSize={70}
+              iconSize={33}
+              style={styles.endCallButton}>
+            </RoundedIconButton>
+            <RoundedIconButton
+              name="atom-variant"
+              iconColor={COLORS.DARK_GREY}
+              backgroundColor={COLORS.WHITE}
+              onPress={switchCamera}
+              buttonSize={70}
+              iconSize={33}>
+            </RoundedIconButton>
+          </View>
+        )}
       </View>
     </View>
   );
