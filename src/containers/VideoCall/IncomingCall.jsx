@@ -192,7 +192,7 @@ const IncomingCall = ({
               uri={getFileUrl(sender?.userInformation?.avatar, 'avatar')}
             />
             <Text style={styles.name}>
-              {sender?.userInformation?.firstName + ' ' + sender?.userInformation?.lastName}
+              {t('common:fullName', sender?.userInformation)}
             </Text>
             <Text style={styles.textCall}>
               {t('incomingCallMessage', { firstName: sender?.userInformation?.firstName })}
