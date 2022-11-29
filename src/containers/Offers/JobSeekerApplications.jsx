@@ -94,7 +94,7 @@ const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
               skills={value.user.userSkills.map(us => us.skill)}
               status={value.status}
               onPress={() => navigation.navigate('CvPage', {
-                userId: value.user.id,
+                userId: value.user.userInformation.id,
                 jobOfferId: id,
               })}
               longPressBottomModalProps={{
