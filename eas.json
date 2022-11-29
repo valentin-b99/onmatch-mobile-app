@@ -7,7 +7,7 @@
       "developmentClient": true,
       "distribution": "internal",
       "env": {
-        "I18N_DEBUG": true,
+        "I18N_DEBUG": "true",
         "API_URL": "https://api.dev.onmatch.fr/",
         "EXPO_NOTIFICATION_PUSH_URL": "https://exp.host/--/api/v2/push/send"
       }
@@ -15,14 +15,14 @@
     "preview": {
       "distribution": "internal",
       "env": {
-        "I18N_DEBUG": false,
+        "I18N_DEBUG": "false",
         "API_URL": "https://api.dev.onmatch.fr/",
         "EXPO_NOTIFICATION_PUSH_URL": "https://exp.host/--/api/v2/push/send"
       }
     },
     "production": {
       "env": {
-        "I18N_DEBUG": false,
+        "I18N_DEBUG": "false",
         "API_URL": "https://api.onmatch.fr/",
         "EXPO_NOTIFICATION_PUSH_URL": "https://exp.host/--/api/v2/push/send"
       }
