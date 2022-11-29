@@ -134,7 +134,7 @@ const MessageCard = ({
           <Text style={styles.name}>
             {t('common:fullName', { firstName, lastName })}
           </Text>
-          {!isJobSeeker && (
+          {(!isJobSeeker && avatarStatus === 'connected') && (
             <IconButton
               size="small"
               onPress={onPressStartCall}
