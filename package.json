@@ -14,9 +14,7 @@
     "lint:fix": "eslint --fix --ext .js --ext .jsx .",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage",
-    "android": "expo run:android",
-    "ios": "expo run:ios"
+    "test:coverage": "jest --coverage"
   },
   "dependencies": {
     "@expo/vector-icons": "^12.0.5",
