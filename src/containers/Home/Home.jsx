@@ -434,6 +434,32 @@ const Home = ({ navigation }) => {
     }
   }, [swipe, handleLike, handleSuperLike]);
 
+  const handleStartIncomingCall = () => {
+    socket.on('offerCall', async data => {
+      navigation.navigate('IncomingCallPage', {
+        offer: data.data.offer,
+        sender: data.data.sender,
+        messageRoomId: data.data.messageRoomId,
+      });
+    });
+  };
+
+  useEffect(() => {
+    if (currentUser?.type === 'job_seeker') {
+      handleStartIncomingCall();
+    }
+  }, []);
+
+  useEffect(async () => {
+    const messageRooms = await find('/messages/rooms');
+
+    messageRooms.forEach(room => {
+      socket.emit('messages:join', {
+        roomId: room.id,
+      });
+    });
+  }, []);
+
   if (!currentUser) return null;
 
   return (

@@ -532,4 +532,12 @@ export default {
   headers: {
     settings: 'Paramètres',
   },
+  incomingCallPage: {
+    incomingCallMessage: '{{firstName}} vous appelle !',
+    callInProgress: 'Appel en cours...',
+  },
+  outgoingCallPage: {
+    outgoingCallMessage: 'Voulez-vous appeler {{ firstName }} ?',
+    callInProgress: 'Appel en cours...',
+  },
 };

@@ -6,6 +6,7 @@ import COLORS from 'constants/colors';
 
 import DateFromNowText from 'components/Text/DateFromNowText';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
+import IconButton from 'components/Button/IconButton';
 import CustomCard from './CustomCard';
 
 const styles = StyleSheet.create({
@@ -90,6 +91,7 @@ const STATUS_MAPPING = {
  *                                                onPress: this method get one param: "handleClose" to close the modal
  *                                              ]
  *                                             }
+ * * @param {Function} onPressStartCall - Define the action of button when it press.
  */
 const MessageCard = ({
   t,
@@ -104,6 +106,8 @@ const MessageCard = ({
   onPress,
   status,
   longPressBottomModalProps,
+  onPressStartCall,
+  isJobSeeker,
 }) => (
   <CustomCard
     t={t}
@@ -122,9 +126,23 @@ const MessageCard = ({
     <View style={styles.topLine}>
       <CustomAvatar uri={avatar} status={avatarStatus} />
       <View style={styles.details}>
-        <Text style={styles.name}>
-          {t('common:fullName', { firstName, lastName })}
-        </Text>
+        <View style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}>
+          <Text style={styles.name}>
+            {t('common:fullName', { firstName, lastName })}
+          </Text>
+          {(!isJobSeeker && avatarStatus === 'connected') && (
+            <IconButton
+              size="small"
+              onPress={onPressStartCall}
+              name="camera"
+              color={COLORS.BLUE_LIGHT}
+            />
+          )}
+        </View>
         {lastMessageContent && <Text numberOfLines={1} ellipsizeMode="tail" style={styles.lastMessage}>
           {t('common:lastMessageResume', {
             personTranslation: lastMessageSentByYou ? 'lastMessageResumeYou' : 'lastMessageResumeName',

@@ -104,6 +104,10 @@ const MessageList = ({ navigation }) => {
     setRefreshing(false);
   }, [search]);
 
+  const handleStartCall = (messageRoomId, recipient) => () => {
+    navigation.navigate('OutGoingCallPage', { messageRoomId: messageRoomId, recipient: recipient });
+  };
+
   return (
     <Layout
       large
@@ -156,6 +160,8 @@ const MessageList = ({ navigation }) => {
                     lastMessageSentByYou={lastMessage && lastMessageReceiver.id === currentUser.id}
                     // lastMessageUnread={!lastMessage.readedAt} TODO
                     onPress={handleOpenMessage(messageRoom.id)}
+                    onPressStartCall={handleStartCall(messageRoom.id, recipient)}
+                    isJobSeeker={currentUser?.type === 'job_seeker'}
                     longPressBottomModalProps={{
                       title: t('bottomModalTitle'),
                       buttons: [

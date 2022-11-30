@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
+import { enableScreens } from 'react-native-screens';
 
 import { useStrapi } from 'hooks/strapi';
 
@@ -34,8 +35,12 @@ import NewOffer from 'containers/Offers/NewOffer';
 import ContactTake from 'containers/Record/ContactTake';
 import JobSeekerApplications from 'containers/Offers/JobSeekerApplications';
 import UserInformation from 'containers/Register/UserInformation';
+import OutGoingCall from 'containers/VideoCall/OutGoingCall';
+import IncomingCall from 'containers/VideoCall/IncomingCall';
 
 const Stack = createNativeStackNavigator();
+
+enableScreens(true);
 
 const Navigation = () => {
   const { t } = useTranslation('headers');
@@ -91,6 +96,9 @@ const Navigation = () => {
 
             <Stack.Screen name="MessageListPage" component={MessageList} />
             <Stack.Screen name="DiscussionPage" component={Discussion} />
+
+            <Stack.Screen name="OutGoingCallPage" component={OutGoingCall} />
+            <Stack.Screen name="IncomingCallPage" component={IncomingCall} />
 
             <Stack.Screen
               name="RecordPage"
