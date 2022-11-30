@@ -202,9 +202,9 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
   }
 
 
-  if (record !== null || currentUser?.type === 'recruiter') {
+  if ((record && currentUser?.type === 'job_seeker') || currentUser?.type === 'recruiter') {
     return (
-      recruiterVideo ? (
+      recruiterVideo || (video && currentUser?.type === 'job_seeker') ? (
         <View style={{ flex: 1 }}>
           {uploading && (
             <View style={styles.upload}>
@@ -223,14 +223,13 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
             resizeMode="contain"
             isLooping={currentUser?.type === 'job_seeker'}
           />
-          {(currentUser?.type === 'job_seeker') ? (
+          {(currentUser?.type === 'job_seeker') && (
             <View style={{ alignItems: 'center' }}>
-              {asRecorded
-              && <CustomButton onPress={() => sendVideo()}>
+              {asRecorded && <CustomButton onPress={() => sendVideo()}>
                 {t('sendVideo')}
               </CustomButton>}
-              <TextButton
-                style={{ alignSelf: 'center', marginTop: 15 }}
+              <CustomButton
+                style={{ alignSelf: 'center', marginTop: 15, marginBottom: 15 }}
                 onPress={async () => {
                   setAsRecorded(false);
                   setRecord(null);
@@ -240,15 +239,14 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
                 }}
               >
                 {t('retakeVideo')}
-              </TextButton>
-            </View>
-          ) : (
-            <View style={{ alignItems: 'center' }}>
-              <CustomButton onPress={() => navigation.goBack()}>
-                {t('goBack')}
               </CustomButton>
             </View>
           )}
+          <View style={{ alignItems: 'center' }}>
+            <TextButton onPress={backPressed}>
+              {t('goBack')}
+            </TextButton>
+          </View>
         </View>
       ) : (
         <Layout hideNavbar containerStyle={styles.container} small>
@@ -257,7 +255,7 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
           />
           <View style={styles.textBox}>
             <Text style={styles.title}>
-              {t('titleNoAnswer',{
+              {t('titleNoAnswer', {
                 question: question.text,
               })}
             </Text>
