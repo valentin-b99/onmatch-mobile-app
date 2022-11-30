@@ -126,7 +126,6 @@ const IncomingCall = ({
 }) => {
   const { t } = useTranslation('incomingCallPage');
   const [isMuted, setIsMuted] = useState(false);
-  const [isFront] = useState(true);
 
   const [connectionStatus, setConnectionStatus] = useState('connecting');
   const { getUser, getFileUrl } = useStrapi();
@@ -183,7 +182,7 @@ const IncomingCall = ({
         const sourceInfo = sourceInfos[i];
         if (
           sourceInfo.kind === 'videoinput'
-          && sourceInfo.facing === (isFront ? 'front' : 'environment')
+          && sourceInfo.facing === 'front'
         ) {
           videoSourceId = sourceInfo.deviceId;
         }
@@ -197,7 +196,7 @@ const IncomingCall = ({
               minHeight: 300,
               minFrameRate: 30,
             },
-            facingMode: isFront ? 'user' : 'environment',
+            facingMode: 'user',
             optional: videoSourceId ? [{ sourceId: videoSourceId }] : [],
           },
         })
