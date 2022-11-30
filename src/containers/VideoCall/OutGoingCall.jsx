@@ -1,10 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Dimensions,
-  Text,
-  StyleSheet,
-} from 'react-native';
+import { View, Dimensions, Text, StyleSheet } from 'react-native';
 import {
   RTCPeerConnection,
   RTCIceCandidate,
@@ -13,12 +8,17 @@ import {
   mediaDevices,
 } from 'react-native-webrtc';
 import InCallManager from 'react-native-incall-manager';
-import { socket } from 'utils/socket';
-import CustomAvatar from 'components/Avatar/CustomAvatar';
-import COLORS from 'constants/colors';
 import { useTranslation } from 'react-i18next';
+import Constants from 'expo-constants';
+
+import COLORS from 'constants/colors';
+
+import { socket } from 'utils/socket';
 import { useStrapi } from 'hooks/strapi';
+
+import CustomAvatar from 'components/Avatar/CustomAvatar';
 import RoundedIconButton from 'components/Button/RoundedIconButton';
+
 const { height, width } = Dimensions.get('screen');
 
 const styles = StyleSheet.create({
@@ -127,15 +127,7 @@ const OutGoingCall = ({ navigation, route: { params: { messageRoomId, recipient 
   const [remoteStream, setRemoteStream] = useState(null);
   const [peerConnection] = useState(
     new RTCPeerConnection({
-      iceServers: [
-        {
-          urls: 'stun:stun.l.google.com:19302',
-        }, {
-          urls: 'stun:stun1.l.google.com:19302',
-        }, {
-          urls: 'stun:stun2.l.google.com:19302',
-        },
-      ],
+      iceServers: Constants.manifest.extra.iceServers.split(',').map(urls => ({ urls })),
       iceCandidatePoolSize: 10,
     })
   );

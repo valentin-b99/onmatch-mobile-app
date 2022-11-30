@@ -9,10 +9,14 @@ import {
 } from 'react-native-webrtc';
 import InCallManager from 'react-native-incall-manager';
 import { useTranslation } from 'react-i18next';
+import Constants from 'expo-constants';
+
+import COLORS from 'constants/colors';
+
 import { useStrapi } from 'hooks/strapi';
 import { socket } from 'utils/socket';
+
 import RoundedIconButton from 'components/Button/RoundedIconButton';
-import COLORS from 'constants/colors';
 import CustomAvatar from 'components/Avatar/CustomAvatar';
 
 const { height, width } = Dimensions.get('screen');
@@ -133,15 +137,7 @@ const IncomingCall = ({
   const [remoteStream, setRemoteStream] = useState(null);
   const [peerConnection] = useState(
     new RTCPeerConnection({
-      iceServers: [
-        {
-          urls: 'stun:stun.l.google.com:19302',
-        }, {
-          urls: 'stun:stun1.l.google.com:19302',
-        }, {
-          urls: 'stun:stun2.l.google.com:19302',
-        },
-      ],
+      iceServers: Constants.manifest.extra.iceServers.split(',').map(urls => ({ urls })),
       iceCandidatePoolSize: 10,
     })
   );

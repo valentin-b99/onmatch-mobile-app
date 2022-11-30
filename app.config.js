@@ -43,5 +43,6 @@ module.exports = {
     i18nDebug: process.env.I18N_DEBUG,
     apiUrl: process.env.API_URL,
     expoNotificationPushUrl: process.env.EXPO_NOTIFICATION_PUSH_URL,
+    iceServers: process.env.ICE_SERVERS,
   },
 };
