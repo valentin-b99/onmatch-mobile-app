@@ -434,18 +434,6 @@ const Home = ({ navigation }) => {
     }
   }, [swipe, handleLike, handleSuperLike]);
 
-  const getMyRooms = listOfRooms => {
-    let Myrooms = [];
-    listOfRooms.forEach(room => {
-      if (room.users.forEach(user => {
-        if (user.id === currentUser.id) {
-          Myrooms.push(room);
-        }
-      }));
-    });
-    return Myrooms;
-  };
-
   const handleStartIncomingCall = () => {
     socket.on('offerCall', async data => {
       navigation.navigate('IncomingCallPage', {
