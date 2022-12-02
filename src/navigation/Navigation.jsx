@@ -37,6 +37,7 @@ import JobSeekerApplications from 'containers/Offers/JobSeekerApplications';
 import UserInformation from 'containers/Register/UserInformation';
 import OutGoingCall from 'containers/VideoCall/OutGoingCall';
 import IncomingCall from 'containers/VideoCall/IncomingCall';
+import RecruiterLastApplicationList from 'containers/Offers/RecruiterLastApplicationList';
 
 const Stack = createNativeStackNavigator();
 
@@ -99,6 +100,8 @@ const Navigation = () => {
 
             <Stack.Screen name="OutGoingCallPage" component={OutGoingCall} />
             <Stack.Screen name="IncomingCallPage" component={IncomingCall} />
+
+            <Stack.Screen name="RecruiterLastApplicationListPage" component={RecruiterLastApplicationList} />
 
             <Stack.Screen
               name="RecordPage"
