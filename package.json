@@ -2,10 +2,12 @@
   "name": "onmatch",
   "version": "beta-1.0.0",
   "scripts": {
-    "start": "expo start --dev-client",
+    "start": "expo start --clear",
+    "start:dev-client": "expo start --dev-client",
     "start:tunnel": "expo start --clear --tunnel",
     "start:android": "expo run:android",
     "start:ios": "expo run:ios",
+    "clean:ios": "rm -rf ./ios/Pods",
     "eject": "expo eject",
     "build": "expo build",
     "build:android": "expo build:android",

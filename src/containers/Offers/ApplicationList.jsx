@@ -124,6 +124,7 @@ const ApplicationList = ({ navigation }) => {
       small
       avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
       loading={loading}
+      backButton
       onPressAvatar={() => navigation.navigate('ProfilePage')}
     >
       <View style={[styles.container, { height: container.height }]} onLayout={container.handleOnLayout}>
@@ -176,16 +177,14 @@ const ApplicationList = ({ navigation }) => {
                         key: 'delete',
                         text: t('bottomModalDeleteButton'),
                         squared: true,
-                        onPress: handleDeleteApplication(
-                          currentUser?.type === 'job_seeker' ? value.id : value.id),
+                        onPress: handleDeleteApplication(value.id),
                       },
                       {
                         key: 'delete-and-report',
                         text: t('bottomModalDeleteAndReportButton'),
                         squared: true,
                         invertColor: true,
-                        onPress: handleDeleteAndReportApplication(
-                          currentUser?.type === 'job_seeker' ? value.id : value.id),
+                        onPress: handleDeleteAndReportApplication(value.id),
                       },
                     ],
                   }}

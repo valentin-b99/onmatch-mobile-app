@@ -18,6 +18,7 @@ import MessageCard from 'components/Card/MessageCard';
 import ProfileIconButton from 'components/Profile/ProfileIconButton';
 import HelperText from 'components/Text/HelperText';
 import CustomButton from 'components/Button/CustomButton';
+import CVCard from '../../components/Card/CVCard';
 
 const styles = StyleSheet.create({
   container: {
@@ -91,8 +92,10 @@ const Profile = ({ navigation }) => {
       const jobSeekerApplications = await find('/job-seekers/job-offers/applications');
       await updateUser({ jobSeekerApplications });
     } else {
-      const recruiterJobOffers = await find('/recruiters/job-offers');
-      await updateUser({ recruiterJobOffers });
+      const recruiterJobOffersApplications = await find('/recruiters/job-offers/all/applications');
+      await updateUser({ recruiterJobOffersApplications });
+      // const recruiterJobOffers = await find('/recruiters/job-offers');
+      // await updateUser({ recruiterJobOffers });
     }
     setLoading(false);
   }, []);
@@ -123,10 +126,10 @@ const Profile = ({ navigation }) => {
       && currentUser.jobSeekerApplications[currentUser.jobSeekerApplications.length - 1]
   , [currentUser?.jobSeekerApplications]);
 
-  const lastRecruiterJobOffer = useMemo(() =>
-    currentUser?.recruiterJobOffers?.length
-      && currentUser.recruiterJobOffers[currentUser.recruiterJobOffers.length - 1]
-  , [currentUser?.recruiterJobOffers]);
+  const lastRecruiterJobOfferApplication = useMemo(() =>
+    currentUser?.recruiterJobOffersApplications?.length
+      && currentUser.recruiterJobOffersApplications[currentUser.recruiterJobOffersApplications.length - 1]
+  , [currentUser?.recruiterJobOffersApplications]);
 
   const lastMessageRoom = useMemo(() =>
     currentUser?.messageRooms?.length
@@ -186,13 +189,16 @@ const Profile = ({ navigation }) => {
         <View style={styles.bottomContainer}>
           <View style={styles.bottomTextWrapper}>
             <Text style={styles.bottomText}>
-              {t(currentUser.type === 'job_seeker' ? 'lastApplications' : 'lastOffers')}
+              {t('lastApplications')}
             </Text>
             <Entypo
               name="arrow-long-right"
               size={16}
               color={COLORS.BLUE_LIGHT}
-              onPress={() => navigation.navigate('ApplicationListPage')}
+              onPress={() => navigation.navigate(currentUser?.type === 'job_seeker'
+                ? 'ApplicationListPage'
+                : 'RecruiterLastApplicationListPage'
+              )}
             />
           </View>
 
@@ -210,17 +216,40 @@ const Profile = ({ navigation }) => {
               <HelperText grey style={{ marginTop: 8 }}>{t('noApplications')}</HelperText>
             )
           ) : (
-            lastRecruiterJobOffer ? (
-              <OfferCard
-                t={t}
-                title={lastRecruiterJobOffer.title}
-                logo={getFileUrl(lastRecruiterJobOffer.company.logo, 'offer')}
-                date={lastRecruiterJobOffer.createdAt}
-                isRecruiter
-                onPress={() => navigation.navigate('OfferPage', { id: lastRecruiterJobOffer.id })}
+            lastRecruiterJobOfferApplication ? (
+              <CVCard
+                key={lastRecruiterJobOfferApplication.user.userInformation.id}
+                firstName={lastRecruiterJobOfferApplication.user.userInformation.firstName}
+                lastName={lastRecruiterJobOfferApplication.user.userInformation.lastName}
+                avatar={lastRecruiterJobOfferApplication.user.userInformation.avatar}
+                title={lastRecruiterJobOfferApplication.user.userInformation.title}
+                skills={lastRecruiterJobOfferApplication.user.userSkills.map(us => us.skill)}
+                status={lastRecruiterJobOfferApplication.status}
+                onPress={() => navigation.navigate('CvPage', {
+                  userId: lastRecruiterJobOfferApplication.user.id,
+                  jobOfferId: lastRecruiterJobOfferApplication.jobOffer.id,
+                })}
+                /* longPressBottomModalProps={{
+                  title: t('bottomModalTitle'),
+                  buttons: [
+                    {
+                      key: 'delete',
+                      text: t('bottomModalDeleteButton'),
+                      squared: true,
+                      onPress: () => null, // TODO
+                    },
+                    {
+                      key: 'delete-and-report',
+                      text: t('bottomModalDeleteAndReportButton'),
+                      squared: true,
+                      invertColor: true,
+                      onPress: () => null, // TODO
+                    },
+                  ],
+                }} */
               />
             ) : (
-              <HelperText grey style={{ marginTop: 8 }}>{t('noJobOffers')}</HelperText>
+              <HelperText grey style={{ marginTop: 8 }}>{t('noApplications')}</HelperText>
             )
           )}
           <View style={styles.bottomTextWrapper}>

@@ -104,14 +104,14 @@ const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
                     key: 'delete',
                     text: t('bottomModalDeleteButton'),
                     squared: true,
-                    onPress: () => null,
+                    onPress: () => null, // TODO
                   },
                   {
                     key: 'delete-and-report',
                     text: t('bottomModalDeleteAndReportButton'),
                     squared: true,
                     invertColor: true,
-                    onPress: () => null,
+                    onPress: () => null, // TODO
                   },
                 ],
               }}

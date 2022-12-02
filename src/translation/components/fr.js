@@ -362,7 +362,7 @@ export default {
     confirmationToken: 'Code de confirmation',
     confirmationTokenPlaceholder: '042042',
     noReceivedEmail: 'Vous n\'avez pas reçu notre email de vérification ?',
-    continue: 'Validé mon code de confirmation',
+    continue: 'Valider mon code de confirmation',
   },
   createCvChoicePage: {
     subtitle: 'Créer un CV',
@@ -520,7 +520,7 @@ export default {
   },
   applicationListPage: {
     noJobOffer: 'Aucune offre d\'emploi',
-    noJobApplication: 'Aucune canditature',
+    noJobApplication: 'Aucune candidature',
     titleJobSeeker: 'Mes candidatures',
     titleRecruiter: 'Mes offres d\'emploi',
     searchPlaceholder: 'Rechercher une candidature',
@@ -582,9 +582,7 @@ export default {
     cv: 'CV',
     subscription: 'Abonnement',
     lastApplications: 'Dernières candaditures',
-    lastOffers: 'Dernières offres d\'emploi',
     lastMessages: 'Derniers messages',
-    noJobOffers: 'Vous n\'avez pas d\'offre d\'emploi',
     noApplications: 'Vous n\'avez pas de candidature',
     noMessage: 'Vous n\'avez pas de message',
     thanks: 'Merci beaucoup',
@@ -702,5 +700,10 @@ export default {
   outgoingCallPage: {
     outgoingCallMessage: 'Voulez-vous appeler {{ firstName }} ?',
     callInProgress: 'Appel en cours...',
+  },
+  recruiterLastApplicationListPage: {
+    title: 'Vos dernières candidatures en attentes',
+    searchPlaceholder: 'Rechercher une candidature',
+    noJobOfferApplication: 'Aucune candidature',
   },
 };
