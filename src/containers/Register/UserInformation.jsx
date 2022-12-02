@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import * as ImagePicker from 'expo-image-picker';
+import moment from 'moment';
 
 import WINDOW from 'constants/window';
 import COLORS from 'constants/colors';
@@ -19,18 +20,19 @@ import CustomAvatar from 'components/Avatar/CustomAvatar';
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: WINDOW.height * 0.18,
+    marginTop: WINDOW.height * 0.17,
   },
   nameAndAvatarContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    marginBottom: 10,
   },
   input: {
     marginTop: 15,
   },
   inputMargin: {
-    marginRight: 15,
+    marginRight: 12,
   },
   avatar: {
     backgroundColor: COLORS.GREY_LIGHT_08,
@@ -163,7 +165,11 @@ const UserInformation = ({ navigation }) => {
       loading={loading}
     >
       <View>
-        <Header subtitle={t(`header.${currentUser.type}.subtitle`)} helper={t(`header.${currentUser.type}.helper`)} />
+        <Header
+          margin="large"
+          subtitle={t(`header.${currentUser.type}.subtitle`)}
+          helper={t(`header.${currentUser.type}.helper`)}
+        />
         <View style={styles.container}>
           <RequiredFields t={t} />
           <View style={styles.nameAndAvatarContainer}>
@@ -218,10 +224,12 @@ const UserInformation = ({ navigation }) => {
             {t(`cityHelper.${currentUser.type}`)}
           </HelperText>
           <CustomInput
+            t={t}
             placeholder={t('placeholder.phoneNumber')}
             label={t('phoneNumber')}
             value={userInformation.phone}
             onChange={handleOnChange('phone')}
+            required
             style={styles.input}
             error={userInformationError.some(uie => uie === 'phone') && t('common:thisFieldIsRequired')}
           />
@@ -230,8 +238,10 @@ const UserInformation = ({ navigation }) => {
             label={t('birthDate')}
             value={userInformation.birthDate}
             onChange={handleOnChangeBirthDate}
+            required
             style={styles.input}
             error={userInformationError.some(uie => uie === 'birthDate') && t('common:thisFieldIsRequired')}
+            defaultDate={moment().subtract(20, 'years').toDate()}
             t={t}
           />
           <CustomInput
@@ -250,6 +260,7 @@ const UserInformation = ({ navigation }) => {
             label={t('description')}
             value={userInformation.description}
             onChange={handleOnChange('description')}
+            required
             multiline
             style={styles.input}
             error={userInformationError.some(uie => uie === 'description') && t('common:thisFieldIsRequired')}

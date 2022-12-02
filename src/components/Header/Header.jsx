@@ -14,6 +14,9 @@ const styles = StyleSheet.create({
   containerMargin: {
     marginTop: WINDOW.height * 0.03,
   },
+  containerMarginLarge: {
+    marginTop: WINDOW.height * 0.08,
+  },
   textCentered: {
     textAlign: 'center',
   },
@@ -45,13 +48,13 @@ const styles = StyleSheet.create({
  *                                Default: true
  * @param {string} subtitle - Define the subtitle to display.
  * @param {string} helper - Define the helper to display.
- * @param {boolean} margin - Define if there is a big margin before of not.
+ * @param {boolean|string} margin - Define if there is a big margin before of not.
  *                           Default: false
- * @param {boolean} centered - Defifne if the text inside is centered.
+ * @param {boolean} centered - Define if the text inside is centered.
  *                             Default: false
  * @param {object} style - Define more style on the container if needed.
  * @param {object} titleStyle - Define more style on the title text if needed.
- * @param {object} suntitleStyle - Define more style on the subtitle text if needed.
+ * @param {object} subtitleStyle - Define more style on the subtitle text if needed.
  * @param {object} helperStyle - Define more style on the helper text if needed.
  */
 const Header = ({
@@ -66,7 +69,13 @@ const Header = ({
   subtitleStyle,
   helperStyle,
 }) => (
-  <View style={[styles.container, margin && styles.containerMargin, centered && styles.textCentered, style]}>
+  <View
+    style={[
+      styles.container, margin === 'large' ? styles.containerMarginLarge : (margin && styles.containerMargin),
+      centered && styles.textCentered,
+      style,
+    ]}
+  >
     {logoAsTitle ? (
       <TextLogo width={WINDOW.width < 300 ? WINDOW.width * 0.7 : 300} />
     ) : title && (

@@ -5,7 +5,7 @@ import COLORS from 'constants/colors';
 
 import inputStyles from '../inputStyles';
 
-const EmailInput = ({ value, onChange, placeholder, handleFocus, handleBlur }) => (
+const EmailInput = ({ value, onChange, placeholder, handleFocus, handleBlur, disabled }) => (
   <TextInput
     style={inputStyles.inputInput}
     placeholder={placeholder}
@@ -15,6 +15,7 @@ const EmailInput = ({ value, onChange, placeholder, handleFocus, handleBlur }) =
     onBlur={handleBlur}
     selectionColor={COLORS.BLUE_LIGHT}
     keyboardType="email-address"
+    disabled={disabled}
   />
 );
 

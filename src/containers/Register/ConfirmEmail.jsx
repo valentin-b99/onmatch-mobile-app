@@ -54,6 +54,7 @@ const ConfirmEmail = ({ navigation, route: { params: { email } } }) => {
       hideNavbar
       backButton={handleBack}
       small
+      scrollable
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
         <Header subtitle={t('subtitle')} margin />
@@ -74,7 +75,7 @@ const ConfirmEmail = ({ navigation, route: { params: { email } } }) => {
             required
             t={t}
           />
-          <CustomButton onPress={handleConfirm} style={{ marginTop: 20 }}>
+          <CustomButton onPress={handleConfirm} style={{ marginTop: 20 }} disabled={confirmationToken.length !== 6}>
             {t('continue')}
           </CustomButton>
           <TextButton onPress={handleEmailNotReceived} style={{ marginTop: 20, marginBottom: 80, textAlign: 'center' }}>

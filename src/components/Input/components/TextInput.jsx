@@ -22,6 +22,8 @@ const NormalInput = ({
   actionIconName,
   actionIconColor = COLORS.DARK_GREY,
   handleOnPressActionIcon,
+  maxLength,
+  disabled,
 }) => (
   <View
     style={[
@@ -43,6 +45,8 @@ const NormalInput = ({
       autoCompleteType={autoCompleteType}
       textContentType={textContentType}
       keyboardType={keyboardType}
+      maxLength={maxLength}
+      disabled={disabled}
     />
     {actionIconName && handleOnPressActionIcon && (
       <CustomTouchableOpacity onPress={handleOnPressActionIcon}>

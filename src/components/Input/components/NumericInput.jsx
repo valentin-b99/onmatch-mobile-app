@@ -5,7 +5,7 @@ import COLORS from 'constants/colors';
 
 import inputStyles from '../inputStyles';
 
-const NumericInput = ({ value, onChange, placeholder, handleFocus, handleBlur }) => (
+const NumericInput = ({ value, onChange, placeholder, handleFocus, handleBlur, maxLength, disabled }) => (
   <TextInput
     style={inputStyles.inputInput}
     placeholder={placeholder}
@@ -15,6 +15,8 @@ const NumericInput = ({ value, onChange, placeholder, handleFocus, handleBlur })
     onBlur={handleBlur}
     selectionColor={COLORS.BLUE_LIGHT}
     keyboardType="numeric"
+    maxLength={maxLength}
+    disabled={disabled}
   />
 );
 

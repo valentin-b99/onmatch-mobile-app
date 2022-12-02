@@ -96,6 +96,7 @@ const Home = ({ navigation }) => {
   const [loadingPage, setLoadingPage] = useState(true);
   const [loadingCards, setLoadingCards] = useState(true);
   const [cards, setCards] = useState([]);
+  const [userIdIsSet, setUserIdIsSet] = useState(false);
 
   const swipe = useRef(new Animated.ValueXY()).current;
   const tiltSign = useRef(new Animated.Value(1)).current;
@@ -109,8 +110,9 @@ const Home = ({ navigation }) => {
    * Because in the Navigation component we only check if the user is connected or not.
    */
   useEffect(async () => {
-    if (currentUser) {
+    if (currentUser && !userIdIsSet) {
       await socket.emit('set:user:id', currentUser.id);
+      setUserIdIsSet(true);
     }
     if (!currentUser.userInformation) {
       navigation.navigate(currentUser.type === 'recruiter' ? 'UserInformationPage' : 'JobSeeker/CreateCV/ChoicePage');
@@ -177,7 +179,25 @@ const Home = ({ navigation }) => {
     }
   }, [currentUser]);
 
-  useEffect(() => {
+  const handleUpdateMessageUnRead = async () => {
+    if (currentUser?.userInformation) {
+      const messagesUnRead = await find('/messages/unread')
+        .then(res => res?.count ?? 0)
+        .catch(console.error);
+      await updateUser({ messagesUnRead });
+    }
+  };
+
+  useEffect(async () => {
+    await handleUpdateMessageUnRead();
+
+    const messageRooms = await find('/messages/rooms');
+    for (const messageRoom of messageRooms) {
+      await socket.emit('messages:join', {
+        roomId: messageRoom.id,
+      });
+    }
+
     const handleAppStateChange = appState => {
       if (appState === 'active') {
         socket.emit('set:user:status:connected');
@@ -193,6 +213,20 @@ const Home = ({ navigation }) => {
     return () => appState && appState.remove();
   }, []);
 
+  useEffect(() => {
+    socket.on('messages:new', newMessage => {
+      if (newMessage.user.id !== currentUser.id && route.name !== 'DiscussionPage') {
+        handleUpdateMessageUnRead();
+      }
+    });
+
+    return () => socket.off('messages:new', handleUpdateMessageUnRead);
+  }, [route.name]);
+
+  useEffect(() => {
+    handleUpdateMessageUnRead();
+  }, [currentUser.messageRooms]);
+
   const getOffers = async limit => {
     if (!currentUser.userInformation) return;
 
@@ -200,16 +234,18 @@ const Home = ({ navigation }) => {
       if (
         !currentUser.userInformation.createCvEducationCompleted
         || !currentUser.userInformation.createCvExperienceCompleted
-        || !currentUser.userSkills.length
-        || !currentUser.jobContracts.length
-        || !currentUser.jobWorkHours.length
+        || !currentUser.userSkills?.length
+        || !currentUser.jobContracts?.length
+        || !currentUser.jobWorkHours?.length
         || !currentUser.jobSeekerSalary
       ) {
         return;
       }
       try {
         const offersResult = await find('/job-seekers/job-offers', { limit });
-        setCards([...offersResult.reverse(), ...cards]);
+        if (offersResult.length) {
+          setCards([...offersResult.reverse(), ...cards]);
+        }
       } catch (e) {
         console.error(e); // TODO sentry
         alert('An error occured!'); // TODO translate
@@ -220,7 +256,9 @@ const Home = ({ navigation }) => {
       }
       try {
         const jobSeekersResult = await find('/recruiters/job-seekers', { limit });
-        setCards([...jobSeekersResult.reverse(), ...cards]);
+        if (jobSeekersResult.length) {
+          setCards([...jobSeekersResult.reverse(), ...cards]);
+        }
       } catch (e) {
         console.error(e); // TODO sentry
         alert('An error occured!'); // TODO translate
@@ -237,7 +275,7 @@ const Home = ({ navigation }) => {
     setLoadingCards(false);
   };
 
-  useEffect(async () => {
+  useEffect(() => {
     reloadOffers();
   }, [cards.length, currentUser]);
 
@@ -265,11 +303,11 @@ const Home = ({ navigation }) => {
     }
   };
 
-  useEffect(async () => {
+  useEffect(() => {
     setupNotification();
   }, [currentUser]);
 
-  async function registerForPushNotificationsAsync() {
+  const registerForPushNotificationsAsync = async () => {
     let token;
     if (Device.isDevice) {
       const { status: existingStatus } = await Notifications.getPermissionsAsync();
@@ -283,8 +321,6 @@ const Home = ({ navigation }) => {
         return;
       }
       token = (await Notifications.getExpoPushTokenAsync()).data;
-    } else {
-      console.error('Must use physical device for Push Notifications');
     }
 
     if (Platform.OS === 'android') {
@@ -297,7 +333,7 @@ const Home = ({ navigation }) => {
     }
 
     return token;
-  }
+  };
 
   const removeTopCard = useCallback(() => {
     setCards(prevState => prevState.slice(0, -1));
@@ -435,7 +471,7 @@ const Home = ({ navigation }) => {
   }, [swipe, handleLike, handleSuperLike]);
 
   const handleStartIncomingCall = () => {
-    socket.on('offerCall', async data => {
+    socket.on('offerCall', data => {
       navigation.navigate('IncomingCallPage', {
         offer: data.data.offer,
         sender: data.data.sender,
@@ -444,15 +480,12 @@ const Home = ({ navigation }) => {
     });
   };
 
-  useEffect(() => {
+  useEffect(async () => {
     if (currentUser?.type === 'job_seeker') {
       handleStartIncomingCall();
     }
-  }, []);
 
-  useEffect(async () => {
     const messageRooms = await find('/messages/rooms');
-
     messageRooms.forEach(room => {
       socket.emit('messages:join', {
         roomId: room.id,

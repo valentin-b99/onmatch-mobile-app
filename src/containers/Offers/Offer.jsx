@@ -163,7 +163,7 @@ const Offer = ({ navigation, route: { params: { id, preview } } }) => {
     <Layout
       type="wave"
       avatar={getFileUrl(currentUser?.userInformation?.avatar, 'avatar')}
-      onPressAvatar={() => alert('coming soon')}
+      onPressAvatar={() => navigation.navigate('ProfilePage')}
       backButton
       small
       scrollable

@@ -55,6 +55,10 @@ const styles = StyleSheet.create({
   androidContainer: {
     minHeight: 250,
   },
+  androidContainerTop: {
+    alignItems: 'flex-end',
+    justifyContent: 'flex-end',
+  },
 });
 
 const ArrowDownIconComponent = () => (
@@ -73,18 +77,31 @@ const TickIconComponent = () => (
  *
  * @param {object} style - Define more style if needed.
  * @param {boolean} displayIconOnBadge - Define if badge should display item icon.
+ * @param {string} dropDownDirection - Define dropDownDirection.
+ * @param {Function} onOpenChange - Define function when open changing.
  * @param {object} rest - Define all params of the DropDownPicker component
  * For DropDownPicker params, check this doc: https://hossein-zare.github.io/react-native-dropdown-picker-website/
  */
 const CustomPicker = ({
   style,
   displayIconOnBadge,
+  dropDownDirection,
+  onOpenChange = () => {},
   ...rest
 }) => {
   const [open, setOpen] = useState(false);
 
+  const handleChangeOpen = value => {
+    setOpen(value);
+    onOpenChange(value);
+  };
+
   return (
-    <View style={[styles.viewContainer, Platform.OS === 'android' && open && styles.androidContainer]}>
+    <View style={[
+      styles.viewContainer,
+      Platform.OS === 'android' && open && styles.androidContainer,
+      Platform.OS === 'android' && dropDownDirection === 'TOP' && styles.androidContainerTop,
+    ]}>
       <DropDownPicker
         style={[styles.picker, style]}
         placeholderStyle={styles.placeholder}
@@ -97,8 +114,9 @@ const CustomPicker = ({
         renderBadgeItem={props => <Badge {...props} displayIconOnBadge={displayIconOnBadge} />}
         badgeStyle={displayIconOnBadge && styles.badgeStyleDisplayIconOnBadge}
         open={open}
-        setOpen={setOpen}
+        setOpen={handleChangeOpen}
         closeOnBackPressed
+        dropDownDirection={dropDownDirection}
         {...rest}
       />
     </View>

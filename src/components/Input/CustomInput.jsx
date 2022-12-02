@@ -47,6 +47,9 @@ const INPUT_COMPONENT_MAPPING = {
  * @param {string} actionIconName - Used for the text type; Define the icon name
  * @param {string} actionIconColor - Used for the text type; Define the icon color
  * @param {string} handleOnPressActionIcon - Used for the text type; Define the action of the icon button
+ * @param {number} maxLength - Used to limit text length
+ * @param {Date} defaultDate - Define default date for date input type
+ * @param {boolean} disabled - Define if the input is disabled
  */
 const CustomInput = ({
   type = 'text',
@@ -68,13 +71,16 @@ const CustomInput = ({
   actionIconName,
   actionIconColor,
   handleOnPressActionIcon,
+  maxLength,
+  defaultDate,
+  disabled,
 }) => {
   const [selected, setSelected] = useState(false);
   const [reqError, setReqError] = useState(false);
   const InputComponent = INPUT_COMPONENT_MAPPING[type] || TextInput;
 
   const handleChange = e => {
-    setReqError(required && !e.nativeEvent.text);
+    setReqError(required && type !== 'date' && !e.nativeEvent.text);
 
     if (onChange) onChange(e);
   };
@@ -94,11 +100,18 @@ const CustomInput = ({
             inputStyles.boxInput,
             selected && inputStyles.boxSelectedInput,
             (error || reqError) && inputStyles.boxErrorInput,
+            disabled && inputStyles.disabledInput,
             style,
           ]}
         >
           <View style={{ flexDirection: 'row' }}>
-            <Text style={[inputStyles.textInput, selected && inputStyles.textSelectedInput]}>
+            <Text
+              style={[
+                inputStyles.textInput,
+                selected && inputStyles.textSelectedInput,
+                disabled && inputStyles.textDisabledInput,
+              ]}
+            >
               {label}
             </Text>
             {required && <Text style={{ color: COLORS.RED }}> *</Text>}
@@ -118,6 +131,9 @@ const CustomInput = ({
             actionIconName={actionIconName}
             actionIconColor={actionIconColor}
             handleOnPressActionIcon={handleOnPressActionIcon}
+            maxLength={maxLength}
+            defaultDate={defaultDate}
+            disabled={disabled}
             t={t}
           />
         </View>

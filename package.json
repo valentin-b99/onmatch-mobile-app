@@ -4,8 +4,8 @@
   "scripts": {
     "start": "expo start --dev-client",
     "start:tunnel": "expo start --clear --tunnel",
-    "start:android": "expo --clear run:android",
-    "start:ios": "expo --clear run:ios",
+    "start:android": "expo run:android",
+    "start:ios": "expo run:ios",
     "eject": "expo eject",
     "build": "expo build",
     "build:android": "expo build:android",

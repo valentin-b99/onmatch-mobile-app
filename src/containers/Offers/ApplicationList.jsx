@@ -108,11 +108,15 @@ const ApplicationList = ({ navigation }) => {
     }
   };
 
-  // eslint-disable-next-line no-unused-vars
-  const handleDeleteAndReportApplication = id => () => {
+  const handleDeleteAndReportApplication = id => async () => {
+    if (currentUser?.type === 'job_seeker') {
+      await deleteApplication(id);
+      await onRefresh();
+    } else {
+      await deleteOffer(id);
+      await onRefresh();
+    }
     // TODO
-
-    alert('coming soon');
   };
 
   return (

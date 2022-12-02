@@ -68,7 +68,11 @@ const CustomButton = ({
   });
 
   return (
-    <CustomTouchableOpacity onPress={!disabled ? onPress : undefined} onPressIn={!disabled ? onPressIn : undefined}>
+    <CustomTouchableOpacity
+      onPress={!disabled ? onPress : undefined}
+      onPressIn={!disabled ? onPressIn : undefined}
+      disabled={disabled}
+    >
       <View style={[
         dynamicStyle.boxButton,
         invertColor ? styles.buttonWhite : styles.buttonBlue,

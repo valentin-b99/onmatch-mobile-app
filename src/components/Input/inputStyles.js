@@ -51,6 +51,12 @@ const inputStyles = StyleSheet.create({
     marginTop: 1,
     marginBottom: 5,
   },
+  disabledInput: {
+    backgroundColor: COLORS.GREY_LIGHT,
+  },
+  textDisabledInput: {
+    color: COLORS.GREY_MIDDLE,
+  },
 });
 
 export default inputStyles;

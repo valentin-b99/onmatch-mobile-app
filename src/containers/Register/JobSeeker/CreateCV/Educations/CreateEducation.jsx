@@ -19,11 +19,7 @@ const styles = StyleSheet.create({
     marginTop: WINDOW.height * 0.11,
   },
   input: {
-    marginBottom: 30,
-  },
-  inputs: {
-    marginBottom: 30,
-    marginTop: 30,
+    marginBottom: 15,
   },
   button: {
     marginTop: 20,
@@ -39,6 +35,15 @@ const TEXT_INPUTS = [
   'country',
 ];
 
+const INPUTS_REQUIRED = [
+  'title',
+  'school',
+  'domain',
+  'city',
+  'country',
+  'fromDate',
+];
+
 const CreateEducation = ({ navigation }) => {
   const { t } = useTranslation('createCvCreateEducationPage');
   const { find, create, updateUser } = useStrapi();
@@ -52,18 +57,45 @@ const CreateEducation = ({ navigation }) => {
     country: '',
     fromDate: null,
     toDate: null,
-    isCurrent: true,
+    isCurrent: false,
   });
+  const [educationError, setEducationError] = useState([]);
 
-  const handleOnChangeTextInput = key => e => setEducation({ ...education, [key]: e.nativeEvent.text });
+  const handleOnChangeTextInput = key => e => {
+    setEducation({ ...education, [key]: e.nativeEvent.text });
+    setEducationError(educationError.filter(ee => ee !== key));
+  };
 
   const handleOnChangeDate = key => date => {
     setEducation({ ...education, [key]: date });
+    setEducationError(educationError.filter(ee => ee !== key));
   };
 
   const handleSubmit = async () => {
     setLoading(true);
-    await create('/job-seekers/educations', education);
+
+    const hasError = INPUTS_REQUIRED.filter(ui => {
+      if (!education[ui]) {
+        setEducationError(ee => [...ee, ui]);
+        return true;
+      }
+      return false;
+    });
+
+    const toDateHasError = !education.isCurrent && !education.toDate;
+    if (toDateHasError) {
+      setEducationError(ee => [...ee, 'toDate']);
+    }
+
+    if (hasError.length || toDateHasError) {
+      setLoading(false);
+      return;
+    }
+
+    await create('/job-seekers/educations', {
+      ...education,
+      toDate: education.isCurrent ? null : education.toDate,
+    });
     const educations = await find('/job-seekers/educations');
     await updateUser({ educations });
     setLoading(false);
@@ -92,7 +124,10 @@ const CreateEducation = ({ navigation }) => {
               label={t(key)}
               value={education[key]}
               onChange={handleOnChangeTextInput(key)}
-              style={styles.input}
+              containerStyle={styles.input}
+              t={t}
+              required
+              error={educationError.some(ee => ee === key) && t('common:thisFieldIsRequired')}
             />
           ))}
           <CustomInput
@@ -100,16 +135,10 @@ const CreateEducation = ({ navigation }) => {
             label={t('fromDate')}
             value={education.fromDate}
             onChange={handleOnChangeDate('fromDate')}
-            style={styles.input}
+            containerStyle={styles.input}
             t={t}
-          />
-          <CustomInput
-            type="date"
-            label={t('toDate')}
-            value={education.toDate}
-            onChange={handleOnChangeDate('toDate')}
-            style={styles.input}
-            t={t}
+            required
+            error={educationError.some(ee => ee === 'fromDate') && t('common:thisFieldIsRequired')}
           />
           <CustomSwitch
             title={t('isCurrent')}
@@ -117,6 +146,20 @@ const CreateEducation = ({ navigation }) => {
             onPress={() => setEducation({ ...education, isCurrent: !education.isCurrent })}
             style={styles.switch}
             textStyle={{ color: COLORS.DARK_GREY }}
+          />
+          <CustomInput
+            type="date"
+            label={t('toDate')}
+            value={education.toDate}
+            onChange={handleOnChangeDate('toDate')}
+            containerStyle={styles.input}
+            t={t}
+            placeholder={education.isCurrent && t('common:today')}
+            disabled={education.isCurrent}
+            error={!education.isCurrent
+              && educationError.some(ee => ee === 'toDate')
+              && t('common:thisFieldIsRequired')
+            }
           />
           <CustomButton onPress={handleSubmit} style={styles.button}>
             {t('common:save')}

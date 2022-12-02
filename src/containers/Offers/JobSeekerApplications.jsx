@@ -59,8 +59,8 @@ const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
     setLoading(false);
   };
 
-  useEffect(async () => {
-    await getAllApplications();
+  useEffect(() => {
+    getAllApplications();
   }, []);
 
   return (
