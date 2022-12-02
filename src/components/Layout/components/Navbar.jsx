@@ -99,16 +99,18 @@ const Navbar = () => {
       <View style={styles.bar}>
         {tabs.map(tab => (
           <TouchableOpacity key={tab.name} onPress={() => navigation.navigate(tab.name)} activeOpacity={1}>
-            {tab.name === 'messages' ? (
+            {tab.name === 'MessageListPage' ? (
               <View>
                 <MaterialCommunityIcons
                   name={tab.icon}
                   color={route.name === tab.name ? COLORS.BLUE : COLORS.DARK_GREY}
                   size={35}
                 />
-                <View style={styles.messagesNumberContainer}>
-                  <Text style={styles.messagesNumber}>2</Text>
-                </View>
+                {currentUser?.messagesUnRead > 0 && (
+                  <View style={styles.messagesNumberContainer}>
+                    <Text style={styles.messagesNumber}>{currentUser.messagesUnRead}</Text>
+                  </View>
+                )}
               </View>
             ) : (
               <MaterialCommunityIcons

@@ -19,11 +19,7 @@ const styles = StyleSheet.create({
     marginTop: WINDOW.height * 0.11,
   },
   input: {
-    marginBottom: 30,
-  },
-  inputs: {
-    marginBottom: 30,
-    marginTop: 30,
+    marginBottom: 15,
   },
   button: {
     marginTop: 20,
@@ -39,6 +35,15 @@ const TEXT_INPUTS = [
   'country',
 ];
 
+const INPUTS_REQUIRED = [
+  'title',
+  'description',
+  'company',
+  'city',
+  'country',
+  'fromDate',
+];
+
 const CreateExperience = ({ navigation }) => {
   const { t } = useTranslation('createCvCreateExperiencePage');
   const { find, create, updateUser } = useStrapi();
@@ -52,18 +57,45 @@ const CreateExperience = ({ navigation }) => {
     country: '',
     fromDate: null,
     toDate: null,
-    isCurrent: true,
+    isCurrent: false,
   });
+  const [experienceError, setExperienceError] = useState([]);
 
-  const handleOnChangeTextInput = key => e => setExperience({ ...experience, [key]: e.nativeEvent.text });
+  const handleOnChangeTextInput = key => e => {
+    setExperience({ ...experience, [key]: e.nativeEvent.text });
+    setExperienceError(experienceError.filter(ee => ee !== key));
+  };
 
   const handleOnChangeDate = key => date => {
     setExperience({ ...experience, [key]: date });
+    setExperienceError(experienceError.filter(ee => ee !== key));
   };
 
   const handleSubmit = async () => {
     setLoading(true);
-    await create('/job-seekers/experiences', experience);
+
+    const hasError = INPUTS_REQUIRED.filter(ui => {
+      if (!experience[ui]) {
+        setExperienceError(ee => [...ee, ui]);
+        return true;
+      }
+      return false;
+    });
+
+    const toDateHasError = !experience.isCurrent && !experience.toDate;
+    if (toDateHasError) {
+      setExperienceError(ee => [...ee, 'toDate']);
+    }
+
+    if (hasError.length || toDateHasError) {
+      setLoading(false);
+      return;
+    }
+
+    await create('/job-seekers/experiences', {
+      ...experience,
+      toDate: experience.isCurrent ? null : experience.toDate,
+    });
     const experiences = await find('/job-seekers/experiences');
     await updateUser({ experiences });
     setLoading(false);
@@ -92,8 +124,11 @@ const CreateExperience = ({ navigation }) => {
               label={t(key)}
               value={experience[key]}
               onChange={handleOnChangeTextInput(key)}
-              style={styles.input}
+              containerStyle={styles.input}
               multiline={key === 'description'}
+              t={t}
+              required
+              error={experienceError.some(ee => ee === key) && t('common:thisFieldIsRequired')}
             />
           ))}
           <CustomInput
@@ -101,16 +136,10 @@ const CreateExperience = ({ navigation }) => {
             label={t('fromDate')}
             value={experience.fromDate}
             onChange={handleOnChangeDate('fromDate')}
-            style={styles.input}
+            containerStyle={styles.input}
             t={t}
-          />
-          <CustomInput
-            type="date"
-            label={t('toDate')}
-            value={experience.toDate}
-            onChange={handleOnChangeDate('toDate')}
-            style={styles.input}
-            t={t}
+            required
+            error={experienceError.some(ee => ee === 'fromDate') && t('common:thisFieldIsRequired')}
           />
           <CustomSwitch
             title={t('isCurrent')}
@@ -118,6 +147,20 @@ const CreateExperience = ({ navigation }) => {
             onPress={() => setExperience({ ...experience, isCurrent: !experience.isCurrent })}
             style={styles.switch}
             textStyle={{ color: COLORS.DARK_GREY }}
+          />
+          <CustomInput
+            type="date"
+            label={t('toDate')}
+            value={experience.toDate}
+            onChange={handleOnChangeDate('toDate')}
+            containerStyle={styles.input}
+            t={t}
+            placeholder={experience.isCurrent && t('common:today')}
+            disabled={experience.isCurrent}
+            error={!experience.isCurrent
+              && experienceError.some(ee => ee === 'toDate')
+              && t('common:thisFieldIsRequired')
+            }
           />
           <CustomButton onPress={handleSubmit} style={styles.button}>
             {t('common:save')}

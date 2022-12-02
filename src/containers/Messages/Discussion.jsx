@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, Fragment } from 'react';
 import {
   Text,
   View,
@@ -26,6 +26,7 @@ import CustomAvatar from 'components/Avatar/CustomAvatar';
 import MessageBubble from 'components/MessageBubble/MessageBubble';
 import Layout from 'components/Layout/Layout';
 import CustomRoundInput, { MAX_HEIGHT } from 'components/Input/CustomRoundInput';
+import NewMessageLine from 'components/MessageBubble/NewMessageLine';
 
 
 const styles = StyleSheet.create({
@@ -98,7 +99,7 @@ const styles = StyleSheet.create({
 
 const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
   const { t } = useTranslation('discussionPage');
-  const { findOne, getUser, getFileUrl } = useStrapi();
+  const { findOne, getUser, getFileUrl, updateUser } = useStrapi();
   const currentUser = getUser();
 
   const [loading, setLoading] = useState(true);
@@ -113,7 +114,11 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
 
   const handleBack = () => navigation.goBack();
 
-  const handleOpenProfile = () => navigation.navigate('CvPage', { userId: recipient.id });
+  const handleOpenProfile = () => {
+    if (currentUser.type === 'recruiter') {
+      navigation.navigate('CvPage', { userId: recipient.id });
+    }
+  };
 
   const sendNotificationPush = token => {
     return axios.post(Constants.manifest.extra.expoNotificationPushUrl, {
@@ -145,28 +150,26 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
   };
 
   const getMessageRoom = () => {
-    findOne('/messages/rooms', messageRoomId).then(res => {
-      setRecipient(res.users.find(u => u.id !== currentUser.id));
-      setMessages(res.messages.map(message => ({
-        id: message.id,
-        msg: message.content,
-        userId: message.user.id,
-        updatedAt: message.updatedAt,
-      })));
+    findOne('/messages/rooms', messageRoomId).then(messageRoom => {
+      setRecipient(messageRoom.users.find(u => u.id !== currentUser.id));
+      setMessages(messageRoom.messages);
       setLoading(false);
+      updateUser({ messageRooms: currentUser.messageRooms.map(_messageRoom =>
+        messageRoom.id === messageRoomId ? messageRoom : _messageRoom
+      ) });
     }).catch(() => alert('getMessageRoom error'));
   };
 
   const handleOnLayout = setter => e => setter(e.nativeEvent.layout.height);
 
-  const handleSocketUpdateMessages = message => {
-    const newMessage = {
-      id: message.id,
-      msg: message.message,
-      userId: message.user,
-      updatedAt: message.updatedAt,
-    };
+  const handleSocketUpdateMessages = newMessage => {
     setMessages(messages => [...messages, newMessage]);
+    if (newMessage.user.id !== currentUser.id) {
+      socket.emit('messages:new:read', {
+        messageId: newMessage.id,
+        userId: currentUser.id,
+      });
+    }
   };
 
   const handleSocketUpdateUserStatus = newUserConnectionInfo => {
@@ -268,18 +271,31 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
           <ScrollView
             ref={scrollViewRef}
             onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
-            style={{ padding: 10 }}
+            style={{ padding: 10, ...(Platform.OS === 'ios' ? { marginBottom: 80 } : {}) }}
           >
-            {messages.map(message => (
-              <MessageBubble
-                key={message.id}
-                message={message.msg}
-                isMe={message.userId === currentUser.id}
-                uri={message.userId === currentUser.id
-                  ? getFileUrl(currentUser.userInformation.avatar, 'avatar')
-                  : getFileUrl(recipient?.userInformation.avatar, 'avatar')
-                }
-              />
+            {messages.map((message, i) => (
+              <Fragment key={message.id}>
+                {(message.user.id !== currentUser.id
+                  && message.messageReads
+                  && !message.messageReads.length
+                  && (
+                    i === 0
+                    || !!messages[i - 1].messageReads?.length
+                    || messages[i - 1].user.id === currentUser.id
+                  )
+                )
+                && (
+                  <NewMessageLine t={t} />
+                )}
+                <MessageBubble
+                  message={message.content}
+                  isMe={message.user.id === currentUser.id}
+                  uri={message.user.id === currentUser.id
+                    ? getFileUrl(currentUser.userInformation.avatar, 'avatar')
+                    : getFileUrl(recipient?.userInformation.avatar, 'avatar')
+                  }
+                />
+              </Fragment>
             ))}
           </ScrollView>
         </View>

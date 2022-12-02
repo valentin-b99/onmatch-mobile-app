@@ -7,7 +7,7 @@ import COLORS from 'constants/colors';
 import CustomTouchableOpacity from 'components/TouchableOpacity/CustomTouchableOpacity';
 import inputStyles from '../inputStyles';
 
-const PasswordInput = ({ value, onChange, placeholder, handleFocus, handleBlur }) => {
+const PasswordInput = ({ value, onChange, placeholder, handleFocus, handleBlur, disabled }) => {
   const [obscures, setObscures] = useState(true);
 
   return (
@@ -21,6 +21,7 @@ const PasswordInput = ({ value, onChange, placeholder, handleFocus, handleBlur }
         onBlur={handleBlur}
         selectionColor={COLORS.BLUE_LIGHT}
         secureTextEntry={obscures}
+        disabled={disabled}
       />
       <CustomTouchableOpacity onPress={() => setObscures(!obscures)}>
         <MaterialCommunityIcons

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { View, StyleSheet, Image } from 'react-native';
+import { View, StyleSheet, Image, Platform } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AnySizeDragSortableView } from 'react-native-drag-sort';
 
@@ -28,7 +28,11 @@ const styles = StyleSheet.create({
   skillsWrapper: {
     marginTop: '24%',
     marginBottom: 30,
-    height: '50%',
+    height: WINDOW.height * 0.4,
+  },
+  skillsWrapperOpened: {
+    marginBottom: 0,
+    height: WINDOW.height * 0.197,
   },
   skills: {
     flexDirection: 'row',
@@ -58,6 +62,7 @@ const CreateCvSkills = ({ navigation }) => {
   const [userSkills, setUserSkills] = useState([]);
   const [userSkillEdition, setUserSkillEdition] = useState(null);
   const [userSkillLevelEdition, setUserSkillLevelEdition] = useState(null);
+  const [skillsDropdownOpen, setSkillsDropdownOpen] = useState(false);
 
   const sortableViewRef = useRef();
 
@@ -162,7 +167,12 @@ const CreateCvSkills = ({ navigation }) => {
       <View>
         <Header subtitle={t('subtitle')} helper={t('helper')} />
         <View onLayout={container.handleOnLayout}>
-          <View style={styles.skillsWrapper}>
+          <View
+            style={[
+              styles.skillsWrapper,
+              Platform.OS === 'android' && skillsDropdownOpen && styles.skillsWrapperOpened,
+            ]}
+          >
             {!userSkills.length && (
               <HelperText grey style={{ marginTop: 20 }}>{t('onSkillNeededAtLeast')}</HelperText>
             )}
@@ -239,6 +249,8 @@ const CreateCvSkills = ({ navigation }) => {
               items={pickerItems}
               onSelectItem={handleOnSelectSkill}
               searchable
+              dropDownDirection="TOP"
+              onOpenChange={setSkillsDropdownOpen}
             />
           </View>
           <CustomButton onPress={handleSubmit} invertColor disabled={!userSkills.length} style={{ marginTop: 20 }}>

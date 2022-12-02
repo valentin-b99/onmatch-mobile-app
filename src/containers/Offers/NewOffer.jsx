@@ -191,7 +191,10 @@ const NewOffer = ({ navigation }) => {
         educationsRequired: jobOffer.educationsRequired,
         experiencesRequired: jobOffer.experiencesRequired,
       },
-      jobSalary: jobOffer.jobSalary,
+      jobSalary: {
+        min: jobOffer.jobSalary[0],
+        max: jobOffer.jobSalary[1],
+      },
       jobOfferQuestions: jobOffer.jobOfferQuestions,
       jobContracts: jobOffer.jobContracts,
       jobPositionTakings: jobOffer.jobPositionTakings,

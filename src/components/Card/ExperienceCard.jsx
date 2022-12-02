@@ -20,9 +20,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: COLORS.BLACK,
   },
-  small: {
-    fontSize: 9,
-  },
 });
 
 /**
@@ -70,12 +67,6 @@ const ExperienceCard = ({
     >
       <Text style={styles.title}>
         {title}
-        {isCurrent && (
-          <Text style={styles.small}>
-            &nbsp;
-            {t('common:parenthesis', { text: t('actual') })}
-          </Text>
-        )}
       </Text>
       <Text ellipsizeMode="tail" style={styles.details}>
         {company}
@@ -87,10 +78,13 @@ const ExperienceCard = ({
         {t('common:address', { city, country })}
       </Text>
       <Text ellipsizeMode="tail" style={styles.details}>
-        {t('common:fromDateToDate', {
-          fromDate: moment(fromDate).format(t('common:dateFormat.shortDateOnly')),
-          toDate: moment(toDate).format(t('common:dateFormat.shortDateOnly')),
-        })}
+        {isCurrent
+          ? t('common:fromDateToToday', { fromDate: moment(fromDate).format(t('common:dateFormat.shortDateOnly')) })
+          : t('common:fromDateToDate', {
+            fromDate: moment(fromDate).format(t('common:dateFormat.shortDateOnly')),
+            toDate: moment(toDate).format(t('common:dateFormat.shortDateOnly')),
+          })
+        }
       </Text>
     </CustomCard>
   </View>

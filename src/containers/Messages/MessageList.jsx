@@ -75,7 +75,7 @@ const MessageList = ({ navigation }) => {
     socket.on('user:status:updated', handleSocketUpdateUserStatus);
 
     return () => socket.off('user:status:updated', handleSocketUpdateUserStatus);
-  }, [currentUser.messageRooms]);
+  }, []);
 
   // eslint-disable-next-line no-unused-vars
   const handleDeleteMessage = messageRoomId => async () => {
@@ -142,7 +142,7 @@ const MessageList = ({ navigation }) => {
             <View>
               {currentUser.messageRooms?.map(messageRoom => {
                 const lastMessage = messageRoom.messages.length
-              && messageRoom.messages[messageRoom.messages.length - 1];
+                  && messageRoom.messages[messageRoom.messages.length - 1];
 
                 const lastMessageReceiver = lastMessage.user;
                 const recipient = messageRoom.users.find(u => u.id !== currentUser.id);
@@ -158,7 +158,7 @@ const MessageList = ({ navigation }) => {
                     lastMessageContent={lastMessage.content}
                     lastMessageDate={lastMessage.createdAt  || messageRoom.createdAt}
                     lastMessageSentByYou={lastMessage && lastMessageReceiver.id === currentUser.id}
-                    // lastMessageUnread={!lastMessage.readedAt} TODO
+                    lastMessageUnread={!lastMessage.messageReads.length && lastMessageReceiver.id !== currentUser.id}
                     onPress={handleOpenMessage(messageRoom.id)}
                     onPressStartCall={handleStartCall(messageRoom.id, recipient)}
                     isJobSeeker={currentUser?.type === 'job_seeker'}

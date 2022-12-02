@@ -243,6 +243,7 @@ const Profile = ({ navigation }) => {
               lastMessageSentByYou={lastMessage.user.id === currentUser.id}
               lastMessageContent={lastMessage.content}
               lastMessageDate={lastMessage.createdAt}
+              lastMessageUnread={!lastMessage.messageReads.length && lastMessage.user.id !== currentUser.id}
               onPress={() => navigation.navigate('DiscussionPage', { messageRoomId: lastMessageRoom.id })}
             />
           ) : (
