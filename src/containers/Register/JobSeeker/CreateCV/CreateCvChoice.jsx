@@ -1,0 +1,68 @@
+import React from 'react';
+import { Text, View, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { useContainerDimensions } from 'hooks/container';
+
+import Layout from 'components/Layout/Layout';
+import Header from 'components/Header/Header';
+import CustomButton from 'components/Button/CustomButton';
+import TitleText from 'components/Text/TitleText';
+import HelperText from 'components/Text/HelperText';
+
+const styles = StyleSheet.create({
+  container: {
+    justifyContent: 'space-around',
+  },
+  content: {
+    marginTop: 40,
+    marginBottom: 40,
+  },
+});
+
+const CreateCvChoice = ({ navigation }) => {
+  const { t } = useTranslation('createCvChoicePage');
+  const container = useContainerDimensions();
+
+  const handleUploadCV = () => {
+    //TODO upload
+    alert('coming soon');
+  };
+
+  return (
+    <Layout
+      type="tiltedOval"
+      hideNavbar
+      small
+    >
+      <View style={[styles.container, { height: container.heightWithTopElements }]}>
+        <Header subtitle={t('subtitle')} margin />
+        <View>
+          <View style={styles.content}>
+            <TitleText>
+              {t('createCvForCandidate')}
+            </TitleText>
+            <HelperText>
+              {t('explanations')}
+            </HelperText>
+          </View>
+          <View>
+            <CustomButton onPress={handleUploadCV} style={{ marginBottom: 20 }} disabled>
+              <Text>
+                {t('uploadCv')}
+                <Text style={{ fontSize: 11 }}>
+                  {t('pdfMention')}
+                </Text>
+              </Text>
+            </CustomButton>
+            <CustomButton onPress={() => navigation.navigate('UserInformationPage')}>
+              {t('createCv')}
+            </CustomButton>
+          </View>
+        </View>
+      </View>
+    </Layout>
+  );
+};
+
+export default CreateCvChoice;

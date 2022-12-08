@@ -1,0 +1,82 @@
+import React from 'react';
+import { Text, View, StyleSheet, ScrollView } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import COLORS from 'constants/colors';
+import WINDOW from 'constants/window';
+
+import { useContainerDimensions } from 'hooks/container';
+
+import Header from 'components/Header/Header';
+import Layout from 'components/Layout/Layout';
+import CustomButton from 'components/Button/CustomButton';
+
+const PreEntretien = ({ navigation, route: { params: { offerId, companyName, title } } }) => {
+  const { t } = useTranslation('preInterviewPage');
+  const container = useContainerDimensions();
+
+  const handleBack = () => navigation.goBack();
+
+  const styles = StyleSheet.create({
+    container: {
+      marginTop: WINDOW.height * 0.15,
+    },
+    title: {
+      fontStyle: 'normal',
+      fontWeight: 'bold',
+      fontSize: 24,
+      lineHeight: 36,
+      color: COLORS.DARK_GREY,
+    },
+    content: {
+      fontWeight: '600',
+      fontSize: 14,
+      lineHeight: 21,
+      color: COLORS.DARK_GREY,
+    },
+    skip : {
+      fontStyle: 'normal',
+      fontWeight: '500',
+      fontSize: 14,
+      lineHeight: 21,
+      color: COLORS.BLUE,
+      marginTop: 20,
+    },
+    button : {
+      width: 251,
+    },
+  });
+
+
+  const handleStartInterview = () => {
+    navigation.navigate('OfferPage', { id: offerId });
+  };
+
+  return (
+    <Layout backButton type="wave" small>
+      <Header subtitle={t('preInterView')} />
+      <ScrollView style={[styles.container, { height: container.heightFull }]} onLayout={container.handleOnLayout}>
+        <View>
+          <Text style={styles.title}>
+            {t('preInterViewVideo')}
+          </Text>
+        </View>
+        <View style={{ marginTop: 42 }}>
+          <Text style={styles.content}>
+            {t('offerLiked', { companyName: companyName, title: title })}
+          </Text>
+        </View>
+        <View style={{ marginTop: 32, alignItems: 'center' }}>
+          <CustomButton onPress={handleStartInterview} style={styles.button} >
+            {t('begin')}
+          </CustomButton>
+          <Text style={styles.skip} onPress={handleBack}>
+            {t('skipPreInterview')}
+          </Text>
+        </View>
+      </ScrollView>
+    </Layout>
+  );
+};
+
+export default PreEntretien;
