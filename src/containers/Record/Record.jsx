@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { StyleSheet, View, Text, TouchableOpacity } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity, Alert } from 'react-native';
 import { Camera } from 'expo-camera';
 import { Video } from 'expo-av';
 import { Icon } from 'react-native-elements';
@@ -186,7 +186,7 @@ const Record = ({ route: { params: { step, question, jobSeekerApplicationId } },
       }
     } catch (e) {
       console.error(e);
-      alert('An error occured');
+      Alert.alert(t('error.send.title'), t('error.send.message'));
     }
   };
 

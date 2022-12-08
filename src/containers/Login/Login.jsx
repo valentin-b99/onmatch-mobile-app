@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Alert } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useContainerDimensions } from 'hooks/container';
@@ -37,8 +37,7 @@ const Login = ({ navigation }) => {
       if (e.error?.name === 'ApplicationError' && e.error?.message === 'Your account email is not confirmed') {
         navigation.navigate('ConfirmEmailPage', { email });
       } else {
-        console.error(e); // TODO sentry
-        alert('An error occured!'); // TODO translate
+        Alert.alert(t('error.login.title'), t('error.login.message'));
       }
     }
   };

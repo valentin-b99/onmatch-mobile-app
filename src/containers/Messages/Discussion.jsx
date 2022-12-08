@@ -8,6 +8,7 @@ import {
   KeyboardAvoidingView,
   Keyboard,
   Platform,
+  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Entypo, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -157,7 +158,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
       updateUser({ messageRooms: currentUser.messageRooms.map(_messageRoom =>
         messageRoom.id === messageRoomId ? messageRoom : _messageRoom
       ) });
-    }).catch(() => alert('getMessageRoom error'));
+    }).catch(() => Alert.alert(t('error.messageRoom.title'), t('error.messageRoom.message')));
   };
 
   const handleOnLayout = setter => e => setter(e.nativeEvent.layout.height);

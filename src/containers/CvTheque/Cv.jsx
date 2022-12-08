@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import { Text, View, StyleSheet, Alert } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import 'react-native-get-random-values';
 import { v4 as uuidv4 } from 'uuid';
@@ -120,7 +120,7 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
       setCvInformations(result);
       setLoading(false);
     } catch (e) {
-      console.error(e);
+      Alert.alert(t('error.getInfoCv.title'), t('error.getInfoCv.message'));
     }
   };
 
@@ -151,7 +151,7 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
         navigation.navigate('DiscussionPage', { messageRoomId: messageRoom.id });
       });
     } catch (e) {
-      alert('Error while creating a message room');
+      Alert.alert(t('error.messageRoom.title'), t('error.messageRoom.message'));
     }
   };
 
@@ -164,7 +164,7 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
       );
       navigation.navigate('HomePage');
     } catch (e) {
-      alert('Error while refusing');
+      Alert.alert(t('error.refuse.title'), t('error.refuse.message'));
     }
   };
 

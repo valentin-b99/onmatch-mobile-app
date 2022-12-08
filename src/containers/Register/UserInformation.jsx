@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Alert } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import * as ImagePicker from 'expo-image-picker';
 import moment from 'moment';
@@ -152,6 +152,7 @@ const UserInformation = ({ navigation }) => {
       }
     } catch (e) {
       console.error(e);
+      Alert.alert(t('error.patchUser.title'), t('error.patchUser.message'));
     }
     setLoading(false);
   };

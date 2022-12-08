@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import { Text, View, StyleSheet, Alert } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
@@ -62,7 +62,7 @@ const Register = ({ navigation }) => {
     await register({ email, password, type: isRecruiter ? 'recruiter' : 'job_seeker' })
       .catch(e => {
         console.error(e); // TODO sentry
-        alert('An error occured!'); // TODO translate
+        Alert.alert(t('error.submit.title'), t('error.submit.message'));
       });
     navigation.navigate('ConfirmEmailPage', { email });
   };

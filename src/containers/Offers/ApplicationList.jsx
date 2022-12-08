@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Text, View, StyleSheet, RefreshControl } from 'react-native';
+import { Text, View, StyleSheet, RefreshControl, Alert } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
@@ -44,7 +44,7 @@ const ApplicationList = ({ navigation }) => {
       return find('/job-seekers/job-offers/applications', { search });
     } catch (e) {
       console.error(e);
-      alert('An error occured');
+      Alert.alert(t('error.getApplications.title'), t('error.getApplications.message'));
     }
   };
 
@@ -53,7 +53,7 @@ const ApplicationList = ({ navigation }) => {
       return find('/recruiters/job-offers', { search });
     } catch (e) {
       console.error(e);
-      alert('An error occured');
+      Alert.alert(t('error.getJobOffers.title'), t('error.getJobOffers.message'));
     }
   };
 
@@ -62,7 +62,7 @@ const ApplicationList = ({ navigation }) => {
       return await del('/job-seekers/job-offers/applications', id);
     } catch (e) {
       console.error(e);
-      alert('An error occured');
+      Alert.alert(t('error.deleteApplication.title'), t('error.deleteApplication.message'));
     }
   };
 
@@ -71,7 +71,7 @@ const ApplicationList = ({ navigation }) => {
       return await del('/recruiters/job-offers', id);
     } catch (e) {
       console.error(e);
-      alert('An error occured');
+      Alert.alert(t('error.deleteOffer.title'), t('error.deleteOffer.message'));
     }
   };
 

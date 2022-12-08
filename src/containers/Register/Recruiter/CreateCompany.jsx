@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import * as ImagePicker from 'expo-image-picker';
 
@@ -105,6 +105,7 @@ const CreateCompany = ({ navigation }) => {
       navigation.navigate('HomePage');
     } catch (e) {
       console.error(e);
+      Alert.alert(t('error.submit.title'), t('error.submit.message'));
     }
     setLoading(false);
   };

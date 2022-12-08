@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, StyleSheet, Text, Animated, PanResponder, Platform, AppState } from 'react-native';
+import { View, StyleSheet, Text, Animated, PanResponder, Platform, AppState, Alert } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import { FontAwesome, Fontisto } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -248,7 +248,7 @@ const Home = ({ navigation }) => {
         }
       } catch (e) {
         console.error(e); // TODO sentry
-        alert('An error occured!'); // TODO translate
+        Alert.alert(t('error.getOffers.title'), t('error.getOffers.message'));
       }
     } else {
       if (!currentUser.recruiterCompany) {
@@ -261,7 +261,7 @@ const Home = ({ navigation }) => {
         }
       } catch (e) {
         console.error(e); // TODO sentry
-        alert('An error occured!'); // TODO translate
+        Alert.alert(t('error.getJobSeekers.title'), t('error.getJobSeekers.message'));
       }
     }
   };
@@ -298,7 +298,6 @@ const Home = ({ navigation }) => {
         await create('/users/notification-tokens', { token: expoToken });
       } catch (e) {
         console.error(e); // TODO sentry
-        alert('An error occured!'); // TODO translate
       }
     }
   };
@@ -317,7 +316,6 @@ const Home = ({ navigation }) => {
         finalStatus = status;
       }
       if (finalStatus !== 'granted') {
-        alert('Failed to get push token for push notification!');
         return;
       }
       token = (await Notifications.getExpoPushTokenAsync()).data;
@@ -358,7 +356,7 @@ const Home = ({ navigation }) => {
         removeTopCard();
       } catch (e) {
         console.error(e);
-        alert('Error with dislike');
+        Alert.alert(t('error.dislike.title'), t('error.dislike.message'));
       }
     } else {
       try {
@@ -379,7 +377,7 @@ const Home = ({ navigation }) => {
         removeTopCard();
       } catch (e) {
         console.error(e);
-        alert('Error with like');
+        Alert.alert(t('error.like.title'), t('error.like.message'));
       }
     }
   };
@@ -405,7 +403,7 @@ const Home = ({ navigation }) => {
       removeTopCard();
     } catch (e) {
       console.error(e);
-      alert('Error with superlike');
+      Alert.alert(t('error.superLike.title'), t('error.superLike.message'));
     }
 
     removeTopCard();
