@@ -23,6 +23,7 @@
       }
     },
     "production": {
+      "distribution": "internal",
       "env": {
         "I18N_DEBUG": "false",
         "API_URL": "https://api.onmatch.fr/",

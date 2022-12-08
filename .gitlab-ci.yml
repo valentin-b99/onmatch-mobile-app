@@ -81,7 +81,7 @@ build-apk:
       elif [ -n "${PROFILE_NAME}" ]; then
         EAS_NO_VCS=1 npx eas-cli build --platform android --non-interactive --profile ${PROFILE_NAME}
       else
-        EAS_NO_VCS=1 npx eas-cli build --platform android --non-interactive --profile development
+        EAS_NO_VCS=1 npx eas-cli build --platform android --non-interactive --profile preview
       fi
   rules:
     - if: '$CI_COMMIT_REF_NAME == "master"'
