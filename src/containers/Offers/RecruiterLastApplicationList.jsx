@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Text, View, StyleSheet, RefreshControl } from 'react-native';
+import { Text, View, StyleSheet, RefreshControl, Alert } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import COLORS from 'constants/colors';
@@ -44,7 +44,7 @@ const RecruiterLastApplicationList = ({ navigation }) => {
       return find('/recruiters/job-offers/all/applications', { search });
     } catch (e) {
       console.error(e);
-      alert('An error occured');
+      Alert.alert(t('error.getApplications.title'), t('error.getApplications.message'));
     }
   };
 

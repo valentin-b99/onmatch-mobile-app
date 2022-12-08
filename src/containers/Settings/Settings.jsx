@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, StyleSheet, View, TouchableOpacity } from 'react-native';
+import { Text, StyleSheet, View, TouchableOpacity, Alert } from 'react-native';
 
 import COLORS from 'constants/colors';
 
@@ -46,7 +46,7 @@ const Settings = () => {
       await logout();
     } catch(e) {
       console.error(e); // TODO sentry
-      alert('An error occured!'); // TODO translate
+      Alert.alert(t('error.logout.title'), t('error.logout.message'));
     }
   };
 

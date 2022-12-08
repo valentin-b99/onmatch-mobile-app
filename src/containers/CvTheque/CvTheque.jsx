@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { RefreshControl, StyleSheet, Text, View, Alert } from 'react-native';
 
 import COLORS from 'constants/colors';
 
@@ -49,7 +49,7 @@ const CvTheque = ({ navigation }) => {
       setCvInformations(result);
     } catch (e) {
       console.error(e);
-      alert('An error occured');
+      Alert.alert(t('error.getCvs.title'), t('error.getCvs.message'));
     }
   };
 

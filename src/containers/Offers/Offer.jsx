@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Text, View, StyleSheet, Image } from 'react-native';
+import { Text, View, StyleSheet, Image, Alert } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
@@ -135,7 +135,7 @@ const Offer = ({ navigation, route: { params: { id, preview } } }) => {
       setLoading(false);
     } catch (e) {
       console.error(e);
-      alert('An error occured');
+      Alert.alert(t('error.getOneApplication.title'), t('error.getOneApplication.message'));
     }
   };
 
@@ -147,7 +147,7 @@ const Offer = ({ navigation, route: { params: { id, preview } } }) => {
       setLoading(false);
     } catch (e) {
       console.error(e);
-      alert('An error occured');
+      Alert.alert(t('error.getOneOffer.title'), t('error.getOneOffer.message'));
     }
   };
 

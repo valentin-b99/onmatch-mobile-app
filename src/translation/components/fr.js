@@ -172,6 +172,12 @@ export default {
     subtitle: 'Bon retour',
     forgotPassword: 'Mot de passe oublié ?',
     noAccount: 'Je n\'ai pas de compte',
+    error: {
+      login: {
+        title: 'Connexion impossible',
+        message: 'Email ou mot de passe incorrect',
+      },
+    },
   },
   forgotPasswordPage: {
     subtitle: 'Mot de passe oublié',
@@ -180,6 +186,12 @@ export default {
     explanations: 'Veuillez indiquer l\'adresse e-mail utilisée pour vous connecter. Si nous trouvons un compte associé, nous vous enverrons des instructions pour réinitialiser votre mot de passe.',
     submit: 'Envoyer la demande',
     backToLogin: 'Retourner à la connexion',
+    error: {
+      submit: {
+        title: 'Oops,',
+        message: 'L\'envoi de mail a échoué',
+      },
+    },
   },
   registerPage: {
     subtitle: 'Bienvenue',
@@ -190,6 +202,12 @@ export default {
       3: ' d\'OnMatch.',
     },
     haveAccount: 'J\'ai déjà un compte',
+    error: {
+      submit: {
+        title: 'Oops,',
+        message: 'Inscription impossible',
+      },
+    },
   },
   termOfUsePage: {
     helper: 'Nos conditions générales d\'utilisation',
@@ -363,6 +381,12 @@ export default {
     confirmationTokenPlaceholder: '042042',
     noReceivedEmail: 'Vous n\'avez pas reçu notre email de vérification ?',
     continue: 'Valider mon code de confirmation',
+    error: {
+      handleConfirm: {
+        title: 'Oops,',
+        message: 'Confirmation de mail impossible',
+      },
+    },
   },
   createCvChoicePage: {
     subtitle: 'Créer un CV',
@@ -403,6 +427,12 @@ export default {
       phoneNumber: '+33 6 07 08 09 10',
       title: 'Quel est votre profession',
       description: 'Dites-nous en plus sur vous',
+    },
+    error: {
+      patchUser: {
+        title: 'Oops,',
+        message: 'Impossible de modifier vos informations',
+      },
     },
   },
   educationsListPage: {
@@ -504,6 +534,28 @@ export default {
       experiences: 'Expériences:',
       applyToOffer: 'À postulé à l\'offre',
     },
+    error: {
+      getOffers: {
+        title: 'Oops,',
+        message: 'Impossible de charger les dernières offres d\'emploi',
+      },
+      getJobSeekers: {
+        title: 'Oops,',
+        message: 'Impossible de charger les chercheurs d\'emploi',
+      },
+      dislike: {
+        title: 'Oops,',
+        message: 'Dislike impossible',
+      },
+      like: {
+        title: 'Oops,',
+        message: 'Like impossible',
+      },
+      superLike: {
+        title: 'Oops,',
+        message: 'Favoris impossible',
+      },
+    },
   },
   messageListPage: {
     noMessageAvailable: 'Aucun message disponible',
@@ -517,8 +569,32 @@ export default {
     active: 'Actif',
     activeSince: 'Actif {{ date }}',
     newMessages: 'Nouveaux messages',
+    error: {
+      messageRoom: {
+        title: 'Oops,',
+        message: 'Impossible de charger les messages',
+      },
+    },
   },
   applicationListPage: {
+    error: {
+      getApplications: {
+        title: 'Oops,',
+        message: 'Impossible de charger les dernieres offres d\'emploi que vous avez aimé',
+      },
+      getJobOffers: {
+        title: 'Oops,',
+        message: 'Impossible de charger vos offres d\'emploi',
+      },
+      deleteApplication: {
+        title: 'Oops,',
+        message: 'Impossible de supprimer cette offre d\'emploi',
+      },
+      deleteOffer: {
+        title: 'Oops,',
+        message: 'Impossible de supprimer cette offre d\'emploi',
+      },
+    },
     noJobOffer: 'Aucune offre d\'emploi',
     noJobApplication: 'Aucune candidature',
     titleJobSeeker: 'Mes candidatures',
@@ -531,6 +607,16 @@ export default {
     recruiterSearchPlaceholder: 'Rechercher une offre d\'emplois',
   },
   offerPage: {
+    error: {
+      getOneApplication: {
+        title: 'Oops,',
+        message: 'Impossible de charger cette offre d\'emploi',
+      },
+      getOneOffer: {
+        title: 'Oops,',
+        message: 'Impossible de charger cette offre d\'emploi',
+      },
+    },
     jobDescription: 'Description du poste',
     jobDetails: 'Détails du poste',
     jobSkills: 'Compétences',
@@ -574,6 +660,12 @@ export default {
     distance: 'Distance:',
     experienceYears: 'Année d\'expérience professionelle',
     showResult: 'Afficher les résultats',
+    error: {
+      getCvs: {
+        title: 'Oops,',
+        message: 'Impossible de charger les CV',
+      },
+    },
   },
   profilePage: {
     welcomeOnYourProfile: 'Bienvenue sur ton profil !',
@@ -600,6 +692,12 @@ export default {
     titleNoAnswer: 'Cet utilisateur n\'a pas encore répondu à la question: \"{{ question }}\"',
     textNoAnswer: 'L\'utilisateur peut effectué son pré-entretien quand il le désire. Il est donc possible que ce candidat soit en préparation pour répondre à cette question. D\'autres questions sont peut être déjà visionnable.',
     goCheck: 'Allez jeter un coup d\'oeil!',
+    error: {
+      send: {
+        title: 'Oops,',
+        message: 'Envoi impossible',
+      },
+    },
   },
   newOfferPage: {
     subtitle: 'Offre d\'emploi',
@@ -648,6 +746,20 @@ export default {
       company: 'Entreprise',
       description: 'Description',
     },
+    error: {
+      getInfoCv: {
+        title: 'Oops,',
+        message: 'Impossible de charger les informations du CV',
+      },
+      messageRoom: {
+        title: 'Oops,',
+        message: 'Impossible de charger les messages',
+      },
+      refuse: {
+        title: 'Oops,',
+        message: 'Impossible de refuser le CV. Veuillez réessayer plus tard.',
+      },
+    },
   },
   createCompanyPage: {
     subtitle: 'Votre une entreprise',
@@ -659,6 +771,12 @@ export default {
       name: 'Thales',
       city: 'Marseille (13)',
       country: 'France',
+    },
+    error: {
+      submit: {
+        title: 'Oops,',
+        message: 'Impossible de créer une entreprise. Veuillez réessayer plus tard.',
+      },
     },
   },
   preInterviewPage: {
@@ -675,6 +793,12 @@ export default {
     email: 'Email',
     helpAndSupport: 'Aide et support',
     disconnect: 'Se déconnecter',
+    error: {
+      logout: {
+        title: 'Oops,',
+        message: 'Déconnexion impossible.',
+      },
+    },
   },
   experienceDurations: {
     lessThanOneYear: 'Moins d\'un an',
@@ -705,5 +829,11 @@ export default {
     title: 'Vos dernières candidatures en attentes',
     searchPlaceholder: 'Rechercher une candidature',
     noJobOfferApplication: 'Aucune candidature',
+    error: {
+      getApplications: {
+        title: 'Oops,',
+        message: 'Impossible de charger les derniers chercheurs d\'emploi que vous avez aimé.',
+      },
+    },
   },
 };
