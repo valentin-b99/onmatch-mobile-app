@@ -484,13 +484,6 @@ const Home = ({ navigation }) => {
     if (currentUser?.type === 'job_seeker') {
       handleStartIncomingCall();
     }
-
-    const messageRooms = await find('/messages/rooms');
-    messageRooms.forEach(room => {
-      socket.emit('messages:join', {
-        roomId: room.id,
-      });
-    });
   }, []);
 
   if (!currentUser) return null;
