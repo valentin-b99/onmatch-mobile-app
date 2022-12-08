@@ -156,7 +156,7 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
       setMessages(messageRoom.messages);
       setLoading(false);
       updateUser({ messageRooms: currentUser.messageRooms.map(_messageRoom =>
-        messageRoom.id === messageRoomId ? messageRoom : _messageRoom
+        _messageRoom.id === messageRoomId ? messageRoom : _messageRoom
       ) });
     }).catch(() => Alert.alert(t('error.messageRoom.title'), t('error.messageRoom.message')));
   };
