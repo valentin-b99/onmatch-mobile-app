@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
 const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
   const { t } = useTranslation('applicationListPage');
   const container = useContainerDimensions();
-  const { findOne, getFileUrl, getUser } = useStrapi();
+  const { findOne, find, getFileUrl, getUser } = useStrapi();
 
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -50,10 +50,10 @@ const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
 
   const getAllApplications = async () => {
     setLoading(true);
-    await findOne('/recruiters/job-offers', id)
+    await findOne('/recruiters/job-offers', id, { search })
       .then(setJobOffer)
       .catch(console.error);
-    await findOne(`/recruiters/job-offers/${id}/applications`)
+    await find(`/recruiters/job-offers/${id}/applications`, { search })
       .then(setJobSeekerApplications)
       .catch(console.error);
     setLoading(false);
