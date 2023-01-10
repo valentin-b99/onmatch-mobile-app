@@ -55,10 +55,13 @@ const ForgotPasswordCode = ({ navigation }) => {
             {t('explanations')}
           </HelperText>
           <CustomInput
+            type="numeric"
             placeholder={t('placeholder.code')}
             style={{ marginBottom: 70 }}
             label={t('code')}
             onChange={handleChange(setCode)}
+            required
+            t={t}
           />
           <View>
             <CustomButton onPress={handleSubmit}>
