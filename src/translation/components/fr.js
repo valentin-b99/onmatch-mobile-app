@@ -182,7 +182,7 @@ export default {
   forgotPasswordPage: {
     subtitle: 'Mot de passe oublié',
     forgotPassword: '$t(loginPage:forgotPassword)',
-    resetPassword: 'Reinitialiser votre mot de passe.',
+    resetPassword: 'Réinitialisez votre mot de passe.',
     explanations: 'Veuillez indiquer l\'adresse e-mail utilisée pour vous connecter. Si nous trouvons un compte associé, nous vous enverrons des instructions pour réinitialiser votre mot de passe.',
     submit: 'Envoyer la demande',
     backToLogin: 'Retourner à la connexion',
@@ -190,6 +190,34 @@ export default {
       submit: {
         title: 'Oops,',
         message: 'L\'envoi de mail a échoué',
+      },
+    },
+  },
+  forgotPasswordCodePage: {
+    subtitle: 'Mot de passe oublié',
+    forgotPassword: 'Réinitialisation de votre mot de passe.',
+    enterCode: 'Entrez le code envoyé par mail.',
+    explanations: 'Nous vous avons envoyé un code de réinitialisation de mot de passe à l\'adresse {{ email }}. Entrez le afin de réinitialiser votre mot de passe.',
+    backToLogin: 'Retourner à la connexion',
+    placeholder: {
+      code: '036719',
+    },
+    code: 'Code',
+  },
+  forgotPasswordNewPasswordPage: {
+    subtitle: 'Mot de passe oublié',
+    forgotPassword: 'Réinitialisation de votre mot de passe.',
+    newPassword: 'Entrez votre nouveau mot de passe.',
+    explanations: 'Entrez votre mot de passe dans le premier champ, puis re-entrez le dans le second champ.',
+    backToLogin: 'Retourner à la connexion',
+    placeholder: {
+      passwordConfirmation: '************',
+    },
+    passwordConfirmation: 'Confirmation du mot de passe',
+    error: {
+      submit: {
+        title: 'Oops,',
+        message: 'La réinitialisation de votre mot de passe a échoué',
       },
     },
   },

@@ -8,7 +8,9 @@ import { useStrapi } from 'hooks/strapi';
 
 import Welcome from 'containers/Welcome/Welcome';
 import Login from 'containers/Login/Login';
-import ForgotPassword from 'containers/Login/ForgotPassword';
+import ForgotPassword from 'containers/Login/ForgotPassword/ForgotPassword';
+import ForgotPasswordCode from 'containers/Login/ForgotPassword/ForgotPasswordCode';
+import ForgotPasswordNewPassword from 'containers/Login/ForgotPassword/ForgotPasswordNewPassword';
 import Register from 'containers/Register/Register';
 import TermsOfUse from 'containers/Register/TermsOfUse';
 import ConfirmEmail from 'containers/Register/ConfirmEmail';
@@ -71,7 +73,11 @@ const Navigation = () => {
             <Stack.Screen name="WelcomePage" component={Welcome} />
 
             <Stack.Screen name="LoginPage" component={Login} />
+
             <Stack.Screen name="ForgotPasswordPage" component={ForgotPassword} />
+            <Stack.Screen name="ForgotPasswordCodePage" component={ForgotPasswordCode} />
+            <Stack.Screen name="ForgotPasswordNewPasswordPage" component={ForgotPasswordNewPassword} />
+
             <Stack.Screen name="RegisterPage" component={Register} />
             <Stack.Screen name="ConfirmEmailPage" component={ConfirmEmail} initialParams={{ email: null }} />
           </>

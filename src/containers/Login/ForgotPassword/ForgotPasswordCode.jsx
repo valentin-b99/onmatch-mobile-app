@@ -25,26 +25,15 @@ const styles = StyleSheet.create({
   },
 });
 
-const ForgotPassword = ({ navigation }) => {
-  const { t } = useTranslation('forgotPasswordPage');
+const ForgotPasswordCode = ({ navigation }) => {
+  const { t } = useTranslation('forgotPasswordCodePage');
   const container = useContainerDimensions();
-  const { forgotPassword } = useStrapi();
 
-  const [loading, setLoading] = useState(false);
-  const [email, setEmail] = useState('');
+  const [code, setCode] = useState('');
 
   const handleChange = method => ({ nativeEvent: { text } }) => method(text);
 
-  const handleSubmit = async () => {
-    setLoading(true);
-    try {
-      await forgotPassword({ email });
-    } catch(e) {
-      console.error(e); // TODO sentry
-      Alert.alert(t('error.submit.title'), t('error.submit.message')); // TODO translate
-    }
-    setLoading(false);
-  };
+  const handleSubmit = async () => navigation.navigate('ForgotPasswordNewPasswordPage', { code });
 
   return (
     <Layout
@@ -52,7 +41,6 @@ const ForgotPassword = ({ navigation }) => {
       hideNavbar
       backButton
       small
-      loading={loading}
     >
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
         <Header subtitle={t('subtitle')} margin />
@@ -67,14 +55,10 @@ const ForgotPassword = ({ navigation }) => {
             {t('explanations')}
           </HelperText>
           <CustomInput
-            placeholder={t('common:placeholder.email')}
+            placeholder={t('placeholder.code')}
             style={{ marginBottom: 70 }}
-            label={t('common:email')}
-            onChange={handleChange(setEmail)}
-            autoCapitalize="none"
-            autoCompleteType="password"
-            textContentType="password"
-            keyboardType="default"
+            label={t('code')}
+            onChange={handleChange(setCode)}
           />
           <View>
             <CustomButton onPress={handleSubmit}>
@@ -90,4 +74,4 @@ const ForgotPassword = ({ navigation }) => {
   );
 };
 
-export default ForgotPassword;
+export default ForgotPasswordCode;
