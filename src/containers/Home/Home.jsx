@@ -191,13 +191,6 @@ const Home = ({ navigation }) => {
   useEffect(async () => {
     await handleUpdateMessageUnRead();
 
-    const messageRooms = await find('/messages/rooms');
-    for (const messageRoom of messageRooms) {
-      await socket.emit('messages:join', {
-        roomId: messageRoom.id,
-      });
-    }
-
     const handleAppStateChange = appState => {
       if (appState === 'active') {
         socket.emit('set:user:status:connected');
@@ -212,6 +205,16 @@ const Home = ({ navigation }) => {
 
     return () => appState && appState.remove();
   }, []);
+
+  useEffect(async () => {
+
+    const messageRooms = await find('/messages/rooms');
+    for (const messageRoom of messageRooms) {
+      await socket.emit('messages:join', {
+        roomId: messageRoom.id,
+      });
+    }
+  }, [currentUser]);
 
   useEffect(() => {
     socket.on('messages:new', newMessage => {

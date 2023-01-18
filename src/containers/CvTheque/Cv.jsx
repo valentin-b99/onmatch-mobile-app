@@ -9,6 +9,7 @@ import COLORS from 'constants/colors';
 import WINDOW from 'constants/window';
 
 import { useStrapi } from 'hooks/strapi';
+import { socket } from 'utils/socket';
 
 import Layout from 'components/Layout/Layout';
 import TitleText from 'components/Text/TitleText';
@@ -147,7 +148,10 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
       await create('/messages/rooms', {
         uuid: uuidv4(),
         users: [userId],
-      }).then(messageRoom => {
+      }).then(async messageRoom => {
+        await socket.emit('messages:join', {
+          roomId: messageRoom.id,
+        });
         navigation.navigate('DiscussionPage', { messageRoomId: messageRoom.id });
       });
     } catch (e) {
