@@ -25,20 +25,22 @@ const styles = StyleSheet.create({
   },
 });
 
-const ForgotPassword = ({ navigation }) => {
-  const { t } = useTranslation('forgotPasswordPage');
+const ForgotPasswordNewPassword = ({ navigation, route: { params: { code } } }) => {
+  const { t } = useTranslation('forgotPasswordNewPasswordPage');
   const container = useContainerDimensions();
-  const { forgotPassword } = useStrapi();
+  const { resetPassword } = useStrapi();
 
   const [loading, setLoading] = useState(false);
-  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [passwordConfirmation, setPasswordConfirmation] = useState('');
 
   const handleChange = method => ({ nativeEvent: { text } }) => method(text);
 
   const handleSubmit = async () => {
     setLoading(true);
     try {
-      await forgotPassword({ email });
+      await resetPassword({ code, password, passwordConfirmation });
+      navigation.navigate('HomePage');
     } catch(e) {
       console.error(e); // TODO sentry
       Alert.alert(t('error.submit.title'), t('error.submit.message')); // TODO translate
@@ -61,16 +63,26 @@ const ForgotPassword = ({ navigation }) => {
             {t('forgotPassword')}
           </TitleText>
           <TitleText style={styles.title}>
-            {t('resetPassword')}
+            {t('newPassword')}
           </TitleText>
           <HelperText style={styles.helper}>
             {t('explanations')}
           </HelperText>
           <CustomInput
-            placeholder={t('common:placeholder.email')}
+            placeholder={t('common:placeholder.password')}
+            style={{ marginBottom: 15 }}
+            label={t('common:password')}
+            onChange={handleChange(setPassword)}
+            autoCapitalize="none"
+            autoCompleteType="password"
+            textContentType="password"
+            keyboardType="default"
+          />
+          <CustomInput
+            placeholder={t('placeholder.passwordConfirmation')}
             style={{ marginBottom: 70 }}
-            label={t('common:email')}
-            onChange={handleChange(setEmail)}
+            label={t('passwordConfirmation')}
+            onChange={handleChange(setPasswordConfirmation)}
             autoCapitalize="none"
             autoCompleteType="password"
             textContentType="password"
@@ -90,4 +102,4 @@ const ForgotPassword = ({ navigation }) => {
   );
 };
 
-export default ForgotPassword;
+export default ForgotPasswordNewPassword;
