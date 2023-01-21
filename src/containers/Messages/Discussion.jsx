@@ -155,9 +155,11 @@ const Discussion = ({ navigation, route: { params: { messageRoomId } } }) => {
       setRecipient(messageRoom.users.find(u => u.id !== currentUser.id));
       setMessages(messageRoom.messages);
       setLoading(false);
-      updateUser({ messageRooms: currentUser.messageRooms.map(_messageRoom =>
-        _messageRoom.id === messageRoomId ? messageRoom : _messageRoom
-      ) });
+      if (currentUser.messageRooms) {
+        updateUser({ messageRooms: currentUser.messageRooms.map(_messageRoom =>
+          _messageRoom.id === messageRoomId ? messageRoom : _messageRoom
+        ) });
+      }
     }).catch(() => Alert.alert(t('error.messageRoom.title'), t('error.messageRoom.message')));
   };
 
