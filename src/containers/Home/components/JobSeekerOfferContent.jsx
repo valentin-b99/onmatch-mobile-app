@@ -227,8 +227,8 @@ const JobSeekerOfferContent = ({ data }) => {
               </Text>
               <Label>
                 {t('common:salary', {
-                  min: abbreviateNumber(data.jobSalary.min),
-                  max: abbreviateNumber(data.jobSalary.max),
+                  min: abbreviateNumber(data.jobSalary?.min),
+                  max: abbreviateNumber(data.jobSalary?.max),
                 })}
               </Label>
             </View>
