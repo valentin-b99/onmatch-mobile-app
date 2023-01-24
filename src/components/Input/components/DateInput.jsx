@@ -20,7 +20,7 @@ const DateInput = ({ value, onChange, t, defaultDate, placeholder, disabled }) =
       <CustomTouchableOpacity onPress={() => setOpen(true)} disabled={disabled}>
         <Text
           style={[
-            { fontWeight: '500' },
+            { fontWeight: '500', color: COLORS.BLACK },
             !value && { color: COLORS.GREY_MIDDLE },
             disabled && { color: COLORS.GREY_LIGHT_SHADE },
           ]}
