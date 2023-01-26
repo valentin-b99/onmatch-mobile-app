@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import COLORS from 'constants/colors';
 
@@ -84,39 +84,41 @@ const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
             onChangeText={setSearch}
             style={styles.searchBar}
           />
-          {jobSeekerApplications?.map(value => (
-            <CVCard
-              key={value.user.userInformation.id}
-              firstName={value.user.userInformation.firstName}
-              lastName={value.user.userInformation.lastName}
-              avatar={value.user.userInformation.avatar}
-              title={value.user.userInformation.title}
-              skills={value.user.userSkills.map(us => us.skill)}
-              status={value.status}
-              onPress={() => navigation.navigate('CvPage', {
-                userId: value.user.id,
-                jobOfferId: id,
-              })}
-              longPressBottomModalProps={{
-                title: t('bottomModalTitle'),
-                buttons: [
-                  {
-                    key: 'delete',
-                    text: t('bottomModalDeleteButton'),
-                    squared: true,
-                    onPress: () => null, // TODO
-                  },
-                  {
-                    key: 'delete-and-report',
-                    text: t('bottomModalDeleteAndReportButton'),
-                    squared: true,
-                    invertColor: true,
-                    onPress: () => null, // TODO
-                  },
-                ],
-              }}
-            />
-          ))}
+          <ScrollView style={{ height: '70%' }}>
+            {jobSeekerApplications?.map(value => (
+              <CVCard
+                key={value.user.userInformation.id}
+                firstName={value.user.userInformation.firstName}
+                lastName={value.user.userInformation.lastName}
+                avatar={value.user.userInformation.avatar}
+                title={value.user.userInformation.title}
+                skills={value.user.userSkills.map(us => us.skill)}
+                status={value.status}
+                onPress={() => navigation.navigate('CvPage', {
+                  userId: value.user.id,
+                  jobOfferId: id,
+                })}
+                longPressBottomModalProps={{
+                  title: t('bottomModalTitle'),
+                  buttons: [
+                    {
+                      key: 'delete',
+                      text: t('bottomModalDeleteButton'),
+                      squared: true,
+                      onPress: () => null, // TODO
+                    },
+                    {
+                      key: 'delete-and-report',
+                      text: t('bottomModalDeleteAndReportButton'),
+                      squared: true,
+                      invertColor: true,
+                      onPress: () => null, // TODO
+                    },
+                  ],
+                }}
+              />
+            ))}
+          </ScrollView>
         </View>
         <CustomButton style={styles.button} onPress={() => navigation.navigate('OfferPage', { id: jobOffer.id })}>
           {t('common:viewOffer')}

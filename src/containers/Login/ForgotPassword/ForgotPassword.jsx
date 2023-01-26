@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, Alert } from 'react-native';
+import { View, StyleSheet, Alert, Platform } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 import { useContainerDimensions } from 'hooks/container';
 import { useStrapi } from 'hooks/strapi';
@@ -58,33 +59,38 @@ const ForgotPassword = ({ navigation }) => {
       <View style={[styles.container, { height: container.heightWithTopElements }]}>
         <Header subtitle={t('subtitle')} margin />
         <View>
-          <TitleText style={{ marginBottom: 4 }}>
-            {t('forgotPassword')}
-          </TitleText>
-          <TitleText style={styles.title}>
-            {t('enterCode')}
-          </TitleText>
-          <HelperText style={styles.helper}>
-            {t('explanations')}
-          </HelperText>
-          <CustomInput
-            placeholder={t('common:placeholder.email')}
-            style={{ marginBottom: 70 }}
-            label={t('common:email')}
-            onChange={handleChange(setEmail)}
-            autoCapitalize="none"
-            autoCompleteType="email"
-            textContentType="emailAddress"
-            keyboardType="email-address"
-          />
-          <View>
-            <CustomButton onPress={handleSubmit}>
-              {t('common:next')}
-            </CustomButton>
-            <TextButton onPress={() => navigation.navigate('LoginPage')} style={{ alignSelf: 'center', marginTop: 15 }}>
-              {t('backToLogin')}
-            </TextButton>
-          </View>
+          <KeyboardAwareScrollView behavior={Platform.OS === 'ios' ? 'padding' : null}>
+            <TitleText style={{ marginBottom: 4 }}>
+              {t('forgotPassword')}
+            </TitleText>
+            <TitleText style={styles.title}>
+              {t('enterCode')}
+            </TitleText>
+            <HelperText style={styles.helper}>
+              {t('explanations')}
+            </HelperText>
+            <CustomInput
+              placeholder={t('common:placeholder.email')}
+              style={{ marginBottom: 70 }}
+              label={t('common:email')}
+              onChange={handleChange(setEmail)}
+              autoCapitalize="none"
+              autoCompleteType="email"
+              textContentType="emailAddress"
+              keyboardType="email-address"
+            />
+            <View>
+              <CustomButton onPress={handleSubmit}>
+                {t('common:next')}
+              </CustomButton>
+              <TextButton
+                onPress={() => navigation.navigate('LoginPage')}
+                style={{ alignSelf: 'center', marginTop: 15 }}
+              >
+                {t('backToLogin')}
+              </TextButton>
+            </View>
+          </KeyboardAwareScrollView>
         </View>
       </View>
     </Layout>
