@@ -147,7 +147,7 @@ const Cv = ({ navigation, route: { params: { userId, me, jobOfferId } } }) => {
       );
       await create('/messages/rooms', {
         uuid: uuidv4(),
-        users: userId,
+        user: userId,
       }).then(async messageRoom => {
         await socket.emit('messages:join', {
           roomId: messageRoom.id,
