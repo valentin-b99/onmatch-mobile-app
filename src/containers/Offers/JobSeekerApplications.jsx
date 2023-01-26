@@ -84,7 +84,7 @@ const JobSeekerApplications = ({ navigation, route: { params: { id } } }) => {
             onChangeText={setSearch}
             style={styles.searchBar}
           />
-          <ScrollView style={{ height: '70%' }}>
+          <ScrollView style={{ height: typeof container.height !== 'string' ? container.height - 50 - 170 : 'auto' }}>
             {jobSeekerApplications?.map(value => (
               <CVCard
                 key={value.user.userInformation.id}
