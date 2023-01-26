@@ -80,8 +80,8 @@ const styles = StyleSheet.create({
   },
   detail: {
     flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 5,
+    alignItems: 'flex-start',
+    marginBottom: 10,
   },
   detailName: {
     fontWeight: '500',
@@ -89,7 +89,10 @@ const styles = StyleSheet.create({
     marginRight: 20,
   },
   detailLabel: {
-    fontSize: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    width: '60%',
   },
   skills: {
     marginTop: 10,
@@ -214,40 +217,50 @@ const Offer = ({ navigation, route: { params: { id, preview } } }) => {
             <Text style={styles.detailName}>
               {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.jobSalary`) })}
             </Text>
-            <Label>
-              {t('common:salary', {
-                min: abbreviateNumber(offer.jobSalary.min),
-                max: abbreviateNumber(offer.jobSalary.max),
-              })}
-            </Label>
+            <View style={styles.detailLabel}>
+              <Label>
+                {t('common:salary', {
+                  min: abbreviateNumber(offer.jobSalary.min),
+                  max: abbreviateNumber(offer.jobSalary.max),
+                })}
+              </Label>
+            </View>
           </View>}
           {offer?.jobContracts && <View style={styles.detail}>
             <Text style={styles.detailName}>
               {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.jobContracts`) })}
             </Text>
-            {offer && offer.jobContracts.map(
-              contract => <Label key={contract.id}>{t(`common:contracts.${contract.name}`)}</Label>
-            )}
+            <View style={styles.detailLabel}>
+              {offer && offer.jobContracts.map(
+                contract => <Label key={contract.id}>{t(`common:contracts.${contract.name}`)}</Label>
+              )}
+            </View>
           </View>}
           {offer?.jobPositionTakings && <View style={styles.detail}>
             <Text style={styles.detailName}>
               {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.jobPositionTakings`) })}
             </Text>
-            {offer?.jobPositionTakings.map(jobPositionTaking => (
-              <Label key={jobPositionTaking.id}>{t(`common:jobPositionTakings.${jobPositionTaking.name}`)}</Label>
-            ))}
+            <View style={styles.detailLabel}>
+              {offer?.jobPositionTakings.map(jobPositionTaking => (
+                <Label key={jobPositionTaking.id}>{t(`common:jobPositionTakings.${jobPositionTaking.name}`)}</Label>
+              ))}
+            </View>
           </View>}
           {offer?.experiencesRequired && <View style={styles.detail}>
             <Text style={styles.detailName}>
               {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.experiences`) })}
             </Text>
-            {<Label>{offer.experiencesRequired}</Label>}
+            <View style={styles.detailLabel}>
+              <Label>{offer.experiencesRequired}</Label>
+            </View>
           </View>}
           {offer?.educationsRequired && <View style={styles.detail}>
             <Text style={styles.detailName}>
               {t('offerContent.detailName', { name: t(`offerContent.detailsNameList.educations`) })}
             </Text>
-            {<Label>{offer.educationsRequired}</Label>}
+            <View style={styles.detailLabel}>
+              <Label>{offer.educationsRequired}</Label>
+            </View>
           </View>}
           <TitleText style={styles.title}>{t('jobSkills')}</TitleText>
           <View style={styles.skills}>
